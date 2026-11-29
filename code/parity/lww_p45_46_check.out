@@ -1,0 +1,38 @@
+(A) F_1, H_{1,p}, truncation (p. 46), toy K=1, J=1, P_1 = {3,5,7,11}
+[POS] (A1)+(A3) rho^{(w0+w1)/2} = prod(1-H); F_1 = C prod_{abD} 1[l=lambda] prod(1-H); avg F_1 closed form: cases=82944 failures=0 -> as expected
+[POS] (A2) 0 <= H < 1, avg H <= 2/(p+1), exact avg: cases=144 failures=0 -> as expected
+[POS] (A4) |F_1 - F_{1,<B}| <= F_{1,0} e_B pointwise; avg diff <= C (sum 2/(q+1))^B/B!: cases=331920 failures=0 -> as expected
+[NEG] (A) NEG H with exponent m (not m/2): cases=82944 failures=58748 -> as expected
+[NEG] (A) NEG avg H <= 1/(p+1) (fails for rho = 1/9 when [z0]!=[z1]): cases=144 failures=49 -> as expected
+[NEG] (A) NEG bound by e_{B+1} instead of e_B: cases=331776 failures=172 -> as expected
+(B) equidistribution of (l_p(g0))_{p|S} over g0 in SL2(Z/2S), first column (1,1) mod 2
+   S=3: |SL2(Z/6)|=144 (6 prod p(p^2-1) = 144); line tuples hit 4/4; counts [12] (2 prod p(p-1) = 12)
+   S=5: |SL2(Z/10)|=720 (6 prod p(p^2-1) = 720); line tuples hit 6/6; counts [40] (2 prod p(p-1) = 40)
+   S=7: |SL2(Z/14)|=2016 (6 prod p(p^2-1) = 2016); line tuples hit 8/8; counts [84] (2 prod p(p-1) = 84)
+   S=15: |SL2(Z/30)|=17280 (6 prod p(p^2-1) = 17280); line tuples hit 24/24; counts [240] (2 prod p(p-1) = 240)
+   S=21: |SL2(Z/42)|=48384 (6 prod p(p^2-1) = 48384); line tuples hit 32/32; counts [504] (2 prod p(p-1) = 504)
+[POS] (B) every line tuple hit exactly 2 prod p(p-1) times; density 1/(3 prod(p+1)): cases=5 failures=0 -> as expected
+[NEG] (B) NEG density 1/(3 prod p): cases=5 failures=5 -> as expected
+(C) geometry: g~, Omega', r_{g~z0}, (4.105) for z1, integer P
+[POS] (C) det g~ = 1; g~z0 in Omega' <=> cube; r_{g~z0} = -2r; (4.105) for z1; |h| <= 16+2|k|: cases=3000 failures=0 -> as expected
+[POS] (C) integer P: g' = g~(u,v,c/u), g'z0 = TP, r_{TP} = -2c/u, [z0]_p = l_p(g') <=> p | u: cases=3000 failures=0 -> as expected
+[NEG] (C) NEG r_{g~z0} = +2r; Omega' with u+2v: cases=15000 failures=12763 -> as expected
+(D) boundary equations for B_1 (z0) and for the (g~z1, p') variant
+[POS] (D) z0: exactly 4|a| roots of ||-2ar|| = theta in [0,1); indicator constant between roots: cases=300 failures=0 -> as expected
+[POS] (D) z1 variant: never degenerate, roots only for |n| <= X+1, count <= 2(2X+3): cases=300 failures=0 -> as expected
+[NEG] (D) NEG '<= 2|a| roots' for the z0 equations: cases=300 failures=300 -> as expected
+(E) bookkeeping (log domain)
+   P-side error exp(O(L^0.95)) x^{-c/8} <= x^{-c/16} with c = 1/1000, K = 10: L=1e30: no, L=1e100: yes, L=1e200: yes (asymptotic only; 'x sufficiently large' is astronomically large here)
+[POS] (E) log S <= 3 L^0.95; (2K)^B/B! <= e^{-L^{3/4}}; count x weight x tail; P-side error (L >= 1e100): cases=26 failures=0 -> as expected
+[NEG] (E) NEG B = L^{1/2} (no e^{-L^{3/4}}); B = L^{0.8} (log S > L^{0.98}): cases=48 failures=48 -> as expected
+(F) illustration (not counted): V(y) = sum_{e^y < p <= e^{2y}} 1/p vs log 2 = 0.6931
+   y=2: V=0.5043  V-log2=-0.1888
+   y=3: V=0.6058  V-log2=-0.0874
+   y=4: V=0.6632  V-log2=-0.0299
+   y=5: V=0.6849  V-log2=-0.0083
+   y=6: V=0.6853  V-log2=-0.0078
+   y=7: V=0.6882  V-log2=-0.0049
+   y=8: V=0.6904  V-log2=-0.0028
+
+SUMMARY: 9 positive checks, 7 negative controls, unexpected outcomes: 0
+runtime 39.4 s
