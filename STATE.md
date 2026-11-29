@@ -3,39 +3,49 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 63, 7:34 PM CT paper run of 28 Nov, started 01:34 UTC 29 Nov): PHASE B
+## POSITION (after Session 64, 3:34 AM CT research run of 29 Nov, started 09:34 UTC): PHASE B
 - Bounds: established 246; claimed 182; project 236 CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional. Unchanged.
 - PHASE B. Time split: ~35% parity programme, ~25% other small results (3g), ~20% bound work, ~15-20% exploration.
 - Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN (Section 6.4 = subsec:lww-transfer);
-  lean-reduction v1.2 (28 Nov); main paper v0.55 (29 Nov; sec:related: LWW (4.9) replacement).
-  Paused: toolkit note (5), H_m, 182. Everything up to Session 63 is written up.
-- NOTE: no research runs happened in the 09:34 and 17:34 UTC slots of 28 Nov (no branches); Session 63 is the next
-  run after Session 62.
+  lean-reduction v1.2 (28 Nov); main paper v0.55 (29 Nov). Paused: toolkit note (5), H_m, 182.
+  NOT YET WRITTEN UP: Session 64 (below) -> tonight's paper run.
 - Weekly review: notes/reviews/2026-11-23.md. NEXT REVIEW: the first run starting on Monday 30 Nov, Central time
   (the 3:34 AM CT run, 09:34 UTC 30 Nov).
-- LWW flag (arXiv:2610.20242, still v2 as of 29 Nov download, SHA matches) open. Every part of Section 4 has a card.
-  Input I1 (divisor bound (4.9), Shiu) DISCHARGED in Session 63 by an elementary bound
-  sum_{h<=H} tau(lh-2)^2 <= 192 H (1+log H)^256 (l <= H), enough for (4.10) and (4.50) (card 2026-11-29-lww-divisor-bound,
-  audited 0 errors, 0 gaps). Remaining inputs: I2 Mertens, Weil/Estermann (A.2), U2-U7 of the Prop. 4.5(i) card,
-  Prop. 4.6 inputs (I1-I11 of the p55-58 card, I7 discharged under R1), U1-U11 of the p48-53 card. No error in LWW.
-  Next: U2-U7, then Section 5 (major arcs), unless the weekly review says summarise.
-- 186: as before (six majorisation lemmas two programs each; Lemma 2.2; contractions two programs; Sec. 2.3 directed
-  arithmetic one program; Lemma 1.1 hypotheses one program). Unchecked: [8]'s analytic theorems, cap forms (2.12)/(2.15),
-  the finite-band realisation (Sec. 4.2.4, Lemma 4.4, Prop. 4.6 of [8]), [14] Lemma 2.8, the production run.
-- Lean: 26 files (+ MaynardS2Lemma53); unchanged in Session 63. Next: (5.25) or the Lemma 5.3 error term E, or stop.
+- LWW flag (arXiv:2610.20242, still v2 as of 29 Nov 09:45 UTC) open. EVERY part of Section 4 now has a card:
+  Prop. 4.5(ii)/(4.96) checked in Session 64 (conditional on (4.88) and Mertens), U3-U7 of the (i) card confirmed.
+  Remaining inputs: Mertens, Weil/Estermann (A.2), textbook inputs of the Lemma A.1 card, reading R1 (p54, p55-58,
+  p48-53 cards), argument-only box steps. No error in LWW. First unresolved: Section 5 (pp. 61-71, Q_Y^maj, Thm 1).
+- 186: cap forms (2.12)/(2.15) now checked (one program + comparison with authors' engine on reduced grids; audited
+  0 errors). Still unchecked: [8]'s analytic theorems, the finite-band realisation (Sec. 4.2.4, Lemma 4.4, Prop. 4.6
+  of [8]), [14] Lemma 2.8, the production run, (2.22)-(2.26) at full size, the Dickman pushforward fact.
+- Lean: 27 files (+ MaynardS2Coprime, Session 64); lake build 30 jobs; Audit.lean 402 entries (240/92/34/36).
 
 ## Next steps (in order)
-1. Weekly review (first run starting Monday 30 Nov, Central time): include whether the LWW line-by-line check should
-   continue (U2-U7, Section 5) or be summarised; whether the Lean thread is still worth it; that one Central day had
-   no research runs.
-2. Parity: U2-U7 of notes/parity-attempts/2026-11-26-lww-p37-47-prop45.md; then Section 5 (major arcs).
-3. Bound share: cap forms (2.12)/(2.15), or a second independent program for the Lemma 1.1 hypotheses, or the
-   finite-band realisation. NO per-run regressions.
-4. Lean: (5.25) or the Lemma 5.3 error term.
+1. Weekly review (first run starting Monday 30 Nov, Central time): whether the LWW check continues into Section 5
+   or is summarised; whether the Lean thread is still worth it (next Lean item (5.25) is analytic); bound share.
+2. Paper run (7:34 PM CT 29 Nov): write up Session 64: main paper sec:related one sentence (Prop. 4.5(ii)); main
+   paper / verification-note status of the 186 cap forms (rem:186-status); lean-reduction note: the exact S2
+   coprimality removal (notes/lean-s2-coprime.md) as a short addition if it passes a referee pass.
+3. Parity: Section 5 of LWW (major arcs), unless the review says summarise.
+4. Bound share: add the six audit controls (G3) to code/oai186_capforms_check.py; or the finite-band realisation;
+   or a second program for the Lemma 1.1 hypotheses. NO per-run regressions.
 5. Paused: rung 182 (restoration data unpublished); k = 3 GEH thread (stopped); H_m; toolkit note.
-6. Sources needed: Shiu 1980 (now low priority, bypassed), Baker-Harman 1998, the OpenAI two-point Chowla preprint,
+6. Sources needed: Shiu 1980 (low priority, bypassed), Baker-Harman 1998, the OpenAI two-point Chowla preprint,
    Murty-Vatwani, BFI86, HB83, the 182 restoration data (notes/sources-needed.md).
-7. Next paper run (7:34 PM CT 29 Nov): write up whatever Sessions 64-65 establish.
+
+## Session 64 (3:34 AM CT research run of 29 Nov, started on time 09:34 UTC; no wait) -- additions
+- News search: notes/news-2026-11-29.md (nothing new; LWW v2, Lichtman v1, Gou-Wang-Xu v1).
+- Parity: notes/parity-attempts/2026-11-29-lww-p45-46-prop45ii.md (conditional) + -audit.md (fresh-context; 0 errors,
+  1 gap, 2 overstatements, 5 slips, 4 style; applied). Script code/parity/lww_p45_46_check.py (/usr/bin/python3 -I;
+  ~38 s; .out; re-run here identical). Update block added to 2026-11-26-lww-p37-47-prop45.md (U3-U7 confirmed).
+- Bound share: code/oai186_capforms_check.py (/usr/bin/python3; 89 s, 15 MB; 370 checks, 0 failures; re-run here
+  identical apart from timings); code/oai186_capforms_compare.py (venv with python-flint 0.9.0 and the authors'
+  engine; 654 s, 98 MB; 89 checks, 0 failures; NOT re-run here); notes/oai186-capforms-check.md + -audit.md
+  (0 errors, 5 gaps, 4 overstatements, 6 slips, 4 style; corrections block at the top of the note).
+- Lean: TwinPrimes/MaynardS2Coprime.lean (helper agent; key statements read here); notes/lean-s2-coprime.md;
+  lake build + Audit.lean re-run here. Lean 4.35.0 in /root/tools.
+- Exploration: genus theory on n^2 - 1 (code/explore/genus_twins.py; 1.9 s; .out): dead end.
+- Wolfram and mathbox NOT available.
 
 ## Session 63 (7:34 PM CT paper run of 28 Nov, started on time 01:34 UTC 29 Nov; no wait) -- additions
 - Parity: notes/parity-attempts/2026-11-29-lww-divisor-bound.md (proved here, elementary) + -audit.md (fresh-context;

@@ -1,0 +1,61 @@
+oai186_capforms_compare.py (authors' CapEngine vs independent Forms, k = 40, reduced grids)
+  N=98304 geometry: caps, outer masks and 21 layer face masks of the engine equal (1.5)
+  N=50 n=10 caps(h)=[17, 18, 22, 23, 25, 34] outer=[(0, 5, 34), (6, 8, 25), (9, 9, 23)] base=[(0, 4, 34), (5, 5, 22), (6, 6, 17)] enl=[(0, 4, 34), (5, 5, 22), (6, 6, 18)]
+    I   ours = 2.320355624189422e-12  theirs = [2.32035562419e-12 +/- 5.94e-25]  rel.radius 6.5e-15  contained
+    J0  ours = 9.614734046652939e-13  theirs = [9.61473404665e-13 +/- 3.08e-25]  rel.radius 1.5e-14  contained
+    Jp  ours = 1.355389177698713e-21  theirs = [1.35538917770e-21 +/- 1.32e-33]  rel.radius 1.9e-14  contained
+    Jt  ours = 1.615185311394582e-12  theirs = [1.61518531139e-12 +/- 4.62e-24]  rel.radius 2.2e-14  contained
+    control layers_outer_only  outside the authors' intervals in: ['J0', 'Jp', 'Jt']
+    control layers_face_only   outside the authors' intervals in: ['J0', 'Jt']
+    control strict             outside the authors' intervals in: ['J0', 'Jt']
+    control pershell           outside the authors' intervals in: ['J0', 'Jp', 'Jt']
+    control g2                 outside the authors' intervals in: ['J0', 'Jp', 'Jt']
+    control cumulative         outside the authors' intervals in: ['J0', 'Jp', 'Jt']
+    control noh                outside the authors' intervals in: ['J0', 'Jp', 'Jt']
+    control onecap             outside the authors' intervals in: ['I']
+    control unordered          outside the authors' intervals in: ['I']
+    control nofalling          outside the authors' intervals in: ['I', 'J0', 'Jp', 'Jt']
+    times: authors' engine 0.1s, independent forms + controls 101.2s
+  N=56 n=16 caps(h)=[20, 25, 26, 28, 38] outer=[(0, 10, 38), (11, 14, 28), (15, 15, 26)] base=[(0, 9, 38), (10, 10, 25), (11, 12, 20)] enl=[(0, 9, 38), (10, 10, 25), (11, 12, 20)]
+    I   ours = 1.524094893748088e-12  theirs = [1.52409489375e-12 +/- 1.93e-24]  rel.radius 1.1e-14  contained
+    J0  ours = 1.648530566888631e-12  theirs = [1.64853056689e-12 +/- 1.40e-24]  rel.radius 1.5e-14  contained
+    Jp  ours = 0.000000000000000e+00  theirs = 0  rel.radius 0.0e+00  contained
+    Jt  ours = 3.222834358698214e-13  theirs = [3.22283435870e-13 +/- 1.87e-25]  rel.radius 2.3e-14  contained
+    control layers_outer_only  outside the authors' intervals in: ['J0', 'Jt']
+    control layers_face_only   outside the authors' intervals in: ['J0', 'Jt']
+    control strict             outside the authors' intervals in: ['J0', 'Jt']
+    control pershell           outside the authors' intervals in: ['J0', 'Jt']
+    control g2                 outside the authors' intervals in: ['J0', 'Jt']
+    control cumulative         outside the authors' intervals in: ['J0', 'Jt']
+    control noh                outside the authors' intervals in: ['J0', 'Jt']
+    control onecap             outside the authors' intervals in: ['I']
+    control unordered          outside the authors' intervals in: ['I']
+    control nofalling          outside the authors' intervals in: ['I', 'J0', 'Jt']
+    times: authors' engine 0.1s, independent forms + controls 226.7s
+  N=60 n=20 caps(h)=[21, 27, 28, 30, 41] outer=[(0, 14, 41), (15, 18, 30), (19, 19, 28)] base=[(0, 12, 41), (13, 14, 27), (15, 15, 21)] enl=[(0, 13, 41), (14, 14, 27), (15, 15, 21)]
+    I   ours = 1.723881277649696e-10  theirs = [1.72388127765e-10 +/- 3.54e-23]  rel.radius 2.8e-14  contained
+    J0  ours = 2.066902419287471e-10  theirs = [2.06690241929e-10 +/- 2.57e-22]  rel.radius 1.8e-14  contained
+    Jp  ours = 4.597843524358586e-11  theirs = [4.59784352436e-11 +/- 1.55e-23]  rel.radius 2.7e-14  contained
+    Jt  ours = 3.660155418685986e-11  theirs = [3.66015541869e-11 +/- 4.19e-23]  rel.radius 4.5e-14  contained
+    control layers_outer_only  outside the authors' intervals in: ['J0', 'Jp', 'Jt']
+    control layers_face_only   outside the authors' intervals in: ['J0', 'Jp', 'Jt']
+    control strict             outside the authors' intervals in: ['J0', 'Jp', 'Jt']
+    control pershell           outside the authors' intervals in: ['J0', 'Jp', 'Jt']
+    control g2                 outside the authors' intervals in: ['J0', 'Jp', 'Jt']
+    control cumulative         outside the authors' intervals in: ['J0', 'Jp', 'Jt']
+    control noh                outside the authors' intervals in: ['J0', 'Jp', 'Jt']
+    control onecap             outside the authors' intervals in: ['I']
+    control unordered          outside the authors' intervals in: ['I']
+    control nofalling          outside the authors' intervals in: ['I', 'J0', 'Jp', 'Jt']
+    times: authors' engine 0.2s, independent forms + controls 324.5s
+  control layers_outer_only  caught on 3 grid(s)
+  control layers_face_only   caught on 3 grid(s)
+  control strict             caught on 3 grid(s)
+  control pershell           caught on 3 grid(s)
+  control g2                 caught on 3 grid(s)
+  control cumulative         caught on 3 grid(s)
+  control noh                caught on 3 grid(s)
+  control onecap             caught on 3 grid(s)
+  control unordered          caught on 3 grid(s)
+  control nofalling          caught on 3 grid(s)
+TOTAL: 89 checks, 0 failures; 653.7 s; peak RSS 98 MB
