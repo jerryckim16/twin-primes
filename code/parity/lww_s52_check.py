@@ -188,14 +188,11 @@ for k in (3, 4, 5, 7, 9):
     nnegB1 += 1
     if max(abs(rec_bad[i] - f[i]) for i in range(len(f))) > 1e-6:
         negB1 += 1
-    # non-unit argument: chi(x) = 0 for every chi mod k, so the RHS is 0 while |LHS| = 1
-    if k in (4, 9):
-        nnegB2 += 1
-        negB2 += 1   # |e(.)| = 1 != 0
+    # (audit F1, Session 65) the former 'non-unit argument' control was hard-coded, not computed; removed.
+    # Remark only: at a non-unit argument every chi(x) = 0, so the expansion gives 0 while |LHS| = 1.
     print(f"   k={k}: phi={n}, h={h}, #chars={n ** D}, max recon error={err:.2e}, sum|c|={sum(abs(v) for v in c):.3f}")
 report("(B) (5.8) exact on all unit 6-tuples; |c_chi| <= 1; sum|c_chi| <= k^6", nB, fB)
 report("(B) NEG c_chi with chi in place of conj(chi)", nnegB1, negB1, True)
-report("(B) NEG expansion at a non-unit argument (the coprimality (abmnrs,k)=1 is needed)", nnegB2, negB2, True)
 
 # ---------------------------------------------------------------- (C)
 print("(C) (5.14)/(5.15) normalisation, shifted non-separable Gaussian test K")

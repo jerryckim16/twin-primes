@@ -12,7 +12,6 @@
    k=9: phi=6, h=4, #chars=46656, max recon error=2.81e-15, sum|c|=16.000
 [POS] (B) (5.8) exact on all unit 6-tuples; |c_chi| <= 1; sum|c_chi| <= k^6: cases=5 failures=0 -> as expected
 [NEG] (B) NEG c_chi with chi in place of conj(chi): cases=5 failures=3 -> as expected
-[NEG] (B) NEG expansion at a non-unit argument (the coprimality (abmnrs,k)=1 is needed): cases=2 failures=2 -> as expected
 (C) (5.14)/(5.15) normalisation, shifted non-separable Gaussian test K
 [POS] (C) F as defined (direct quadrature) = closed form; (5.14) inversion; (5.15) at X = 3: cases=11 failures=0 -> as expected
 [NEG] (C) NEG F without (2pi)^{-2}: cases=3 failures=3 -> as expected
@@ -42,5 +41,5 @@
 [POS] (H) #P <= L, (1/2)L^{1/10} <= log P <= 2L^{1/5} for 1/10<a1<1/5; v_p in (1/2,1]; |calP| <= 1: cases=34 failures=0 -> as expected
 [NEG] (H) NEG a1 = 0.3 (outside (2.12)): log P <= 2L^{1/5} fails for large L: cases=6 failures=6 -> as expected
 
-SUMMARY: 9 positive checks, 18 negative controls, unexpected outcomes: 0
-runtime 3.9 s
+SUMMARY: 9 positive checks, 17 negative controls, unexpected outcomes: 0
+runtime 4.0 s

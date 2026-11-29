@@ -25,7 +25,8 @@ Run: /usr/bin/python3 -I code/parity/lww_s51_check.py      (pure Python stdlib)
 (G) bookkeeping (log domain): MR Lemma 8 in log form gives log(2+|I|) <= C L^{0.9} log L; the "o(1)" of (5.5)
     needs R * T_*^{-1/2} -> 0, i.e. C L^{0.9} log L < L/(2 log^2 L): record the threshold in L (checked at L = 1e200); the dyadic P on
     p. 68 satisfy c L^{1/10} <= log P <= C1 L^{1/5}; Remark 5 exponent: eta = min(1/2, delta^2/324) gives
-    9 eta^{3/2} <= eta delta / 2. NEG: log P = L^{0.01} (R T_*^{-1/2} not small at L = 1e60, 1e100, 1e200).
+    9 eta^{3/2} <= eta delta / 2 (audit: the exact exponent is (9/2) eta^{3/2}). Illustration (not a control): log P = L^{0.01}
+    leaves R T_*^{-1/2} not yet small at L <= 1e200, although it tends to 0 asymptotically.
 """
 import cmath
 import math
@@ -412,7 +413,8 @@ for k in range(1, 200):
     if 9 * eta ** 1.5 > eta * delta / 2 * (1 + 1e-12):
         fG += 1
 report("(G) log|I| << L^0.9 log L; R T_*^{-1/2} = o(1) (at L = 1e200); dyadic P in range; Remark 5 eta", nG, fG)
-report("(G) NEG log P = L^0.01: R T_*^{-1/2} not small", 9, negG, True)
+print(f"   (G) illustration only (audit F3, Session 65): with log P = L^0.01, R T_*^(-1/2) is not yet small at L <= 1e200 in {negG}/9 cases;"
+      " asymptotically it does tend to 0 (L^0.99 = o(L/log^2 L)), so this is NOT a negative control")
 
 pos = sum(1 for r in RES if not r[1])
 neg = sum(1 for r in RES if r[1])

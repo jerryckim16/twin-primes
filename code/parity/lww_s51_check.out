@@ -33,7 +33,7 @@
    (c, A1, B) = (0.5, 10, 10): R T_*^(-1/2) < e^-10 already at L = 1e100 (of 1e60, 1e100, 1e200)
    (c, A1, B) = (0.5, 50, 20): R T_*^(-1/2) < e^-10 already at L = 1e100 (of 1e60, 1e100, 1e200)
 [POS] (G) log|I| << L^0.9 log L; R T_*^{-1/2} = o(1) (at L = 1e200); dyadic P in range; Remark 5 eta: cases=217 failures=0 -> as expected
-[NEG] (G) NEG log P = L^0.01: R T_*^{-1/2} not small: cases=9 failures=9 -> as expected
+   (G) illustration only (audit F3, Session 65): with log P = L^0.01, R T_*^(-1/2) is not yet small at L <= 1e200 in 9/9 cases; asymptotically it does tend to 0 (L^0.99 = o(L/log^2 L)), so this is NOT a negative control
 
-SUMMARY: 10 positive checks, 10 negative controls, unexpected outcomes: 0
+SUMMARY: 10 positive checks, 9 negative controls, unexpected outcomes: 0
 runtime 0.5 s

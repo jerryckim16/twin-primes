@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks for LWW (arXiv:2610.20242v2), Prop. 2.2 and (2.6)-(2.11), pp. 5-6.
 Companion to notes/parity-attempts/2026-11-29-lww-prop22.md.
-Run: /usr/bin/python3 -I code/parity/lww_prop22_check.py     (stdlib only; ~10 s)
+Run: /usr/bin/python3 -I code/parity/lww_prop22_check.py     (stdlib only; ~4 s)
 
 (A) the identity mu(n) R_Z(n) = sum_{a | n, P^+(a) <= Z} mu(n/a), exact for n <= 2e5, Z in {2, 3, 5, 7, 30}
     (R_Z(n) = 1 iff n has no prime factor <= Z).  NEG: mu(a) mu(n/a) in place of mu(n/a).
