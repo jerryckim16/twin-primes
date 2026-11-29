@@ -1,0 +1,39 @@
+(A) Lemma 5.1: M_alpha N_beta = sum c_u u^{it}, supp c_u in (X, 4X]
+[POS] (A) M_alpha(t)N_beta(t) = sum_u c_u u^{it}; supp c_u in (X,4X]: cases=200 failures=0 -> as expected
+[NEG] (A) NEG c_u without 1/X: cases=200 failures=195 -> as expected
+[NEG] (A) NEG 'supp c_u in (X,2X]': cases=40 failures=39 -> as expected
+(B) Lemma 5.1 second inequality: d^2 <= d_4, sum d_4 <= y(1+log y)^3, sum |c_u|^2 bound
+[POS] (B) d(n)^2 <= d_4(n) and sum_{n<=y} d_4 <= y(1+log y)^3, all y <= 2e5: cases=400000 failures=0 -> as expected
+[NEG] (B) NEG sum_{n<=y} d(n)^2 <= y(1+log y): cases=200000 failures=199999 -> as expected
+   M=100 N=120: X*sum|c_u|^2/Bmax^2 = 2.29, (log 4X)^3 = 1252.4
+   M=300 N=150: X*sum|c_u|^2/Bmax^2 = 2.43, (log 4X)^3 = 1771.9
+   M=200 N=240: X*sum|c_u|^2/Bmax^2 = 2.49, (log 4X)^3 = 1800.4
+[POS] (B) sum |c_u|^2 <= Bmax^2 4(1+log 4X)^3 / X (extremal alpha=1, beta=Bmax): cases=3 failures=0 -> as expected
+(C) Lemma 5.1 first inequality, toy (illustrative constant 3*pi; [13] not read)
+   max over cases of (integral - T sum|a|^2)/sum n|a_n|^2 = 4.990
+[POS] (C) int_I |sum a_n n^{it}|^2 <= sum |a_n|^2 (T + 3 pi n)  [illustration]: cases=300 failures=0 -> as expected
+[NEG] (C) NEG int <= T sum |a_n|^2 (no O(n) term): cases=300 failures=165 -> as expected
+(D) Lemma 5.2: parity classes, separation, |u_r-u_s| <= 5W, sum 1/|u_r-u_s| <= 2 H_R
+[POS] (D) same-class points 1-separated; diffs <= 4W+2 <= 5W (W>=2); row sum <= 2H_R: cases=1200 failures=0 -> as expected
+[POS] (D) any 1-separated set (incl. integer lattice): row sum <= 2H_R: cases=234 failures=0 -> as expected
+[NEG] (D) NEG no parity split (all chosen points 1-separated): cases=300 failures=231 -> as expected
+[NEG] (D) NEG row sum <= H_R on the integer lattice: cases=77 failures=77 -> as expected
+(E) Lemma 5.2: a_p normalisation; use on pp. 68-69 with v_p = P/p
+[POS] (E) |a_p| <= 1, sum a_p p^{-1+it} = P(t)/2; v_p = P/p in [0,1], |P_{P,xi}| <= 1: cases=120 failures=0 -> as expected
+[NEG] (E) NEG a_p without the 2 (|a_p| <= 1 fails): cases=40 failures=39 -> as expected
+(F) (5.5): explicit range-1 bound for S_N(u); duality toy
+[POS] (F) |S_N(u)| <= 3N/sqrt(1+u^2) + 1 + |u| log2/2: cases=120 failures=0 -> as expected
+[NEG] (F) NEG |S_N(u)| <= N/|u|: cases=120 failures=117 -> as expected
+[POS] (F) duality: sum_r |sum a_n n^{iu_r}|^2 <= (max row sum |G|) sum|a|^2, 1-separated u: cases=60 failures=0 -> as expected
+[NEG] (F) NEG clustered (0.01-spaced) points: bound N(1+2H_R) sum|a|^2: cases=60 failures=30 -> as expected
+(G) bookkeeping (log domain)
+   C = 1.0: C L^0.9 log L < L/(2 log^2 L) first holds at L = 1e70 (asymptotic regime)
+   C = 10.0: C L^0.9 log L < L/(2 log^2 L) first holds at L = 1e82 (asymptotic regime)
+   (c, A1, B) = (0.1, 30, 5): R T_*^(-1/2) < e^-10 already at L = 1e200 (of 1e60, 1e100, 1e200)
+   (c, A1, B) = (0.5, 10, 10): R T_*^(-1/2) < e^-10 already at L = 1e100 (of 1e60, 1e100, 1e200)
+   (c, A1, B) = (0.5, 50, 20): R T_*^(-1/2) < e^-10 already at L = 1e100 (of 1e60, 1e100, 1e200)
+[POS] (G) log|I| << L^0.9 log L; R T_*^{-1/2} = o(1) (at L = 1e200); dyadic P in range; Remark 5 eta: cases=217 failures=0 -> as expected
+[NEG] (G) NEG log P = L^0.01: R T_*^{-1/2} not small: cases=9 failures=9 -> as expected
+
+SUMMARY: 10 positive checks, 10 negative controls, unexpected outcomes: 0
+runtime 0.5 s

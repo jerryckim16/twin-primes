@@ -7,19 +7,21 @@ Run: /usr/bin/python3 -I code/parity/lww_s53_prop23_check.py      (stdlib only; 
 (A) (2.14) product formula for m_W, exact, toy prime sets, rho in {1/2, 1/3}: brute-force average of W(a+2) over
     units a mod P equals the printed product.  NEG: 1/p in place of 1/(p-1).
 (B) (2.17) u rho^{u-1} = sum_l l (rho-1)^{l-1} binom(u,l), exact, u <= 12.  NEG: binom(u,l-1).
-(C) (2.18)-(2.20): for n <= N (toy sets, 'V_i' as the sets' own sum 1/p), exact sum |F - F_R| <= 3? -> the
-    printed chain  sum_n prod binom(omega_i(n), l_i) <= N prod V_i^{l_i}/l_i!  for every l-tuple tested, and the
-    tail bound sum_{l>R} y^{l-1}/(l-1)! <= e/R! for y < 1.  NEG: tail bound e/(R+1)! fails for some y.
+(C) (2.18)-(2.20): for n <= N (toy sets, V_i = the sets' own sum 1/p; N = 30031, not a multiple of the moduli, so
+    the floors in sum floor(N/d) are exercised): sum_n prod binom(omega_i(n), l_i) <= N prod V_i^{l_i}/l_i! for every
+    l-tuple tested; the tail bound sum_{l>R} y^{l-1}/(l-1)! <= e/R! for y < 1 (sharpness print: e/(R+1)! is violated
+    somewhere; LWW do not claim that constant); (2.18) exactly.
 (D) (2.21) and the CRT factorisation m_j m_k = mean(W_j W_k) for disjoint sets, exact.  NEG: overlapping sets.
 (E) (2.16) algebra: over units a mod P (exact Fractions), mean(((1/b) sum_j W_j/m_j - 1)^2)
     == (1/b^2) sum_j mean((W_j/m_j)^2) - 1/b, for b = 1, 2, 3; and <= C/b with C = max_j mean((W_j/m_j)^2)... (the
     diagonal bound).  NEG: '+1/b' in place of '-1/b'.
 (F) m_W -> 2^{K(rho-1)}: floating evaluation of (2.14) for the actual sets P = (e^y, e^{2y}], y = 3..8, K = 1.
     Illustration of the o(1), not a proof.
-(G) (5.32) exponent bookkeeping, exact rationals: with A' = 2A + 8, (MN/Y * MNY L^{-A'})^{1/2} = MN L^{-A'/2}, and
-    L^{-A'/2} * L^3 * log L <= L^{-A} for L >= 3 (A in a grid).  NEG: A' = 2A + 4 leaves L^{1} log L * L^{-A}... fails.
+(G) (5.32) bookkeeping print (near-tautological): with A' = 2A + 8, (MN/Y * MNY L^{-A'})^{1/2} = MN L^{-A'/2} and
+    L^{-A'/2} L^3 log L <= L^{-A}. Sharpness of the PRINTED count only: with L^3 triples, A' = 2A + 4 does not close;
+    with the true count (<< L^{1.2+o(1)} triples) any A' = 2A + c works after renaming A.
 (H) Section 5.3 final step on a model: the CS bound |sum mu (1 - avg)| <= (sum log p)^{1/2} (sum log p (1-avg)^2)^{1/2}
-    on the primes x < p <= 2x (x = 1e6) with six disjoint toy prime sets of nearly equal V, b = 1..6; and the
+    on the primes x < p <= 2x (x = 1e6) with six disjoint toy prime sets (V_1 = 1/3 for {3}, the others 0.22-0.23), b = 1..6; and the
     mean square matches the diagonal prediction (1/b^2) sum_j var_j, i.e. the cross terms behave as in (2.25). Illustration only (small sets, small x; not LWW's ranges).
 """
 import math, itertools, time
@@ -85,7 +87,7 @@ check("(B) NEG binom(u,l-1) breaks it", negB, neg=True)
 # ---------------- (C) ----------------
 sets_C = [[3, 5, 7], [11, 13]]
 V_C = [sum(Fr(1, p) for p in S) for S in sets_C]
-N = 3 * 5 * 7 * 11 * 13 * 2
+N = 30031  # not a multiple of 3*5*7*11*13 = 15015 (audit F13)
 okC = True
 for ls in itertools.product(range(0, 4), range(0, 3)):
     lhs = sum(math.prod(math.comb(sum(1 for p in S if n % p == 0), l) for S, l in zip(sets_C, ls))
@@ -100,7 +102,7 @@ for R in range(1, 9):
         okT &= tail <= math.e / math.factorial(R) + 1e-15
         negT |= tail > math.e / math.factorial(R + 1)
 check("(C) tail sum_{l>R} y^{l-1}/(l-1)! <= e/R! for y<1, R<=8", okT)
-check("(C) NEG e/(R+1)! is violated somewhere", negT, neg=True)
+print(f"    (C) sharpness print (LWW do not claim e/(R+1)!; not a negative control): e/(R+1)! violated: {negT}")
 # truncation identity (2.18) exactly: F - F_R equals the sum over tuples with max l_i > R
 rho = Fr(1, 2); okT2 = True
 for n in range(1, 3000):
@@ -178,12 +180,12 @@ for A in [Fr(k, 2) for k in range(1, 21)]:
         okG &= (L ** float(-Ap / 2) * L ** 3 * math.log(L) <= L ** float(-A))
         Ap_bad = 2 * A + 4
         negG |= (L ** float(-Ap_bad / 2) * L ** 3 * math.log(L) > L ** float(-A))
-check("(G) (5.32): A' = 2A+8 gives L^{-A'/2} L^3 log L <= L^{-A} (L >= 3, A grid)", okG)
-check("(G) NEG A' = 2A+4 fails", negG, neg=True)
+check("(G) (5.32) bookkeeping: A' = 2A+8 gives L^{-A'/2} L^3 log L <= L^{-A} (L >= 3, A grid)", okG)
+print(f"    (G) sharpness print (printed L^3 count only, not a negative control): A' = 2A+4 fails: {negG}")
 
 # ---------------- (H) ----------------
 print("(H) illustration on primes x < p <= 2x, x = 1e6, K = 1, rho = 1/2, six disjoint prime sets from [3, 200]")
-print("    balanced greedily so that their V = sum 1/q are nearly equal (unequal V would inflate the variance):")
+print("    assigned greedily to the set with the smallest V = sum 1/q so far:")
 x = 1_000_000
 PP = [p for p in primes_upto(2 * x + 2) if p > x]
 small = [p for p in primes_upto(200) if p > 2]
@@ -225,9 +227,31 @@ for b in range(1, 7):
     msqs.append(msq); ratios.append(msq / pred)
     print(f"    b={b}: mean square {msq:.4f}, diagonal prediction sum_j var_j / b^2 = {pred:.4f} (ratio {msq / pred:.3f});"
           f"  CS: {lhs:.1f} <= {rhs:.1f}")
-check("(H) Cauchy-Schwarz step of Section 5.3 holds on the model, b = 1..6", okH)
+print(f"    (H) Cauchy-Schwarz print (a theorem; cannot fail): {okH}")
 check("(H) mean square within 10% of the diagonal prediction (cross terms ~ 1 as in (2.25)), b = 1..6",
       all(abs(r - 1) < 0.1 for r in ratios))
+
+
+# NEG (audit F4): every set also contains 5 and 7 (overlap) -> cross terms no longer ~ 1, prediction must fail
+cand_ov = [sorted(set(S) | {5, 7}) for S in cand]
+Wov = []
+for S in cand_ov:
+    V = sum(1 / q for q in S)
+    lg = sum(math.log1p(-0.5 / (q - 1)) for q in S)
+    m = sum(1 / (q - 1) * math.exp(lg - math.log1p(-0.5 / (q - 1))) for q in S) / V
+    row = {}
+    for p in PP:
+        om = sum(1 for q in S if (p + 2) % q == 0)
+        row[p] = (om * 0.5 ** (om - 1) / V if om else 0.0) / m
+    Wov.append(row)
+var_ov = [sum(math.log(p) * (Wov[j][p] - 1) ** 2 for p in PP) / thw for j in range(6)]
+rat_ov = []
+for b in range(1, 7):
+    msq = sum(math.log(p) * (sum(Wov[j][p] for j in range(b)) / b - 1) ** 2 for p in PP) / thw
+    rat_ov.append(msq / (sum(var_ov[:b]) / b ** 2))
+print("    NEG overlapping sets (all contain 5, 7): ratios", [round(r, 3) for r in rat_ov])
+check("(H) NEG overlapping sets: the diagonal prediction fails by more than 10% for some b",
+      any(abs(r - 1) >= 0.1 for r in rat_ov), neg=True)
 
 npos = sum(1 for r in RESULTS if not r[2]); nneg = sum(1 for r in RESULTS if r[2])
 fails = [r[0] for r in RESULTS if not r[1]]
