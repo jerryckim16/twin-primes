@@ -3,6 +3,26 @@
 Each entry: date, session, idea, what was tried, outcome (dead end / inconclusive / promising), why.
 "Promising" is not a result: it goes to the ideas ledger (origin "exploration") and needs the usual checks.
 
+## 2026-11-29, Session 64 -- Genus theory and Redei 4-ranks of Q(sqrt(n^2-1)) as a parity detector (algebraic number theory)
+- Idea: a field not tried before. Twin primes p, p+2 are the n = p+1 for which the discriminant-type number
+  D = n^2 - 1 = (n-1)(n+1) has exactly two prime factors. Genus theory ties omega(D) to the 2-rank of the narrow class
+  group of Q(sqrt D), and Fouvry-Kluners-type methods control 4-ranks (Redei symbols) through bilinear sums of
+  Legendre symbols (p|q) over factorisations D = D_1 D_2, i.e. through genuinely bilinear (Type II-like) structure.
+  Question: could class-group statistics along the family D = n^2 - 1 carry parity information that sieve
+  axioms do not?
+- Tried (cheap, ~30 min; code/explore/genus_twins.py, /usr/bin/python3 -I, 1.9 s, output .out):
+  (1) for squarefree D = n^2 - 1, n even, n < 2e6 (645,306 cases): lambda(D) = (-1)^omega(D) in every case (a
+  tautology for squarefree D, run as a sanity check): the genus count 2^(omega(D)-1) carries exactly the parity of
+  Omega(D) and nothing more, so the 2-rank IS the parity problem, restated;
+  (2) for twin primes p < 2e6 the Redei-relevant symbols ((p|p+2), (p+2|p)) are single-valued on each class p mod 8
+  ((1,1) for p = 1, 7; (-1,-1) for p = 3, 5), as reciprocity predicts ((p+2|p) = (2|p)). Control: for (p, p+6) the
+  pair is not determined by p mod 8 (it also depends on p mod 3), as expected.
+- Outcome: **dead end** (Heuristic / exploratory). The 2-rank is omega(D) - 1 by definition-level genus theory, so it
+  repackages the parity question without adding information; the 4-rank on twin discriminants is a congruence
+  condition mod 8, so it cannot single out D with omega(D) = 2 among D with omega(D) even. The bilinear structure in
+  4-rank theorems lives in sums over all factorisations of D, which presuppose knowing the factors: it is source-side
+  structure of D, not a way to detect that D has few factors. Nothing promoted to the ideas ledger.
+
 ## 2026-11-27, Session 60 -- Twin primes and the decidability of Presburger arithmetic with primes (mathematical logic)
 - Idea: a field not tried before. The twin prime conjecture is a single sentence of FO(N; <, P) (successor is definable
   from <). Bateman-Jockusch-Woods (1993) showed that Dickson's conjecture makes FO(N; <, P) decidable, and Nieuwveld

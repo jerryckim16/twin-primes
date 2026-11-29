@@ -1,0 +1,4 @@
+check1 squarefree D=n^2-1 (n even, n<2000000): 645306 cases, lambda != (-1)^omega in 0
+check2 twin primes p<2000000: p mod 8 -> {((p|p+2),(p+2|p))}: {1: [(1, 1)], 3: [(-1, -1)], 5: [(-1, -1)], 7: [(1, 1)]}
+control (p, p+6) by p mod 8: {1: [(-1, -1), (1, 1)], 3: [(-1, -1), (1, 1)], 5: [(-1, -1), (1, 1)], 7: [(-1, -1), (1, 1)]}
+SUMMARY check1_failures=0 check2_single_valued=True
