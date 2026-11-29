@@ -1,5 +1,30 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-11-29 (update, Session 65) — Lü–Wang–Wu (arXiv:2610.20242v2): our line-by-line check now covers every step of their proof of Theorem 1 (Σ_{p≤x} μ(p+2) = o(π(x))); no error found
+- **What.** This run carded and audited the last pieces: Section 5.1 (Lemmas 5.1-5.2), Section 5.2 (Prop. 5.3, the
+  major-arc bound), Section 5.3 (the proof of Theorem 1) with Prop. 2.3 (removal of the auxiliary weight), Prop. 2.2
+  (character–Mellin estimate for sifted μ) and Prop. 3.1 (Type I). With the Section 4 and Appendix A cards of Sessions
+  53-64, every step from Vaughan's identity to Theorem 1 has a route card and a fresh-context adversarial audit.
+- **Why it matters.** LWW claim the first unconditional parity-breaking statement of this kind for a shifted-prime
+  correlation (μ(p+2)). A complete check finding no error is significant evidence that the claim holds. It still says
+  nothing about twin primes: the mechanism needs multiplicativity of the target at p+2, which Λ(p+2) lacks (parity
+  paper, Section 6.4).
+- **Evidence label.** Literature (LWW read in full in the parts listed) + "proved here relative to standard inputs":
+  Bombieri–Vinogradov and Siegel–Walfisz/Siegel for μ, Matomäki–Shao–Tao–Teräväinen Lemma 3.9(ii) (Vinogradov–Korobov),
+  the Weil/Estermann Kloosterman bound, the mean value theorem for Dirichlet polynomials, Matomäki–Radziwiłł Lemma 8,
+  the derivative tests, Mertens, PNT. Scripts check the finite and algebraic steps; the analytic estimates are argument.
+- **Checked.** Today's six cards: 2026-11-29-lww-s51-lemmas51-52, -s52-prop53, -s53-prop23, -prop22, -prop31 (and the
+  G3 controls are unrelated, bound work). Audits found 0 errors in LWW; errors and overstatements found in OUR cards were
+  fixed. LWW items found: terse places, misprints (e.g. L^{−A} for L^{−A′} in (5.32)), and one argument that works only
+  if [6, Thm 8.4] has its printed shape (Range 3 of (5.5); we supplied a standard replacement, choosing k by subrange).
+- **Not checked.** The cited sources we could not open (Montgomery–Vaughan 1974, Iwaniec–Kowalski, Murty–Vatwani 2018);
+  the proofs of the standard inputs; the reading R1 of the p. 54 operator weights (supported by p. 49, not stated by
+  LWW); the argument-only box/IVT steps of Section 4; Section 6 (Theorem 2). All checks were done by AI agents in
+  this project, not by a human expert.
+- **Files.** notes/parity-attempts/README.md (Sessions 53-65 entries) and the cards named there.
+- **Needs outside expert review:** yes. This is a pointer, not a verification of a 75-page paper; LWW is still
+  unrefereed (v2, no v3 as of 29 Nov 17:35 UTC).
+
 ## 2026-11-24 (update, Session 52) — Downgrade of the Session 51 news flag: Lichtman's v1 proves binary Chowla (Thm 1.1) in full, but writes no proof of his μ(p+2) theorem (Thm 1.2), so it is not yet a written re-proof of Lü–Wang–Wu
 - **What.** Read Lichtman, arXiv:2611.28392v1 (same SHA-256), §§3, 6-8 and the proof of Prop. 7.1. (1) His Type II estimate
   uses the target μ(mn+1)φ(mn+1) only through boundedness, sign-multiplicativity at the active primes (the Ramaré identity
