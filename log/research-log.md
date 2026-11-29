@@ -1,5 +1,1251 @@
 # Research log
 
+## 2026-11-29 - Session 63 (7:34 PM CT paper run of 28 Nov, started on time 01:34 UTC 29 Nov; no wait, no other run active): Paper run: an elementary replacement for Lü-Wang-Wu's divisor bound (4.9) (audited); main paper v0.55
+
+- R
+- e
+- s
+- e
+- a
+- r
+- c
+- h
+- :
+-  
+- p
+- r
+- o
+- v
+- e
+- d
+-  
+- (
+- e
+- l
+- e
+- m
+- e
+- n
+- t
+- a
+- r
+- y
+- ;
+-  
+- p
+- o
+- s
+- s
+- i
+- b
+- l
+- y
+-  
+- f
+- o
+- l
+- k
+- l
+- o
+- r
+- e
+- )
+-  
+- t
+- h
+- a
+- t
+-  
+- f
+- o
+- r
+-  
+- a
+- l
+- l
+-  
+- l
+-  
+- <
+- =
+-  
+- H
+- ,
+-  
+- s
+- u
+- m
+-  
+- o
+- v
+- e
+- r
+-  
+- h
+-  
+- <
+- =
+-  
+- H
+-  
+- w
+- i
+- t
+- h
+-  
+- l
+- h
+-  
+- >
+-  
+- 2
+-  
+- o
+- f
+-  
+- t
+- a
+- u
+- (
+- l
+- h
+- -
+- 2
+- )
+- ^
+- 2
+-  
+- i
+- s
+-  
+- a
+- t
+-  
+- m
+- o
+- s
+- t
+-  
+- 1
+- 9
+- 2
+-  
+- H
+-  
+- (
+- 1
+- +
+- l
+- o
+- g
+-  
+- H
+- )
+- ^
+- 2
+- 5
+- 6
+- ,
+-  
+- v
+- i
+- a
+-  
+- t
+- a
+- u
+- (
+- n
+- )
+- ^
+- 2
+-  
+- <
+- =
+-  
+- 6
+- 4
+-  
+- s
+- u
+- m
+- _
+- {
+- d
+- |
+- n
+- ,
+-  
+- d
+- <
+- =
+- s
+- q
+- r
+- t
+-  
+- n
+- }
+-  
+- t
+- a
+- u
+- (
+- d
+- )
+- ^
+- 8
+- ,
+-  
+- t
+- a
+- u
+- ^
+- m
+-  
+- <
+- =
+-  
+- t
+- a
+- u
+- _
+- {
+- 2
+- ^
+- m
+- }
+-  
+- a
+- n
+- d
+-  
+- a
+-  
+- r
+- e
+- s
+- i
+- d
+- u
+- e
+-  
+- c
+- o
+- u
+- n
+- t
+- .
+-  
+- B
+- o
+- t
+- h
+-  
+- u
+- s
+- e
+- s
+-  
+- o
+- f
+-  
+- L
+- W
+- W
+-  
+- (
+- 4
+- .
+- 9
+- )
+- ,
+-  
+- (
+- 4
+- .
+- 1
+- 0
+- )
+-  
+- a
+- n
+- d
+-  
+- (
+- 4
+- .
+- 5
+- 0
+- )
+- ,
+-  
+- r
+- e
+- a
+- d
+-  
+- i
+- n
+-  
+- t
+- h
+- e
+-  
+- v
+- 2
+-  
+- s
+- o
+- u
+- r
+- c
+- e
+-  
+- (
+- S
+- H
+- A
+-  
+- m
+- a
+- t
+- c
+- h
+- e
+- s
+- )
+- ,
+-  
+- n
+- e
+- e
+- d
+-  
+- o
+- n
+- l
+- y
+-  
+- L
+- ^
+- {
+- O
+- (
+- 1
+- )
+- }
+- ,
+-  
+- s
+- o
+-  
+- i
+- n
+- p
+- u
+- t
+-  
+- I
+- 1
+-  
+- (
+- S
+- h
+- i
+- u
+-  
+- 1
+- 9
+- 8
+- 0
+- ,
+-  
+- u
+- n
+- o
+- b
+- t
+- a
+- i
+- n
+- a
+- b
+- l
+- e
+- )
+-  
+- i
+- s
+-  
+- d
+- i
+- s
+- c
+- h
+- a
+- r
+- g
+- e
+- d
+- .
+-  
+- S
+- c
+- r
+- i
+- p
+- t
+-  
+- c
+- o
+- d
+- e
+- /
+- p
+- a
+- r
+- i
+- t
+- y
+- /
+- l
+- w
+- w
+- _
+- d
+- i
+- v
+- i
+- s
+- o
+- r
+- _
+- b
+- o
+- u
+- n
+- d
+- _
+- c
+- h
+- e
+- c
+- k
+- .
+- p
+- y
+-  
+- (
+- 8
+-  
+- s
+- ;
+-  
+- 0
+-  
+- f
+- a
+- i
+- l
+- u
+- r
+- e
+- s
+- ,
+-  
+- 6
+- /
+- 6
+-  
+- a
+- p
+- p
+- l
+- i
+- c
+- a
+- b
+- l
+- e
+-  
+- c
+- o
+- n
+- t
+- r
+- o
+- l
+- s
+- )
+- .
+-  
+- F
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- a
+- d
+- v
+- e
+- r
+- s
+- a
+- r
+- i
+- a
+- l
+-  
+- a
+- u
+- d
+- i
+- t
+- :
+-  
+- 0
+-  
+- e
+- r
+- r
+- o
+- r
+- s
+- ,
+-  
+- 0
+-  
+- g
+- a
+- p
+- s
+- ,
+-  
+- 1
+-  
+- o
+- v
+- e
+- r
+- s
+- t
+- a
+- t
+- e
+- m
+- e
+- n
+- t
+- ,
+-  
+- 2
+-  
+- s
+- l
+- i
+- p
+- s
+- ,
+-  
+- 3
+-  
+- s
+- t
+- y
+- l
+- e
+- ,
+-  
+- a
+- l
+- l
+-  
+- a
+- p
+- p
+- l
+- i
+- e
+- d
+- .
+-  
+- P
+- a
+- p
+- e
+- r
+-  
+- r
+- u
+- n
+- :
+-  
+- m
+- a
+- i
+- n
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- v
+- 0
+- .
+- 5
+- 5
+-  
+- (
+- R
+- e
+- l
+- a
+- t
+- e
+- d
+-  
+- r
+- e
+- s
+- u
+- l
+- t
+- s
+-  
+- +
+-  
+- h
+- i
+- s
+- t
+- o
+- r
+- y
+- ;
+-  
+- 0
+-  
+- o
+- v
+- e
+- r
+- f
+- u
+- l
+- l
+-  
+- b
+- o
+- x
+- e
+- s
+- )
+- ,
+-  
+- s
+- t
+- a
+- t
+- u
+- s
+- .
+- j
+- s
+- o
+- n
+-  
+- 0
+- .
+- 5
+- 5
+- ,
+-  
+- R
+- E
+- A
+- D
+- M
+- E
+- ,
+-  
+- s
+- i
+- t
+- e
+-  
+- r
+- e
+- b
+- u
+- i
+- l
+- t
+- .
+-  
+- T
+- h
+- e
+-  
+- C
+- e
+- n
+- t
+- r
+- a
+- l
+-  
+- d
+- a
+- y
+-  
+- 2
+- 8
+-  
+- N
+- o
+- v
+-  
+- h
+- a
+- d
+-  
+- n
+- o
+-  
+- r
+- e
+- s
+- e
+- a
+- r
+- c
+- h
+-  
+- r
+- u
+- n
+- s
+-  
+- (
+- n
+- o
+-  
+- b
+- r
+- a
+- n
+- c
+- h
+- e
+- s
+-  
+- f
+- o
+- r
+-  
+- t
+- h
+- e
+-  
+- 0
+- 9
+- :
+- 3
+- 4
+-  
+- a
+- n
+- d
+-  
+- 1
+- 7
+- :
+- 3
+- 4
+-  
+- U
+- T
+- C
+-  
+- s
+- l
+- o
+- t
+- s
+- )
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ,
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 8
+- 2
+- ,
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- c
+- a
+- v
+- e
+- a
+- t
+-  
+- a
+- s
+-  
+- e
+- v
+- e
+- r
+- y
+- w
+- h
+- e
+- r
+- e
+- )
+- .
+
+Parity attempt: Route card 2026-11-29-lww-divisor-bound: proved here (audited); I1 discharged for the LWW chain, which remains conditional on the inputs of the earlier cards. No error in LWW. First unresolved: U2-U7 of the Prop. 4.5(i) card, then Section 5. Twins untouched.
+
+Explored: none this run (paper run; time went to the divisor bound)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+- ;
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- a
+- u
+- d
+- i
+- t
+-  
+- i
+- n
+- s
+- t
+- e
+- a
+- d
+- )
+- .
+-  
+- N
+- o
+-  
+- r
+- e
+- s
+- e
+- a
+- r
+- c
+- h
+-  
+- r
+- u
+- n
+- s
+-  
+- h
+- a
+- p
+- p
+- e
+- n
+- e
+- d
+-  
+- o
+- n
+-  
+- 2
+- 8
+-  
+- N
+- o
+- v
+-  
+- (
+- C
+- e
+- n
+- t
+- r
+- a
+- l
+- )
+-  
+- a
+- t
+-  
+- 3
+- :
+- 3
+- 4
+-  
+- A
+- M
+-  
+- /
+-  
+- 1
+- 1
+- :
+- 3
+- 4
+-  
+- A
+- M
+- ,
+-  
+- s
+- o
+-  
+- t
+- h
+- e
+- r
+- e
+-  
+- w
+- a
+- s
+-  
+- n
+- o
+- t
+- h
+- i
+- n
+- g
+-  
+- e
+- l
+- s
+- e
+-  
+- t
+- o
+-  
+- w
+- r
+- i
+- t
+- e
+-  
+- u
+- p
+- .
+-  
+- T
+- h
+- e
+-  
+- n
+- u
+- m
+- e
+- r
+- i
+- c
+- a
+- l
+-  
+- c
+- h
+- e
+- c
+- k
+-  
+- (
+- A
+- )
+-  
+- c
+- a
+- n
+- n
+- o
+- t
+-  
+- d
+- i
+- s
+- t
+- i
+- n
+- g
+- u
+- i
+- s
+- h
+-  
+- t
+- h
+- e
+-  
+- e
+- x
+- p
+- o
+- n
+- e
+- n
+- t
+- s
+-  
+- a
+- t
+-  
+- n
+-  
+- <
+- =
+-  
+- 3
+- e
+- 5
+-  
+- (
+- a
+- u
+- d
+- i
+- t
+-  
+- #
+- 4
+- )
+- ;
+-  
+- t
+- h
+- e
+-  
+- p
+- r
+- o
+- o
+- f
+-  
+- c
+- a
+- r
+- r
+- i
+- e
+- s
+-  
+- t
+- h
+- e
+-  
+- w
+- e
+- i
+- g
+- h
+- t
+- .
+-  
+- L
+- W
+- W
+- '
+- s
+-  
+- L
+- ^
+- 3
+-  
+- f
+- o
+- r
+- m
+-  
+- i
+- t
+- s
+- e
+- l
+- f
+-  
+- i
+- s
+-  
+- n
+- o
+- t
+-  
+- p
+- r
+- o
+- v
+- e
+- d
+- .
+
+Next: Weekly review on Monday 30 Nov (first run starting that day, Central time): decide whether to continue LWW into U2-U7 and Section 5 or summarise. Bound share: cap forms (2.12)/(2.15) of the 186 companion or a second program for the Lemma 1.1 hypotheses. Lean: (5.25) or the Lemma 5.3 error term, if the review keeps the thread.
+
 ## 2026-11-28 - Session 62 (7:34 PM CT paper run of 27 Nov, started on time 01:34 UTC 28 Nov; no wait, no other run active): Paper run: Lean note v1.2 and main paper v0.54 (Sessions 60-62); LWW pp. 15-16 checked (audited); Lean: exact part of Maynard's Lemma 5.3
 
 - P
@@ -26763,18 +28009,1319 @@ Did not work or is blocked:
 
 Next: Parity paper toward v1.0: notation renames (lambda_d vs Liouville lambda; pattern Omega; region D), shorten sec. num and the k = 3 subsections; main paper: condense rem:sha182 like rem:oai186; one parity attempt (candidates: the almost-all averaged HL form under GRH/EH; a genuinely new mechanism from the route-card index). Weekly review on Monday 23 Nov.
 
-## 2026-11-17 - Session 30 (11:34 AM CT, 17 Nov; started on time 17:35 UTC; no wait, no other run active): Hybrid averages and the mean prime gap (parity paper v0.15); H_m MPZ-region scoping; main paper v0.30
+## 2026-11-17 - Daily summary of Sessions 28-30 (16-17 Nov; full entries in log/archive-2026-11-17.json): Why Green–Tao's finite-complexity theory cannot see twin primes: small Gowers norms do not constrain the shift-2 correlation (parity paper v0.13); main paper v0.28; Averaging over the shift: what Matomäki–Radziwiłł–Tao buy and why h = 2 stays out (parity paper v0.14); main paper v0.29 cleanup; verification note erratum v1.0.1; Hybrid averages and the mean prime gap (parity paper v0.15); H_m MPZ-region scoping; main paper v0.30
 
-- Parity paper v0.15: new Remark rem:lt22 on Lichtman-Teravainen (arXiv:2111.08912v3, read in full): sum_{p<=X} mu(p+h) = o(pi(X)) for almost all h <= H once H >= (log X)^{1+eps}. An elementary construction (mu' = +1 on every window after a prime) satisfies their input on mu with eta' <= 2 eta + (216+o(1)) H/log X but has no cancellation, so that input stops at H^{1+delta} ~ log X; their Lambda-side moments fail for H = o(log X). A fresh-context audit found 5 errors and 3 gaps in the first draft (e.g. the quoted maximum 0.0018 was really 0.0025 at h = 42), all fixed.
-- Parity paper referee items 2.6 (the k = 3 window and maximum may be underestimates) and 2.7 (scaling/LP reductions relabelled Proved here, not Lean-checked), plus three labelling items; Lichtman 2021 citations updated with LT22.
-- Bound share (H_m scoping, notes/hm-programme.md section 6): exact check (code/hm/mpz_region_check.py) that in Stadlmann's MPZ region 80w + 80d/3 < 1 the binding constraint is the combinatorial lemma's sigma > 1/10, not Type III; in our reading the 2026 Type I/II lemmas do not enlarge it; below sigma = 1/10 one needs Type IV/V estimates nobody has. H_m stays paused.
-- Main paper v0.30 (Related results, history item). Bounds unchanged: established 246; claimed 182; reproduced here 236 (conditional on Song-Yue Thm 4.18, not verified), 240 (conditional on Stadlmann's estimates), 246 unconditional. The twin prime conjecture remains open.
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 2
+- 8
+- :
+-  
+- P
+- a
+- r
+- i
+- t
+- y
+-  
+- a
+- t
+- t
+- e
+- m
+- p
+- t
+- ,
+-  
+- r
+- e
+- v
+- i
+- e
+- w
+-  
+- c
+- a
+- n
+- d
+- i
+- d
+- a
+- t
+- e
+-  
+- (
+- c
+- )
+-  
+- (
+- r
+- o
+- u
+- t
+- e
+-  
+- c
+- a
+- r
+- d
+-  
+- 2
+- 0
+- 2
+- 6
+- -
+- 1
+- 1
+- -
+- 1
+- 7
+- -
+- g
+- o
+- w
+- e
+- r
+- s
+- -
+- i
+- n
+- f
+- i
+- n
+- i
+- t
+- e
+- -
+- c
+- o
+- m
+- p
+- l
+- e
+- x
+- i
+- t
+- y
+- .
+- m
+- d
+- )
+- :
+-  
+- G
+- r
+- e
+- e
+- n
+- –
+- T
+- a
+- o
+-  
+- c
+- o
+- u
+- n
+- t
+-  
+- e
+- v
+- e
+- r
+- y
+-  
+- f
+- i
+- n
+- i
+- t
+- e
+- -
+- c
+- o
+- m
+- p
+- l
+- e
+- x
+- i
+- t
+- y
+-  
+- p
+- r
+- i
+- m
+- e
+-  
+- p
+- a
+- t
+- t
+- e
+- r
+- n
+- ,
+-  
+- a
+- n
+- d
+-  
+- $
+- (
+- n
+- ,
+- n
+- +
+- 2
+- )
+- $
+-  
+- h
+- a
+- s
+-  
+- i
+- n
+- f
+- i
+- n
+- i
+- t
+- e
+-  
+- c
+- o
+- m
+- p
+- l
+- e
+- x
+- i
+- t
+- y
+- .
+-  
+- N
+- e
+- w
+-  
+- P
+- r
+- o
+- p
+- o
+- s
+- i
+- t
+- i
+- o
+- n
+-  
+- p
+- r
+- o
+- p
+- :
+- g
+- o
+- w
+- e
+- r
+- s
+- -
+- b
+- l
+- i
+- n
+- d
+-  
+- (
+- p
+- r
+- o
+- v
+- e
+- d
+-  
+- h
+- e
+- r
+- e
+- ,
+-  
+- f
+- o
+- l
+- k
+- l
+- o
+- r
+- e
+-  
+- i
+- n
+-  
+- s
+- u
+- b
+- s
+- t
+- a
+- n
+- c
+- e
+- )
+- :
+-  
+- r
+- a
+- n
+- d
+- o
+- m
+-  
+- b
+- l
+- o
+- c
+- k
+-  
+- f
+- u
+- n
+- c
+- t
+- i
+- o
+- n
+- s
+-  
+- h
+- a
+- v
+- e
+-  
+- $
+- \
+- |
+- f
+- \
+- |
+- _
+- {
+- U
+- ^
+- d
+- [
+- N
+- ]
+- }
+- ^
+- {
+- 2
+- ^
+- d
+- }
+- \
+- l
+- e
+-  
+- 2
+- ^
+- {
+- 2
+- d
+- +
+- 1
+- }
+- (
+- 4
+- d
+- )
+- ^
+- d
+- L
+- /
+- N
+- $
+-  
+- b
+- u
+- t
+-  
+- s
+- h
+- i
+- f
+- t
+- -
+- 2
+-  
+- c
+- o
+- r
+- r
+- e
+- l
+- a
+- t
+- i
+- o
+- n
+-  
+- a
+- t
+-  
+- l
+- e
+- a
+- s
+- t
+-  
+- $
+- 1
+- -
+- 4
+- /
+- L
+- -
+- 6
+- /
+- N
+- $
+-  
+- (
+- o
+- r
+-  
+- a
+- t
+-  
+- m
+- o
+- s
+- t
+-  
+- $
+- -
+- 1
+- +
+- 4
+- /
+- L
+- +
+- 6
+- /
+- N
+- $
+- )
+- ,
+-  
+- a
+- n
+- d
+-  
+- a
+-  
+- .
+- .
+- .
+-  
+- |
+-  
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 2
+- 9
+- :
+-  
+- P
+- a
+- r
+- i
+- t
+- y
+-  
+- a
+- t
+- t
+- e
+- m
+- p
+- t
+- ,
+-  
+- t
+- h
+- e
+-  
+- l
+- a
+- s
+- t
+-  
+- w
+- e
+- e
+- k
+- l
+- y
+- -
+- r
+- e
+- v
+- i
+- e
+- w
+-  
+- c
+- a
+- n
+- d
+- i
+- d
+- a
+- t
+- e
+-  
+- (
+- d
+- )
+-  
+- (
+- r
+- o
+- u
+- t
+- e
+-  
+- c
+- a
+- r
+- d
+-  
+- 2
+- 0
+- 2
+- 6
+- -
+- 1
+- 1
+- -
+- 1
+- 7
+- -
+- m
+- r
+- t
+- -
+- a
+- v
+- e
+- r
+- a
+- g
+- e
+- d
+- -
+- h
+- a
+- r
+- d
+- y
+- -
+- l
+- i
+- t
+- t
+- l
+- e
+- w
+- o
+- o
+- d
+- .
+- m
+- d
+- )
+- .
+-  
+- R
+- e
+- a
+- d
+-  
+- i
+- n
+-  
+- t
+- h
+- e
+-  
+- s
+- o
+- u
+- r
+- c
+- e
+- :
+-  
+- M
+- R
+- T
+- 1
+- 7
+-  
+- (
+- a
+- r
+- X
+- i
+- v
+- :
+- 1
+- 7
+- 0
+- 7
+- .
+- 0
+- 1
+- 3
+- 1
+- 5
+- v
+- 3
+- )
+-  
+- T
+- h
+- e
+- o
+- r
+- e
+- m
+-  
+- 1
+- .
+- 3
+- (
+- i
+- )
+- .
+-  
+- I
+- t
+-  
+- g
+- i
+- v
+- e
+- s
+-  
+- t
+- h
+- e
+-  
+- H
+- a
+- r
+- d
+- y
+- –
+- L
+- i
+- t
+- t
+- l
+- e
+- w
+- o
+- o
+- d
+-  
+- a
+- s
+- y
+- m
+- p
+- t
+- o
+- t
+- i
+- c
+-  
+- f
+- o
+- r
+-  
+- a
+- l
+- m
+- o
+- s
+- t
+-  
+- a
+- l
+- l
+-  
+- $
+- h
+- $
+-  
+- i
+- n
+-  
+- w
+- i
+- n
+- d
+- o
+- w
+- s
+-  
+- $
+- X
+- ^
+- {
+- 8
+- /
+- 3
+- 3
+- +
+- \
+- v
+- a
+- r
+- e
+- p
+- s
+- i
+- l
+- o
+- n
+- }
+- \
+- l
+- e
+-  
+- H
+- \
+- l
+- e
+-  
+- X
+- ^
+- {
+- 1
+- -
+- \
+- v
+- a
+- r
+- e
+- p
+- s
+- i
+- l
+- o
+- n
+- }
+- $
+- ,
+-  
+- s
+- a
+- v
+- i
+- n
+- g
+-  
+- $
+- (
+- \
+- l
+- o
+- g
+-  
+- X
+- )
+- ^
+- {
+- -
+- A
+- }
+- $
+- .
+-  
+- I
+- t
+- s
+-  
+- f
+- o
+- o
+- t
+- n
+- o
+- t
+- e
+-  
+- 4
+-  
+- s
+- a
+- y
+- s
+-  
+- t
+- h
+- a
+- t
+-  
+- n
+- o
+-  
+- s
+- u
+- c
+- h
+-  
+- m
+- e
+- t
+- h
+- o
+- d
+-  
+- w
+- o
+- r
+- k
+- s
+-  
+- b
+- e
+- l
+- o
+- w
+-  
+- $
+- H
+- =
+- \
+- l
+- o
+- g
+-  
+- X
+- $
+- ,
+-  
+- e
+- v
+- e
+- n
+-  
+- u
+- n
+- d
+- e
+- r
+-  
+- G
+- L
+- H
+- ,
+-  
+- G
+- R
+- H
+-  
+- o
+- r
+-  
+- E
+- H
+- .
+-  
+- F
+- o
+- r
+-  
+- .
+- .
+- .
+-  
+- |
+-  
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 3
+- 0
+- :
+-  
+- P
+- a
+- r
+- i
+- t
+- y
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- v
+- 0
+- .
+- 1
+- 5
+- :
+-  
+- n
+- e
+- w
+-  
+- R
+- e
+- m
+- a
+- r
+- k
+-  
+- r
+- e
+- m
+- :
+- l
+- t
+- 2
+- 2
+-  
+- o
+- n
+-  
+- L
+- i
+- c
+- h
+- t
+- m
+- a
+- n
+- -
+- T
+- e
+- r
+- a
+- v
+- a
+- i
+- n
+- e
+- n
+-  
+- (
+- a
+- r
+- X
+- i
+- v
+- :
+- 2
+- 1
+- 1
+- 1
+- .
+- 0
+- 8
+- 9
+- 1
+- 2
+- v
+- 3
+- ,
+-  
+- r
+- e
+- a
+- d
+-  
+- i
+- n
+-  
+- f
+- u
+- l
+- l
+- )
+- :
+-  
+- s
+- u
+- m
+- _
+- {
+- p
+- <
+- =
+- X
+- }
+-  
+- m
+- u
+- (
+- p
+- +
+- h
+- )
+-  
+- =
+-  
+- o
+- (
+- p
+- i
+- (
+- X
+- )
+- )
+-  
+- f
+- o
+- r
+-  
+- a
+- l
+- m
+- o
+- s
+- t
+-  
+- a
+- l
+- l
+-  
+- h
+-  
+- <
+- =
+-  
+- H
+-  
+- o
+- n
+- c
+- e
+-  
+- H
+-  
+- >
+- =
+-  
+- (
+- l
+- o
+- g
+-  
+- X
+- )
+- ^
+- {
+- 1
+- +
+- e
+- p
+- s
+- }
+- .
+-  
+- A
+- n
+-  
+- e
+- l
+- e
+- m
+- e
+- n
+- t
+- a
+- r
+- y
+-  
+- c
+- o
+- n
+- s
+- t
+- r
+- u
+- c
+- t
+- i
+- o
+- n
+-  
+- (
+- m
+- u
+- '
+-  
+- =
+-  
+- +
+- 1
+-  
+- o
+- n
+-  
+- e
+- v
+- e
+- r
+- y
+-  
+- w
+- i
+- n
+- d
+- o
+- w
+-  
+- a
+- f
+- t
+- e
+- r
+-  
+- a
+-  
+- p
+- r
+- i
+- m
+- e
+- )
+-  
+- s
+- a
+- t
+- i
+- s
+- f
+- i
+- e
+- s
+-  
+- t
+- h
+- e
+- i
+- r
+-  
+- i
+- n
+- p
+- u
+- t
+-  
+- o
+- n
+-  
+- m
+- u
+-  
+- w
+- i
+- t
+- h
+-  
+- e
+- t
+- a
+- '
+-  
+- <
+- =
+-  
+- 2
+-  
+- e
+- t
+- a
+-  
+- +
+-  
+- (
+- 2
+- 1
+- 6
+- +
+- o
+- (
+- 1
+- )
+- )
+-  
+- H
+- /
+- l
+- o
+- g
+-  
+- X
+-  
+- b
+- u
+- t
+-  
+- h
+- a
+- s
+-  
+- n
+- o
+-  
+- c
+- a
+- n
+- c
+- e
+- l
+- l
+- a
+- t
+- i
+- o
+- n
+- ,
+-  
+- s
+- o
+-  
+- t
+- h
+- a
+- t
+-  
+- i
+- n
+- p
+- u
+- t
+-  
+- s
+- t
+- o
+- p
+- s
+-  
+- a
+- t
+-  
+- H
+- ^
+- {
+- 1
+- +
+- d
+- e
+- l
+- t
+- a
+- }
+-  
+- ~
+-  
+- l
+- o
+- g
+-  
+- X
+- ;
+-  
+- t
+- h
+- e
+- i
+- r
+-  
+- L
+- a
+- m
+- b
+- d
+- a
+- -
+- s
+- i
+- d
+- e
+-  
+- m
+- o
+- m
+- e
+- n
+- t
+- s
+-  
+- f
+- a
+- i
+- l
+-  
+- f
+- o
+- r
+-  
+- H
+-  
+- .
+- .
+- .
 
-Parity attempt: Lichtman-Teravainen hybrid averages: both inputs of their method stop at the mean prime gap log X (elementary conspiracy for the mu side, diagonal terms for the Lambda side); the fixed-shift parity model and twin primes (Lambda at both places) stay out. Classification: located (literature + elementary lemma; folklore in substance).
+Parity attempt: Session 28: Gowers norms and the infinite complexity of twin primes: small global Gowers norms do not constrain the shift-2 correlation (Prop. prop:gowers-blind). Classification: located (proved; folklore in substance); no parity-breaking content. | Session 29: MRT averaged Hardy–Littlewood over shifts: classified LOCATED (literature plus a folklore identity). First unresolved implication: averaged HL for $\Lambda\Lambda$ in windows below $X^{8/33}$. No parity-breaking content. | Session 30: Lichtman-Teravainen hybrid averages: both inputs of their method stop at the mean prime gap log X (elementary conspiracy for the mu side, diagonal terms for the Lambda side); the fixed-shift parity model and twin primes (Lambda at both places) stay ...
 
-Explored: Polya-type sign bias of lambda(p+h) across shifts h <= 64 at X = 2e7: 23 of 32 even shifts negative, mean -0.00045 pi(X) (Polya size), but the sums are strongly correlated across h; inconclusive.
+Explored: Session 28: Do local Gowers norms of $\lambda$ on short intervals differ from random models? At $X=10^9$, $H=8..512$, local $U^2$ and $U^3$ of $\lambda$ agree with i.i.d. signs and with a random multiplicative ... | Session 29: Is there structure in the Hardy–Littlewood errors across shifts beyond $\mathfrak S(h)$? Regressing $r(h)-1$ on $h$ mod 3, 5, 7, 11, 13 and $\log h$ gives $R^2\le0.006$, so there is no structure ... | Session 30: Polya-type sign bias of lambda(p+h) across shifts h <= 64 at X = 2e7: 23 of 32 even shifts negative, mean -0.00045 pi(X) (Polya size), but the sums are strongly correlated across h; inconclusive.
 
 Did not work or is blocked:
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 2
+- 8
+- :
+-  
 - W
 - o
 - l
@@ -26832,6 +29379,13 @@ Did not work or is blocked:
 - o
 - x
 -  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
 - n
 - o
 - t
@@ -26847,6 +29401,8 @@ Did not work or is blocked:
 - e
 -  
 - (
+- a
+-  
 - f
 - r
 - e
@@ -26868,14 +29424,9 @@ Did not work or is blocked:
 - e
 - r
 -  
-- u
-- s
-- e
 - d
--  
-- f
-- o
-- r
+- i
+- d
 -  
 - t
 - h
@@ -26893,130 +29444,102 @@ Did not work or is blocked:
 - h
 - e
 -  
-- 2
-- 0
-- 2
-- 6
--  
-- M
-- P
-- Z
-- -
-- r
-- e
-- g
-- i
-- o
-- n
--  
-- r
-- e
-- a
-- d
-- i
-- n
-- g
--  
-- a
-- s
-- s
-- u
-- m
-- e
-- s
--  
-- x
-- ^
-- d
-- e
-- l
-- t
-- a
-- -
-- s
-- m
-- o
-- o
-- t
-- h
--  
-- m
-- o
-- d
-- u
-- l
-- i
--  
-- l
-- i
-- e
--  
-- i
-- n
--  
-- S
-- t
-- a
-- d
-- l
-- m
-- a
-- n
-- n
-- '
-- s
--  
-- s
-- p
-- e
-- c
-- i
-- a
-- l
--  
-- m
-- o
-- d
-- u
-- l
-- i
--  
-- s
-- e
-- t
-- s
-- ;
--  
-- n
-- o
-- t
--  
-- c
-- e
-- r
-- t
-- i
 - f
 - i
+- r
+- s
+- t
+-  
+- d
+- r
+- a
+- f
+- t
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- m
+- a
+- r
+- k
+-  
+- o
+- v
+- e
+- r
+- s
+- t
+- a
+- t
 - e
 - d
+-  
+- w
+- h
+- a
+- t
+-  
+- l
+- o
+- c
+- a
+- l
+- i
+- s
+- a
+- t
+- i
+- o
+- n
+-  
+- d
+- o
+- e
+- s
+-  
+- (
+- 3
+-  
+- e
+- r
+- r
+- o
+- r
+- s
+- ,
+-  
+- c
+- a
+- u
+- g
+- h
+- t
+-  
 - .
-
-Next: Parity paper toward v1.0: notation renames (lambda_d vs Liouville lambda; pattern Omega; region D) and cuts (sec. num, k = 3 subsections); main paper thin-index cleanup (shorten the 186/182 remarks); one parity attempt (candidates: conditional ranges for averaged HL under GRH/EH).
-
-## 2026-11-17 - Session 29 (3:34 AM CT, 17 Nov; started on time 09:34 UTC; no wait, no other run active): Averaging over the shift: what Matomäki–Radziwiłł–Tao buy and why h = 2 stays out (parity paper v0.14); main paper v0.29 cleanup; verification note erratum v1.0.1
-
-- Parity attempt, the last weekly-review candidate (d) (route card 2026-11-17-mrt-averaged-hardy-littlewood.md). Read in the source: MRT17 (arXiv:1707.01315v3) Theorem 1.3(i). It gives the Hardy–Littlewood asymptotic for almost all $h$ in windows $X^{8/33+\varepsilon}\le H\le X^{1-\varepsilon}$, saving $(\log X)^{-A}$. Its footnote 4 says that no such method works below $H=\log X$, even under GLH, GRH or EH. For $\lambda(n)\lambda(n+h)$, MRT15 needs only $H\to\infty$.
-- New subsection subsec:mrt17 with a folklore window identity: $\sum_x|\sum_{x<n\le x+K}f(n)|^2=\sum_{|h|<K}(K-|h|)c_f(h)$. So the twin count is half the second difference $V(3)-2V(2)+V(1)$ of the second moment of primes in windows, and is needed to relative precision $o(1/\log X)$. On average the Liouville model of parity is solved, while for $\Lambda$ the limit below $X^{8/33}$ is short-interval prime distribution, not parity. No averaged statement reaches a prescribed shift.
-- The identity was checked exactly by code/parity/mrt_averaged_hl.py ($K=2,3,7$). Prime pairs in $(10^8,2\cdot10^8]$, even $h\le2000$: $r(2)=0.99906$, sd of $r(h)$ $0.00088$ (Heuristic). A fresh-context audit (notes/audit-parity-v014.md) found 3 errors and 5 gaps in citation and wording, all fixed.
-- Cleanups: parity paper (31 pp.) has the Friedlander–Iwaniec and Heath-Brown digests halved. Main paper v0.29 merges the two Bonferroni propositions, cuts Remarks k49 and prediction to a few lines, relabels the 182 remark and removes 40 of 41 'version 0.x' mentions from the body. Verification note v1.0.1 (erratum, referee item 19) states the hypotheses of the three Lean cap lemmas.
-- Bounds unchanged: established 246; claimed 182; reproduced here 236 (conditional on Song–Yue Thm 4.18, not verified), 240 (conditional), 246 unconditional. News search (3:34 AM run): nothing new on the 2026 claims or on parity. The twin prime conjecture remains open.
-
-Parity attempt: MRT averaged Hardy–Littlewood over shifts: classified LOCATED (literature plus a folklore identity). First unresolved implication: averaged HL for $\Lambda\Lambda$ in windows below $X^{8/33}$. No parity-breaking content.
-
-Explored: Is there structure in the Hardy–Littlewood errors across shifts beyond $\mathfrak S(h)$? Regressing $r(h)-1$ on $h$ mod 3, 5, 7, 11, 13 and $\log h$ gives $R^2\le0.006$, so there is no structure (dead end). The spread is sub-Poisson (ratio about 0.6), plausibly a known effect; not checked, not promoted.
-
-Did not work or is blocked:
+- .
+- .
+-  
+- |
+-  
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 2
+- 9
+- :
+-  
 - W
 - o
 - l
@@ -27216,116 +29739,228 @@ Did not work or is blocked:
 - e
 - d
 -  
-- (
-- a
-- b
-- o
-- u
-- t
+- .
+- .
+- .
 -  
-- 2
-- 5
+- |
+-  
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 3
+- 0
+- :
+-  
+- W
+- o
+- l
+- f
+- r
+- a
+- m
 -  
 - c
 - o
-- r
+- n
+- n
 - e
-- -
-- h
+- c
+- t
 - o
-- u
 - r
-- s
-- ;
 -  
-- l
+- n
 - o
-- w
+- t
 -  
+- a
 - v
 - a
+- i
 - l
-- u
+- a
+- b
+- l
 - e
+-  
+- i
+- n
+-  
+- t
+- h
+- i
+- s
+-  
+- s
+- e
+- s
+- s
+- i
+- o
+- n
+- ;
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- u
+- s
+- e
+- d
+-  
+- f
+- o
+- r
+-  
+- t
+- h
+- e
+-  
+- a
+- u
+- d
+- i
+- t
 - )
 - .
 -  
-- R
-- u
+- T
+- h
+- e
+-  
+- 2
+- 0
+- 2
+- 6
+-  
+- M
+- P
+- Z
+- -
+- r
+- e
+- g
+- i
+- o
+- n
+-  
+- r
+- e
+- a
+- d
+- i
 - n
 - g
 -  
-- 1
-- 8
-- 2
--  
-- i
-- s
--  
-- s
-- t
-- i
-- l
-- l
--  
-- p
 - a
-- u
 - s
-- e
-- d
--  
-- (
-- r
+- s
+- u
+- m
 - e
 - s
-- t
-- o
-- r
-- a
-- t
-- i
-- o
-- n
 -  
+- x
+- ^
 - d
-- a
+- e
+- l
 - t
 - a
--  
-- u
-- n
-- p
-- u
-- b
-- l
-- i
+- -
 - s
+- m
+- o
+- o
+- t
 - h
-- e
+-  
+- m
+- o
 - d
-- )
+- u
+- l
+- i
+-  
+- l
+- i
+- e
+-  
+- i
+- n
+-  
+- S
+- t
+- a
+- d
+- l
+- m
+- a
+- n
+- n
+- '
+- s
+-  
+- s
+- p
+- e
+- c
+- i
+- a
+- l
+-  
+- .
+- .
 - .
 
-Next: Parity attempts from the paper's own open questions (e.g. Lichtman–Teräväinen's hybrid $\Lambda(n)\lambda(n+h)$ average, conditional ranges for averaged HL); the parity paper's notation renames and referee items 2.4–2.7 and 3 toward v1.0; main paper toward a thin index; weekly review on Monday 23 Nov.
-
-## 2026-11-17 - Session 28 (7:34 PM CT, 16 Nov; started on time 01:35 UTC 17 Nov; no wait, no other run active): Why Green–Tao's finite-complexity theory cannot see twin primes: small Gowers norms do not constrain the shift-2 correlation (parity paper v0.13); main paper v0.28
-
-- Parity attempt, review candidate (c) (route card 2026-11-17-gowers-infinite-complexity.md): Green–Tao count every finite-complexity prime pattern, and $(n,n+2)$ has infinite complexity. New Proposition prop:gowers-blind (proved here, folklore in substance): random block functions have $\|f\|_{U^d[N]}^{2^d}\le 2^{2d+1}(4d)^dL/N$ but shift-2 correlation at least $1-4/L-6/N$ (or at most $-1+4/L+6/N$), and a $\{0,2\}$-valued 'fake prime' function with small $\|g-1\|_{U^d}$ has almost no pairs $g(n)g(n+2)\ne0$.
-- Sources read: Green–Tao 2010 (Linear equations in primes), Green–Tao 2012 (Möbius and nilsequences), Tao's two-point log-Chowla paper and his Chowla–Sarnak equivalence paper (hashes in notes/parity-programme.md). Tao's localisation (log-averaged Chowla is equivalent to local Gowers uniformity) is an equivalence of open conjectures. The proved case k = 2 uses the MRT15 bound for $\lambda(n)e(\alpha n)$. It relies on multiplicativity at small primes, which $\Lambda$ lacks.
-- A fresh-context audit (notes/audit-parity-v013.md) confirmed the Proposition with all constants, by brute force over all sign choices for small cases. It found 3 errors and 5 gaps in the first draft of the remark, all fixed. Among them: $f_-$ is locally $U^1$-uniform yet has shift-2 correlation about $-1$, so local $U^1$ alone does not give two-point Chowla.
-- Parity paper v0.13 (30 pp.): the new subsection, plus review cuts (Remark pm65 shortened, the Debouzy constant moved to a footnote). Main paper v0.28: the verbatim pre-0.19 abstract was removed from the History appendix (it stays in git). Referee item 26 fixed: the first Lemma 9.1 ceiling run used weights to $2^{-5000}$ and 4800-bit balls.
-- Bounds unchanged: established 246; claimed 182; reproduced here 236 (conditional on Song–Yue Thm 4.18, not verified), 240 (conditional), 246 unconditional. The twin prime conjecture remains open.
-
-Parity attempt: Gowers norms and the infinite complexity of twin primes: small global Gowers norms do not constrain the shift-2 correlation (Prop. prop:gowers-blind). Classification: located (proved; folklore in substance); no parity-breaking content.
-
-Explored: Do local Gowers norms of $\lambda$ on short intervals differ from random models? At $X=10^9$, $H=8..512$, local $U^2$ and $U^3$ of $\lambda$ agree with i.i.d. signs and with a random multiplicative function within one standard error: dead end (code/explore/local_u2_liouville.py).
-
-Did not work or is blocked:
-- Wolfram connector not available in this session; mathbox skills not available (a fresh-context helper did the audit).
-- The first draft of the remark overstated what localisation does (3 errors, caught by the audit). The Green–Tao–Ziegler inverse theorem was not opened (quoted through Tao 2016). Murty–Vatwani is still not obtainable.
-
-Next: Parity paper toward v1.0: notation renames (lambda_d vs Liouville lambda), halve the FI98b/HB01 digests, referee items 2.4-2.7 and 3. Main paper: merge bonf/bonf2 and trim the version mentions in the body. Parity attempt: review candidate (d), the Matomaki–Radziwill–Tao averaged Hardy–Littlewood over shifts. Next weekly review: Monday 23 Nov.
+Next: Parity paper toward v1.0: notation renames (lambda_d vs Liouville lambda; pattern Omega; region D) and cuts (sec. num, k = 3 subsections); main paper thin-index cleanup (shorten the 186/182 remarks); one parity attempt (candidates: conditional ranges for averaged HL under GRH/EH).
 
 ## 2026-11-16 - Daily summary of Sessions 25-27 (15-16 Nov; full entries in log/archive-2026-11-16.json): Fifth day: the Siegel-zero world, Pintz's dichotomy with Maynard weights, the first weekly review, and the verification note frozen
 

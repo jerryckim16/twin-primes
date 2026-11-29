@@ -1,7 +1,7 @@
 {
- "version": "0.54",
- "updated": "2026-11-28",
- "session_count": 62,
+ "version": "0.55",
+ "updated": "2026-11-29",
+ "session_count": 63,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
@@ -655,6 +655,11 @@
    "label": "Proved here (conditional, relative to LWW's definitions)",
    "text": "Line-by-line checks of Lu-Wang-Wu (arXiv:2610.20242v2, Claimed), Sessions 60-61: Prop. 4.3 (pp. 27-30) proved from their definitions; the reduction Q_Y - Q_Y^maj -> (4.52) (pp. 16-18, 23-27) conditional on the divisor bound (4.9) (Shiu, not read) and Mertens; Section 4.8 (4.148)-(4.157) conditional on the Prop. 4.5(i) inputs. All audited by fresh-context helpers. No error found in LWW; not a verification of their theorem. Session 62: pp. 15-16, (4.1)-(4.8) (Type II sum -> Q_Y, removal of (a,h)=1, Cauchy-Schwarz (4.6)) proved relative to their definitions, given Mertens; audited (1 error in the card's reading of (4.4), fixed; 0 errors in LWW).",
    "where": "notes/parity-attempts/2026-11-27-lww-prop43.md, 2026-11-27-lww-p23-27-reduction.md, 2026-11-27-lww-s48-second-sum.md, 2026-11-28-lww-p15-16-reduction.md"
+  },
+  {
+   "label": "Proved here (elementary; possibly folklore)",
+   "text": "Session 63: an elementary replacement for Lu-Wang-Wu's divisor bound (4.9): for all l <= H, sum_{h<=H, lh>2} tau(lh-2)^2 <= 192 H (1+log H)^256 (pointwise tau(n)^2 <= 64 sum_{d|n, d<=sqrt n} tau(d)^8, tau^m <= tau_{2^m}, residue count). Both uses (4.10), (4.50) need only L^{O(1)}, so the LWW chain no longer rests on Shiu 1980. Script code/parity/lww_divisor_bound_check.py; fresh-context audit 0 errors, 0 gaps. Not a verification of LWW; twins untouched.",
+   "where": "notes/parity-attempts/2026-11-29-lww-divisor-bound.md; code/parity/lww_divisor_bound_check.py"
   }
  ],
  "ideas": [

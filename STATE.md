@@ -3,37 +3,47 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 62, 7:34 PM CT paper run of 27 Nov, started 01:34 UTC 28 Nov): PHASE B
+## POSITION (after Session 63, 7:34 PM CT paper run of 28 Nov, started 01:34 UTC 29 Nov): PHASE B
 - Bounds: established 246; claimed 182; project 236 CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional. Unchanged.
 - PHASE B. Time split: ~35% parity programme, ~25% other small results (3g), ~20% bound work, ~15-20% exploration.
 - Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN (Section 6.4 = subsec:lww-transfer);
-  lean-reduction v1.2 (28 Nov; thm:s2y + rem:l53; audited, notes/audit-lean-note-v12.md); main paper v0.54.
-  Paused: toolkit note (5), H_m, 182. Everything up to Session 62 is written up.
-- Weekly review: notes/reviews/2026-11-23.md. NEXT REVIEW: the first run starting on Monday 30 Nov, Central time.
-- LWW flag (arXiv:2610.20242, still v2) open. Every part of Section 4 from (4.1) to (4.157) now has a card (judged from
-  the card list). Checked so far: Prop. 4.2 thinning (S53), p. 54 identity under R1 (S54), pp. 54-58 (S55), pp. 48-53
-  (S56), (4.121) + Prop. 4.5(i) pp. 37-47 (S57, conditional on U1-U7), Lemma A.1 (S58, discharges U1), Prop. 4.4/(4.73)
-  (S59), Prop. 4.3 (S60), pp. 16-18 + 23-27 reduction (S61, conditional on I1 = divisor bound (4.9) via Shiu, I2 =
-  Mertens), Section 4.8 (S61), pp. 15-16 (4.1)-(4.8) (S62, conditional on I2 only; audited). No error in LWW.
-  Next: I1 -- Shiu 1980 NOT obtainable (sources-needed); try an elementary proof of the weaker bound
-  sum_h tau(l h - 2)^2 << (X/Y) exp(o(L^{1/10})) that suffices; then U2-U7 of the S57 card; then Section 5.
+  lean-reduction v1.2 (28 Nov); main paper v0.55 (29 Nov; sec:related: LWW (4.9) replacement).
+  Paused: toolkit note (5), H_m, 182. Everything up to Session 63 is written up.
+- NOTE: no research runs happened in the 09:34 and 17:34 UTC slots of 28 Nov (no branches); Session 63 is the next
+  run after Session 62.
+- Weekly review: notes/reviews/2026-11-23.md. NEXT REVIEW: the first run starting on Monday 30 Nov, Central time
+  (the 3:34 AM CT run, 09:34 UTC 30 Nov).
+- LWW flag (arXiv:2610.20242, still v2 as of 29 Nov download, SHA matches) open. Every part of Section 4 has a card.
+  Input I1 (divisor bound (4.9), Shiu) DISCHARGED in Session 63 by an elementary bound
+  sum_{h<=H} tau(lh-2)^2 <= 192 H (1+log H)^256 (l <= H), enough for (4.10) and (4.50) (card 2026-11-29-lww-divisor-bound,
+  audited 0 errors, 0 gaps). Remaining inputs: I2 Mertens, Weil/Estermann (A.2), U2-U7 of the Prop. 4.5(i) card,
+  Prop. 4.6 inputs (I1-I11 of the p55-58 card, I7 discharged under R1), U1-U11 of the p48-53 card. No error in LWW.
+  Next: U2-U7, then Section 5 (major arcs), unless the weekly review says summarise.
 - 186: as before (six majorisation lemmas two programs each; Lemma 2.2; contractions two programs; Sec. 2.3 directed
   arithmetic one program; Lemma 1.1 hypotheses one program). Unchecked: [8]'s analytic theorems, cap forms (2.12)/(2.15),
   the finite-band realisation (Sec. 4.2.4, Lemma 4.4, Prop. 4.6 of [8]), [14] Lemma 2.8, the production run.
-- Lean: 26 files; Maynard S2 finite part, change of variables, Lemma 5.3 exact part done. Next: the s_{i,j} bound
-  (5.25) (an estimate, not an identity) or the Lemma 5.3 error term E; or stop the Lean thread if the review says so.
+- Lean: 26 files (+ MaynardS2Lemma53); unchanged in Session 63. Next: (5.25) or the Lemma 5.3 error term E, or stop.
 
 ## Next steps (in order)
 1. Weekly review (first run starting Monday 30 Nov, Central time): include whether the LWW line-by-line check should
-   continue into Section 5 or be summarised; whether the Lean thread is still worth it.
-2. Parity: elementary weak divisor bound for LWW (4.9); then U2-U7; then Section 5 (major arcs).
+   continue (U2-U7, Section 5) or be summarised; whether the Lean thread is still worth it; that one Central day had
+   no research runs.
+2. Parity: U2-U7 of notes/parity-attempts/2026-11-26-lww-p37-47-prop45.md; then Section 5 (major arcs).
 3. Bound share: cap forms (2.12)/(2.15), or a second independent program for the Lemma 1.1 hypotheses, or the
    finite-band realisation. NO per-run regressions.
 4. Lean: (5.25) or the Lemma 5.3 error term.
 5. Paused: rung 182 (restoration data unpublished); k = 3 GEH thread (stopped); H_m; toolkit note.
-6. Sources needed: Shiu 1980 (new), Baker-Harman 1998, the OpenAI two-point Chowla preprint (low priority),
+6. Sources needed: Shiu 1980 (now low priority, bypassed), Baker-Harman 1998, the OpenAI two-point Chowla preprint,
    Murty-Vatwani, BFI86, HB83, the 182 restoration data (notes/sources-needed.md).
-7. Next paper run (7:34 PM CT 28 Nov): write up whatever Sessions 63-64 establish.
+7. Next paper run (7:34 PM CT 29 Nov): write up whatever Sessions 64-65 establish.
+
+## Session 63 (7:34 PM CT paper run of 28 Nov, started on time 01:34 UTC 29 Nov; no wait) -- additions
+- Parity: notes/parity-attempts/2026-11-29-lww-divisor-bound.md (proved here, elementary) + -audit.md (fresh-context;
+  0 errors, 0 gaps, 1 overstatement, 2 slips, 3 style; applied). Script code/parity/lww_divisor_bound_check.py
+  (/usr/bin/python3 -I; ~8 s; .out; 0 failures, 6/6 controls). LWW v2 re-downloaded (SHA 7ac34131...2423d000 matches).
+- Paper run: main paper v0.55 (sec:related sentence + history line; 0 overfull, 0 undefined); status.json 0.55;
+  README (Small results: LWW line); site rebuilt; log: Sessions 28-30 -> daily summary (log/archive-2026-11-17.json).
+- No exploration. Lean not touched. Wolfram and mathbox NOT available. No news search (not the 3:34 AM run).
 
 ## Session 62 (7:34 PM CT paper run of 27 Nov, started on time 01:34 UTC 28 Nov; no wait) -- additions
 - Paper run: lean-reduction v1.2 (7 pp., no overfull boxes); main paper v0.54 (36 pp.); fresh-context audit
