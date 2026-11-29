@@ -1,0 +1,129 @@
+oai186_capforms_check.py  seeds = [1, 2, 3, 4, 5]  quick = False
+== Part A: real data of [14] ==
+  zeta/h = 68225.10323846331  floor = 68225
+  layer values b_a (all distinct caps, outer and face): [35265, 35419, 44781, 44976, 46580, 49152, 68225]
+  layer table: a, b_a, l(a), rows of r with chi_0/chi_1/chi_f = 1
+    1 35265 3 [(0, 84930), (84931, 87194), (87195, 89524)] [(0, 85161), (85162, 87249), (87250, 89914)] [(0, 98263)]
+    2 35419 3 [(0, 84930), (84931, 87194)] [(0, 85161), (85162, 87249), (87250, 89914)] [(0, 98263)]
+    3 44781 3 [(0, 84930), (84931, 87194)] [(0, 85161), (85162, 87249)] [(0, 98263)]
+    4 44976 3 [(0, 84930)] [(0, 85161), (85162, 87249)] [(0, 98263)]
+    5 46580 3 [(0, 84930)] [(0, 85161)] [(0, 98263)]
+    6 49152 2 [(0, 84930)] [(0, 85161)] [(0, 98263)]
+    7 68225 1 [(0, 84930)] [(0, 85161)] [(0, 98263)]
+  a_h+b_h = 4955584887/5000000000  b_h = -843183/1000000000
+-- seed 1
+== Part B: toy-model identity tests (exact) ==
+  inst 0: k=2 n=6 configs=24 variant=plain outer=[(0, 3, 29), (4, 4, 18), (5, 5, 2)] base=[(0, 0, 29), (1, 1, 4)] enl=[29, 29, 16, 16] full<= 4 | I=2.823582e+03 J0=1.841921e+03 J+=1.038663e+04 Jt=1.741132e+04 EXACT MATCH (0.2s)
+  inst 1: k=3 n=6 configs=18 variant=plain outer=[(0, 3, 23), (4, 4, 22), (5, 5, 12)] base=[(0, 0, 23), (1, 1, 22)] enl=[23, 22, 22, 22] full<= 4 | I=4.204953e+02 J0=4.200294e+02 J+=6.281329e+03 Jt=1.434494e+03 EXACT MATCH (0.4s)
+  inst 2: k=3 n=7 configs=21 variant=increasing outer=[(0, 3, 3), (4, 5, 18), (6, 6, 24)] base=[(0, 0, 24), (1, 5, 9)] enl=[24, 24, 18, 18, 18, 18] full<= 5 | I=2.472592e+15 J0=9.580893e+14 J+=1.085666e+16 Jt=1.969151e+15 EXACT MATCH (0.5s)
+  inst 3: k=3 n=6 configs=18 variant=tie outer=[(0, 3, 25), (4, 4, 19), (5, 5, 19)] base=[(0, 0, 25), (1, 1, 2)] enl=[25, 25] full<= 4 | I=1.899225e+04 J0=3.963934e+04 J+=3.082325e+02 Jt=1.039837e+03 EXACT MATCH (0.4s)
+  inst 4: k=4 n=5 configs=15 variant=plain outer=[(0, 2, 13), (3, 3, 12), (4, 4, 10)] base=[(0, 1, 13)] enl=[13, 13] full<= 3 | I=6.806355e+12 J0=1.825675e+10 J+=0.000000e+00 Jt=3.724530e+13 EXACT MATCH (0.5s)
+  inst 5: k=4 n=5 configs=15 variant=fullall outer=[(0, 2, 26), (3, 3, 22), (4, 4, 16)] base=[(0, 1, 26)] enl=[26, 26, 26, 26, 26] full<= 4 | I=8.988014e+08 J0=3.482004e+08 J+=4.793394e+09 Jt=0.000000e+00 EXACT MATCH (0.8s)
+  inst 6: k=3 n=7 configs=28 variant=plain outer=[(0, 2, 27), (3, 4, 19), (5, 6, 8)] base=[(0, 0, 27), (1, 1, 15)] enl=[27, 27] full<= 5 | I=1.857732e+25 J0=4.887596e+23 J+=9.281234e+23 Jt=4.689898e+25 EXACT MATCH (0.6s)
+  inst 7: k=2 n=8 configs=40 variant=increasing outer=[(0, 2, 12), (3, 5, 25), (6, 7, 29)] base=[(0, 3, 29)] enl=[29, 29, 29, 29, 28, 28, 28] full<= 6 | I=1.680595e+17 J0=9.770655e+17 J+=7.566266e+16 Jt=3.842978e+15 EXACT MATCH (0.4s)
+  inst 8: k=5 n=4 configs=8 variant=plain outer=[(0, 1, 17), (2, 2, 14), (3, 3, 11)] base=[(0, 0, 17)] enl=[17, 12] full<= 2 | I=6.552783e+03 J0=2.976588e+03 J+=0.000000e+00 Jt=3.494244e+04 EXACT MATCH (0.4s)
+  inst 9: k=4 n=6 configs=12 variant=tie outer=[(0, 2, 16), (3, 3, 6), (4, 5, 6)] base=[(0, 0, 16), (1, 1, 3)] enl=[16, 6] full<= 4 | I=4.017066e+07 J0=4.898141e+07 J+=0.000000e+00 Jt=3.050718e+07 EXACT MATCH (0.5s)
+== Part C: negative controls (number of instances on which each misreading is caught) ==
+  onecap             caught on 9/10 instances : I_H with the single cap c_1 on every outer row
+  unordered          caught on 10/10 instances : Q_eta over unordered pairs (off-diagonal products once)
+  nofalling          caught on 10/10 instances : d^|pi| instead of the falling factorial (d)_|pi|
+  layers_outer_only  caught on 4/10 instances : layers b_a over the outer caps only
+  layers_face_only   caught on 6/10 instances : layers b_a over the face caps only
+  strict             caught on 10/10 instances : l(a) = #{s : c_s > b_a} (strict)
+  pershell           caught on 9/10 instances : sum of per-shell squares instead of the signed prefix sum v^(l)
+  g2                 caught on 10/10 instances : erased coordinate weighted g_a^2/Z instead of g_a
+  cumulative         caught on 10/10 instances : cumulative M^{b_a} instead of layer differences Delta M^a
+  noh                caught on 8/10 instances : prefactor 40/Z instead of 40h/Z
+-- seed 2
+== Part B: toy-model identity tests (exact) ==
+  inst 0: k=2 n=6 configs=24 variant=plain outer=[(0, 0, 29), (1, 1, 5), (2, 5, 4)] base=[(0, 0, 29)] enl=[29, 29, 29] full<= 4 | I=6.961124e+07 J0=5.481161e+00 J+=9.831141e+07 Jt=1.207987e+07 EXACT MATCH (0.2s)
+  inst 1: k=3 n=6 configs=18 variant=plain outer=[(0, 0, 18), (1, 3, 8), (4, 5, 6)] base=[(0, 0, 18), (1, 2, 5)] enl=[18, 18, 18] full<= 4 | I=1.084835e+03 J0=1.055253e+00 J+=1.024277e+04 Jt=5.953626e+00 EXACT MATCH (0.4s)
+  inst 2: k=3 n=7 configs=21 variant=increasing outer=[(0, 2, 7), (3, 3, 16), (4, 6, 23)] base=[(0, 3, 23), (4, 4, 15)] enl=[23, 23, 23, 23, 23, 23] full<= 5 | I=3.146000e+12 J0=6.818855e+12 J+=1.290943e+13 Jt=0.000000e+00 EXACT MATCH (0.6s)
+  inst 3: k=3 n=6 configs=18 variant=tie outer=[(0, 2, 19), (3, 4, 17), (5, 5, 17)] base=[(0, 1, 19), (2, 3, 11)] enl=[19, 19, 11, 11] full<= 4 | I=1.098602e+22 J0=1.874337e+22 J+=0.000000e+00 Jt=9.916200e+20 EXACT MATCH (0.3s)
+  inst 4: k=4 n=5 configs=15 variant=plain outer=[(0, 0, 27), (1, 2, 12), (3, 4, 4)] base=[(0, 1, 27)] enl=[27, 27, 27] full<= 3 | I=6.842682e+03 J0=1.474427e+02 J+=2.090019e+02 Jt=3.267303e+04 EXACT MATCH (0.6s)
+  inst 5: k=4 n=5 configs=15 variant=fullall outer=[(0, 2, 28), (3, 3, 7), (4, 4, 2)] base=[(0, 2, 28)] enl=[28, 28, 28] full<= 4 | I=1.932835e+07 J0=4.864467e+08 J+=0.000000e+00 Jt=5.753427e+07 EXACT MATCH (0.5s)
+  inst 6: k=3 n=7 configs=28 variant=plain outer=[(0, 4, 25), (5, 5, 12), (6, 6, 7)] base=[(0, 1, 25), (2, 4, 20)] enl=[25, 25, 25, 25, 25, 25] full<= 5 | I=7.165691e+24 J0=8.251819e+25 J+=4.376557e+23 Jt=0.000000e+00 EXACT MATCH (0.7s)
+  inst 7: k=2 n=8 configs=40 variant=increasing outer=[(0, 1, 5), (2, 2, 9), (3, 7, 16)] base=[(0, 0, 16), (1, 3, 12)] enl=[16, 16, 16, 16] full<= 6 | I=3.036974e+13 J0=4.941784e+13 J+=6.870580e+12 Jt=1.245699e+13 EXACT MATCH (0.4s)
+  inst 8: k=5 n=4 configs=8 variant=plain outer=[(0, 0, 29), (1, 1, 19), (2, 3, 9)] base=[(0, 1, 29)] enl=[29, 29] full<= 2 | I=4.095545e+12 J0=4.134206e+12 J+=0.000000e+00 Jt=5.351275e+09 EXACT MATCH (0.5s)
+  inst 9: k=4 n=6 configs=12 variant=tie outer=[(0, 0, 27), (1, 1, 21), (2, 5, 21)] base=[(0, 0, 27), (1, 2, 4)] enl=[27, 27, 27, 27, 12] full<= 4 | I=8.463822e+20 J0=1.455582e+20 J+=3.313199e+21 Jt=3.022124e+21 EXACT MATCH (0.6s)
+== Part C: negative controls (number of instances on which each misreading is caught) ==
+  onecap             caught on 10/10 instances : I_H with the single cap c_1 on every outer row
+  unordered          caught on 10/10 instances : Q_eta over unordered pairs (off-diagonal products once)
+  nofalling          caught on 10/10 instances : d^|pi| instead of the falling factorial (d)_|pi|
+  layers_outer_only  caught on 4/10 instances : layers b_a over the outer caps only
+  layers_face_only   caught on 10/10 instances : layers b_a over the face caps only
+  strict             caught on 10/10 instances : l(a) = #{s : c_s > b_a} (strict)
+  pershell           caught on 9/10 instances : sum of per-shell squares instead of the signed prefix sum v^(l)
+  g2                 caught on 10/10 instances : erased coordinate weighted g_a^2/Z instead of g_a
+  cumulative         caught on 9/10 instances : cumulative M^{b_a} instead of layer differences Delta M^a
+  noh                caught on 10/10 instances : prefactor 40/Z instead of 40h/Z
+-- seed 3
+== Part B: toy-model identity tests (exact) ==
+  inst 0: k=2 n=6 configs=24 variant=plain outer=[(0, 0, 27), (1, 3, 20), (4, 5, 10)] base=[(0, 1, 27), (2, 2, 7)] enl=[27, 27, 27, 27] full<= 4 | I=4.047984e+04 J0=2.077591e+05 J+=2.360688e+04 Jt=3.985895e+04 EXACT MATCH (0.2s)
+  inst 1: k=3 n=6 configs=18 variant=plain outer=[(0, 0, 27), (1, 3, 7), (4, 5, 4)] base=[(0, 0, 27), (1, 4, 5)] enl=[27, 27, 27, 12, 12] full<= 4 | I=1.606301e+20 J0=2.332620e+20 J+=4.810511e+20 Jt=0.000000e+00 EXACT MATCH (0.5s)
+  inst 2: k=3 n=7 configs=21 variant=increasing outer=[(0, 2, 2), (3, 5, 10), (6, 6, 19)] base=[(0, 0, 19), (1, 1, 2)] enl=[19, 10] full<= 5 | I=4.463225e+18 J0=2.485600e+19 J+=6.588377e+15 Jt=2.231259e+17 EXACT MATCH (0.5s)
+  inst 3: k=3 n=6 configs=18 variant=tie outer=[(0, 3, 23), (4, 4, 9), (5, 5, 9)] base=[(0, 0, 23)] enl=[23, 17] full<= 4 | I=3.168279e+12 J0=1.157758e+08 J+=0.000000e+00 Jt=4.503236e+13 EXACT MATCH (0.3s)
+  inst 4: k=4 n=5 configs=15 variant=plain outer=[(0, 2, 18), (3, 3, 13), (4, 4, 3)] base=[(0, 1, 18), (2, 2, 4)] enl=[18, 18, 18, 18] full<= 3 | I=1.993600e+12 J0=7.223477e+12 J+=1.597648e+13 Jt=0.000000e+00 EXACT MATCH (0.5s)
+  inst 5: k=4 n=5 configs=15 variant=fullall outer=[(0, 2, 25), (3, 3, 23), (4, 4, 18)] base=[(0, 1, 25), (2, 2, 7)] enl=[25, 25, 25, 25, 25] full<= 4 | I=3.347380e+05 J0=3.490512e+06 J+=3.027520e+06 Jt=0.000000e+00 EXACT MATCH (0.8s)
+  inst 6: k=3 n=7 configs=28 variant=plain outer=[(0, 2, 15), (3, 5, 14), (6, 6, 13)] base=[(0, 0, 15)] enl=[15, 15, 15] full<= 5 | I=1.182021e+16 J0=0.000000e+00 J+=9.454340e+13 Jt=6.934127e+16 EXACT MATCH (0.4s)
+  inst 7: k=2 n=8 configs=40 variant=increasing outer=[(0, 1, 6), (2, 3, 19), (4, 7, 24)] base=[(0, 2, 24), (3, 4, 6)] enl=[24, 24, 24, 23, 23, 23, 23] full<= 6 | I=1.350991e+13 J0=1.263604e+14 J+=8.247215e+13 Jt=5.259640e+12 EXACT MATCH (0.4s)
+  inst 8: k=5 n=4 configs=8 variant=plain outer=[(0, 0, 15), (1, 2, 6), (3, 3, 5)] base=[(0, 0, 15)] enl=[15, 15] full<= 2 | I=2.724263e+00 J0=4.086394e+01 J+=0.000000e+00 Jt=0.000000e+00 EXACT MATCH (0.4s)
+  inst 9: k=4 n=6 configs=12 variant=tie outer=[(0, 1, 22), (2, 4, 12), (5, 5, 12)] base=[(0, 0, 22)] enl=[22, 22, 9] full<= 4 | I=5.426097e+09 J0=9.528635e+03 J+=2.894527e+07 Jt=2.720166e+10 EXACT MATCH (0.6s)
+== Part C: negative controls (number of instances on which each misreading is caught) ==
+  onecap             caught on 10/10 instances : I_H with the single cap c_1 on every outer row
+  unordered          caught on 10/10 instances : Q_eta over unordered pairs (off-diagonal products once)
+  nofalling          caught on 10/10 instances : d^|pi| instead of the falling factorial (d)_|pi|
+  layers_outer_only  caught on 4/10 instances : layers b_a over the outer caps only
+  layers_face_only   caught on 8/10 instances : layers b_a over the face caps only
+  strict             caught on 10/10 instances : l(a) = #{s : c_s > b_a} (strict)
+  pershell           caught on 9/10 instances : sum of per-shell squares instead of the signed prefix sum v^(l)
+  g2                 caught on 10/10 instances : erased coordinate weighted g_a^2/Z instead of g_a
+  cumulative         caught on 9/10 instances : cumulative M^{b_a} instead of layer differences Delta M^a
+  noh                caught on 6/10 instances : prefactor 40/Z instead of 40h/Z
+-- seed 4
+== Part B: toy-model identity tests (exact) ==
+  inst 0: k=2 n=6 configs=24 variant=plain outer=[(0, 3, 20), (4, 4, 12), (5, 5, 8)] base=[(0, 1, 20), (2, 2, 7)] enl=[20, 20, 20, 20] full<= 4 | I=2.024240e+10 J0=8.582454e+10 J+=8.255595e+07 Jt=2.075476e+10 EXACT MATCH (0.2s)
+  inst 1: k=3 n=6 configs=18 variant=plain outer=[(0, 3, 25), (4, 4, 24), (5, 5, 16)] base=[(0, 1, 25)] enl=[25, 25] full<= 4 | I=1.724537e+12 J0=1.584579e+13 J+=0.000000e+00 Jt=2.628599e+11 EXACT MATCH (0.5s)
+  inst 2: k=3 n=7 configs=21 variant=increasing outer=[(0, 0, 12), (1, 5, 13), (6, 6, 21)] base=[(0, 0, 21), (1, 3, 13)] enl=[21, 21, 21, 21, 21] full<= 5 | I=3.429148e+04 J0=4.156514e+05 J+=1.454722e+05 Jt=1.410993e+05 EXACT MATCH (0.6s)
+  inst 3: k=3 n=6 configs=18 variant=tie outer=[(0, 1, 20), (2, 3, 6), (4, 5, 6)] base=[(0, 2, 20), (3, 4, 2)] enl=[20, 20, 20, 4, 4] full<= 4 | I=2.276673e+01 J0=4.377555e+02 J+=9.236434e+01 Jt=4.517979e-01 EXACT MATCH (0.5s)
+  inst 4: k=4 n=5 configs=15 variant=plain outer=[(0, 1, 21), (2, 3, 10), (4, 4, 8)] base=[(0, 0, 21)] enl=[21, 19] full<= 3 | I=4.287014e+04 J0=1.903171e+05 J+=3.291161e+05 Jt=5.485269e+04 EXACT MATCH (0.5s)
+  inst 5: k=4 n=5 configs=15 variant=fullall outer=[(0, 2, 25), (3, 3, 23), (4, 4, 4)] base=[(0, 0, 25)] enl=[25, 25, 25] full<= 4 | I=4.059327e+05 J0=7.587825e+05 J+=5.543975e+04 Jt=5.629702e+06 EXACT MATCH (0.6s)
+  inst 6: k=3 n=7 configs=28 variant=plain outer=[(0, 3, 29), (4, 5, 17), (6, 6, 15)] base=[(0, 1, 29)] enl=[29, 29, 23] full<= 5 | I=2.455597e+08 J0=7.793894e+08 J+=3.127667e+07 Jt=1.032713e+08 EXACT MATCH (0.7s)
+  inst 7: k=2 n=8 configs=40 variant=increasing outer=[(0, 2, 6), (3, 3, 18), (4, 7, 21)] base=[(0, 4, 21), (5, 5, 20)] enl=[21, 21, 21, 21, 21, 21, 21] full<= 6 | I=2.527999e+25 J0=1.915210e+26 J+=8.308123e+25 Jt=0.000000e+00 EXACT MATCH (0.4s)
+  inst 8: k=5 n=4 configs=8 variant=plain outer=[(0, 0, 27), (1, 2, 24), (3, 3, 5)] base=[(0, 0, 27), (1, 1, 9)] enl=[27, 27] full<= 2 | I=7.410741e+10 J0=8.617070e+09 J+=2.292124e+11 Jt=9.676804e+11 EXACT MATCH (0.5s)
+  inst 9: k=4 n=6 configs=12 variant=tie outer=[(0, 3, 16), (4, 4, 15), (5, 5, 15)] base=[(0, 1, 16)] enl=[16, 16] full<= 4 | I=5.110740e+20 J0=4.113983e+20 J+=0.000000e+00 Jt=1.438050e+21 EXACT MATCH (0.5s)
+== Part C: negative controls (number of instances on which each misreading is caught) ==
+  onecap             caught on 10/10 instances : I_H with the single cap c_1 on every outer row
+  unordered          caught on 10/10 instances : Q_eta over unordered pairs (off-diagonal products once)
+  nofalling          caught on 10/10 instances : d^|pi| instead of the falling factorial (d)_|pi|
+  layers_outer_only  caught on 5/10 instances : layers b_a over the outer caps only
+  layers_face_only   caught on 9/10 instances : layers b_a over the face caps only
+  strict             caught on 10/10 instances : l(a) = #{s : c_s > b_a} (strict)
+  pershell           caught on 9/10 instances : sum of per-shell squares instead of the signed prefix sum v^(l)
+  g2                 caught on 10/10 instances : erased coordinate weighted g_a^2/Z instead of g_a
+  cumulative         caught on 10/10 instances : cumulative M^{b_a} instead of layer differences Delta M^a
+  noh                caught on 10/10 instances : prefactor 40/Z instead of 40h/Z
+-- seed 5
+== Part B: toy-model identity tests (exact) ==
+  inst 0: k=2 n=6 configs=24 variant=plain outer=[(0, 2, 12), (3, 4, 8), (5, 5, 6)] base=[(0, 2, 12)] enl=[12, 12, 12] full<= 4 | I=1.787846e+19 J0=3.148334e+19 J+=0.000000e+00 Jt=2.040460e+20 EXACT MATCH (0.2s)
+  inst 1: k=3 n=6 configs=18 variant=plain outer=[(0, 1, 25), (2, 4, 15), (5, 5, 3)] base=[(0, 0, 25)] enl=[25, 25, 25] full<= 4 | I=9.687892e+09 J0=3.939245e+10 J+=7.934402e+08 Jt=3.882297e+10 EXACT MATCH (0.4s)
+  inst 2: k=3 n=7 configs=21 variant=increasing outer=[(0, 1, 13), (2, 3, 14), (4, 6, 24)] base=[(0, 1, 24), (2, 4, 9)] enl=[24, 24, 24, 24, 24, 24] full<= 5 | I=6.042072e+20 J0=1.817354e+21 J+=5.754696e+16 Jt=0.000000e+00 EXACT MATCH (0.4s)
+  inst 3: k=3 n=6 configs=18 variant=tie outer=[(0, 3, 14), (4, 4, 3), (5, 5, 3)] base=[(0, 0, 14), (1, 3, 7)] enl=[14, 14, 14, 14, 14] full<= 4 | I=5.225540e+05 J0=1.545650e+06 J+=2.703782e+06 Jt=0.000000e+00 EXACT MATCH (0.3s)
+  inst 4: k=4 n=5 configs=15 variant=plain outer=[(0, 2, 11), (3, 3, 7), (4, 4, 3)] base=[(0, 0, 11)] enl=[11, 11] full<= 3 | I=4.637778e+03 J0=4.351891e+04 J+=1.013744e+04 Jt=2.848461e+04 EXACT MATCH (0.5s)
+  inst 5: k=4 n=5 configs=15 variant=fullall outer=[(0, 0, 23), (1, 1, 12), (2, 4, 10)] base=[(0, 0, 23), (1, 1, 11)] enl=[23, 23] full<= 4 | I=5.960989e+06 J0=1.136741e+06 J+=3.079132e-02 Jt=4.362219e+07 EXACT MATCH (0.8s)
+  inst 6: k=3 n=7 configs=28 variant=plain outer=[(0, 3, 26), (4, 4, 25), (5, 6, 8)] base=[(0, 0, 26)] enl=[26, 26, 26, 26] full<= 5 | I=1.875974e+23 J0=6.702775e+21 J+=8.533749e+23 Jt=1.224784e+24 EXACT MATCH (0.7s)
+  inst 7: k=2 n=8 configs=40 variant=increasing outer=[(0, 5, 18), (6, 6, 23), (7, 7, 25)] base=[(0, 0, 25)] enl=[25, 25, 25] full<= 6 | I=1.209968e+08 J0=4.218886e+08 J+=8.107987e+07 Jt=1.357031e+08 EXACT MATCH (0.4s)
+  inst 8: k=5 n=4 configs=8 variant=plain outer=[(0, 1, 25), (2, 2, 20), (3, 3, 9)] base=[(0, 0, 25)] enl=[25, 25] full<= 2 | I=5.276342e+09 J0=1.409159e+10 J+=8.440952e+10 Jt=0.000000e+00 EXACT MATCH (0.3s)
+  inst 9: k=4 n=6 configs=12 variant=tie outer=[(0, 2, 29), (3, 3, 26), (4, 5, 26)] base=[(0, 0, 29), (1, 2, 15)] enl=[29, 29, 29] full<= 4 | I=2.456863e+23 J0=1.258652e+23 J+=4.759473e+22 Jt=1.374160e+23 EXACT MATCH (0.6s)
+== Part C: negative controls (number of instances on which each misreading is caught) ==
+  onecap             caught on 10/10 instances : I_H with the single cap c_1 on every outer row
+  unordered          caught on 10/10 instances : Q_eta over unordered pairs (off-diagonal products once)
+  nofalling          caught on 10/10 instances : d^|pi| instead of the falling factorial (d)_|pi|
+  layers_outer_only  caught on 3/10 instances : layers b_a over the outer caps only
+  layers_face_only   caught on 8/10 instances : layers b_a over the face caps only
+  strict             caught on 10/10 instances : l(a) = #{s : c_s > b_a} (strict)
+  pershell           caught on 8/10 instances : sum of per-shell squares instead of the signed prefix sum v^(l)
+  g2                 caught on 10/10 instances : erased coordinate weighted g_a^2/Z instead of g_a
+  cumulative         caught on 9/10 instances : cumulative M^{b_a} instead of layer differences Delta M^a
+  noh                caught on 8/10 instances : prefactor 40/Z instead of 40h/Z
+TOTAL: 370 checks, 0 failures; 92.1 s; peak RSS 15 MB
