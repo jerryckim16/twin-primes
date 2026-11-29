@@ -21,7 +21,7 @@
 \title[Toward the twin prime conjecture]{Toward the twin prime conjecture: certificates, limits of the sieve, and a working programme}
 \author{Jerry Kim}
 \thanks{Prepared with the assistance of Claude (Anthropic). The computations, certificates and Lean sources accompany this paper.}
-\date{Version 0.54, 28 November 2026}
+\date{Version 0.55, 29 November 2026}
 
 \begin{document}
 
@@ -2254,7 +2254,11 @@ on the divisor bound (4.9) (a consequence of Shiu's theorem, which we have not r
 inputs it inherits) and on Mertens. All cards were audited by a fresh-context helper.
 Judged from the card list, every part of their Section~4 from (4.9) to (4.157) has now been the subject of a card,
 (4.9) itself only as a named input. A card of 28 November covers pp.~15--16, (4.1)--(4.8) (proved relative to their
-definitions, given Mertens; audited). No error has been found; the divisor bound (4.9) is next, then Section~5. This is evidence about their proof, not a verification of it.
+definitions, given Mertens; audited). A card of 29 November replaces the divisor bound (4.9) by an elementary bound: for all $\ell\le H$,
+$\sum_{h\le H,\,\ell h>2}\tau(\ell h-2)^2\le 192\,H(1+\log H)^{256}$ (\lbl{Proved here}; the
+pointwise step is of a well-known type, possibly folklore; audited). Both of its uses, (4.10) and (4.50), need only
+$L^{O(1)}$, so the chain no longer rests on Shiu's theorem; it still rests on the inputs listed in the other cards.
+No error has been found; Section~5 is next. This is evidence about their proof, not a verification of it.
 \item \emph{The finite part of Maynard's reduction from a variational ratio to bounded gaps, checked in core Lean}
 (\texttt{papers/}\allowbreak\texttt{lean-reduction/}, version~1.2). Theorem~\ref{thm:lean}'s Maynard items written up, with
 the analytic statements and the finite glue that stay hypotheses listed one by one. Not a formalisation of bounded gaps.
@@ -2397,6 +2401,7 @@ contractions by two programs; Section~\ref{sec:related}: LWW checks of 26--27 No
 \item[0.54] (28 Nov 2026) Theorem~\ref{thm:lean}, item 22 (the change of variables and diagonalisation
 in the main term of $S_2$, and the exact part of Maynard's Lemma~5.3); Remark~\ref{rem:186-status}: the directed arithmetic and the hypotheses of Lemma~1.1 of the
 $186$ companion; Section~\ref{sec:related}: LWW checks of 27 November, Lean note 1.2.
+\item[0.55] (29 Nov 2026) Section~\ref{sec:related}: an elementary replacement for the divisor bound (4.9) of L\"u--Wang--Wu.
 \end{itemize}
 
 \begin{thebibliography}{99}

@@ -44,7 +44,7 @@ for k in range(1, 5):
         if tau[n] > 2 ** (2 * k - 1) * m ** (2 * k): fails += 1
         if tau[n] > m: ctrl = True  # control: tau(n) <= max tau(d), d<=n^(1/k), must fail
         worst = max(worst, tau[n] / (2 ** (2 * k - 1) * m ** (2 * k)))
-    controls_caught += ctrl
+    if k >= 2: controls_caught += ctrl  # k = 1 control is vacuous (d = n allowed)
     print(f"(A) k={k}: max ratio tau(n)/bound = {worst:.4f} (n<={NMAX}); control tau(n)<=max tau(d) fails: {ctrl}")
 # (B)
 ctrlB = False
@@ -57,6 +57,7 @@ controls_caught += ctrlB
 print(f"(B) (j+1)^m <= C(j+2^m-1, 2^m-1) for j<=300, m<=8; control with 2^m-1 fails: {ctrlB}")
 # (C)
 ctrlC = False
+ctrlG = False
 random.seed(1)
 cases = [(3, 1000), (5, 2000), (7, 5000), (101, 2000), (1, 100000), (999, 299), (15, 19000), (2, 50000)]
 cases += [(random.randrange(1, 300), random.randrange(300, 1000)) for _ in range(20)]
@@ -71,12 +72,14 @@ for l, H in cases:
         g = gcd(l, d)
         if cnt > g * H / d + 1: fails += 1
         if cnt > H / d: ctrlC = True  # control: count <= H/d without +1 must fail somewhere
+        if cnt > H / d + 1: ctrlG = True  # control: dropping g (count <= H/d + 1) must fail for even l
         if g > 2 and cnt > 0: fails += 1  # solvability needs g | 2
         inter += tau[d] ** 8 * cnt
     if S > 64 * inter: fails += 1
     final = 192 * H * (1 + math.log(H)) ** 256
     if S > final: fails += 1
     print(f"(C) l={l:4d} H={H:6d}: S={S:9d}  S/(H log^3 H)={S/(H*math.log(H)**3):.4f}  S/(64*inter)={S/(64*inter):.2e}")
-controls_caught += ctrlC
+controls_caught += ctrlC + ctrlG
+print(f"(C) control count <= H/d + 1 (g dropped) fails: {ctrlG}")
 print(f"(C) control count <= H/d fails: {ctrlC}")
-print(f"failures: {fails}; negative controls caught: {controls_caught}/6; time {time.time()-t0:.1f} s")
+print(f"failures: {fails}; negative controls caught: {controls_caught}/6 (k=1 control in (A) vacuous, not counted); time {time.time()-t0:.1f} s")

@@ -7,7 +7,8 @@
   (X/Y) exp(o(L^{1/10})) is needed, so an elementary proof may avoid the source.
 - Tried: https://doi.org/10.1515/crll.1980.313.161 redirects to degruyterbrill.com, which returned HTTP 202 with an
   empty body (bot challenge); the /pdf URL also returned 202, empty. 28 Nov 2026, Session 62.
-- Status: needed
+- Status: needed (low priority since 29 Nov, Session 63: bypassed by an elementary bound that suffices for LWW's uses,
+  notes/parity-attempts/2026-11-29-lww-divisor-bound.md; still useful to confirm LWW's L^3 form)
 
 ## Baker, Harman: "Shifted primes without large prime factors", Acta Arith. 83 (1998), 331-361
 - Why: the record exponent 0.677 for the largest prime factor of p + a, used as the comparison point in the Session 39
