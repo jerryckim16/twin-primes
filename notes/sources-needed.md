@@ -84,3 +84,18 @@
   compare its Type II mechanism with Lü–Wang–Wu's.
 - Tried (24 Nov 2026, Session 51): one web search for the exact title; no result (no URL known). Not tried: OpenAI website.
 - Date: 2026-11-24. Status: needed (low priority; secondary quotes suffice for the news note).
+
+## Murty, Vatwani: "A remark on a conjecture of Chowla", J. Ramanujan Math. Soc. 33 (2018), no. 2, 111-123 (LWW's ref. 16, p. 75), Proposition 3 (Bombieri–Vinogradov for μ, LWW's (3.1))
+- Why needed: LWW Prop. 3.1 (Type I) takes (3.1) from [16, Prop. 3]; our card 2026-11-29-lww-prop31.md treats it as "standard, not read in the source".
+- Tried (2026-11-29, Session 65 helper): arXiv API searches (au:Vatwani; au:Vatwani AND au:Murty; title) — no matching paper; Crossref — no matching DOI; https://mathjournals.org/jrms/2018-033-002/2018-033-002-001.pdf returns HTTP 200 with an HTML institutional-login page (LibLynx), not the PDF; the abstract page opens.
+- Date: 2026-11-29. Status: needed (low priority: the statement is the standard BV theorem for μ).
+
+## Montgomery, Vaughan: "Hilbert's inequality", J. London Math. Soc. (2) 8 (1974), 73-82, doi:10.1112/jlms/s2-8.1.73 (LWW's ref. 13, Corollary 3)
+- Why needed: LWW Lemma 5.1 (5.3) cites [13, Cor. 3] (mean value theorem for Dirichlet polynomials); our card 2026-11-29-lww-s51-lemmas51-52.md uses the standard form (read in Matomäki–Radziwiłł's Lemma 6, which misprints 2T as T).
+- Tried (2026-11-29): https://doi.org/10.1112/jlms/s2-8.1.73 → http://doi.wiley.com/... → HTTP 403 (confirmed twice).
+- Date: 2026-11-29. Status: needed (low priority; standard textbook result).
+
+## Iwaniec, Kowalski: "Analytic Number Theory", AMS Colloquium Publ. 53 (2004), Corollary 8.13 and Theorem 8.4 (LWW's ref. 6)
+- Why needed: LWW use [6, Cor. 8.13] (second-derivative test) and [6, Thm 8.4] (with a fixed k) in the proof of (5.4)-(5.5); our card replaces Thm 8.4 by the standard k-th derivative test with k chosen by subrange, so only the exact printed form of Thm 8.4 is unverified.
+- Tried (2026-11-29): book, not open access; no copy found.
+- Date: 2026-11-29. Status: needed (low priority).

@@ -23,6 +23,19 @@
 >   caps gives the true value.
 > - Slips S1 (SHA) and S2 (radii) are fixed inline; S3-S6 (the authors' fixed-point path did run at small size; the
 >   positivity comment in the program covers only I, J_0, J_+, J_t; minor wording) are recorded in the audit file.
+>
+> **Update (2026-11-29, Session 65): G3 fixed.** `code/oai186_capforms_check.py` now has six further controls
+> (`CONTROLS_G3`), the misreadings [14] pp. 14-15 itself flags. Each mutated reading goes through the same four identity
+> checks (I_H, J_0, J_+, J_t == brute force) on all 50 instances. Checks failed (of 200), instances caught (of 50):
+> - `valuesubsets`, (2.13) summed over distinct value sub-multisets of σ, not labelled subsets: 127, 50.
+> - `mergedlabels`, (2.10) with equal entries merged (each distinct multiset partition counted once): 149, 50.
+> - `strictface`, face masks [face cap > b_a] instead of >= b_a: 90, 44.
+> - `xshift`, x_{r+1} used for x_r (off by one index, in both (2.12) and (2.13)): 177, 50.
+> - `unordered14`, unordered pairs (τ, υ) in (2.14): 127, 50.
+> - `chi_r`, χ_s(r) instead of χ_s(r+a) in (2.13): 106, 49.
+> All six are caught (each also on every seed). The ten original controls and checks are unchanged, with the same
+> counts as before. New totals in `code/oai186_capforms_check.out`: **400 checks (370 + 5 seeds x 6), 0 failures,
+> 163.8 s, peak RSS 15 MB.** These replace the "370 checks, 92 s" figures below.
 
 
 Source [14]: OpenAI, "Numerical certificate for prime gaps at most 186", 30 Aug 2026,
@@ -185,8 +198,15 @@ Numbers are over the 50 instances (from the .out):
 | g2 | erased coordinate weighted g_a^2/Z instead of g_a | 50 |
 | cumulative | cumulative M^{b_a} instead of layer differences Delta M^a | 47 |
 | noh | prefactor 40/Z instead of 40h/Z | 42 |
+| valuesubsets (G3) | (2.13) over distinct value sub-multisets, not labelled subsets | 50 (127/200 checks) |
+| mergedlabels (G3) | (2.10) equal entries merged, each multiset partition once | 50 (149/200 checks) |
+| strictface (G3) | face masks with face cap > b_a instead of >= b_a | 44 (90/200 checks) |
+| xshift (G3) | x_{r+1} used for x_r | 50 (177/200 checks) |
+| unordered14 (G3) | unordered pairs (τ, υ) in (2.14) | 50 (127/200 checks) |
+| chi_r (G3) | χ_s(r) instead of χ_s(r+a) in (2.13) | 49 (106/200 checks) |
 
-All ten are caught. "outer caps only" and "face caps only" are the two incomplete breakpoint sets. They are caught on
+All ten are caught, and so are the six G3 controls (added Session 65; for them the table also gives the number of
+failed identity checks, of 4 per instance). "outer caps only" and "face caps only" are the two incomplete breakpoint sets. They are caught on
 fewer instances, because a toy with few distinct caps sometimes makes the omitted values irrelevant.
 
 ---------------------------------------------------------------------------------------------------------------

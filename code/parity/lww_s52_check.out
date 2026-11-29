@@ -1,0 +1,45 @@
+(A) M_{-2}: (4.13) vs p. 64; injectivity and disjointness of arcs
+[POS] (A) {-2theta in M_1} == printed union on p. 64 (exact, incl. arc ends): cases=1776 failures=0 -> as expected
+[POS] (A) (q,j) -> j/(2q) injective, denominators <= 2q, 2 sum phi(q) <= 2Q^2 pairs, arcs disjoint for Y > 8Q^3: cases=6 failures=0 -> as expected
+[NEG] (A) NEG (j,2q)=1 in place of (j,q)=1 on p. 64: cases=1776 failures=181 -> as expected
+[NEG] (A) NEG radius 2L^{A0}/Y on p. 64: cases=1776 failures=542 -> as expected
+[NEG] (A) NEG Y = Q^3/2: arcs overlap (disjointness needs Y >> L^{3A0}): cases=3 failures=3 -> as expected
+(B) (5.8) character expansion on (Z/k)^*^6
+   k=3: phi=2, h=1, #chars=64, max recon error=4.58e-16, sum|c|=3.482
+   k=4: phi=2, h=1, #chars=64, max recon error=3.67e-16, sum|c|=1.000
+   k=5: phi=4, h=2, #chars=4096, max recon error=1.11e-15, sum|c|=13.790
+   k=7: phi=6, h=2, #chars=46656, max recon error=2.99e-15, sum|c|=31.627
+   k=9: phi=6, h=4, #chars=46656, max recon error=2.81e-15, sum|c|=16.000
+[POS] (B) (5.8) exact on all unit 6-tuples; |c_chi| <= 1; sum|c_chi| <= k^6: cases=5 failures=0 -> as expected
+[NEG] (B) NEG c_chi with chi in place of conj(chi): cases=5 failures=3 -> as expected
+(C) (5.14)/(5.15) normalisation, shifted non-separable Gaussian test K
+[POS] (C) F as defined (direct quadrature) = closed form; (5.14) inversion; (5.15) at X = 3: cases=11 failures=0 -> as expected
+[NEG] (C) NEG F without (2pi)^{-2}: cases=3 failures=3 -> as expected
+[NEG] (C) NEG F with e^{+i(v zeta + u z)} (sign of exponent): cases=3 failures=2 -> as expected
+[NEG] (C) NEG (5.15) with (w')^{i(u+t)}: cases=4 failures=4 -> as expected
+[NEG] (C) NEG (5.15) without the factor 1/X: cases=4 failures=4 -> as expected
+(D) algebra of (5.10), (5.15)-(5.17) on a toy
+[POS] (D) (5.16)-(5.17) integrand = X Y^2 (YX)^{-iu} Q(t) Qtilde(u-t); exponent identity before (5.15): cases=12 failures=0 -> as expected
+[NEG] (D) NEG Qtilde without 1/(MN): cases=6 failures=6 -> as expected
+[NEG] (D) NEG (YX)^{-it} in place of (YX)^{-iu}: cases=6 failures=6 -> as expected
+(E) K_lambda (5.12)-(5.13), illustration-grade sampling
+   X=1e+03: max|dK|/(1+lam) for lam=0,4,16,64: 4.6, 91.3, 108.3, 110.9
+   X=1e+08: max|dK|/(1+lam) for lam=0,4,16,64: 4.6, 92.4, 108.8, 112.9
+[POS] (E) supp K in |zeta|<=33, z in [log1/2, log32]; max|dK| ~ (1+|lam|), uniform in X (sampled): cases=7 failures=0 -> as expected
+[NEG] (E) NEG 'max |d_zeta K| bounded independently of lambda': cases=1 failures=1 -> as expected
+(F) Mellin pair (5.25)-(5.26) and the factorisation over A
+   int|ghat_lam|/(1+lam), lam=0,1,4,8: 4.656, 3.135, 2.129, 1.616
+[POS] (F) Mellin inversion with the printed 1/(2pi); int|ghat|/(1+lam) bounded; (5.1) and (5.25) factorisation: cases=19 failures=0 -> as expected
+[NEG] (F) NEG ghat without 1/(2pi): cases=12 failures=12 -> as expected
+[NEG] (F) NEG int|ghat_lam| bounded independently of lam: cases=1 failures=1 -> as expected
+[NEG] (F) NEG (5.1) with P_1 = P_2 (sets not disjoint): cases=1 failures=1 -> as expected
+(G) exponent bookkeeping (exact)
+[POS] (G) every exponent closes: (5.20),(5.21),(5.22),(5.24),(5.28)-(5.30),(5.9)->(5.6): cases=36 failures=0 -> as expected
+[NEG] (G) NEG B1 = B0 (no gap): tail exponents independent of j: cases=36 failures=36 -> as expected
+[NEG] (G) NEG (5.9) with L^{-A} only (the L^{9A0} loss unabsorbed): cases=36 failures=36 -> as expected
+(H) dyadic partition of P_1 and Lemma 5.2's range of log P
+[POS] (H) #P <= L, (1/2)L^{1/10} <= log P <= 2L^{1/5} for 1/10<a1<1/5; v_p in (1/2,1]; |calP| <= 1: cases=34 failures=0 -> as expected
+[NEG] (H) NEG a1 = 0.3 (outside (2.12)): log P <= 2L^{1/5} fails for large L: cases=6 failures=6 -> as expected
+
+SUMMARY: 9 positive checks, 17 negative controls, unexpected outcomes: 0
+runtime 4.0 s
