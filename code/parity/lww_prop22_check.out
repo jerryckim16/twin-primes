@@ -1,0 +1,22 @@
+[PASS] (A) mu R_Z = 1_{Z-smooth} * mu, exact, n <= 2e5, Z in {2,3,5,7,30}
+[PASS] NEG (A) NEG mu(a)mu(n/a) breaks it
+[PASS] (B) (2.8) regrouping exact (t = 0, real characters mod 5, 8, trivial; 40 random I)
+[PASS] NEG (B) NEG a <= D only (misses a in (D, 2D]) differs somewhere
+    Z=5 D=1e4: enumerated 0.2123 <= Rankin 1.5952; prod/log Z = 17.330
+    Z=5 D=1e6: enumerated 0.0374 <= Rankin 0.3815; prod/log Z = 17.330
+    Z=5 D=1e8: enumerated 0.0058 <= Rankin 0.0912; prod/log Z = 17.330
+    Z=7 D=1e4: enumerated 0.3968 <= Rankin 2.3876; prod/log Z = 13.081
+    Z=7 D=1e6: enumerated 0.0835 <= Rankin 0.7312; prod/log Z = 13.081
+    Z=7 D=1e8: enumerated 0.0151 <= Rankin 0.2240; prod/log Z = 13.081
+    Z=11 D=1e4: enumerated 0.5771 <= Rankin 2.9981; prod/log Z = 8.533
+    Z=11 D=1e6: enumerated 0.1396 <= Rankin 1.1477; prod/log Z = 8.533
+    Z=11 D=1e8: enumerated 0.0285 <= Rankin 0.4393; prod/log Z = 8.533
+    Z=13 D=1e4: enumerated 0.7787 <= Rankin 3.7319; prod/log Z = 8.762
+    Z=13 D=1e6: enumerated 0.2100 <= Rankin 1.5207; prod/log Z = 8.762
+    Z=13 D=1e8: enumerated 0.0474 <= Rankin 0.6197; prod/log Z = 8.762
+[PASS] (C) (2.9) Rankin bound dominates the enumerated sum (Z <= 13, a <= 1e12)
+[PASS] (D) R > 2(C+1)/delta gives X = H^R > x^{C+1} for H >= x^{delta/2} (exact grid)
+[PASS] NEG (D) NEG R below 2(C+1)/delta fails
+[PASS] (E) Abel summation: |sum a_n w_n| <= (|w|_inf + Var w) max_J |sum_J a_n| (300 random cases)
+
+SUMMARY: 5 positive checks, 3 negative controls, 0 unexpected outcomes; 3.6 s
