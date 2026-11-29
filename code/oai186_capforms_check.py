@@ -24,6 +24,10 @@ What it checks (exact rational arithmetic, Python fractions; nothing transcenden
 
  Part C  Negative controls: ten plausible misreadings of (2.12)/(2.15); each must give a mismatch on at least
          one toy instance (a control that never fails is reported as a FAILURE of the test design).
+         Added 2026-11-29 (Session 65, audit gap G3): six further misreadings that [14] p. 14-15 itself flags
+         (value subsets in (2.13), merged equal labels in (2.10), strict face masks, x_r shifted by one, unordered
+         pairs in (2.14), chi_s(r) for chi_s(r+a)). Each is run through all four identity checks (I_H, J_0, J_+,
+         J_t == brute force) on every instance; the number of failed checks is reported, and each must fail >= 1.
 
 usage: /usr/bin/python3 -I code/oai186_capforms_check.py [--seed s (default: seeds 1..5)] [--quick]
 """
@@ -210,7 +214,16 @@ class Forms:
         K = [I.g[j] ** 2 * I.dcap(b, j) / I.Z for j in range(n)]
         P0 = self.P(K, 0)
         tot = [Fr(0)] * n
-        for pi in setparts(list(eta)):
+        parts = list(setparts(list(eta)))
+        if 'mergedlabels' in self.ctrl:      # G3: equal entries merged, each distinct multiset partition once
+            seen, uniq = set(), []
+            for pi in parts:
+                key2 = tuple(sorted(tuple(sorted(B)) for B in pi))
+                if key2 not in seen:
+                    seen.add(key2)
+                    uniq.append(pi)
+            parts = uniq
+        for pi in parts:
             if 'nofalling' in self.ctrl:
                 coef = d ** len(pi)
             else:
@@ -230,6 +243,8 @@ class Forms:
 
     def x(self, r):
         I = self.I
+        if 'xshift' in self.ctrl:            # G3: off-by-one index, x_{r+1} used for x_r
+            return (r + 1 + Fr(I.k, 2)) * I.h - Fr(9, 10)
         return (r + Fr(I.k, 2)) * I.h - Fr(9, 10)
 
     def p(self, sig, r):
@@ -267,7 +282,16 @@ class Forms:
             vs = {tau: [Fr(0)] * n for tau in SIGS}
             for sig in SIGS:
                 L = len(sig)
-                for Aset in itertools.chain.from_iterable(itertools.combinations(range(L), q) for q in range(L + 1)):
+                subsets = list(itertools.chain.from_iterable(itertools.combinations(range(L), q) for q in range(L + 1)))
+                if 'valuesubsets' in self.ctrl:  # G3: distinct value sub-multisets instead of labelled subsets
+                    seen, uniq = set(), []
+                    for Aset in subsets:
+                        vk = tuple(sorted(sig[i] for i in Aset))
+                        if vk not in seen:
+                            seen.add(vk)
+                            uniq.append(Aset)
+                    subsets = uniq
+                for Aset in subsets:
                     eA = sum(sig[i] for i in Aset)
                     tau = tuple(sig[i] for i in range(L) if i not in Aset)
                     for d in range(7):
@@ -277,7 +301,7 @@ class Forms:
                         for r in range(n):
                             acc = Fr(0)
                             for a in range(n - r):
-                                if chi[r + a]:
+                                if (chi[r] if 'chi_r' in self.ctrl else chi[r + a]):
                                     ga = I.g[a] ** 2 / I.Z if 'g2' in self.ctrl else I.g[a]
                                     acc += self.x(r + a) ** d * ga * I.dcap(cap, a) * I.t[a] ** eA
                             vs[tau][r] += cc * acc
@@ -292,6 +316,8 @@ class Forms:
                 continue
             for t1 in SIGS:
                 for t2 in SIGS:
+                    if 'unordered14' in self.ctrl and SIGS.index(t2) < SIGS.index(t1):
+                        continue                 # G3: unordered pairs (tau, ups) in (2.14)
                     tot += A[r] * v[t1][r] * v[t2][r] * Mrows(tuple(sorted(t1 + t2)))[r]
         return tot
 
@@ -319,9 +345,10 @@ class Forms:
                 else:
                     Mrows = (lambda eta, b=b, pb=prev: [x - (self.M(k - 1, eta, pb)[r] if pb is not None else 0)
                                                          for r, x in enumerate(self.M(k - 1, eta, b))])
-                ch0 = I.facemask('base', b)
-                ch1 = I.facemask('enl', b)
-                chf = I.facemask('full', b)
+                sf = 'strictface' in self.ctrl  # G3: face mask cap > b_a instead of cap >= b_a
+                ch0 = I.facemask('base', b, sf)
+                ch1 = I.facemask('enl', b, sf)
+                chf = I.facemask('full', b, sf)
                 masks = {'J0': ch0, 'Jp': [y - x for x, y in zip(ch0, ch1)], 'Jt': [y - x for x, y in zip(ch1, chf)]}
                 if 'pershell' in self.ctrl:
                     for key, A in masks.items():
@@ -423,12 +450,15 @@ class Inst:
             out.append((c, [1 if a <= r <= b else 0 for r in range(self.n)]))
         return out
 
-    def facemask(self, which, b):
+    def facemask(self, which, b, strict=False):
         f = {'base': self.base_cap, 'enl': self.enl_cap, 'full': self.full_cap}[which]
         out = []
         for r in range(self.n):
             c = f(r)
-            out.append(1 if (c is not None and c >= b) else 0)
+            if strict:
+                out.append(1 if (c is not None and c > b) else 0)
+            else:
+                out.append(1 if (c is not None and c >= b) else 0)
         return out
 
     def dcap(self, b, j):
@@ -536,6 +566,17 @@ CONTROLS = {
     'noh': "prefactor 40/Z instead of 40h/Z",
 }
 
+# G3 (audit of 29 Nov; added Session 65): misreadings flagged by [14] itself. Each is run through all four identity
+# checks on every instance, and the number of failed checks is reported.
+CONTROLS_G3 = {
+    'valuesubsets': "(2.13) A over distinct value sub-multisets of sigma, not labelled subsets",
+    'mergedlabels': "(2.10) equal entries of sigma merged: each distinct multiset partition counted once",
+    'strictface': "face masks chi_{F,a} = [face cap > b_a] (strict) instead of >= b_a",
+    'xshift': "x_r shifted by one index: x_{r+1} = (r+1+k/2)h - 9/10 used for x_r",
+    'unordered14': "(2.14) unordered pairs (tau, ups), off-diagonal products once",
+    'chi_r': "(2.13) chi_s(r) instead of chi_s(r+a)",
+}
+
 
 def part_BC(seed, quick):
     print("== Part B: toy-model identity tests (exact) ==")
@@ -546,6 +587,8 @@ def part_BC(seed, quick):
     if quick:
         specs = specs[:4]
     fired = {c: 0 for c in CONTROLS}
+    g3fail = {c: 0 for c in CONTROLS_G3}
+    g3inst = {c: 0 for c in CONTROLS_G3}
     for idx, (k, n, nm, variant) in enumerate(specs):
         t1 = time.time()
         inst = Inst(rnd, k, n, nm, variant)
@@ -582,10 +625,22 @@ def part_BC(seed, quick):
                 diff = any(Jc[key] != Jb[key] for key in Jc)
             if diff:
                 fired[ctrl] += 1
+        # G3 controls: the same four identity checks as above, under the mutated reading
+        for ctrl in CONTROLS_G3:
+            fc = Forms(inst, {ctrl})
+            Ic, Jc = fc.I_H(), fc.J()
+            nf = (Ic != Ib) + sum(Jc[key] != Jb[key] for key in ('J0', 'Jp', 'Jt'))
+            g3fail[ctrl] += nf
+            g3inst[ctrl] += (nf > 0)
     print("== Part C: negative controls (number of instances on which each misreading is caught) ==")
     for ctrl, desc in CONTROLS.items():
         print(f"  {ctrl:18s} caught on {fired[ctrl]}/{len(specs)} instances : {desc}")
         check(fired[ctrl] > 0, f"negative control {ctrl} must be caught at least once")
+    print("== Part C (G3): source-flagged misreadings (identity checks failed, of 4 per instance) ==")
+    for ctrl, desc in CONTROLS_G3.items():
+        print(f"  {ctrl:18s} fails {g3fail[ctrl]}/{4*len(specs)} checks, caught on {g3inst[ctrl]}/{len(specs)} "
+              f"instances : {desc}")
+        check(g3fail[ctrl] > 0, f"G3 negative control {ctrl} must fail at least one identity check")
 
 
 def main():
