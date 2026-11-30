@@ -3,6 +3,23 @@
 Each entry: date, session, idea, what was tried, outcome (dead end / inconclusive / promising), why.
 "Promising" is not a result: it goes to the ideas ledger (origin "exploration") and needs the usual checks.
 
+## 2026-11-30, Session 67 -- Digital sign functions (Thue-Morse, Rudin-Shapiro) along twin primes (combinatorics on words / automatic sequences)
+- **Idea.** Mauduit-Rivat-type theorems control digital functions along the primes; a digital sign g with g(p)g(p+2)
+  correlated with twin structure would be a parity-type target of a new kind. Is t(p)t(p+2) (Thue-Morse) or
+  r(p)r(p+2) (Rudin-Shapiro) along twins anything but a 2-adic local statistic?
+- **Tried.** Proved here (elementary): adding 2 to n flips exactly the bits 1..R+1, where R is the number of trailing
+  ones of n >> 1, so t(n)t(n+2) = (-1)^{R+1} depends only on n mod 2^{R+2}; likewise r(n)r(n+2) depends only on the bits
+  up to the end of the carry chain. Hence both correlations are averages of a function of n mod 2^k (up to a tail of
+  mass 2^{-k}), i.e. determined by the distribution of twins in odd classes mod 2^k (a level-of-distribution question,
+  parity-insensitive). Local prediction (uniform odd classes): TM = -1/3 exactly in the limit, RS = 0.
+  Script code/explore/digital_twins.py 1e8 (python3.13 -I with numpy; 3.7 s; .out): 440,311 twin pairs p <= 1e8:
+  TM -0.33380, RS +0.00032; all primes TM -0.33331, RS +0.00007; odd mod 2^20 TM -0.33333, RS 0. Agreement within
+  ~1.5 standard errors (1/sqrt(440311) ~ 0.0015). Control t(p)t(3p) (not carry-local): twins -0.0036 vs odd +0.0003
+  (about 2.4 standard errors; inconclusive, not pursued).
+- **Outcome: dead end.** Digital correlations at a fixed shift reduce to the 2-adic distribution of twins, which is
+  local (Type I) information; they carry no parity information. Non-local digital twists (t(p)t(3p)) are a Mauduit-Rivat
+  question for twins, as hard as twins. Possibly folklore.
+
 ## 2026-11-29, Session 64 -- Genus theory and Redei 4-ranks of Q(sqrt(n^2-1)) as a parity detector (algebraic number theory)
 - Idea: a field not tried before. Twin primes p, p+2 are the n = p+1 for which the discriminant-type number
   D = n^2 - 1 = (n-1)(n+1) has exactly two prime factors. Genus theory ties omega(D) to the 2-rank of the narrow class
