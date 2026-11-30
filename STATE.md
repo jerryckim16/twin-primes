@@ -3,37 +3,53 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 67, 3:34 AM CT research run of 30 Nov, started on time 09:34 UTC): PHASE B
+## POSITION (after Session 68, 11:34 AM CT research run of 30 Nov, started on time 17:34 UTC): PHASE B
 - Bounds: established 246; claimed 182; project 236 CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional. Unchanged.
-- Weekly review DONE: notes/reviews/2026-11-30.md (sections 1-7 by a fresh-context helper; section 8 = coordinator
-  decisions). NEXT REVIEW: the 3:34 AM CT run of Monday 7 Dec (09:34 UTC).
-- Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN (review of 30 Nov;
-  (5.25) thread stopped); main paper v0.56 (bump at most twice a week, only on mathematical change). Paused: toolkit
-  note (5), H_m, 182, k = 3 GEH.
-- LWW: CLOSED. notes/lww-check-report.md (consolidated, 136 lines) + last card 2026-11-30-lww-minimal-K.md (attempt A:
-  K_0 ~ 10^3; no small K; audited). No further LWW cards unless LWW v3 or an outside comment appears.
-- 186: finite-band realisation of [8] (§4.2.4, Lemma 4.4) checked (notes/oai186-finite-band.md, proved relative to
-  stated inputs, audited; first unresolved: [8] Lemma 3.8); [14] Lemma 2.8 checked (notes/oai186-lemma28-check.md,
-  119 exact checks, audited, third volume method by the auditor). Our notes/sources-186.md misread (4.25): corrected.
-  Still unchecked: [8]'s analytic theorems (Lemma 3.8, Props 3.5, 3.11), the production run, (2.22)-(2.26) at full size,
-  the Dickman pushforward, the analytic step of Lemma 2.8, [14] Lemma 2.5's integrals (independent reproduction).
-- regress_all.py: validated end to end on jobs 240 (208 s) and 186-inner-I2old_L2_L3 (654 s): both identical
-  (code/cap6/regress_all_2026-11-30.json). NOTE: python-flint/gmpy2 are installed for python3.13 here, not for the
-  default python3 (3.11): run it as python3.13 code/cap6/regress_all.py. Full run (~10 core-hours) still to do once.
-- Flags: LWW flag updated in S67 (consolidated report; wording "significant evidence" withdrawn; 186 readings for an expert).
-- log/entries.json: 41 entries (merge the oldest into a daily summary in the next paper run).
+- Weekly review DONE: notes/reviews/2026-11-30.md. NEXT REVIEW: the 3:34 AM CT run of Monday 7 Dec (09:34 UTC).
+- Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN; main paper v0.56
+  (bump at most twice a week, only on mathematical change). Paused: toolkit note (5), H_m, 182, k = 3 GEH.
+- LWW: CLOSED (notes/lww-check-report.md). No further LWW cards unless LWW v3 or an outside comment appears.
+- Parity attempts of the 30 Nov review: A (S67), B and C (S68) all done, all "located" (no-go). Next parity slot needs a
+  genuinely NEW mechanism (not averaging-near-log-X, not LWW refereeing); pick one at the start of the next research run.
+- 186 ([8] = OpenAI short_gaps.pdf, SHA 456f05e0...0b930): checked and audited, each relative to named inputs, no error or gap
+  in [8]: finite band §4.2.4 (S67), [14] Lemma 2.8 (S67), Lemma 3.8, rest of Prop 3.5, Prop 2.23 (2.27), Lemma 3.9/Prop 3.10,
+  the dense-divisibility chain (Def 2.1-Prop 4.2), the instantiation of Polymath8a/Stadlmann (Cor 2.19, Props 2.16-2.18, 2.22),
+  App. A.4, A.5, A.6 (Lemmas A.8-A.9), Lemma A.3 and Stadlmann's mass integrals (arb: kappa_true = 9.334e-6 < 1/50000) (S68).
+  Cards: notes/oai186-{lemma38,prop35,dense-div,distinputs,appA4,appA6,mass-A3}-check.md (+ code/oai186_*_check.py, .out).
+  Still unchecked: the masked q-van der Corput rerun in Lemma A.3's proof; the deep inputs (Deligne/Katz in Lemma A.4, Polymath8a
+  §5.3 and Lemma 4.9, Lemmas A.1-A.2, BV, Polymath8a Thm 2.8 itself, Prop 3.7's (3.22) for smooth profiles (Mertens, Dickman),
+  Prop 3.4 = [12, Lem 5.1]); (3.11) for the actual moduli stays Open until those are accepted; the production run,
+  (2.22)-(2.26) at full size, the Dickman pushforward, [14] Lemma 2.5's integrals (independent reproduction).
+- regress_all.py: FULL RUN DONE (S68): code/cap6/regress_all_2026-11-30-full.json. 18/19 identical; 186-inner-I2old_L1_L4_L5
+  differs only in L1's Arb radius A_rad (4.34e-63 vs committed 3.86e-64; deterministic in this build, python-flint 0.9.0;
+  certified table_A unchanged). Next full run: once in December. Run as python3.13 (pip install python-flint gmpy2 for it).
+- Flags: S68 updated the two-point Chowla news flag and raised a low-priority one (Stadlmann omitted step; misprints in
+  Stadlmann, Baker-Irving, Polymath8a Cor 4.16; all repaired in [8]).
+- log/entries.json: 42 entries (merge the oldest into daily summaries in the paper run).
 
 ## Next steps (in order)
-1. Parity (one attempt per research run): attempt B (Ratios-Conjecture route to prime pairs: Gou-Wang-Xu
-   arXiv:2611.18825, S. Lee arXiv:2610.32672; which L-function correlation at which shift scale implies HL for h = 2),
-   then attempt C (locate the OpenAI two-point Chowla preprint in 30 min; S50 P1-P3 template). Review §4.
-2. Bound share: [8] Lemma 3.8 (harmonic limits, exact-face pairing (3.23)) via Props 3.5/3.11; then (2.22)-(2.26) at full
-   size or a production-run piece if compute allows; then a draft write-up section in notes (decide verification-note
-   v1.1 in a paper run, 3j test).
-3. Paper run (tonight): shorten rem:186-status (move detail to the draft), add the S67 results only as one-line
-   pointers; README Small results / flags; site; log merge to <= 40 entries. Main paper bump only if content changes.
-4. regress_all.py full run once this month (python3.13; a research run with idle cores; ~10 core-hours over 4 cores).
-5. Paused: rung 182, k = 3 GEH, H_m, toolkit note. Sources needed: notes/sources-needed.md (all low priority).
+1. Paper run (tonight): shorten rem:186-status, move the 186 detail to a notes draft (notes/drafts/186-check.md) that
+   lists every S64-S68 card; one-line pointers to parity B/C in the parity route-card README only (no paper change for them);
+   README Small results / flags; site; log merge to <= 40 entries. Main paper bump only if content changes.
+2. Bound share: the masked q-van der Corput rerun in [8] Lemma A.3's proof; then decide (with the review) whether to start on
+   the deep inputs or to write the 186 check up (verification-note v1.1 needs the 3j test, decided in a paper run).
+3. Parity: one bounded attempt with a genuinely new mechanism per research run (candidates to consider: an attempt on a
+   model problem where parity is provably breakable, e.g. function fields at small q via Gou-Wang-Xu Thm 1.6 (q = p case);
+   or the S68 audit's observation that no two-point theorem can leave the second factor arbitrary - make it a precise
+   lemma about which structure on f2 suffices). Check notes/parity-attempts/README.md first.
+4. Exploration at most one per Central day. 5. Paused: rung 182, k = 3 GEH, H_m, toolkit note.
+
+## Session 68 (11:34 AM CT research run of 30 Nov, started on time 17:34 UTC; no wait, no other run active) -- additions
+- Parity: notes/parity-attempts/2026-11-30-ratios-route.md (attempt B; helper card; audit 1 error, 1 gap, 4 overstatements,
+  3 slips, applied; script code/parity/ratios_route_check.py, /usr/bin/python3 -I, 2 s, re-run here identical);
+  notes/parity-attempts/2026-11-30-openai-two-point-chowla.md (attempt C; preprint located at github.com/openai/math item 007,
+  SHA ccb6f339...; audit 0 errors, 1 gap, 3 overstatements, 4 slips, applied). Both located (no-go).
+- 186: seven cards listed above, each helper-written, fresh-context audited (0 errors in [8] in all seven; audit fixes applied
+  in place), each script re-run here by the main session with identical output (python3.13 -I): lemma38 50 checks, prop35 47,
+  dense_div 52, distinputs 83, appA4 54, appA6 88, mass 44 - all 0 failures.
+- regress_all full run (see POSITION). sources-needed: OpenAI Chowla received; Sarajian-Weingartner journal version and
+  Baker-Weingartner 2014 added (low priority).
+- No exploration (S67 had the Central day's). Lean not touched. Wolfram connector and mathbox skills NOT available.
 
 ## Session 67 (3:34 AM CT research run of 30 Nov, started on time 09:34 UTC; no wait, no other run active) -- additions
 - Weekly review notes/reviews/2026-11-30.md (helper draft, coordinator section 8).

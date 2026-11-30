@@ -1,0 +1,62 @@
+=== [A] Def 2.1 (p. 4) and S-W [17] §1.1 ===
+[PASS] A S-W §1.1 lists up to 32 at y = 2 for D_{i,2} and D*_{i,2}, i = 1..5
+[PASS] A S-W §1.1: 8424 in D_{3,2} \ D*_{3,2} and 65520 in D_{4,2} \ D*_{4,2}
+[PASS] NEG A [8] Def 2.1 (starred) coincides with S-W unstarred class at order 3 (8424)
+[PASS] A chain criterion == literal U-sweep of Def 2.1 (m <= 1200, r <= 3, Y in {2,5/2,3,7})  (14400 cases)
+[PASS] A S-W: D*_{r,y} = D_{r,y} for r <= 2 (m <= 3000, y = 2, 3)
+[PASS] A nesting D^(r+1)(Y) c D^(r)(Y) (m <= 2000, r <= 3, five Y)
+[PASS] A monotone in Y: D^(r)(Y) c D^(r)(Y') for Y <= Y' (m <= 2000, r <= 3)
+[PASS] A every Y-smooth m is in D^(r)(Y), r <= 4
+[PASS] A Tenenbaum (S-W Lemma 1): D^(1)(Y) = B_theta, theta(n) = Yn (m <= 5000, five Y)
+[PASS] A p.4: d | m in D^(r)(Y) => d in D^(r)(Ym/d)  (Y = 2, m <= 240, r <= 3)
+[PASS] A p.4: m in D^(r)(Y), m | n => n in D^(r)(Yn/m)  (Y = 2, m <= 240, n <= 480)
+[PASS] A p.4: lcm of two singly 2-dense integers <= 400 is singly 2-dense
+[PASS] NEG A p.4: divisors keep the same Y (d | m in D^(r)(2) => d in D^(r)(2))  (e.g. (6, 3, 1))
+=== [B] Lemma 2.2 first assertion = S-W Thm 2 lower inclusion ===
+[PASS] B p^r <= Y Q_{<p} (p | Q, p > Y) => Q in D^(r)(Y): squarefree Q <= 30000, r <= 4, Y in {2,3,5,10}  (6782 hypothesis-satisfying cases)
+[PASS] B S-W Thm 2 upper inclusion D*_r c B_{theta_u}, theta_u = Y n^{1/r} (Q <= ~10^4, r <= 3, Y = 2, 3)
+[PASS] NEG B exponent r-1 suffices (p^{r-1} <= Y Q_{<p} => Q in D^(r)(Y))  (counterexample Q, r, Y = 6, 2, 2)
+[PASS] NEG B converse of the lower inclusion (D^(3)(Y) => p^3 <= Y Q_{<p})  (e.g. Q, Y = (210, Fraction(5, 1)))
+=== [C] Lemma 2.2 second assertion (adjoining p <= Y; order one p <= YN; adjoining W) ===
+[PASS] C N in D^(r)(Y), p <= Y, p !| N => Np in D^(r)(Y)  (N <= 4000, r <= 3, Y in {2,3,7,23/2})  (17554 cases)
+[PASS] C order one: N in D^(1)(Y), p !| N, p <= YN => Np in D^(1)(Y)  (84581 cases)
+[PASS] C W = prod_{p <= w0} p (w0 < Y) adjoined: Q in D^(3)(Y), (Q, W) = 1 => WQ in D^(3)(Y)  (78 cases, (Y, w0) in (7,3), (11,5), (23,5), (23,7))
+[PASS] C (degenerate case) Q > 1 coprime to prod_{p <= Y} p is never in D^(1)(Y)
+[PASS] NEG C order two: any p !| N with Y < p <= YN can be adjoined  (counterexample N, p, Y = (2, 3, Fraction(2, 1)))
+[PASS] NEG C order one: p > YN can be adjoined  (N, p = (1, 3))
+=== [D] order-two insertion step (Prop 2.4 proof; S-W Prop 1) ===
+[PASS] D N in D^(2), d | N singly dense, p > P+(N), p <= Y min(d, N/d) => Np in D^(2)  (N <= 2000, Y = 2,3,5)  (6245 cases)
+[PASS] D the proof's three-range construction (U <= YN; U >= p^2; YN < U < p^2 via pd) and its complement produce valid factors at every critical U
+[PASS] D S-W Prop 1: D_{2,y} = B_theta, theta(n) = y max_{d | n, d in D_1} min(n/d, d)  (m <= 2500, y = 2, 3)
+[PASS] NEG D insertion with Y max(d, N/d) in place of Y min(d, N/d)  (counterexample N, p = (2, 3))
+=== [E] Prop 2.3 ===
+[PASS] E (f, g) families: nondecreasing, values >= 1, f g = t^3 on 1..500
+[PASS] E (2.1), AB <= XY, Q > X => [D,E] in D^(3)(Y)  (516 non-vacuous of 9000)
+[PASS] E per-prime inequality p^3 < Y Q_{<p} for p | Q, p > Y (the proof's display)
+[PASS] E divisor claim: (2.1) holds for d | D, e | E with the same A, B
+[PASS] NEG E (2.1) without the cross caps g(p) <= B (p | D), f(p) <= A (p | E) still gives D^(3)  (counterexample D, E, Y, family = (3, 7, Fraction(3, 1), 'f=t^2,g=t'))
+=== [F] Prop 2.4 ===
+[PASS] F Prop 2.4(i): (2.2), E0^2 <= XY, Q > X => Q in D^(1)(Y)  (838 non-vacuous)
+[PASS] F Prop 2.4(ii): hypotheses, Q > X => Q in D^(2)(Y)  (302 non-vacuous)
+[PASS] F Prop 2.4(ii) proof: p < Y d and p <= Y N/d at every inserted p > Y
+[PASS] NEG F (i) without E0^2 <= XY  (counterexample D,E,D0,E0,Y = (6, 268801, Fraction(9, 1), Fraction(268801, 1), Fraction(2, 1)))
+[PASS] NEG F (ii) without D0^2 <= XY E0  (counterexample D,E,D0,E0,Y = (29785, 1, Fraction(29785, 1), Fraction(1, 1), Fraction(5, 1)))
+=== [G] Lemma 4.1, Prop 4.2 with (4.10), Lemma 4.3 (R = 2) ===
+[PASS] G Lemma 4.1(i): B+xi >= 2T, D-predicate, Q > R^B => D^(1)(R^xi)  (254 non-vacuous)
+[PASS] G Lemma 4.1(ii): guard, both predicates, Q > R^B => D^(2)(R^xi)  (28 non-vacuous)
+[PASS] G Lemma 4.3: c + xi >= 0, D, E in S(B,T,xi), Q > R^B => D^(2)(R^xi)  (86 non-vacuous)
+[PASS] G Prop 4.2 with (4.10): D in O_phi, E in I_phi, A + C <= B + xi, Q > R^B => D^(3)(R^xi)  (120 non-vacuous)
+[PASS] NEG G Lemma 4.1(ii) without its guard B + xi >= max(2S-T, 2T-S)  (D,E,S,T,B,xi = (1, 57792215, Fraction(1, 4), Fraction(113, 4), Fraction(101, 4), Fraction(3, 1)))
+[PASS] NEG G Prop 4.2 with A + C > B + xi  (D,E,B,xi,A,C = (2823666, 13, Fraction(97, 4), Fraction(3, 1), Fraction(28, 1), Fraction(65, 4)))
+[PASS] NEG G Prop 4.2 without the opposite-root conditions phi_E(M(D)) <= C, phi_D(M(E)) <= A  (D,E,B,xi,A,C = (23, 1, Fraction(13, 4), Fraction(2, 1), Fraction(5, 1), Fraction(1, 4)))
+[PASS] G 1 <= Y < 2 (xi in {0,1/4,1/2,3/4}): Lemma 4.1 / Prop 4.2 hypotheses with Q > R^B force Q = 1  (8 hypothesis-satisfying cases, all Q = 1; 2473 draws with Q > 1 all excluded)
+=== [H] exact constants ===
+[PASS] H (4.10): phi_D, phi_E >= 0, nondecreasing, phi(0) = 0, sum 3u (grid of 400 points, three C)
+[PASS] H rho* T1 = 251/1000
+[PASS] H (4.16): 1/2 + 2 omega_s - 2 rho T1 = 55122259/13124945000 > 0
+[PASS] H (4.16): c_s + xi_s > 0 (Lemma 4.3 guard)  (c_s + xi_s = 1.050094)
+[PASS] H Lemma 4.3 = Lemma 4.1(ii) with S = T: max(2S-T, 2T-S) = T and a = b = c
+[PASS] H R^{B_BV} = x^{rho*/(2 rho)} < x^{1/2}
+[PASS] NEG H (4.16) value with T1 replaced by T0 = 2499106033/2624989000
+
+52 checks, 0 failures, of which 14 negative controls (failing as required); runtime 42.2 s

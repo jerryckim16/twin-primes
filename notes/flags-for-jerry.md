@@ -1,5 +1,37 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-11-30 (Session 68) — Probable omitted step in Stadlmann's preprint (arXiv:2309.00425v3, Lemma 6, pp. 15-16), already repaired in OpenAI's 186 paper; not an error in any result
+- **What.** In Stadlmann's Lemma 6 the Fourier weights depend on d (their moduli contain d, since r = d·r1), but the proof moves
+  the h-sums outside |Σ_d …| as if they did not. Two independent AI readings (helper card and fresh-context audit) found no implicit
+  step on pp. 15-16. OpenAI's 186 paper ([8] App. A.4) handles it with a Taylor separation, and the derivative size it needs
+  checks out. Also confirmed: a logically empty region in Stadlmann Lemma 19(6) (α4 < α3 and α4 ≥ α3), corrected in [8]
+  footnote 3, and a misprint in Baker–Irving arXiv:1505.01815v1 p. 5, corrected in [8] footnote 1.
+  Later the same run (App. A.6 card, audited): two more Stadlmann misprints, p. 38 (Buchstab cutoff x for 2x; [8] footnote 2)
+  and (4.2) (range stops at α1 < 0.5); both carry mass O(x/log² x), so Stadlmann's mass bounds are unaffected.
+  Also (Lemma A.3 card): Polymath8a (arXiv:1402.0811v3) Cor 4.16 (first bound) is false as printed when N < d (e.g. d = q, any fixed N ≥ 2); [8] adds
+  N ≥ d and checks it in every use. Stadlmann's two mass integrals were recomputed rigorously (arb; audit cross-check by Monte Carlo and nested quadrature): 2.42e-7 and 9.09e-6, under
+  the stated 3e-7 and 1e-5 (notes/oai186-mass-A3-check.md).
+- **Why it matters.** The project's 240 bound is conditional on Stadlmann's analytic inputs; this is the kind of point an expert
+  should confirm is routine. It does not change any number.
+- **Evidence label.** Literature reading (AI), with exact checks of the derivative size (code/oai186_appA4_check.py, 54 checks).
+  Files: notes/oai186-appA4-check.md, notes/oai186-distinputs-check.md.
+- **Needs outside expert review:** yes (low priority; most likely a routine omission). Not a breakthrough; twins untouched.
+
+## 2026-11-30 (update, Session 68) — The OpenAI two-point Chowla preprint (flagged as news in Session 51) is now located and its mechanism read: it uses multiplicativity of BOTH factors at the key step, so it says nothing about twin primes
+- **What.** OpenAI, "Ordinary two-point correlations of multiplicative functions" (Sept 24 2026, 87 pp., github.com/openai/math item 007;
+  produced by an internal OpenAI model; with a Lean formalisation of scope described in lean/docs/007.md). Claims the ordinary
+  (Cesàro) two-point Chowla conjecture, Σ λ(L1(n))λ(L2(n)) = O(X/(log X)^c) with absolute c > 0, and binary corrected Elliott when
+  one factor is uniformly nonpretentious. Route card notes/parity-attempts/2026-11-30-openai-two-point-chowla.md (attempt C of the
+  30 Nov review; fresh-context audit 0 errors, 1 gap, 3 overstatements, 4 slips; applied).
+- **Why it matters.** If correct, our notes calling two-point Chowla "open" are out of date (already noted in Session 51). For twins:
+  the argument's only contact with the correlation is a dilation identity f1(dm)f2(d(m+h)) = f1(d)f2(d) f1(m)f2(m+h), which needs
+  both factors multiplicative; Λ fails it at the first line. The audit adds: no theorem can leave the second factor arbitrary
+  (f2(n) = conj f1(n−h) gives full correlation). So the twin prime problem is untouched.
+- **What has been checked.** Only the location of the mechanism (pages, quotes, definitions, absence of entropy decrement /
+  Type II / BV), by a helper agent and a fresh-context auditor. **The correctness of the 87-page proof has NOT been checked.**
+  Evidence label: Literature reading of a Claimed preprint.
+- **Needs outside expert review:** yes (correctness of the preprint). The twin prime conjecture remains open.
+
 ## 2026-11-30 (update, Session 67) — Lü–Wang–Wu check closed with a consolidated report; wording corrected; the mechanism needs about 10^3 auxiliary primes, so nothing small (and nothing about twins) follows
 - **What.** notes/lww-check-report.md (136 lines): one table of every part of LWW's proof (18 checking cards, each with
   a fresh-context audit), the open points, the parity map and questions for an expert. New route card

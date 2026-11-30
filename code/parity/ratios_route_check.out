@@ -1,0 +1,35 @@
+C1: local Euler-factor identity, exact rationals
+  identity holds for p in {2,...,101}, z in {1,2,3,5}: PASS
+
+C2: sum_k S(k) k^{-z} = zeta(z) zeta(1+z) A(z)
+  C_2 (p <= 2e6) = 0.6601618372
+  mean of S(k), k <= 200000: 0.99997 (expected -> 1)
+  z=2.5  sum S(k)k^-z = 0.335886408   zeta(z)zeta(1+z)A(z) = 0.335886408   rel.diff 3.4e-13   PASS
+         negative control (A without p=2): 1.042143575   rel.diff 6.8e-01   control FAILS as it should
+  z=3.0  sum S(k)k^-z = 0.206436761   zeta(z)zeta(1+z)A(z) = 0.206436761   rel.diff 1.6e-14   PASS
+         negative control (A without p=2): 0.880796848   rel.diff 7.7e-01   control FAILS as it should
+  z=4.0  sum S(k)k^-z = 0.090473071   zeta(z)zeta(1+z)A(z) = 0.090473071   rel.diff 6.2e-15   PASS
+         negative control (A without p=2): 0.747132458   rel.diff 8.8e-01   control FAILS as it should
+
+C3: Fourier selection of the single difference j = h
+  h = 2..40, u in (1, 1+1/(25h)): only j = h is selected: PASS
+  negative control h = 2, u in (1, 1.5): selected j = [2, 3] (more than one, as expected)
+
+C4: smoothed prime-pair sum vs S(h) int V^2 du/u (unconditional numerics)
+  h=2 x=1e+06  pairs in window=   153  LHS=1.955546e-03  S(h)*int=1.739789e-03  ratio=1.1240
+  h=2 x=1e+07  pairs in window=  1042  LHS=1.784288e-03  S(h)*int=1.739789e-03  ratio=1.0256
+  h=2 x=1e+08  pairs in window=  7704  LHS=1.709627e-03  S(h)*int=1.739789e-03  ratio=0.9827
+  h=6 x=1e+06  pairs in window=    98  LHS=1.407988e-03  S(h)*int=1.167555e-03  ratio=1.2059
+  h=6 x=1e+07  pairs in window=   652  LHS=1.118544e-03  S(h)*int=1.167555e-03  ratio=0.9580
+  h=6 x=1e+08  pairs in window=  5159  LHS=1.154972e-03  S(h)*int=1.167555e-03  ratio=0.9892
+
+C5: size bookkeeping (Lee Thm 1.2, pp. 1-2, 11-12; GWX Section 4, p. 20-22)
+  theta* = (39 - sqrt 177)/32 = 0.802996
+  theta=0.500  Delta(theta)=0.137500  RH error exponent theta-7/8 = -0.3750
+  theta=0.750  Delta(theta)=0.020833  RH error exponent theta-7/8 = -0.1250
+  theta=0.800  Delta(theta)=0.001136  RH error exponent theta-7/8 = -0.0750
+  U=1e+06: diagonal ~ U, swapped (HL) term ~ U^{1-2eta} = U * 0.178;  square-root error U^{1/2} = U * 1.0e-03
+  U=1e+08: diagonal ~ U, swapped (HL) term ~ U^{1-2eta} = U * 0.100;  square-root error U^{1/2} = U * 1.0e-04
+  U=1e+12: diagonal ~ U, swapped (HL) term ~ U^{1-2eta} = U * 0.032;  square-root error U^{1/2} = U * 1.0e-06
+  => the ratios error must be o(U^{1-2 eta}): precision below the arithmetic (swapped) term.
+  GWX App. A: with eta = 4/log X the swapped term is a FIXED fraction (e^{-8} ~ 3.35e-04 at U = X) of U: o(U) at shifts ~1/log U is needed.

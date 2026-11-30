@@ -1,0 +1,67 @@
+[A] dense divisibility, exact on finite sets
+    sample: 396 squarefree m (primes <= 40, <=5 factors), Y in ['2', '3', '5', '7/2']; #(m,Y) in D1: 457, in D3: 13
+    for A1/A2 also Y in {6, 8, 11}: #(m,Y) in D3 = 115
+  [ok] A1 nesting D^(3)(Y) c D^(2)(Y) c D^(1)(Y) on sample
+  [ok] A2 D^(3) supplies the (1,1) factorisation q*r at every target (both factors singly Y-dense)
+  [ok] NEG A2-NEG some m in D^(2)(Y) has NO (1,1) factorisation at some target (order 3 is needed)  -- 49 cases, e.g. [(165, Fraction(5, 1)), (330, Fraction(3, 1))]
+  [ok] A3 [15] Lem 2.10(i) divisor: d | m in D^(i)(Y) => d in D^(i)(Y m/d) (i=1,2)
+  [ok] NEG A3-NEG divisor of a singly Y-dense m need not be Y-dense (the factor m/d is needed)  -- 840 cases, e.g. [(6, Fraction(2, 1), 3), (10, Fraction(3, 1), 5)]
+  [ok] A4 [15] Lem 2.10(i) multiple: r in D^(1)(Y), (c,r)=1 => rc in D^(1)(cY) (transfer of small primes)
+  [ok] A5 q1 = q^(1)/q0 split at any target X in [1, q0 Y q1]: u1 in [X/(q0 Y), X] (A.11 shape)  -- 37026 (q,Y,q0,X) tested
+  [ok] NEG A5-NEG with [19]'s window u1 <= X/q0 (Lemma 27 shape) some singly dense q^(1) has no u1  -- 2737 cases, e.g. [(6, Fraction(2, 1), 2, Fraction(5999, 1000))]
+  [ok] A6 singly Y-dense r supplies d | r with D/Y <= d <= D for every 1 <= D <= Y r (Lemma 4)  -- 14020 targets
+  [ok] NEG A6-NEG for D = 2 Y r (> Y r) no divisor lies in [D/Y, D]
+  [ok] A7 rq0u1v_iq2 squarefree => m = r1 q0 u1 [v1,v2] q2 squarefree and (d,m)=1  -- 3000 instances
+[B] Lemma A.7: exact modular identities
+  [ok] B1 Lemma A.7 / [19] Lem 13 congruence reduction: e_m = e_q(const) * e_{m1}(AL q^-3/(..)(..)) exactly  -- 1249 (m,q,d,n) instances
+  [ok] B1b if an original denominator is a non-unit mod q, the masked q-part is zero on the whole class
+  [ok] B2 (AL q^-3 mod m1, m1) = (AL, m1) <= (AL, m)
+  [ok] B3 m1 + N/q + D/q + (N/q)(D/q)/m1 == (m + N + D + ND/m)/q (the 1/q of (A.8))
+  [ok] B4 (A.8) equals [19] Lem 13's bound after expanding the product (no loss, no gain)
+  [ok] B5 A.7's 'invertible affine change' maps the masked phase to AL/(uv)+au+bv+const exactly  -- 96 (p,A,B,L,shift,freq) instances, p <= 23
+  [ok] B6 sum_{u,v} e_p(c/(uv)+au+bv) = sum_{x1x2x3=abc} e_p(x1+x2+x3) = p Kl3(abc;p) (ab != 0)
+  [ok] NEG B6-NEG with product c instead of abc the multiset identity fails
+[C] numerical illustration (floats, NOT exact): bounds that A.7 takes from Lemma A.4 (Deligne)
+  [ok] C1 |sum_{u,v in F_p^x} e_p(c/(uv)+au+bv)| <= 3p for ab != 0, all p <= 31 (numerical)  -- max ratio 2.0335
+  [ok] C2 same sum <= p when ab = 0 (direct summation), p <= 31 (numerical)  -- max ratio 0.9677
+[D] A.4 p.36 linearisation of Lemmas 9-10, exact
+  [ok] D1 n=u n1+F d, n~=v n1+G d solve lam n~ = lam~ n + s k d and (G+B)/v-(F+B)/u == (Jk/w2)/((lam*/w2)uv) mod m  -- 5988 instances
+  [ok] D2 lam | lam~ n + s k d with w2 | (lam, lam~), (sd, w2) = 1 forces w2 | k
+  [ok] D3 (w2 A1 L1, m) = (Jk, m)
+  [ok] NEG D3-NEG (Jk/w2, m) != (Jk, m) in general
+[E] Lemma 6 fibre count, exact enumeration
+  [ok] E1 fibre size <= 1 + gH/v1 <= 2 g K for all tested (H, v1, v2)  -- 369 cases
+  [ok] NEG E1-NEG with V < H the fibre exceeds [19]'s O((v1,v2)) count (3g) -- the K loss is real  -- 9 cases
+  [ok] E2 #{y in L : s2 | y} <= 4 (H^2/s2 + H) (independent of V)
+[F] gcd sum ([19] Lemma 15) in A.4's form, exact
+  [ok] F1 sum_{|k|<=K,(Ak+B,m)<=T} (Ak+B,m) <= tau(m)((2K+1)(A,m)+T) <= 4 tau(m)(A,m)T (T>=K)  -- 1500 cases
+  [ok] F2 (s w2, m) = (w2, m) = s2 when (s, m) = 1 (w2 may carry prime powers of m)
+[G] exponent bookkeeping of A.4, exact Fractions, vertex enumeration
+    60 (omega,delta,eps,gamma) points, 7985 feasible vertices/interior points
+  [ok] G1 K << q0 at every point
+  [ok] G2 H << H0/q0, H0 = x^{4w+d+7eps} (derived from (A.10), not imposed)
+  [ok] G3 X = x^{-5eps}Q/H >> q0 x^{2w+2d+43eps} under (A.9)
+  [ok] G4 1 << D = N/(x^{50eps}H^2) << x^delta r
+  [ok] G5 N/q0 >> x^eta, eta>0 (progression remainder in Lemma 27)
+  [ok] G6 m bounds: (A.12) and x^{54eps}MH^4/(gNK) << m << x^{delta-eps}MH^2/(g Delta1)
+  [ok] G7 Delta1, Delta* >> N/(x^{delta+55eps}H^2)
+  [ok] G8 T >> x^{100eps} w1|Lambda|N/(x^{5eps} w2 Delta1) (Lemma 15 needs T >= K)
+  [ok] G9 Taylor separation: phase of phi*_H has size x^{eps}, so Delta1^j |d^j phi| << x^{-4j eps}
+  [ok] G10 A <= -1+2g+8w+3d+100eps  -- 7985 points
+  [ok] G11 B <= 32w+10d-g+400eps
+  [ok] G12 C <= 1+48w+16d-4g+400eps
+  [ok] G13 A's K^3/q0^2 loss is absorbed: worst case of A is q0 = 1 (same as [19])
+  [ok] G14 (A.9) => A, B, C exponents <= 0 (margins >= 0)  -- min margins A 7e-05, B 0, C 0
+  [ok] G15 at gamma = 1/2-4w-2d-50eps the A exponent bound equals -delta exactly
+  [ok] NEG G-NEG1 gamma = top of (A.9) + 2 delta: worst-case A exponent > 0  -- 0.003
+  [ok] NEG G-NEG2 with K ~ q0^2 instead of K << q0, K^3 H/q0^2 exceeds H0
+  [ok] NEG G-NEG3 gamma = 32w+10d+200eps (< (A.9) lower end): worst-case B exponent > 0  -- 4.2e-06
+  [ok] NEG G-NEG4 gamma = 1/4+12w+4d+60eps: worst-case C exponent > 0  -- 8.4e-06
+  [ok] G16 (A.9) implies [19]'s side ranges gamma in (12w+6d, 1/2-2w-8eps), gamma > 8w+6d, gamma >= 8w+2d+64eps
+[H] A.5 (Lemma 2.20, first assertion) against [2] Lemma 3, exact
+  [ok] H1 footnote 1: (c1, delta1') = (h, r q1) for c1 = z h / q2 (not (h, q1) as printed in [2])
+  [ok] NEG H1-NEG [2]'s printed (h, q1) differs from (c1, delta1') in some cases  -- 291 of 3000
+  [ok] H2 sum_{h<=H} (h,m) <= H tau(m) (squarefree m)
+  [ok] H3 A.5 exponents: first term = x^{(1+28w+8d-4g)/6}, < 0 iff (2.17); N/Q > x^{12w+3d}
+
+SUMMARY: 54 checks, 0 failures, 12 negative controls; runtime 3.5 s
