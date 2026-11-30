@@ -111,3 +111,8 @@
 - Why needed: [8] cites [17, Prop. 1] and the densely-divisible class; our card notes/oai186-dense-div-check.md read the arXiv version 2504.02699v2 instead (matches what [8] cites; Prop. 1 is stated there without proof, and [8] proves the step it needs itself).
 - Tried (2026-11-30, Session 68 helper): the DOI resolves to linkinghub.elsevier.com, HTTP 200 but only an HTML meta-refresh redirect page, no article text.
 - Date: 2026-11-30. Status: needed (low priority; arXiv v2 used).
+
+## Baker, Weingartner: "A ternary Diophantine inequality over primes", Acta Arith. 162 (2014) ([3] of OpenAI's 186 paper; Lemma 14)
+- Why needed: [8] Lemma A.8 and Stadlmann's Lemma 19 cite its Lemma 14 (a divisor-splitting step). Our card notes/oai186-appA6-check.md re-derived the step and checked it exhaustively on an integer model instead.
+- Tried (2026-11-30, Session 68 helper): arXiv API searches (au:Weingartner AND ti:Diophantine; au:"Baker R" AND au:Weingartner) returned empty feeds (HTTP 200); a DOI guessed by the helper returned HTTP 502 (not a confirmed DOI).
+- Date: 2026-11-30. Status: needed (low priority; nothing depends on the citation).
