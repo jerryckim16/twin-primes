@@ -25,7 +25,11 @@ prime_gap_186_certificate.py; README read 13 Nov; script NOT downloaded or run).
   cap domains H_O, H_0, H_1, H_f (cells listed in [14, 1.1]).
 - Criterion, Thm 4.5 (signed minorant): with I = ||F||^2, J_{0,i} = ||1_{L0} V_i||^2, J_{+,i} = ||1_{L1\L0} V_i||^2,
   E_{0,i} = ||V_i||^2 - J_{0,i}, kappa_def = 1/50000, m0 = 49999/50000:
-     (rho*/I) sum_i ( sqrt(J_{0,i} + m0 J_{+,i}) - sqrt(kappa_def K_ex E_{0,i}) )_+^2 > 1  =>  DHL[k, 2].
+     (rho*/I) sum_i [ J_{0,i} + ( m0 sqrt(J_{+,i}) - sqrt(kappa_def K_ex E_{0,i}) )_+^2 ] > 1  =>  DHL[k, 2].
+  (CORRECTED 30 Nov 2026, Session 67: this line earlier read "(sqrt(J_{0,i} + m0 J_{+,i}) - sqrt(...))_+^2", a misreading
+  of the pdftotext output; p. 27 rendered as an image in Session 67 (two independent readers, notes/oai186-finite-band.md
+  and its audit) shows the form above, which is the one (4.27)-(4.29) need. No project computation used the misread form:
+  the margin checks use Lemma 4.8's numbers J^-, I^+, L^+ directly.)
 - Lemma 4.8 (numbers, from [14, Lem 2.5]): rho* J^-/I^+ > 500103/500000 and L^+/I^- <= 696075110/10^12 < 697/10^6,
   giving (4.45): (rho*(J^- - L^+) - I^+)/I^+ > 1/50000. Prop 4.7: support failures covered by six classes.
 
