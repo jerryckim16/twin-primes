@@ -106,3 +106,8 @@
   standard statement instead.
 - Tried: nothing beyond the reference list (commercial textbook; no open copy known). Not a blocking item.
 - Date: 2026-11-30 (Session 67, from the consolidated LWW report). Status: needed (low priority).
+
+## Sarajian, Weingartner: journal version, J. Number Theory 280 (2026), doi:10.1016/j.jnt.2025.08.013 ([17] of OpenAI's 186 paper)
+- Why needed: [8] cites [17, Prop. 1] and the densely-divisible class; our card notes/oai186-dense-div-check.md read the arXiv version 2504.02699v2 instead (matches what [8] cites; Prop. 1 is stated there without proof, and [8] proves the step it needs itself).
+- Tried (2026-11-30, Session 68 helper): the DOI resolves to linkinghub.elsevier.com, HTTP 200 but only an HTML meta-refresh redirect page, no article text.
+- Date: 2026-11-30. Status: needed (low priority; arXiv v2 used).
