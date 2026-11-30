@@ -83,7 +83,8 @@
 - Why needed: to check the claim that the binary Chowla conjecture is resolved before our notes/papers state it, and to
   compare its Type II mechanism with Lü–Wang–Wu's.
 - Tried (24 Nov 2026, Session 51): one web search for the exact title; no result (no URL known). Not tried: OpenAI website.
-- Date: 2026-11-24. Status: needed (low priority; secondary quotes suffice for the news note).
+- Date: 2026-11-24. Status: received 2026-11-30 (Session 68) (low priority; secondary quotes suffice for the news note).
+- Located 2026-11-30 (Session 68): github.com/openai/math, CONTENTS.md item 007; PDF preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf (SHA-256 ccb6f339a7505db7ab158dae4b739164ed8dda32be4012b0310198dd32f5c70a; Apache-2.0 repository; not committed here). Lean scope note lean/docs/007.md. Found via an extended web search (hit: sites.pitt.edu OpenAI math catalogue).
 
 ## Murty, Vatwani: "A remark on a conjecture of Chowla", J. Ramanujan Math. Soc. 33 (2018), no. 2, 111-123 (LWW's ref. 16, p. 75), Proposition 3 (Bombieri–Vinogradov for μ, LWW's (3.1))
 - Why needed: LWW Prop. 3.1 (Type I) takes (3.1) from [16, Prop. 3]; our card 2026-11-29-lww-prop31.md treats it as "standard, not read in the source".
