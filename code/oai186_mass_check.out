@@ -1,0 +1,78 @@
+==============================================================================
+PART A. [8] Lemma A.3 versus [15] Prop 4.12 / Cor 4.16
+==============================================================================
+[PASS] A1a Type I r=1 margin = 1/10 + (98/5)w + 5d
+[PASS] A1b Type I r=2 margin = 26w + 7d
+[PASS] A1c minorant (2.17) margin = 12w + 3d
+[PASS] A1d Type II margin = 1/2 - 6w - d
+[PASS] A1e Type II margin > 7/17 on 20000 random (w,d) with 68w+14d<1
+[PASS] A1f algebra: 3/34 - 6(1-14d)/68 - d == 16d/68 identically
+[PASS] A1g A.5: 2g-1/2-2w-d - (12w+3d) == 2(g - (1/4+7w+2d))
+[PASS] A1h A.5 first brace exponent == (1+28w+8d-4g)/6
+[PASS] A1i A.5 saving iff g > 1/4+7w+2d
+[PASS] A2a [15] Lem 2.10(i): m = q/d is (yd)-densely divisible (exhaustive)  -- 4454 (q,y,d) triples, q<1200 squarefree
+[PASS] A2b r = largest divisor of m below (qy)^{1/3}: r^3 <= qy and s^3 <= (qy)^2, i.e. sqrt r, s^{1/4} <= (qy)^{1/6}
+[PASS] (NEG) A2c NEG: m = q/d is NOT always y-densely divisible (the yd loss is needed)
+[PASS] (NEG) A3 NEG: Cor 4.16 RHS exponent at d=q, N=1, y=q^0 is -1/3 < 0 (bound fails for N<d)
+[PASS] (NEG) A3 NEG: Cor 4.16 RHS exponent at d=q, N=1, y=q^1/2 is -1/4 < 0 (bound fails for N<d)
+[PASS] (NEG) A3 NEG: Cor 4.16 RHS exponent at d=q, N=1, y=q^1 is -1/6 < 0 (bound fails for N<d)
+[PASS] A3' 30030 is 13-densely divisible (Def 2.1 check)
+[PASS] A4a masks change each local factor in at most two points (p=5,7,11,13, all c,l)
+[PASS] A4b exclusive-prime normalised mean is -1/p (p!|c) or (p-1)/p (p|c), |mean| <= (c,p)/p
+[PASS] A4c nonzero phase f: f(X+h)-f(X) is a nonconstant rational function for all h != 0 (p=5,7,11,13)  -- {5: 0, 7: 0, 11: 0, 13: 0}
+[PASS] (NEG) A4d NEG: at p=2 or 3 there are nonzero f with f(X+h) == f(X), p !| h ('outside bounded primes' is needed)  -- {2: 2, 3: 0}
+
+==============================================================================
+PART B. Stadlmann [19] Lemmas 21-22: the two mass integrals
+==============================================================================
+[PASS] B0 constants: b=1-a, xi=1-2a, u=1-4xi ([8] (2.19))
+[PASS] B0' Lemma 21: (4/3)b + 2xi > 1 (n5 prime)
+[PASS] B0'' Lemma 22 / Prop 2: 6 xi > 1 (n6 prime), b + 3 xi > 1 (n4 prime)
+  I21: 1078 cylindrical cells in the box, 7 inside the region (branch types: [('b', 'S2'), ('b', 'a3')])
+  I21: GL n=8: Q = [2.4208110207337901947e-7 +/- 4.13e-27]; truncation bound <= [1.67e-16 +/- 1.65e-19]; min rho used 8
+      enclosure [[2.42081101906214e-7 +/- 4.58e-22], [2.42081102240544e-7 +/- 4.20e-22]]
+  I21: GL n=12: Q = [2.4208110207337901947e-7 +/- 4.13e-27]; truncation bound <= [9.96e-24 +/- 3.79e-27]; min rho used 8
+      enclosure [[2.42081102073379e-7 +/- 9.52e-24], [2.42081102073379e-7 +/- 2.95e-23]]
+  I21: scipy nquad (float, adaptive Gauss-Kronrod) on the same cells: 2.420811020733793e-07 (est. err 7.7e-21)
+  I21: time 0.4 s
+  I22: 396 cylindrical cells in the box, 8 inside the region (branch types: [('b', 'S2')])
+  I22: GL n=8: Q = [9.0918771270348050104e-6 +/- 1.10e-26]; truncation bound <= [6.86e-11 +/- 4.78e-14]; min rho used 4
+      enclosure [[9.09180857473309e-6 +/- 2.85e-21], [9.09194567933652e-6 +/- 2.87e-21]]
+  I22: GL n=12: Q = [9.0918771270348050104e-6 +/- 1.11e-26]; truncation bound <= [1.05e-15 +/- 4.59e-18]; min rho used 4
+      enclosure [[9.09187712598939e-6 +/- 1.76e-21], [9.09187712808022e-6 +/- 1.78e-21]]
+  I22: scipy nquad (float, adaptive Gauss-Kronrod) on the same cells: 9.091877127034817e-06 (est. err 2.1e-19)
+  I22: time 0.1 s
+[PASS] B1 enclosures for n=8 and n=12 overlap (I21)
+[PASS] B2 enclosures for n=8 and n=12 overlap (I22)
+[PASS] B3 scipy value lies in the rigorous enclosure (I21)
+[PASS] B4 scipy value lies in the rigorous enclosure (I22)
+[PASS] B5 I21 <= 3e-7 ([19] Lemma 21 claim, as 3x/(10^7 log x))  -- I21 <= [2.4208110e-7 +/- 2.08e-15]
+[PASS] B6 I22 <= 1e-5 ([19] Lemma 22 claim, 0.00001 x/log x)  -- I22 <= [9.0918771e-6 +/- 2.81e-14]
+[PASS] B7 I21 + I22 <= 1.03e-5 ([19] section 4.8, 0.0000103)  -- sum in [[9.333958228e-6 +/- 6.29e-17], [9.333958230e-6 +/- 1.54e-16]]
+[PASS] B8 kappa_true = I21 + I22 < 1/50000 ([8] Prop 2.21)
+  ratio (I21+I22) / (1/50000) <= [0.466698 +/- 8.86e-8]
+[PASS] (NEG) B9 NEG: claim 'I22 <= 0.5e-5' fails
+[PASS] (NEG) B10 NEG: claim 'I21 <= 1e-8' fails
+[PASS] (NEG) B11 NEG: perturbed value I22*(1+1e-6) is outside the enclosure
+  simplex method I21, n=6: 2.420811020733796e-07  (4 simplices, rel dev from enclosure midpoint +2.22e-15)
+  simplex method I21, n=10: 2.420811020733796e-07  (4 simplices, rel dev from enclosure midpoint +2.22e-15)
+  simplex method I22, n=6: 9.091877127034959e-06  (4 simplices, rel dev from enclosure midpoint +1.69e-14)
+  simplex method I22, n=10: 9.091877127034956e-06  (4 simplices, rel dev from enclosure midpoint +1.67e-14)
+  simplex method I22 Prop-2 form, n=6: 9.091877127034804e-06  (4 simplices, rel dev from enclosure midpoint -2.22e-16)
+  simplex method I22 Prop-2 form, n=10: 9.091877127034802e-06  (4 simplices, rel dev from enclosure midpoint -3.33e-16)
+[PASS] B12 statement-region simplex method agrees with the enclosure to 1e-8 (I21)
+[PASS] B13 statement-region simplex method agrees with the enclosure to 1e-8 (I22)
+[PASS] B14 Prop-2 form (a2+a3+a5>b) gives the same value as Lemma-22 form (p2<->p4)
+[PASS] (NEG) B15 NEG: dropping a1+a2<a in Lemma 21 changes the value by > 5%  -- 2.6673e-06
+[PASS] (NEG) B16 NEG: dropping a6>=a5 in Lemma 22 changes the value by > 20%  -- 5.4635e-05
+[PASS] (NEG) B16' NEG: shifting b by 0.001 in Lemma 22 moves the value outside the enclosure  -- 6.830578e-06
+[PASS] B17 I21: lower a4-limit is always b-a2-a3 (branch 'xi' never active)  -- [('b', 'S2'), ('b', 'a3')]
+[PASS] B18 I22: a5-limits are always [b-a3-a4, S/2]  -- [('b', 'S2')]
+[PASS] B19 problem 1: exact cell volume 3.220041695602e-08 = half-space polytope volume 3.220041695602e-08
+[PASS] B19 problem 2: exact cell volume 7.728100069444e-07 = half-space polytope volume 7.728100069444e-07
+
+I21 (Lemma 21) enclosure: [[2.42081102073e-7 +/- 3.80e-19], [2.42081102073e-7 +/- 3.80e-19]]
+I22 (Lemma 22) enclosure: [[9.09187712599e-6 +/- 6.14e-19], [9.09187712808e-6 +/- 2.23e-19]]
+sum               : [[9.33395822806e-6 +/- 2.77e-18], [9.33395823015e-6 +/- 3.61e-18]]   vs 1/50000 = 2e-5
+
+SUMMARY: 44 checks, 0 failures, 11 negative controls; runtime 6.0 s
