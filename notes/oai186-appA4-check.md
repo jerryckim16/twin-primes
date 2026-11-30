@@ -66,7 +66,7 @@ Deligne input and prove nothing.
 | U8 | Def 7(iii)(a) m \| P(x^δ); Lemmas 12, 13 (p. 30) | stated for m \| P(x^δ); Lemma 13's proof uses only m squarefree; Lemma 12 is [15] (8.21) | Lemma A.7 (no density assumption), same bound | supplied; identical bound after expansion [P + C: B1-B4] |
 | U9 | Lemmas 7, 10, 11, 14-16 (pp. 17-32) | only squarefreeness of m, τ(m) = x^{o(1)}, q3 \| m/q0 | unchanged | no density used [Lit, grep of pp. 10-33 for P(x^δ) and every use read] |
 | U10 | Lemma 17 / final step (pp. 32-33) | ranges (3.5)-(3.7) via m's lower bound, (3.30)-(3.34) | (A.12)-(A.15) with the factor K = max{1, x^{5ε}H/V} ≪ q0 | supplied; same exponents [C: G6-G15] |
-| U11 | Final step, larger γ (p. 33) | [15] Thm 2.8(ii) (q ∈ D^(1), (j,k) = (1,0)) and (iv) | D^(3) ⊂ D^(2) ⊂ D^(1) nesting | supplied [Lit + C: A1]; Thm 2.8 [Cl], Lemma A.3 [Cl] |
+| U11 | Final step, larger γ (p. 33) | [15] Thm 2.8(ii) (Type_I^(2): moduli in D^(2)) and (iv) (Type II: moduli in D^(1)) [corrected in audit: the earlier text said "q ∈ D^(1), (j,k) = (1,0)" for (ii); [15] Def 2.6(i) sums over q ∈ D_I^(i), so (ii) needs D^(2)] | D^(3) ⊂ D^(2) ⊂ D^(1) nesting | supplied [Lit + C: A1]; Thm 2.8 [Cl], Lemma A.3 [Cl] |
 
 No other use of a moduli property was found in [19] §3 or App. A. [19] §2.1.1's remark (adaptation to D^(3)) is not
 used.
@@ -121,7 +121,10 @@ Lemma A.3 (step 20).
 
 1. **FORM (window of the u1v1 split).** A.4's (A.11) has U ≤ x^{-5ε}Q/H and V ≥ q0^{-1}x^{5ε}H. [19] (3.5)-(3.6)
    have U ≤ q0^{-1}x^{-5ε}Q/H and V ≥ x^{5ε}H. A.4's window is [15]'s own (8.3)-(8.5) / §5.6 [Lit]. Single
-   density of q1 at Y = q0x^δ cannot supply [19]'s narrower window [C: NEG A5], so the change is necessary. The cost
+   density of q1 at Y = q0x^δ cannot supply [19]'s narrower window [C: NEG A5], so the change is necessary
+   for an argument whose only input on q1 is that single density [corrected in audit: NEG A5 refutes the
+   implication on finite examples; it does not show that no other argument recovers [19]'s window. [15] (8.4)
+   already has the q0^{-1} in V's lower bound]. The cost
    is the factor K = max{1, x^{5ε}H/V} ≪ q0, which enters in three places: Lemma 4's diagonal (absorbed by the q0 in
    [19]'s target), Lemma 6's fibres (K², step 11), and m's lower bound (K, (A.12)). All are absorbed, and the worst
    case of the final comparison is q0 = 1, i.e. [19]'s own [P + C: G13]. This is the content of [8]'s phrase "the
@@ -129,8 +132,9 @@ Lemma A.3 (step 20).
 2. **TERSE (in [19], made explicit by [8]).** φ⋆H, φ⋆⋆H have modulus rq0u1v_iq2 with r = dr1, so they depend on d.
    [19] Lemma 6 (p. 16) bounds \|φ\| ≪ (log x)^{O(1)} and moves the h-sums outside the d-sum, as read, without
    saying how the d-dependence is removed. A.4 separates them by a Taylor expansion on d = d0 + O(∆1). The needed
-   derivative size holds exactly: the phase is of size x^ε and ∆1 = x^{-5ε}∆ [C: G9]. Not a defect of [8]; my
-   reading of [19] here may miss an implicit step.
+   derivative size holds exactly: the phase is of size x^ε and ∆1 = x^{-5ε}∆ [C: G9]. Not a defect of [8]. [corrected in audit: [19] pp. 15-16 were re-read; no implicit step is there. The
+   weights' moduli contain d, and [19] takes the h-sums outside |Σ_d ...|. In [19] this is an omitted step
+   (one could call it a GAP in [19]); [8]'s Taylor separation repairs it.]
 3. **TERSE (A.4).**
    - "The error is admissible since K² ≪ q0²g0²" does not name the error. It covers Lemma 7's remainder
      x^{-47ε}N² against the K^{-2}-reduced target, which holds since K ≪ q0 [P].
@@ -182,3 +186,67 @@ together with finding 6 of `notes/oai186-distinputs-check.md`. That finding is t
 (x^{1/2}, x^{1/2+2ω+ε0}) covered by interchanging the factors, which needs Lemma A.8's Siegel-Walfisz property for
 the localized coefficients. After that: Lemma A.3 (masked reciprocal phases) against [15] Prop 4.12 / Cor 4.16. It
 is used by A.5 and by the larger-γ range of A.4.
+
+## Audit (fresh-context, Session 68)
+
+**Verdict: the card survives.** Its classification stands: "A.4's factorisation supply verified; Prop 2.18 reduced
+to named analytic inputs". Prop 2.18 stays **[Cl]** and 186 stays **not adopted**. 0 ERROR, 0 GAP,
+1 OVERSTATEMENT, 1 SLIP, 2 STYLE. All are fixed in the body or noted here. The script is unchanged and `.out` is
+not regenerated.
+
+**Reproduction.** I fetched all four PDFs again into new empty directories under `/tmp/claude-0/audit-a4/`. All
+four SHA-256 values match the card. `python3.13 -I code/oai186_appA4_check.py` gives output identical to
+`code/oai186_appA4_check.out` (54 checks, 0 failures, 3.5 s). I read [8] pp. 34-37, [19] pp. 10-33 and 39-43,
+[15] Def 2.6, Thm 2.8, Cor 4.16 and §8.1 p. 94, and [2] p. 5 (image) in the source. I rendered [8] p. 36 and the
+footnote on p. 11 as images.
+
+**Mutation tests.** Each mutation below was run on a copy of the script, and each was caught.
+- Lower bound on V changed to allow K ~ q0²: G1 and G10 fail.
+- (A.9) upper end raised by δ: G3 and G14 fail.
+- (A.9) lower end lowered by δ: G14 fails (C margin < 0).
+- [19]'s O(g) fibre bound used in place of O(gK): E1 fails.
+- [19]'s narrow window used in A5: A5 fails.
+- ∆ allowed above D: G6 fails.
+- q0 dropped from the definition of H: G2, G3, G6, G9 and G10 fail.
+- q^{-3} changed to q^{-2} in Lemma A.7's reduction: B1 fails.
+- Sign of (λ − λ̃)B in J_k flipped: D1 fails.
+So the checks are not vacuous.
+
+**Attack results.**
+- *Completeness of T1.* I searched [19] §3 and App. A for "P(x^δ)", "factor", "dense", "squarefree", "can find"
+  and "there exist", and read every hit. Only four places choose a divisor of a prescribed size or use the
+  moduli's structure: the q·r split ([15] §5.3, Lemma 23), d | r (Lemma 4, p. 12), q1 = u1v1 (Lemma 27, p. 42),
+  and m | P(x^δ) in Def 7 and Lemmas 12-13. Lemma 13's proof uses only that m is squarefree. Lemmas 9-11 and
+  14-16 never use the lower bound for v_i; their only v-bound is the upper bound V ≪ x^{δ+5ε}H (through Y and Λ).
+  T1 is complete.
+- *Range (A.9).* (A.9) is literally [19] Lemma 17's range (p. 32). I re-derived the A, B, C exponents by hand. A
+  carries the factor K³/q0², and K³H/q0² ≤ H0, K³H²/q0² ≤ H0². B and C need only K²/q0² ≤ 1, with slack
+  (B ≪ x^{32ω+10δ+242ε−γ}, C ≪ x^{1+48ω+16δ−4γ+324ε}). The larger-γ part and its overlap
+  (1−72ω−24δ)/4 match [19] p. 34.
+- *Wider window absorbed.* The lower bound on V enters only Lemma 4's diagonal (needs H ≤ q0x^{-5ε}V), Lemma 6's
+  fibres (K²), Lemma 7's remainder against the K^{-2} target (needs K ≤ q0), and m's lower bound. All hold with
+  K ≤ q0. Lemma 27's Υ1·Υ2 step uses only UV ≍ Q/q0.
+- *Misprints.* [2] p. 5 item 5 prints (c1, δ1) = (h, q1). With δ1 = rq0q1 and δ1' = rq1 ([15] Cor 4.16:
+  δi' = δi/(d, δi)), the correct values are (c1, δ1) = (h, rq0q1) and (c1, δ1') = (h, rq1). [8] footnote 1 (image)
+  states the second, and the mean term's gcd is (h, rq1)(h, q2) = (h, rq1q2). Confirmed. In [8] p. 36,
+  "Otherwise" should read "If so". This is a wording slip only. I verified the identity λñ − λ̃n = skd and
+  J_k = sk + (λ − λ̃)B against the image.
+
+**Findings.**
+1. **SLIP** (T1 row U11). The row described [15] Thm 2.8(ii) as "q ∈ D^(1), (j,k) = (1,0)". In fact (ii) is
+   Type_I^(2), whose moduli lie in D^(2) by [15] Def 2.6(i). The nesting D^(3) ⊂ D^(2) still supplies it.
+   Corrected in place.
+2. **OVERSTATEMENT** (finding 1, "the change is necessary"). This is true relative to single density of q1,
+   which is the only input A.4 has on q1. NEG A5 is a finite counterexample to that implication. It is not a
+   proof that no argument recovers [19]'s window. [15] (8.4) itself uses q0^{-1}x^{2ε}H ≲ V. Qualified in place.
+3. **STYLE** (finding 2). The hedge "my reading may miss an implicit step" is resolved. [19] pp. 15-16 contain no
+   such step. ϕ⋆H and ϕ⋆⋆H have modulus dr1q0u1v_iq2, and [19] moves the h-sums outside |Σ_d …|. In [19] this is
+   an omitted step (arguably a GAP in [19]). [8]'s Taylor separation repairs it, so [8]'s status is unaffected.
+   I checked the derivative bound: phase ≍ x^ε, so ∆1^j|∂_d^j ϕ| ≪ x^{-4jε}. Noted in place.
+4. **STYLE** (script). A7 draws distinct primes, so the products are squarefree by construction and the check
+   is nearly vacuous. The claim is trivial and holds by [P]. Section D tests only squarefree w2, although w2 | m*
+   may contain prime powers. The identities D1-D3 hold for every w2 with (λ, m*) = (λ̃, m*) = w2 [P]. No change
+   is needed.
+
+**Classification survives.** The card's counts (7 findings, 0 ERROR, 0 GAP) are unchanged. Next first unresolved
+implication: as stated ([8] A.6 / Lemmas A.8-A.9).

@@ -1,5 +1,17 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-11-30 (Session 68) — Probable omitted step in Stadlmann's preprint (arXiv:2309.00425v3, Lemma 6, pp. 15-16), already repaired in OpenAI's 186 paper; not an error in any result
+- **What.** In Stadlmann's Lemma 6 the Fourier weights depend on d (their moduli contain d, since r = d·r1), but the proof moves
+  the h-sums outside |Σ_d …| as if they did not. Two independent AI readings (helper card and fresh-context audit) found no implicit
+  step on pp. 15-16. OpenAI's 186 paper ([8] App. A.4) handles it with a Taylor separation, and the derivative size it needs
+  checks out. Also confirmed: a logically empty region in Stadlmann Lemma 19(6) (α4 < α3 and α4 ≥ α3), corrected in [8]
+  footnote 3, and a misprint in Baker–Irving arXiv:1505.01815v1 p. 5, corrected in [8] footnote 1.
+- **Why it matters.** The project's 240 bound is conditional on Stadlmann's analytic inputs; this is the kind of point an expert
+  should confirm is routine. It does not change any number.
+- **Evidence label.** Literature reading (AI), with exact checks of the derivative size (code/oai186_appA4_check.py, 54 checks).
+  Files: notes/oai186-appA4-check.md, notes/oai186-distinputs-check.md.
+- **Needs outside expert review:** yes (low priority; most likely a routine omission). Not a breakthrough; twins untouched.
+
 ## 2026-11-30 (update, Session 68) — The OpenAI two-point Chowla preprint (flagged as news in Session 51) is now located and its mechanism read: it uses multiplicativity of BOTH factors at the key step, so it says nothing about twin primes
 - **What.** OpenAI, "Ordinary two-point correlations of multiplicative functions" (Sept 24 2026, 87 pp., github.com/openai/math item 007;
   produced by an internal OpenAI model; with a Lean formalisation of scope described in lean/docs/007.md). Claims the ordinary
