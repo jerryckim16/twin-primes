@@ -86,7 +86,7 @@ rigorous values come from python-flint 0.9.0 arb/acb at 120 bits. The two cross-
 |---|---|---|---|
 | 1 | (A.4), (A.5) vs Cor 4.16 term by term | √(N/d)(qy)^{1/6} = d^{-1/2}N^{1/2}[d1,d2]^{1/6}y^{1/6}; √(q/d) = d^{-1/2}[d1,d2]^{1/2}; (N/d)B = d^{-1}N·Π(ci,δi')/δi'; δi, δi' are defined identically | [Lit], identical |
 | 2 | Densely divisible class | both: q = [d1,d2] singly y-densely divisible, d \| q. [8]'s proof factors m = q/d (yd-dense by Lem 2.10(i)); [15] factors q. A2a: Lem 2.10(i) on 4454 triples (q < 1200 squarefree, y ∈ {2,3,7/2,5,11}, d \| q). A2b: r = the largest divisor of m with r³ ≤ qy (R = (myd)^{1/3} ≤ yd·m is always admissible) gives r³ ≤ qy and s³ ≤ (qy)², i.e. √r, s^{1/4} ≤ (qy)^{1/6}. NEG A2c: m is not always y-dense, so the yd loss is needed | [P + C] |
-| 3 | Hypothesis N ≥ d (added by [8]) | [15]'s d > 1 reduction applies Prop 4.12 at length N/d, which needs N/d ≥ 1. Cor 4.16 as printed (N ≥ 1 only) fails for N < d: take d = q, N = 1, ψ(0) = 1, a + li units. Then LHS = 1 while RHS ≪ q^{ε−1/3}y^{1/6} → 0 for y = q^{o(1)} (e.g. q primorial, y its largest prime: y-smooth ⇒ y-dense, Lem 2.10(iii); 30030 checked) [C: A3 NEG ×3]. With N ≥ d the first term is ≥ 1 | [P + C]; **MISPRINT in [15]**, corrected by [8] |
+| 3 | Hypothesis N ≥ d (added by [8]) | [15]'s d > 1 reduction applies Prop 4.12 at length N/d, which needs N/d ≥ 1. The first bound of Cor 4.16 as printed (N ≥ 1 only) fails for N < d: take d = q, a fixed N ≥ 2 (N = 1 makes the hypothesis \|ψ^{(j)}\| ≪ log^{O(1)} N degenerate) [corrected in audit], ψ fixed with ψ(0) = 1, x0 = a, a + li units. Then LHS = 1 while RHS ≪ q^{ε−1/3}y^{1/6} → 0. The variant bound is not contradicted (for N < d, LHS ≤ 1 ≤ RHS) [corrected in audit] for y = q^{o(1)} (e.g. q primorial, y its largest prime: y-smooth ⇒ y-dense, Lem 2.10(iii); 30030 checked) [C: A3 NEG ×3]. With N ≥ d the first term is ≥ 1 | [P + C]; **MISPRINT in [15]**, corrected by [8] |
 | 4 | N ≤ q^{C0}; derivative bounds | = [15]'s N ≤ [d1,d2]^{O(1)}. [8] allows log(2qN)^{O(1)} where [15] has log^{O(1)} N. The losses enter only through completion and are absorbed into q^ε since N ≤ q^{C0} | [P]; FORM |
 | 5 | Masks (E_m vs [15]'s P¹ convention) | They differ only at poles: [15] gives 1 at a pole of a zero-phase term (0/0 → 0); the mask gives 0. A4a: per prime the two local functions differ in ≤ 2 points (p = 5, 7, 11, 13, all c1, c2, l1, l2). A4b: masked exclusive-prime mean = −1/p (p ∤ c) or (p−1)/p (p \| c), so it is ≤ [15]'s factor (c,p)/p. A4c: for nonzero f, f(X+h) − f(X) is a nonconstant rational function for every h ≢ 0 (p = 5..13, exact polynomial test). NEG A4d: at p = 2 there are 2 exceptions (f = 1/X + 1/(X+1) has period 1), so "outside bounded primes" is needed | [P + C]; the rest of the masked proof [Cl] |
 | 6 | Zero-phase expansion | Each term restricts v to a class mod p: scale X/p, modulus m/p, mean factor 1/p ≤ the B-factor at p (which is 1). "Scales below one contribute O(q^ε)" is ≤ the first term since √X(qy)^{1/6} ≥ 1 and √m ≥ 1. 5^{ω(q)} = q^{o(1)} | [P] (sketch-level, TERSE) |
@@ -193,9 +193,11 @@ lemmas (to 2·10^{-14}), so there is no misprint in either integral.
 **No ERROR and no GAP.**
 
 1. **MISPRINT (in [15] Cor 4.16, p. 37; corrected by [8]).** Cor 4.16 assumes only N ≥ 1. For d > 1 and N < d
-   it is false as printed: d = q, N = 1 gives LHS = 1 and RHS ≪ q^{ε−1/3}y^{1/6} [P + C]. Its proof needs
+   its first bound is false as printed: d = q and a fixed N ≥ 2 give LHS = 1 and RHS ≪ q^{ε−1/3}y^{1/6} [P + C]
+   (the variant bound survives, LHS ≤ 1 ≤ RHS; N = 1 replaced by N ≥ 2 because log N = 0 degenerates the
+   derivative hypothesis) [corrected in audit]. No standing convention of [15] (§1.3, Def 1.2) supplies N ≥ d. Its proof needs
    N/d ≥ 1, because it applies Prop 4.12 at length N/d. [8] Lemma A.3 adds N ≥ d and verifies it in every
-   application (p. 33) [C]. The misprint is harmless in [15], where N ≥ q0 in every use.
+   application (p. 33) [C]. The misprint is expected to be harmless in [15], whose uses (pp. 53-56, d = q0) are in long-sum ranges; this was not re-verified use by use here [corrected in audit: previously asserted without check].
 2. **FORM.** [8] factors m = q/d (yd-densely divisible, [15] Lem 2.10(i)) where [15] factors q (y-densely
    divisible). Both give √r, s^{1/4} ≤ (qy)^{1/6} [C]. [8] also states derivative bounds with log(2qN) in place
    of log N; this is harmless since N ≤ q^{C0}.
@@ -233,3 +235,56 @@ Counts: 8 steps (Part 1) plus 6 method steps (Part 2). 5 findings: 0 ERROR, 0 GA
 the q-van der Corput step of [15] Prop 4.12(ii) with the 1_{v∉Z} expansions at zero-phase primes, and the claim
 that the gcd summation "applies unchanged". After that, the remaining analytic inputs are the A.4 ones (Lemma A.4
 Deligne/Katz inputs and [15] §5.3 dispersion). Those are literature theorems, not [8]'s new content.
+
+## Audit (fresh-context, Session 68)
+
+**Verdict: PASS with minor corrections. 0 ERROR, 0 GAP, 1 OVERSTATEMENT, 2 SLIP, 2 STYLE.** The classification
+survives: [8] Lemma A.3 matches [15] Cor 4.16 (bounds verbatim, with N ≥ d added), and κ_true = 9.334·10^{-6} < 1/50000.
+
+Sources were re-fetched into new empty directories under `/tmp/claude-0/audit-mass/`, and all three SHA-256s match
+the ones above. Read with `pdftotext -layout`. Rendered as images: [19] pp. 37-39 and [8] p. 32. The [15] Cor 4.16
+statement and proof were read from the text layer (pp. 37-38), along with §1.3/Def 1.2 (pp. 5-6). The script
+reproduces `.out`; only the runtime differs.
+
+**Independent recomputation** (my own script, not in repo; it uses neither the card's cells, nor the closed form,
+nor arb). The regions were re-derived from the lemma statements. Lemma 21 Γ2: ξ ≤ α4 < α3 < α2 < α1 < a,
+α1+α2 < a, α2+α3+α4 > b, and α5 := 1−Σ ≥ α4 (from ψ(n5,p4) and n5 prime). Lemma 22 Γ2: all of α2..α6 in [ξ,u],
+α2,α4 > α3, α2+α4 < a, α3+α4+α5 > b, α6 ≥ α5. The two methods:
+(i) Plain Monte Carlo, 2·10^8 uniform points in a box asserted to strictly contain the region, with the raw
+inequalities as the indicator. Results: I21 = 2.4224(41)·10^{-7}, I22 = 9.0888(23)·10^{-6}, and the Prop-2 form
+9.059(33)·10^{-6}. All are within 1σ of the enclosures.
+(ii) 4-level nested adaptive `quad` (epsrel 1e-8), all levels numeric, with my own limits (α2 > b/3, α3 > (b−α2)/2,
+and an explicit α6 ≤ u). Results: I21 = 2.4208110207·10^{-7} and I22 = 9.0918770823·10^{-6}, which agree with the
+enclosures to 2·10^{-11} and 5·10^{-9} relative. Sum 9.333958·10^{-6}, ratio 0.466698 to 1/50000.
+
+**Mutation tests** (copies of the script):
+- Shrinking the Lemma 22 α4 upper limit by 10^{-3} makes B13 and B19 FAIL.
+- Shifting b by 10^{-4} in the statement-region H21 makes B12 FAIL.
+- a → 0.40482 makes B0, B17 and B18 FAIL.
+The checks are not vacuous. One caveat: B12/B13 share the constants a, b, ξ, u with the main computation, so they
+do not test the transcription of the constants. B0 tests the constants' relations, and the images confirm the
+values.
+
+**Buchstab removal: confirmed.**
+- Lemma 21: n5 has no prime factor < p4. If it were composite, α1+…+α4+2α4 ≤ 1. But α1 ≥ (α2+α3+α4)/3 gives
+  Σ_{≤4} + 2α4 > (4/3)b + 2ξ = 1.174. Also n5 ≠ 1, since Σ_{≤4} < a + a < 1.
+- Lemma 22 Γ2 is a sum of 1 over five primes, so no sieve weight enters. In Υ1, n6 is prime because 6ξ > 1, and
+  in Γ, n4 is prime because b + 3ξ > 1.
+- α6 ≤ u is automatic (Σ_{2..5} ≥ 4ξ = 1−u), so the printed limits omit nothing.
+
+**Polymath counterexample: genuine, but restricted.** [15] states only "N ≥ 1". Its standing conventions (§1.3,
+Def 1.2: asymptotic notation, x → ∞, fixed constants) give no N ≥ d. The d > 1 proof step "N replaced by N/d"
+silently needs N ≥ d. Checked against arXiv v3 only; the journal version (Res. Math. Sci. 2014) was not checked.
+
+Findings:
+1. **SLIP (card step 3, finding 1).** The card said "Cor 4.16 is false". Only the *first* bound fails. The
+   variant bound has RHS ≥ q^ε(q/d)^{1/2} ≥ 1 ≥ LHS when N < d. Corrected in place.
+2. **SLIP (card step 3, finding 1, script A3).** The counterexample used N = 1, but then the hypothesis
+   |ψ^{(j)}| ≪ log^{O(1)} N reads ≪ 0 (degenerate). Any fixed N ≥ 2 works with the same exponents. Corrected in
+   the card and in the A3 labels and comments; `.out` regenerated (44 checks, 0 failures).
+3. **OVERSTATEMENT (finding 1).** "Harmless in [15], where N ≥ q0 in every use" was asserted without a per-use
+   check. [15] uses Cor 4.16 at pp. 53-56 with d = q0. Softened in place.
+4. **STYLE (script docstring).** It described cross-check 2 as a "raw midpoint grid"; the code is a Delaunay +
+   Duffy Gauss-Legendre rule. Fixed.
+5. **STYLE (script A3).** The three "A3 NEG" checks are exponent arithmetic confirming the counterexample. They are
+   not negative controls of a check, so the count of 11 negative controls overstates the controls by 3. Not changed.

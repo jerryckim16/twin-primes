@@ -21,8 +21,10 @@ Method for Part B (see card for the proof of the error bound):
     coordinates in [0,1]; analyticity is certified by Re(log args) > 0 and
     nonvanishing denominators on that box (arb, rigorous).
   * independent cross-checks: scipy adaptive quadrature on the same cells
-    (float), and a raw midpoint grid over the regions exactly as stated in
-    the lemma statements (no simplification, no decomposition).
+    (float), and a Duffy-collapsed Gauss-Legendre rule on a Delaunay
+    triangulation of the regions exactly as stated in the lemma statements
+    (no printed limits, no closed form, no decomposition).  [audit S68: docstring
+    previously said 'raw midpoint grid'.]
 """
 import sys, time, itertools, random
 from fractions import Fraction as Fr
@@ -140,12 +142,14 @@ check("A2b r = largest divisor of m below (qy)^{1/3}: r^3 <= qy and s^3 <= (qy)^
 check("A2c NEG: m = q/d is NOT always y-densely divisible (the yd loss is needed)", neg_found, neg=True)
 
 # ---- A3. Cor 4.16 for N < d (why [8] adds the hypothesis N >= d) -----------
-# d = q, N = 1: the sum has one term of modulus 1 (choose a with a+l_i units, psi(0)=1),
-# while Cor 4.16's RHS is q^eps (q^{-1/2} q^{1/6} y^{1/6} + q^{-1} B) with B <= 1.
+# d = q, N fixed >= 2 (audit S68: N = 1 makes |psi^(j)| << log^O(1) N degenerate): with x0 = a,
+# psi fixed, psi(0)=1, the sum has one term of modulus 1 (a+l_i units) once q exceeds the support,
+# while Cor 4.16's first RHS is q^eps (q^{-1/2} N^{1/2} q^{1/6} y^{1/6} + q^{-1} N B), B <= 1.
+# (Only the first bound fails; the variant bound has RHS >= 1.)
 # With y = q^eta, exponent of the first term = -1/3 + eta/6 + eps < 0 for eta < 2-6 eps.
 for eta in [Fr(0), Fr(1, 2), Fr(1)]:
     e1 = Fr(-1, 2) + Fr(1, 6) + eta / 6
-    check(f"A3 NEG: Cor 4.16 RHS exponent at d=q, N=1, y=q^{eta} is {e1} < 0 (bound fails for N<d)", e1 < 0, neg=True)
+    check(f"A3 NEG: Cor 4.16 RHS exponent at d=q, fixed N>=2, y=q^{eta} is {e1} < 0 (bound fails for N<d)", e1 < 0, neg=True)
 # concrete: q = 30030 is 13-smooth hence 13-densely divisible ([15] Lem 2.10(iii))
 check("A3' 30030 is 13-densely divisible (Def 2.1 check)", dense(30030, Fr(13)))
 # with N >= d (X = N/d >= 1) the sqrt(X)(qy)^{1/6} term is >= 1 >= one term: no conflict.

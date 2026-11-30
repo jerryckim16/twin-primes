@@ -8,8 +8,8 @@
   footnote 3, and a misprint in Baker–Irving arXiv:1505.01815v1 p. 5, corrected in [8] footnote 1.
   Later the same run (App. A.6 card, audited): two more Stadlmann misprints, p. 38 (Buchstab cutoff x for 2x; [8] footnote 2)
   and (4.2) (range stops at α1 < 0.5); both carry mass O(x/log² x), so Stadlmann's mass bounds are unaffected.
-  Also (Lemma A.3 card): Polymath8a (arXiv:1402.0811v3) Cor 4.16 is false as printed when N < d (d = q, N = 1); [8] adds
-  N ≥ d and checks it in every use. Stadlmann's two mass integrals were recomputed rigorously (arb): 2.42e-7 and 9.09e-6, under
+  Also (Lemma A.3 card): Polymath8a (arXiv:1402.0811v3) Cor 4.16 (first bound) is false as printed when N < d (e.g. d = q, any fixed N ≥ 2); [8] adds
+  N ≥ d and checks it in every use. Stadlmann's two mass integrals were recomputed rigorously (arb; audit cross-check by Monte Carlo and nested quadrature): 2.42e-7 and 9.09e-6, under
   the stated 3e-7 and 1e-5 (notes/oai186-mass-A3-check.md).
 - **Why it matters.** The project's 240 bound is conditional on Stadlmann's analytic inputs; this is the kind of point an expert
   should confirm is routine. It does not change any number.

@@ -13,9 +13,9 @@ PART A. [8] Lemma A.3 versus [15] Prop 4.12 / Cor 4.16
 [PASS] A2a [15] Lem 2.10(i): m = q/d is (yd)-densely divisible (exhaustive)  -- 4454 (q,y,d) triples, q<1200 squarefree
 [PASS] A2b r = largest divisor of m below (qy)^{1/3}: r^3 <= qy and s^3 <= (qy)^2, i.e. sqrt r, s^{1/4} <= (qy)^{1/6}
 [PASS] (NEG) A2c NEG: m = q/d is NOT always y-densely divisible (the yd loss is needed)
-[PASS] (NEG) A3 NEG: Cor 4.16 RHS exponent at d=q, N=1, y=q^0 is -1/3 < 0 (bound fails for N<d)
-[PASS] (NEG) A3 NEG: Cor 4.16 RHS exponent at d=q, N=1, y=q^1/2 is -1/4 < 0 (bound fails for N<d)
-[PASS] (NEG) A3 NEG: Cor 4.16 RHS exponent at d=q, N=1, y=q^1 is -1/6 < 0 (bound fails for N<d)
+[PASS] (NEG) A3 NEG: Cor 4.16 RHS exponent at d=q, fixed N>=2, y=q^0 is -1/3 < 0 (bound fails for N<d)
+[PASS] (NEG) A3 NEG: Cor 4.16 RHS exponent at d=q, fixed N>=2, y=q^1/2 is -1/4 < 0 (bound fails for N<d)
+[PASS] (NEG) A3 NEG: Cor 4.16 RHS exponent at d=q, fixed N>=2, y=q^1 is -1/6 < 0 (bound fails for N<d)
 [PASS] A3' 30030 is 13-densely divisible (Def 2.1 check)
 [PASS] A4a masks change each local factor in at most two points (p=5,7,11,13, all c,l)
 [PASS] A4b exclusive-prime normalised mean is -1/p (p!|c) or (p-1)/p (p|c), |mean| <= (c,p)/p
@@ -75,4 +75,4 @@ I21 (Lemma 21) enclosure: [[2.42081102073e-7 +/- 3.80e-19], [2.42081102073e-7 +/
 I22 (Lemma 22) enclosure: [[9.09187712599e-6 +/- 6.14e-19], [9.09187712808e-6 +/- 2.23e-19]]
 sum               : [[9.33395822806e-6 +/- 2.77e-18], [9.33395823015e-6 +/- 3.61e-18]]   vs 1/50000 = 2e-5
 
-SUMMARY: 44 checks, 0 failures, 11 negative controls; runtime 6.0 s
+SUMMARY: 44 checks, 0 failures, 11 negative controls; runtime 6.1 s
