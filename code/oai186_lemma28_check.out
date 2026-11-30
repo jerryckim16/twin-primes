@@ -1,0 +1,68 @@
+== A. constants and the substitution alpha = 1/5 + t z ==
+  a*=40481/100000 b*=59519/100000 xi*=9519/50000 u*=2981/12500 t=481/100000
+  xi* <= alpha4                    ->  1*z4 >= -2
+  alpha4 < alpha3                  ->  1*z3 + -1*z4 >= 0
+  alpha3 < alpha2                  ->  1*z2 + -1*z3 >= 0
+  alpha2 < alpha1                  ->  1*z1 + -1*z2 >= 0
+  alpha1 < a*                      ->  -1*z1 >= -20481/481
+  alpha1+alpha2 < a*               ->  -1*z1 + -1*z2 >= -1
+  alpha2+alpha3+alpha4 > b*        ->  1*z2 + 1*z3 + 1*z4 >= -1
+  psi(m5,p4): alpha5 >= alpha4     ->  -1*z4 + 1*z5 >= 0
+  xi* <= alpha2                    ->  1*z2 >= -2
+  alpha2 <= u*                     ->  -1*z2 >= -8
+  xi* <= alpha3                    ->  1*z3 >= -2
+  alpha3 <= u*                     ->  -1*z3 >= -8
+  xi* <= alpha4                    ->  1*z4 >= -2
+  alpha4 <= u*                     ->  -1*z4 >= -8
+  xi* <= alpha5                    ->  1*z5 >= -2
+  alpha5 <= u*                     ->  -1*z5 >= -8
+  xi* <= alpha6                    ->  1*z6 >= -2
+  alpha6 <= u*                     ->  -1*z6 >= -8
+  alpha2 > alpha3                  ->  1*z2 + -1*z3 >= 0
+  alpha4 > alpha3                  ->  -1*z3 + 1*z4 >= 0
+  alpha2+alpha4 < a*               ->  -1*z2 + -1*z4 >= -1
+  alpha2+alpha3+alpha5 > b*        ->  1*z2 + 1*z3 + 1*z5 >= -1
+  alpha6 >= alpha5                 ->  -1*z5 + 1*z6 >= 0
+  P1: printed-only constraints 4 (implied z>=-2), dropped upper bounds [('{1: -1}', '-20481/481')]
+  P2: printed-only constraints 0 (implied z>=-2), dropped upper bounds [('{2: -1}', '-8'), ('{3: -1}', '-8'), ('{4: -1}', '-8'), ('{5: -1}', '-8'), ('{6: -1}', '-8')]
+== B. vertex enumeration ==
+  P1: 7 vertices (derived=7, printed-system=7, table=7); max z_i over P = 4/3
+  P2: 7 vertices (derived=7, printed-system=7, table=7); max z_i over P = 3
+== C. volumes ==
+  P1: pulling triangulation volume = 125/864 (all 7 apices x 2 recursion rules agree)
+  P2: pulling triangulation volume = 3125/576 (all 7 apices x 2 recursion rules agree)
+  P1: D=12, L(kDP) for k=0..5 = [1, 4605, 59774, 281608, 858207, 2049671]; Ehrhart volume = 125/864
+  P2: D=12, L(kDP) for k=0..5 = [1, 139201, 2005676, 9797926, 30414451, 73453751]; Ehrhart volume = 3125/576
+== D. printed triangulations ==
+  P1 01356: |det|/24 = 125/5184
+  P1 02356: |det|/24 = 625/20736
+  P1 02456: |det|/24 = 625/6912
+  P1: sum = 125/864
+  P2 01256: |det|/24 = 625/288
+  P2 01346: |det|/24 = 625/576
+  P2 01356: |det|/24 = 625/288
+  P2: sum = 3125/576
+== E. product bound and the rational (2.36) ==
+  P1: min over vertices of prod alpha = 3.195260488e-04 (xi^4(1-4xi) = 3.132833059e-04)
+  P2: min over vertices of prod alpha = 3.172744198e-04 (xi^4(1-4xi) = 3.132833059e-04)
+  bound = 146365385252734375/15379362287924882625792 = 9.5169996332e-06 ; 1/50000 = 2e-5 ; ratio = 0.475850
+  parts: P1 2.471948e-07, P2 9.269805e-06
+  using min over each polytope's vertices (log-concavity): 9.3955617098e-06
+== F. rigorous enclosure of kappa_1, kappa_2 (longest-edge bisection) ==
+  kappa_1 in [2.38781196e-07, 2.42101229e-07]  (6144 simplices); lemma's part 2.47194796e-07
+  kappa_2 in [8.77155337e-06, 9.09775365e-06]  (6144 simplices); lemma's part 9.26980484e-06
+  kappa_1 + kappa_2 in [9.01033456e-06, 9.33985488e-06]; printed bound / upper = 1.018967
+== N. negative controls (each must fail) ==
+  control t = 482/100000 reproduces (2.36)                               fails as expected
+  control product bound xi^5 reproduces (2.36)                           fails as expected
+  control perturbed vertex v3 of P1 is in the vertex set                 fails as expected
+  control simplex volume 126/5184 sums to vol(P1)                        fails as expected
+  control dropping psi(m5,p4) (alpha5>=alpha4) leaves vol(P1)            fails as expected
+    (vol without alpha5 >= alpha4: 625/3456)
+  control prod alpha >= (1/5)^5 on P1                                    fails as expected
+  control a* = 0.4049 still maps to z1 + z2 <= 1                         fails as expected
+  control printed bound < 1/200000                                       fails as expected
+  control swapped simplex 01456 for 01356 keeps the P1 sum               fails as expected
+  control coarse (level 2) enclosure disjoint from fine one              fails as expected
+== SUMMARY ==
+checks 119, failures 0, controls 10/10 failed as expected, runtime 3.3 s, peak RSS 32 MB

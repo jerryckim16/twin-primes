@@ -1,5 +1,23 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-11-30 (update, Session 67) — Lü–Wang–Wu check closed with a consolidated report; wording corrected; the mechanism needs about 10^3 auxiliary primes, so nothing small (and nothing about twins) follows
+- **What.** notes/lww-check-report.md (136 lines): one table of every part of LWW's proof (18 checking cards, each with
+  a fresh-context audit), the open points, the parity map and questions for an expert. New route card
+  notes/parity-attempts/2026-11-30-lww-minimal-K.md (audited): the number K of auxiliary prime sets enters only through
+  (J+1)^{-K}, J = ⌊L^{0.01}⌋, so LWW's Theorem 1 needs K above about 1100 and our S39/S40 consequence about 1300
+  (Heuristic retunes: of order 15-20); K = 1, 2 are out within the mechanism, and twins are K = 0.
+- **Wording correction (weekly review of 30 Nov).** The Session 65 entry below says a complete check finding no error is
+  "significant evidence that the claim holds". That is too strong for a check done entirely by AI agents. The right
+  wording is: no error found by an AI line-by-line check; needs outside expert review.
+- **Also for an expert (rung 186, not a breakthrough).** Our reading that [OAI 186, Prop. 4.6] needs only a strict
+  margin > 0 (so the loss could be up to 12.8% larger and the claimed DHL[40,2] would still follow), and this run's
+  finite-band check (§4.2.4, Lemma 4.4; proved relative to stated inputs, audited) and Lemma 2.8 check (119 exact checks),
+  are all readings or computations by AI agents. 186 stays Claimed and not adopted. One error of OURS fixed: our notes had
+  misread criterion (4.25); no computation used the misread form.
+- **Evidence label.** Literature reading + Proved here relative to stated inputs + Computed (scripts
+  code/parity/lww_K0_check.py, code/oai186_finite_band_check.py, code/oai186_lemma28_check.py).
+- **Needs outside expert review:** yes. Nothing about twin primes; the conjecture remains open.
+
 ## 2026-11-30 (update, Session 66) — Lü–Wang–Wu: Theorem 2 (each sign of μ(p+2) on half of the squarefree shifted primes) also checked; still no error found
 - **What.** Section 6 (Prop. 6.1, the squarefree count Σ_p μ²(p+2) log p = A_2 x + O(x/L^B), and the deduction of
   Theorem 2 from Theorem 1) carded and audited: notes/parity-attempts/2026-11-30-lww-s6-thm2.md (+ -audit.md:

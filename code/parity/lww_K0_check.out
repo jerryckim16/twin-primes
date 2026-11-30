@@ -1,0 +1,23 @@
+K_0 bookkeeping (strict thresholds; exponents of L)
+case                                         A_Q>    E0>  A_op>    K_0
+Thm 1, LWW constants as written              8.00  14.00  19.00   4401
+Thm 1, honest                                2.40   4.61   4.61   1123
+transfer S39/S40, LWW constants              9.00  15.00  20.00   4601
+transfer S39/S40, honest                     3.40   5.61   5.61   1323
+transfer, honest, J ~ L^0.049 (p.45)         3.40   5.65   5.65    272
+transfer, J ~ L^0.79 (Heuristic, not a floor)   3.40   6.39   6.39     19
+check: LWW-as-written Thm 1 gives K_0 = 200*(A_Q+4C+10)+1 with A_Q=8, C=1: 4401
+
+Negative controls
+  K=    0: ||O^ind|| << L^(+1.000)
+  K=    1: ||O^ind|| << L^(+0.995)
+  K=    2: ||O^ind|| << L^(+0.990)
+  K=  100: ||O^ind|| << L^(+0.500)
+  K=  200: ||O^ind|| << L^(+0.000)
+  K= 1322: ||O^ind|| << L^(-5.610)
+  K= 1323: ||O^ind|| << L^(-5.615)
+  theta=0 (J fixed): no fixed K works; K must grow like (A_op+1) log L / log(J+1)
+  K=1 would need J+1 >= L^13.22; K=2 needs L^6.61; while LWW's other constraints keep J <= about L^{0.9} (audit S67: retunes up to a_K ~ 1/10)
+
+Control: weighted fraction with aux prime p=101 in a Mobius slot (HB k<=2, 40 random N): mean 0.334, min 0.266, max 0.414
+Negative control: p=10007 > z=50: fraction 0.000 (must be 0)
