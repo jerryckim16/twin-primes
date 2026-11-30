@@ -330,8 +330,10 @@ $d_m=e_m=1$ and $W,[d_1,e_1],\dots,[d_k,e_k]$ pairwise coprime. Then:
 \item \tl{sigmaPrime\_eq\_s2Restr}: if every entry of the support is coprime to $W$ and the entries of each tuple
 are pairwise coprime, $\Sigma'$ equals the sum with only the cross conditions $(d_i,e_j)=1$, $i\ne j$.
 \item \tl{maynard\_S2\_coprime\_mobius} (no hypotheses): this cross form equals
-$\sum_s\prod_{i\ne j}\mu(s_{i,j})\sum_{s_{i,j}\mid d_i,\ s_{i,j}\mid e_j}\lambda_d\lambda_e/\prod_i\varphi([d_i,e_i])$,
-the sum over all $s\in\{1,\dots,R\}^{k(k-1)}$.
+\[
+\sum_s\prod_{i\ne j}\mu(s_{i,j})\sum_{\substack{d,e:\ d_m=e_m=1\\ s_{i,j}\mid d_i,\ s_{i,j}\mid e_j}}\frac{\lambda_d\lambda_e}{\prod_i\varphi([d_i,e_i])},
+\]
+the outer sum over all $s\in\{1,\dots,R\}^{k(k-1)}$.
 \item \tl{maynard\_S2\_coprime\_decomp}: for squarefree support, the term $s=(1,\dots,1)$ is exactly
 $\sum_u(y^{(m)}_u)^2/\prod_ig(u_i)$, so the cross form is this main term plus the sum of the terms with some
 $s_{i,j}\ne1$. With odd entries as well, each term takes the shape of \cite[(5.24)]{May15}
@@ -415,12 +417,12 @@ already known.
 
 \begin{itemize}
 \item Toolchain: Lean~4.35.0 (official release), no Mathlib, no other dependencies.
-\item \tl{cd lean \&\& lake build} builds all $26$ files of \tl{TwinPrimes/}
-($7840$ lines; \tl{Reduction.lean}, the ten \tl{Maynard*} files and the two \tl{Mu*} files total $4663$).
-\item \tl{lake env lean Audit.lean} prints the axioms of $337$ declarations: $204$
-use \tl{propext}, \tl{Classical.choice}, \tl{Quot.sound}; $78$ use
-\tl{propext}, \tl{Quot.sound}; $22$ use \tl{propext}; $33$ use none. No
-\tl{sorryAx}, no other axiom (run of 28 November 2026).
+\item \tl{cd lean \&\& lake build} builds all $27$ files of \tl{TwinPrimes/}
+($8608$ lines; \tl{Reduction.lean}, the eleven \tl{Maynard*} files and the two \tl{Mu*} files total $5431$).
+\item \tl{lake env lean Audit.lean} prints the axioms of $402$ declarations: $240$
+use \tl{propext}, \tl{Classical.choice}, \tl{Quot.sound}; $92$ use
+\tl{propext}, \tl{Quot.sound}; $34$ use \tl{propext}; $36$ use none. No
+\tl{sorryAx}, no other axiom (run of 30 November 2026, UTC).
 \item \tl{grep} finds no \tl{sorry}, \tl{native\_decide} or \tl{axiom}
 declaration in \tl{TwinPrimes/}. Finite facts (admissibility of the $50$-tuple,
 sign tables for small $c$) use \tl{decide}, checked by the kernel.

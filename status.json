@@ -1,7 +1,7 @@
 {
- "version": "0.55",
- "updated": "2026-11-29",
- "session_count": 63,
+ "version": "0.56",
+ "updated": "2026-11-30",
+ "session_count": 66,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
@@ -660,6 +660,21 @@
    "label": "Proved here (elementary; possibly folklore)",
    "text": "Session 63: an elementary replacement for Lu-Wang-Wu's divisor bound (4.9): for all l <= H, sum_{h<=H, lh>2} tau(lh-2)^2 <= 192 H (1+log H)^256 (pointwise tau(n)^2 <= 64 sum_{d|n, d<=sqrt n} tau(d)^8, tau^m <= tau_{2^m}, residue count). Both uses (4.10), (4.50) need only L^{O(1)}, so the LWW chain no longer rests on Shiu 1980. Script code/parity/lww_divisor_bound_check.py; fresh-context audit 0 errors, 0 gaps. Not a verification of LWW; twins untouched.",
    "where": "notes/parity-attempts/2026-11-29-lww-divisor-bound.md; code/parity/lww_divisor_bound_check.py"
+  },
+  {
+   "label": "Literature + Proved here relative to standard inputs (audited; needs outside expert review)",
+   "text": "Sessions 53-65: line-by-line check of Lu-Wang-Wu (arXiv:2610.20242v2) proof of Theorem 1 (sum_{p<=x} mu(p+2) = o(pi(x))): every step (Sections 2-5, Appendix A) has a route card and a fresh-context adversarial audit; no error found (misprints and terse places only). Relative to BV and Siegel for mu, MSTT Lemma 3.9(ii) (Vinogradov-Korobov), Weil/Estermann, the mean value theorem, MR Lemma 8, derivative tests, Mertens, PNT; reading R1 of p. 54 and some box steps argument only. Evidence, not a verification; twins untouched.",
+   "where": "notes/parity-attempts/README.md; code/parity/"
+  },
+  {
+   "label": "Computed (one program) + Proved here by reading",
+   "text": "Sessions 64-65: the cap forms (2.12), (2.13)-(2.15) of the 186 companion are exact identities for (1.9)-(1.10) given the cell masses; only consistent reading of the layer caps: the 7 aligned values; 400 exact checks vs brute force for k <= 5 with 16 misreading controls (6 flagged by the companion itself), all caught; at k = 40 agreement with the authors' engine on reduced grids only (89 checks).",
+   "where": "notes/oai186-capforms-check.md; code/oai186_capforms_check.py"
+  },
+  {
+   "label": "Lean-checked",
+   "text": "Session 64: exact Moebius removal of the coprimality restriction in Maynard's S2 main term, every R, k, m: Sigma' = cross form (given coprimality to W and within tuples) = sum over all s of prod mu(s_ij) times unrestricted sums; the s = 1 term is sum_u (y^(m)_u)^2/prod g(u_i) for squarefree support; each term in (5.24) shape with lcms (odd support). The bound (5.25) and the Sigma* product reduction are not formalised.",
+   "where": "lean/TwinPrimes/MaynardS2Coprime.lean; notes/lean-s2-coprime.md; papers/lean-reduction v1.3"
   }
  ],
  "ideas": [
@@ -1321,10 +1336,10 @@
   {
    "slug": "lean-reduction",
    "title": "The finite part of Maynard's reduction from a variational ratio to bounded gaps, checked in core Lean",
-   "version": "1.2",
+   "version": "1.3",
    "status": "active",
    "pdf": "docs/papers/lean-reduction.pdf",
-   "summary": "v1.2 (28 Nov 2026, 7 pp.): the Lean-checked finite steps of Maynard's reduction (skeleton, S1 expansion/CRT/bad pairs/diagonalisation, the finite expansion of S2 down to one prime count per pair, and now Maynard's change of variables lambda -> y^(m) with the diagonalisation of the unrestricted S2 main-term form, using phi([a,b])phi((a,b)) = phi(a)phi(b) for all a, b and g = mu*phi multiplicative on squarefree arguments; and the exact part of Maynard's Lemma 5.3) and a precise list of what stays a hypothesis (S1/S2 asymptotics via BV, error sizes, the coprimality restriction (s_{i,j} terms), the error term of Maynard's Lemma 5.3, M_50 > 4, finite glue). Audited. Not a formalisation of bounded gaps; nothing about twin primes."
+   "summary": "v1.2 (28 Nov 2026, 7 pp.): the Lean-checked finite steps of Maynard's reduction (skeleton, S1 expansion/CRT/bad pairs/diagonalisation, the finite expansion of S2 down to one prime count per pair, and now Maynard's change of variables lambda -> y^(m) with the diagonalisation of the unrestricted S2 main-term form, using phi([a,b])phi((a,b)) = phi(a)phi(b) for all a, b and g = mu*phi multiplicative on squarefree arguments; and the exact part of Maynard's Lemma 5.3) and a precise list of what stays a hypothesis (S1/S2 asymptotics via BV, error sizes, the coprimality restriction (s_{i,j} terms), the error term of Maynard's Lemma 5.3, M_50 > 4, finite glue). Audited. Not a formalisation of bounded gaps; nothing about twin primes. v1.3 (29 Nov): the exact Moebius removal of the coprimality restriction in the S2 main term (MaynardS2Coprime.lean; main term plus the s_{i,j} != 1 terms, every R, k); the bound (5.25) on those terms is not formalised."
   }
  ],
  "last_review": "2026-11-23",
