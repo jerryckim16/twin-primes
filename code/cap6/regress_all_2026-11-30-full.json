@@ -1,0 +1,145 @@
+{
+ "date": "2026-11-30T17:40:00Z",
+ "python": "/usr/local/bin/python3.13 (python-flint 0.9.0)",
+ "note": "Session 68 full run: 17 inner 186 jobs in 4 parallel streams, then 240 and 236. One DIFFERS: 186-inner-I2old_L1_L4_L5, only field components/L1/A_rad (Arb ball radius of A: 4.34e-63 new vs 3.86e-64 committed); midpoint A = 25776.802058413206, beta, table_A = 25777 and all other fields identical, so the certified ceiling is unchanged. Cause not determined (likely FLINT/Arb version or evaluation order). Validation run of the morning (240, 186-inner-I2old_L2_L3) is in regress_all_2026-11-30.json.",
+ "jobs": [
+  {
+   "job": "186-inner-I2new_L1_L2_L3",
+   "returncode": 0,
+   "seconds": 1020.0,
+   "ref": "code/cap6/loss_inner/part_I2new_L1_L2_L3.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I2new_L4_L5_L6",
+   "returncode": 0,
+   "seconds": 1013.9,
+   "ref": "code/cap6/loss_inner/part_I2new_L4_L5_L6.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I2new_P1_P2",
+   "returncode": 0,
+   "seconds": 1762.5,
+   "ref": "code/cap6/loss_inner/part_I2new_P1_P2.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I2new_P3_P4_H",
+   "returncode": 0,
+   "seconds": 2322.6,
+   "ref": "code/cap6/loss_inner/part_I2new_P3_P4_H.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I2old_L1_L4_L5",
+   "returncode": 0,
+   "seconds": 1012.1,
+   "ref": "code/cap6/loss_inner/part_I2old_L1_L4_L5.json",
+   "status": "DIFFERS",
+   "differing_fields": [
+    "components"
+   ]
+  },
+  {
+   "job": "186-inner-I2old_L2_L3",
+   "returncode": 0,
+   "seconds": 710.1,
+   "ref": "code/cap6/loss_inner/part_I2old_L2_L3.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I2old_P1_H",
+   "returncode": 0,
+   "seconds": 1724.7,
+   "ref": "code/cap6/loss_inner/part_I2old_P1_H.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I52new_L10_L11_P1",
+   "returncode": 0,
+   "seconds": 1543.3,
+   "ref": "code/cap6/loss_inner/part_I52new_L10_L11_P1.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I52new_L1_L2_L3",
+   "returncode": 0,
+   "seconds": 1332.1,
+   "ref": "code/cap6/loss_inner/part_I52new_L1_L2_L3.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I52new_L4_L5_L6",
+   "returncode": 0,
+   "seconds": 1157.3,
+   "ref": "code/cap6/loss_inner/part_I52new_L4_L5_L6.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I52new_L7_L8_L9",
+   "returncode": 0,
+   "seconds": 1140.4,
+   "ref": "code/cap6/loss_inner/part_I52new_L7_L8_L9.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I52new_P2_P3",
+   "returncode": 0,
+   "seconds": 1636.2,
+   "ref": "code/cap6/loss_inner/part_I52new_P2_P3.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I52new_P4_P5_H",
+   "returncode": 0,
+   "seconds": 2449.3,
+   "ref": "code/cap6/loss_inner/part_I52new_P4_P5_H.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I52old_L1_L2_L3",
+   "returncode": 0,
+   "seconds": 1326.4,
+   "ref": "code/cap6/loss_inner/part_I52old_L1_L2_L3.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I52old_L4_L5_L6",
+   "returncode": 0,
+   "seconds": 1023.4,
+   "ref": "code/cap6/loss_inner/part_I52old_L4_L5_L6.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I52old_L7_P1",
+   "returncode": 0,
+   "seconds": 1109.9,
+   "ref": "code/cap6/loss_inner/part_I52old_L7_P1.json",
+   "status": "identical"
+  },
+  {
+   "job": "186-inner-I52old_P2_H",
+   "returncode": 0,
+   "seconds": 1576.8,
+   "ref": "code/cap6/loss_inner/part_I52old_P2_H.json",
+   "status": "identical"
+  },
+  {
+   "job": "240",
+   "returncode": 0,
+   "seconds": 208.1,
+   "ref": "code/cap6/check_capfree_D20.json",
+   "status": "identical"
+  },
+  {
+   "job": "236",
+   "returncode": 0,
+   "seconds": 2980.9,
+   "ref": "code/cap6/check_sy236.json",
+   "status": "identical"
+  }
+ ],
+ "all_identical": false,
+ "all_certified_values_identical": true
+}
