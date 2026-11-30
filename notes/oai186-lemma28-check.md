@@ -1,5 +1,14 @@
 # Rung 186: independent check of Lemma 2.8 of [14] (mass of the minorant)
 
+
+**Corrections after the Session 67 audit (see Audit section):** only N5 (drop the alpha5 >= alpha4 constraint) and N6
+(product bound) of the 10 negative controls exercise real code paths; the auditor additionally probed `separated()`
+(15 overlapping pairs caught) and the Ehrhart routine (wrong dilations caught), so the machinery is sound. "No floating
+point in any decision" is wrong as written: one float rank check in §B, confirmed exactly by the 4-subset enumeration.
+§3: the minimum of the product is attained only at the five vertices (xi,xi,xi,xi,1-4xi), which lie outside P1 and P2
+(some vertices of P1/P2 do lie on the simplex boundary); conclusion unchanged. The swap control's simplex 01456 is
+degenerate (volume 0). Classification unchanged.
+
 Source [14]: OpenAI, "Numerical certificate for prime gaps at most 186",
 `code/third_party/openai186/short_gaps_numerics.pdf`, §2.6, **Lemma 2.8, printed pp. 22-23**, (2.36). I read it
 with `pdftotext -layout` and rendered p. 22 at 110 dpi to confirm the polytopes, vertex tables and volumes.
@@ -150,4 +159,79 @@ Proof outline in [14]:
 - This lemma is a bound on a constant of the minorant. It says nothing about the twin prime conjecture, which
   remains open, and it is not a record claim.
 
-## Audit
+## Audit (fresh-context, Session 67)
+
+**Verdict: classification survives. No ERROR. The finite rational content of Lemma 2.8 is confirmed exactly by an
+independent method. There is 1 GAP (weak negative controls, closed during this audit), 1 OVERSTATEMENT and
+2 SLIPs.**
+
+What I did:
+- Re-ran the script with `/usr/bin/python3 -I`: rc 0, 119/0, 10/10, 3.3 s. Its output is byte-identical to the
+  committed `.out`.
+- Re-read [14] pp. 22-23 with `pdftotext -layout`.
+- Downloaded [8] into a new directory. Its sha256 `456f05e0...0b930` matches the card. I read (2.19)-(2.23) and
+  Prop. 2.21 (pp. 11-12).
+- Checked against the source: all constants, the polytopes P1 and P2, the 14 vertices in their printed order, the
+  6 simplex codes and volumes (including 125/5184), and the final fraction.
+- Checked the mapping α = 1/5 + t z by hand:
+  - ξ = 1/5 − 2t;
+  - a* gives z1 + z2 <= 1;
+  - b* gives z2 + z3 + z4 >= −1;
+  - u* gives z <= 8;
+  - α1 < a* gives z1 <= 20481/481.
+- Checked the normalization by hand. Σ_{p1..p4} π(2x/Πp) − π(x/Πp) ~ (x/log x)∫dα1..dα4/(α1···α5). The Jacobian
+  is t^4.
+- Independent recomputation: my own script in /tmp/claude-0/aud67/, not committed.
+  - It transcribes (2.20)/(2.21) of [8] afresh.
+  - It computes volumes by a third exact method: recursive slicing, where each slice volume is a piecewise
+    polynomial in the cut coordinate. Breakpoints come from the slice's own vertices, and each piece is integrated
+    exactly by Lagrange interpolation at interior points.
+  - Results: vol(P1) = 125/864, vol(P2) = 3125/576, 7 + 7 vertices.
+  - t^4(vol P1 + vol P2)/(ξ^4(1−4ξ)) = 146365385252734375/15379362287924882625792 exactly. That is ≈ 9.5170e−6,
+    which is < 1/50000.
+  - Dropping α5 >= α4 gives 625/3456, matching control N5.
+- The log-concavity argument is correct. log Πα_i is concave on {α_i >= ξ, Σ = 1}. The vertices of that set are
+  the permutations of (ξ,ξ,ξ,ξ,1−4ξ), and 1 − 4ξ = 0.23848 >= ξ. α5 >= α4 >= ξ (b1) and α6 >= α5 >= ξ (b2)
+  put P1 and P2 inside that set. The paper's exchange argument is also valid, in the direction it uses.
+- Two volume methods. The algorithms are genuinely independent: pulling triangulation versus Ehrhart lattice
+  counting. Both read the same derived constraint list (`cons`), and Ehrhart takes D from the enumerated vertices.
+  A mapping error would therefore reach both. §A/§B partly guard against this by comparing the derived list with
+  the printed P1/P2, and my separate transcription guards against it fully.
+
+Findings:
+- **GAP (closed here): the negative controls barely test the checking machinery.**
+  - 4 of 10 are one-line arithmetic: t = 482/10^5, ξ^5, < 1/200000, and a* = 0.4049.
+  - The perturbed vertex is only a list comparison.
+  - "Coarse vs fine enclosure disjoint" is a consistency check, not an injected fault.
+  - The swap control uses simplex 01456, which is **degenerate (volume 0)**. So it shows only that a zero-volume
+    set does not fill the gap.
+  - No control injects a fault into `separated()`, `ehrhart_count`, or the feasibility filter of `vertices()`.
+  - I probed these by executing the script's own functions:
+    - Among the 12 non-degenerate 5-subsets of P1's vertices, 15 pairs genuinely overlap (one simplex's centroid is
+      strictly inside the other). `separated()` returns False on all 15, so it is not vacuous.
+    - Ehrhart with a wrong dilation (D = 6 or 4) fails the k = 5 prediction and gives wrong volumes.
+  - So the machinery is sound, but the card's "10/10 negative controls" overstates how much they prove. Only N5
+    (drop ψ) and N6 (Π >= 5^−5) exercise real code paths.
+- **OVERSTATEMENT: "It uses no floating point in any decision" (header) is false as written.** §B decides "rank 4"
+  for each printed vertex with `np.linalg.matrix_rank` on floats. This is harmless: the vertices are also confirmed
+  exactly by the 4-subset enumeration, and the matrices have small rational entries. Still, the sentence should
+  say "except one float rank check that is confirmed exactly elsewhere".
+- **SLIP (§3): "That boundary is not in P1 or P2" is wrong.** P1 vertex v4 = (1/2,1/2,1/2,−2) and P2 vertices
+  w0, w2, w3, w5, w6 have some z = −2, so α = ξ. They lie on the boundary of the α-simplex. What is outside P1 and P2
+  is the five minimizing *vertices* (ξ,ξ,ξ,ξ,1−4ξ). By strict concavity of log along non-constant directions, the
+  minimum is attained only there, not "on the boundary". The conclusion (vertex minima 3.195e−4 and 3.173e−4 >
+  3.133e−4) is unaffected.
+- **SLIP (§2 N): the card describes "Swapping simplex 01356 for 01456" without saying that 01456 is degenerate.**
+  See the GAP above.
+- No ERROR was found. The following are all correct:
+  - the statement, page numbers, and (2.36);
+  - t, ξ and the [8] constants;
+  - the P1/P2 constraint lists, including the implied z_i >= −2 and the dropped upper bounds;
+  - both vertex tables in printed order;
+  - the six simplex volumes, the two polytope volumes and the final fraction (lowest terms, ratio 0.4759 to
+    1/50000);
+  - the §F enclosure, which is valid: vertex minimum by log-concavity, and Π_i max_v α_i for the upper bound.
+
+Not re-audited: the analytic step (PNT/partial summation, repeated primes, multiplicity), which the card already
+lists as unchecked, and whether [8] transcribes Stadlmann correctly. The twin prime conjecture remains open. This
+lemma bounds one constant of a claimed preprint and supports no record claim.

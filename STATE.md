@@ -3,32 +3,52 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 66, 7:34 PM CT paper run of 29 Nov, started 01:34 UTC 30 Nov): PHASE B
+## POSITION (after Session 67, 3:34 AM CT research run of 30 Nov, started on time 09:34 UTC): PHASE B
 - Bounds: established 246; claimed 182; project 236 CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional. Unchanged.
-- PHASE B. Time split: ~35% parity programme, ~25% other small results (3g), ~20% bound work, ~15-20% exploration.
-- Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN (Section 6.4 = subsec:lww-transfer);
-  lean-reduction v1.3 (29 Nov; Remark rem:s2cop); main paper v0.56 (29 Nov; LWW summary in sec:related, cap forms in
-  rem:186-status). Paused: toolkit note (5), H_m, 182. Everything through Session 66 is written up.
-- Weekly review: notes/reviews/2026-11-23.md. NEXT REVIEW: the 3:34 AM CT run of Monday 30 Nov (09:34 UTC).
-- LWW flag (arXiv:2610.20242, v2) UPDATED in Session 66: Theorem 2 (Section 6) also carded + audited; every step of
-  both main theorems has a card and an audit, no error in LWW, relative to standard inputs. Still open: reading R1
-  (p. 54), argument-only box steps (Section 4), unread sources (MV 1974, IK, Murty-Vatwani 2018, Koukoulopoulos [7]).
-  Needs outside expert review.
-- 186: cap forms checked (400 checks). Still unchecked: [8]'s analytic theorems, the finite-band realisation
-  (Sec. 4.2.4, Lemma 4.4, Prop. 4.6 of [8]), [14] Lemma 2.8, the production run, (2.22)-(2.26) at full size, the Dickman
-  pushforward fact.
-- Lean: 27 files (8608 lines); lake build 30 jobs; Audit.lean 402 entries (240/92/34/36). Re-run in Session 66.
-- log/entries.json: 39 entries.
+- Weekly review DONE: notes/reviews/2026-11-30.md (sections 1-7 by a fresh-context helper; section 8 = coordinator
+  decisions). NEXT REVIEW: the 3:34 AM CT run of Monday 7 Dec (09:34 UTC).
+- Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN (review of 30 Nov;
+  (5.25) thread stopped); main paper v0.56 (bump at most twice a week, only on mathematical change). Paused: toolkit
+  note (5), H_m, 182, k = 3 GEH.
+- LWW: CLOSED. notes/lww-check-report.md (consolidated, 136 lines) + last card 2026-11-30-lww-minimal-K.md (attempt A:
+  K_0 ~ 10^3; no small K; audited). No further LWW cards unless LWW v3 or an outside comment appears.
+- 186: finite-band realisation of [8] (§4.2.4, Lemma 4.4) checked (notes/oai186-finite-band.md, proved relative to
+  stated inputs, audited; first unresolved: [8] Lemma 3.8); [14] Lemma 2.8 checked (notes/oai186-lemma28-check.md,
+  119 exact checks, audited, third volume method by the auditor). Our notes/sources-186.md misread (4.25): corrected.
+  Still unchecked: [8]'s analytic theorems (Lemma 3.8, Props 3.5, 3.11), the production run, (2.22)-(2.26) at full size,
+  the Dickman pushforward, the analytic step of Lemma 2.8, [14] Lemma 2.5's integrals (independent reproduction).
+- regress_all.py: validated end to end on jobs 240 (208 s) and 186-inner-I2old_L2_L3 (654 s): both identical
+  (code/cap6/regress_all_2026-11-30.json). NOTE: python-flint/gmpy2 are installed for python3.13 here, not for the
+  default python3 (3.11): run it as python3.13 code/cap6/regress_all.py. Full run (~10 core-hours) still to do once.
+- Flags: LWW flag updated in S67 (consolidated report; wording "significant evidence" withdrawn; 186 readings for an expert).
+- log/entries.json: 41 entries (merge the oldest into a daily summary in the next paper run).
 
 ## Next steps (in order)
-1. Weekly review (3:34 AM CT run, Monday 30 Nov): write notes/reviews/2026-11-30.md. The LWW check is complete for
-   Theorems 1 and 2: decide its summary form (a parity v1.2 remark needs rule 3j) and the parity programme's next main
-   line (genuinely new mechanisms; e.g. what exactly in "fixed sign => Type II small" fails for Λ(n+2), as a sharp model
-   problem); whether the Lean thread ((5.25) bound for the s != 1 terms) is still worth it; bound share.
-2. Parity leftovers (low priority): the reading R1 of p. 54; argument-only box steps.
-3. Bound share: the finite-band realisation of [8], or a second program for the Lemma 1.1 hypotheses. NO per-run regressions.
-4. Paused: rung 182 (restoration data unpublished); k = 3 GEH thread (stopped); H_m; toolkit note.
-5. Sources needed: see notes/sources-needed.md (all low priority).
+1. Parity (one attempt per research run): attempt B (Ratios-Conjecture route to prime pairs: Gou-Wang-Xu
+   arXiv:2611.18825, S. Lee arXiv:2610.32672; which L-function correlation at which shift scale implies HL for h = 2),
+   then attempt C (locate the OpenAI two-point Chowla preprint in 30 min; S50 P1-P3 template). Review §4.
+2. Bound share: [8] Lemma 3.8 (harmonic limits, exact-face pairing (3.23)) via Props 3.5/3.11; then (2.22)-(2.26) at full
+   size or a production-run piece if compute allows; then a draft write-up section in notes (decide verification-note
+   v1.1 in a paper run, 3j test).
+3. Paper run (tonight): shorten rem:186-status (move detail to the draft), add the S67 results only as one-line
+   pointers; README Small results / flags; site; log merge to <= 40 entries. Main paper bump only if content changes.
+4. regress_all.py full run once this month (python3.13; a research run with idle cores; ~10 core-hours over 4 cores).
+5. Paused: rung 182, k = 3 GEH, H_m, toolkit note. Sources needed: notes/sources-needed.md (all low priority).
+
+## Session 67 (3:34 AM CT research run of 30 Nov, started on time 09:34 UTC; no wait, no other run active) -- additions
+- Weekly review notes/reviews/2026-11-30.md (helper draft, coordinator section 8).
+- News search notes/news-2026-11-30.md (nothing new; LWW still v2).
+- Parity: notes/lww-check-report.md (helper; consolidated); notes/parity-attempts/2026-11-30-lww-minimal-K.md (helper card;
+  fresh-context audit: 1 error (4201 -> 4601), 2 gaps, 2 overstatements, 4 slips, 2 style; applied in a correction
+  block); code/parity/lww_K0_check.py (/usr/bin/python3 -I; <0.1 s; .out; re-run here).
+- Bound share: notes/oai186-finite-band.md + code/oai186_finite_band_check.py (/usr/bin/python3 -I; 3 s; 53 checks,
+  0 failures; audit 0 errors, 1 gap (card's own smoothing step), 3 overstatements, 5 slips, 4 style; correction block);
+  notes/oai186-lemma28-check.md + code/oai186_lemma28_check.py (/usr/bin/python3 -I; 3.4 s, 32 MB; 119 checks, 0
+  failures; audit 0 errors, 1 gap closed, 1 overstatement, 2 slips; correction block). Scripts re-run here, identical.
+- Exploration: digital signs (Thue-Morse, Rudin-Shapiro) along twins (code/explore/digital_twins.py; python3.13 -I with
+  numpy; 3.7 s): dead end (2-adically local).
+- papers/README.md lean-reduction row fixed (v1.3, frozen). sources-needed: Koukoulopoulos added.
+- Wolfram connector and mathbox skills NOT available (fresh-context helper audits instead). Lean not touched.
 
 ## Session 66 (7:34 PM CT paper run of 29 Nov, started on time 01:34 UTC 30 Nov; no wait) -- additions
 - Parity: notes/parity-attempts/2026-11-30-lww-s6-thm2.md (+ -audit.md; helper card; audit 0 errors in LWW or card,
