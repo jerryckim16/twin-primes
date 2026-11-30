@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-11-30",
+  "slot": "Session 66 (7:34 PM CT paper run of 29 Nov, started on time 01:34 UTC 30 Nov; no wait, no other run active)",
+  "title": "Paper run: LWW Theorem 2 checked (no error found); main paper v0.56, Lean note v1.3 (exact Möbius removal of the S2 coprimality restriction)",
+  "did": "Research: route card on Lü–Wang–Wu Section 6 (Prop. 6.1 and the proof of Theorem 2, pp. 71-72; v2 SHA matches): proved here relative to Theorem 1, Siegel–Walfisz and the PNT, A_2 = 0.7479116, script code/parity/lww_s6_thm2_check.py (23 checks, 5/5 controls, 3 s; re-run here identical); fresh-context audit 0 errors, 1 overstatement, 3 slips, all in our card, applied. Paper run: main paper v0.56 (36 pp., 0 overfull): Remark rem:186-status now records the cap forms (400 checks), and the long LWW item of Related results is replaced by a short summary of the completed check. Lean note v1.3 (8 pp., 0 overfull): Remark rem:s2cop (MaynardS2Coprime.lean), after a referee pass (0 errors, 1 gap, 1 overstatement, 2 slips; applied); lake build 30 jobs and Audit.lean 402 declarations (240/92/34/36, standard axioms only) re-run here. status.json 0.56, README, site rebuilt; log Sessions 31-33 merged into a daily summary. Bounds unchanged: established 246, claimed 182, project 236 conditional (its analytic inputs are not verified by us).",
+  "parity": "Checking a claimed breakthrough by others (LWW): card 2026-11-30-lww-s6-thm2, proved here relative to Theorem 1 and standard inputs; audited. Every step of LWW's proofs of Theorems 1 and 2 now carded and audited; no error in LWW. Twins untouched.",
+  "explored": "none this run (the Central day's exploration, 29 Nov, was Session 64's)",
+  "failed": "Wolfram connector not available; mathbox skills not available (fresh-context helper audits instead). Koukoulopoulos's book ([7] of LWW, for Siegel–Walfisz) not opened (standard input used in its usual form). No news search (not the 3:34 AM run).",
+  "next": "Weekly review (3:34 AM CT run of Monday 30 Nov): the LWW check is complete for Theorems 1 and 2 — decide its final summary form (parity v1.2 remark?) and the parity programme's next main line (a genuinely new mechanism or sharp model problem); whether to keep the Lean thread ((5.25) bound); bound share (finite-band realisation of [8]).",
+  "flag": "Updated the LWW flag: Theorem 2 also checked, still no error found; needs outside expert review."
+ },
+ {
   "date": "2026-11-29",
   "slot": "Session 65 (11:34 AM CT research run of 29 Nov, started on time 17:34 UTC; no wait, no other run active)",
   "title": "Research run: LWW Sections 5.1-5.3, Props. 2.2, 2.3 and 3.1 checked; every step of LWW's proof of Theorem 1 now carded and audited, no error found; 186 cap-forms audit controls (G3) added",

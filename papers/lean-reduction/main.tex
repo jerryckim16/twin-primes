@@ -324,7 +324,7 @@ alone is not exact.
 
 \begin{remark}[\lbl{Lean-checked}; file \tl{MaynardS2Coprime.lean}]\label{rem:s2cop}
 The exact part of Maynard's removal of the coprimality restriction \cite[(5.21)--(5.24)]{May15} is also checked,
-for every $R$, $k$ and $m$. Let $\Sigma'$ be the good-pair form of Theorem~\ref{thm:s2y}(3): pairs with
+for every $R$, $k$ and $m$. Let $\Sigma'$ be the restricted version of the left side of Theorem~\ref{thm:s2y}(3): pairs with
 $d_m=e_m=1$ and $W,[d_1,e_1],\dots,[d_k,e_k]$ pairwise coprime. Then:
 \begin{enumerate}
 \item \tl{sigmaPrime\_eq\_s2Restr}: if every entry of the support is coprime to $W$ and the entries of each tuple
@@ -334,13 +334,18 @@ are pairwise coprime, $\Sigma'$ equals the sum with only the cross conditions $(
 \sum_s\prod_{i\ne j}\mu(s_{i,j})\sum_{\substack{d,e:\ d_m=e_m=1\\ s_{i,j}\mid d_i,\ s_{i,j}\mid e_j}}\frac{\lambda_d\lambda_e}{\prod_i\varphi([d_i,e_i])},
 \]
 the outer sum over all $s\in\{1,\dots,R\}^{k(k-1)}$.
-\item \tl{maynard\_S2\_coprime\_decomp}: for squarefree support, the term $s=(1,\dots,1)$ is exactly
+\item \tl{maynard\_S2\_coprime\_decomp}: for $R\ge1$ and squarefree support, the term $s=(1,\dots,1)$ is exactly
 $\sum_u(y^{(m)}_u)^2/\prod_ig(u_i)$, so the cross form is this main term plus the sum of the terms with some
-$s_{i,j}\ne1$. With odd entries as well, each term takes the shape of \cite[(5.24)]{May15}
-(\tl{maynard\_S2\_coprime\_y}), with $a_i=[u_i,\,s_{i,j}:j\ne i]$ in place of Maynard's products.
+$s_{i,j}\ne1$. With odd entries as well, each term takes the form of \cite[(5.24)]{May15} \emph{before} his $\Sigma^*$
+simplification (\tl{maynard\_S2\_coprime\_y}): $\prod\mu(s_{i,j})\sum_u\prod_ig(u_i)\cdot
+\frac{y^{(m)}_a\mu(a)}{\prod g(a_i)}\cdot\frac{y^{(m)}_b\mu(b)}{\prod g(b_j)}$ with $a_i=[u_i,\,s_{i,j}:j\ne i]$ and
+$b_j=[u_j,\,s_{i,j}:i\ne j]$, over all $s$, in place of Maynard's products and his weights
+$\mu(u_i)^2/g(u_i)$, $\mu(s_{i,j})/g(s_{i,j})^2$.
 \end{enumerate}
 The bound \cite[(5.25)]{May15} on the terms with some $s_{i,j}\ne1$ is \emph{not} formalised, nor the reduction
-of the lcm form to Maynard's restricted sum $\Sigma^*$ with products. A non-vacuity example ($R=k=3$, $W=2$) has
+of the lcm form to Maynard's restricted sum $\Sigma^*$ with products; so the Lean $s\ne1$ terms agree with
+Maynard's only as a total (under the coprimality hypotheses of item~1), not term by term. Unlike Maynard's (5.21), the identity
+$1/\varphi([d,e])=\sum_{u\mid d,e}g(u)/(\varphi(d)\varphi(e))$ is proved here for all $d,e$, not only squarefree ones. A non-vacuity example ($R=k=3$, $W=2$, the first coordinate as $m$, $\lambda=1$ at $(1,3,1)$ and $(1,1,3)$, $0$ elsewhere) has
 $\Sigma'=1$ against the unrestricted value $3/2$, and the $s\ne1$ terms ($-1/2$) are recomputed directly over all
 $3^6$ choices of $s$.
 \end{remark}
@@ -368,7 +373,7 @@ $\frac NW\sum_u y_u^2/\prod\varphi(u_i)=(1+o(1))\varphi(W)^kN(\log R)^kI_k(F)/W^
 \begin{hypothesis}[the main term of $S_2$]\label{hyp:s2}
 The prime counts in the classes of Theorem~\ref{thm:s2}(4), the bound for
 the terms with some $s_{i,j}\ne1$ that separate the good-pair main term from the unrestricted form of
-Theorem~\ref{thm:s2y}(3) (their exact decomposition is Remark~\ref{rem:s2cop}),
+Theorem~\ref{thm:s2y}(3) (their exact decomposition, in lcm form and matching Maynard's terms only as a total, is Remark~\ref{rem:s2cop}),
 Lemma~5.3 of \cite{May15} ($y^{(m)}$ in terms of $y$), and the asymptotic
 $S_2=(1+o(1))\varphi(W)^kN(\log R)^{k+1}\sum_mJ^{(m)}_k(F)/(W^{k+1}\log N)$,
 which uses a level of distribution $\theta$ for the primes (for $\theta<1/2$,
@@ -449,7 +454,8 @@ Lemma~5.3 (\tl{MaynardS2Lemma53.lean}); Hypothesis~\ref{hyp:s2} narrowed; an int
 (1 error, 2 gaps, 3 overstatements, slips) applied;
 build and audit counts updated.
 \item[1.3] (29 Nov 2026) Remark~\ref{rem:s2cop}: the exact M\"obius removal of the coprimality restriction in the
-main term of $S_2$ (\tl{MaynardS2Coprime.lean}); Hypothesis~\ref{hyp:s2} narrowed; build and audit counts updated.
+main term of $S_2$ (\tl{MaynardS2Coprime.lean}); Hypothesis~\ref{hyp:s2} narrowed; build and audit counts updated;
+an internal fresh-context referee pass (0 errors, 1 gap, 1 overstatement, 2 slips; \tl{notes/audit-lean-note-v13.md}) applied.
 \end{description}
 
 \begin{thebibliography}{9}

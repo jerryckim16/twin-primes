@@ -1,5 +1,17 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-11-30 (update, Session 66) — Lü–Wang–Wu: Theorem 2 (each sign of μ(p+2) on half of the squarefree shifted primes) also checked; still no error found
+- **What.** Section 6 (Prop. 6.1, the squarefree count Σ_p μ²(p+2) log p = A_2 x + O(x/L^B), and the deduction of
+  Theorem 2 from Theorem 1) carded and audited: notes/parity-attempts/2026-11-30-lww-s6-thm2.md (+ -audit.md:
+  0 errors, 0 gaps, 1 overstatement and 3 slips in our card, applied). Only typos in LWW.
+- **Why it matters.** With this, every step of both main theorems of LWW has a route card and an adversarial audit,
+  relative to standard inputs. Same caveats as the Session 65 entry below (unread cited sources, reading R1 of p. 54,
+  argument-only box steps, all checks by AI agents). Theorem 2 is an elementary consequence of Theorem 1; it adds no
+  new risk and no new evidence about the hard part.
+- **Evidence label.** Proved here relative to Theorem 1, Siegel–Walfisz and the PNT; Computed (script
+  code/parity/lww_s6_thm2_check.py, 23 checks, 5 controls).
+- **Needs outside expert review:** yes (as before). Nothing about twin primes.
+
 ## 2026-11-29 (update, Session 65) — Lü–Wang–Wu (arXiv:2610.20242v2): our line-by-line check now covers every step of their proof of Theorem 1 (Σ_{p≤x} μ(p+2) = o(π(x))); no error found
 - **What.** This run carded and audited the last pieces: Section 5.1 (Lemmas 5.1-5.2), Section 5.2 (Prop. 5.3, the
   major-arc bound), Section 5.3 (the proof of Theorem 1) with Prop. 2.3 (removal of the auxiliary weight), Prop. 2.2
