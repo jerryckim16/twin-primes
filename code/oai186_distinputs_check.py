@@ -419,6 +419,16 @@ def secF():
     check("A*B1 > 1/2 + 1/40 (prime estimates cannot reach A*B1)", A + B1 > F(1, 2) + F(1, 40))
     check("A*B1 < 0.5253 (minorant level), margin 3e-7", A + B1 < F(5253, 10**4), fl(F(5253, 10**4) - A - B1))
     check("2*B1 = 0.502 < 1/2 + 2w_s = 0.5062 (inner squares, order 2)", 2 * B1 < F(1, 2) + 2 * F(31, 10000))
+    # [audit S68] robustness of the order-2 cap against [15] Rem 3.2 (Lemma 2.7 extended to 1/14 < sigma, which would
+    # need Type IV/V estimates that [15] does not prove): Type III (v) still forces sigma > 1/18 + 28w/9 (+2d/9), and
+    # with (ii) 56w + 4 sigma < 1 this caps w < 1/88 < 0.0121052 at d -> 0, so order 2 cannot reach A*B0 even then.
+    wAB0 = (A + B0 - F(1, 2)) / 2
+    cap2 = (1 - F(4, 18)) / (56 + F(112, 9))
+    check("[audit] order-2 cap with Type III forcing sigma > 1/18+28w/9 (no sigma>1/10 barrier) is 1/88 < w(A*B0)",
+          cap2 == F(1, 88) and cap2 < wAB0, f"1/88 = {fl(cap2)} vs {fl(wAB0)}")
+    cap4 = (1 - F(34, 162)) / (F(160, 3) + F(34, 9) * F(28, 9))
+    check("[audit] same relaxation for [15] 2.8(iii) Type I^(4) gives w < 8/659 = 0.012140 > w(A*B0) (order 4 only; "
+          "Type IV/V not in [15]; D^(3) moduli are not 4-tuply dense)", cap4 == F(8, 659) and cap4 > wAB0, fl(cap4))
 
 
 def secG():

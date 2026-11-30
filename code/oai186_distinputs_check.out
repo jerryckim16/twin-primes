@@ -69,6 +69,8 @@
   PASS A*B1 > 1/2 + 1/40 (prime estimates cannot reach A*B1)
   PASS A*B1 < 0.5253 (minorant level), margin 3e-7   [3e-07]
   PASS 2*B1 = 0.502 < 1/2 + 2w_s = 0.5062 (inner squares, order 2)
+  PASS [audit] order-2 cap with Type III forcing sigma > 1/18+28w/9 (no sigma>1/10 barrier) is 1/88 < w(A*B0)   [1/88 = 0.01136363636 vs 0.01210515165]
+  PASS [audit] same relaxation for [15] 2.8(iii) Type I^(4) gives w < 8/659 = 0.012140 > w(A*B0) (order 4 only; Type IV/V not in [15]; D^(3) moduli are not 4-tuply dense)   [0.01213960546]
 [G] App. A.4 range identities and [19] proof-of-Prop-1 ranges
   PASS A.4: overlap (1-72w-24d)/4, distances (1-48w-16d-4s)/4, (1-64w-20d-2s)/2; [15] 2.8(ii) start 1/4+14w+4d   [200/200 random points]
 [N] negative controls (each condition must be FALSE)
@@ -88,5 +90,5 @@
   PASS NEG mutated [8] (2.15) r=3 '240w+80d<4' still implied by sources (vertex test)
   PASS NEG mutated Prop 2.16 transcription 54w+15d+4s (instead of 5s) agrees with PM 2.8(i) at (0.009,0.001,0.1)
 
-81 checks, 0 failures, 14 negative controls
-runtime 0.49 s
+83 checks, 0 failures, 14 negative controls
+runtime 0.45 s
