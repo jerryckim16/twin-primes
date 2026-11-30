@@ -3,40 +3,39 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 65, 11:34 AM CT research run of 29 Nov, started 17:34 UTC): PHASE B
+## POSITION (after Session 66, 7:34 PM CT paper run of 29 Nov, started 01:34 UTC 30 Nov): PHASE B
 - Bounds: established 246; claimed 182; project 236 CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional. Unchanged.
 - PHASE B. Time split: ~35% parity programme, ~25% other small results (3g), ~20% bound work, ~15-20% exploration.
 - Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN (Section 6.4 = subsec:lww-transfer);
-  lean-reduction v1.2 (28 Nov); main paper v0.55 (29 Nov). Paused: toolkit note (5), H_m, 182.
-  NOT YET WRITTEN UP: Sessions 64 and 65 (below) -> tonight's paper run.
-- Weekly review: notes/reviews/2026-11-23.md. NEXT REVIEW: the first run starting on Monday 30 Nov, Central time
-  (the 3:34 AM CT run, 09:34 UTC 30 Nov).
-- LWW flag (arXiv:2610.20242, still v2 as of 29 Nov 17:35 UTC) UPDATED in Session 65: EVERY step of LWW's proof of
-  Theorem 1 now has a card + fresh-context audit (Sections 2-5, Appendix A); no error in LWW. Relative to standard
-  inputs (BV, Siegel, MSTT Lemma 3.9(ii)/Vinogradov-Korobov, Weil/Estermann, MVT, MR Lemma 8, derivative tests, Mertens,
-  PNT). Still open: reading R1 (p. 54), argument-only box steps (Section 4), unread sources (MV 1974, IK, Murty-Vatwani
-  2018), Section 6 (Theorem 2). Needs outside expert review.
-- 186: cap forms (2.12)/(2.15) checked; G3 controls added in Session 65 (400 checks, 0 failures). Still unchecked: [8]'s
-  analytic theorems, the finite-band realisation (Sec. 4.2.4, Lemma 4.4, Prop. 4.6 of [8]), [14] Lemma 2.8, the
-  production run, (2.22)-(2.26) at full size, the Dickman pushforward fact.
-- Lean: 27 files; lake build 30 jobs; Audit.lean 402 entries (240/92/34/36). Not touched in Session 65.
-- log/entries.json has 41 entries: the paper run should merge the oldest into a daily summary.
+  lean-reduction v1.3 (29 Nov; Remark rem:s2cop); main paper v0.56 (29 Nov; LWW summary in sec:related, cap forms in
+  rem:186-status). Paused: toolkit note (5), H_m, 182. Everything through Session 66 is written up.
+- Weekly review: notes/reviews/2026-11-23.md. NEXT REVIEW: the 3:34 AM CT run of Monday 30 Nov (09:34 UTC).
+- LWW flag (arXiv:2610.20242, v2) UPDATED in Session 66: Theorem 2 (Section 6) also carded + audited; every step of
+  both main theorems has a card and an audit, no error in LWW, relative to standard inputs. Still open: reading R1
+  (p. 54), argument-only box steps (Section 4), unread sources (MV 1974, IK, Murty-Vatwani 2018, Koukoulopoulos [7]).
+  Needs outside expert review.
+- 186: cap forms checked (400 checks). Still unchecked: [8]'s analytic theorems, the finite-band realisation
+  (Sec. 4.2.4, Lemma 4.4, Prop. 4.6 of [8]), [14] Lemma 2.8, the production run, (2.22)-(2.26) at full size, the Dickman
+  pushforward fact.
+- Lean: 27 files (8608 lines); lake build 30 jobs; Audit.lean 402 entries (240/92/34/36). Re-run in Session 66.
+- log/entries.json: 39 entries.
 
 ## Next steps (in order)
-1. Paper run (7:34 PM CT 29 Nov): write up Sessions 64-65. Main paper sec:related: one or two sentences (LWW check
-   complete relative to standard inputs, no error found, needs expert review; Prop. 4.5(ii)); rem:186-status (cap forms +
-   G3 controls); lean-reduction note: S2 coprimality removal (notes/lean-s2-coprime.md) if it passes a referee pass.
-   Parity paper v1.1 is frozen: a v1.2 remark on the completed check only if the weekly review approves (rule 3j).
-   Merge the oldest log entries into a daily summary.
-2. Weekly review (first run starting Monday 30 Nov, Central time): the LWW check is complete; decide its summary form
-   and the parity programme's next main line (genuinely new mechanisms; e.g. what exactly in "fixed sign => Type II small"
-   fails for Λ(n+2), stated as a sharp model problem); whether the Lean thread is still worth it; bound share.
-3. Parity leftovers (low priority): Section 6 (Theorem 2, pp. 70-71); the reading R1 of p. 54.
-4. Bound share: the finite-band realisation of [8], or a second program for the Lemma 1.1 hypotheses. NO per-run regressions.
-5. Paused: rung 182 (restoration data unpublished); k = 3 GEH thread (stopped); H_m; toolkit note.
-6. Sources needed: Shiu 1980 (low priority, bypassed), Baker-Harman 1998, the OpenAI two-point Chowla preprint,
-   Murty-Vatwani 2017 and 2018, BFI86, HB83, Montgomery-Vaughan 1974, Iwaniec-Kowalski, the 182 restoration data
-   (notes/sources-needed.md).
+1. Weekly review (3:34 AM CT run, Monday 30 Nov): write notes/reviews/2026-11-30.md. The LWW check is complete for
+   Theorems 1 and 2: decide its summary form (a parity v1.2 remark needs rule 3j) and the parity programme's next main
+   line (genuinely new mechanisms; e.g. what exactly in "fixed sign => Type II small" fails for Λ(n+2), as a sharp model
+   problem); whether the Lean thread ((5.25) bound for the s != 1 terms) is still worth it; bound share.
+2. Parity leftovers (low priority): the reading R1 of p. 54; argument-only box steps.
+3. Bound share: the finite-band realisation of [8], or a second program for the Lemma 1.1 hypotheses. NO per-run regressions.
+4. Paused: rung 182 (restoration data unpublished); k = 3 GEH thread (stopped); H_m; toolkit note.
+5. Sources needed: see notes/sources-needed.md (all low priority).
+
+## Session 66 (7:34 PM CT paper run of 29 Nov, started on time 01:34 UTC 30 Nov; no wait) -- additions
+- Parity: notes/parity-attempts/2026-11-30-lww-s6-thm2.md (+ -audit.md; helper card; audit 0 errors in LWW or card,
+  1 overstatement, 3 slips, applied), code/parity/lww_s6_thm2_check.py (/usr/bin/python3 -I; 3 s).
+- Paper run: main paper v0.56; lean-reduction v1.3 (referee notes/audit-lean-note-v13.md, applied); status.json 0.56;
+  README; site rebuilt; log Sessions 31-33 -> log/archive-2026-11-18.json.
+- Lean 4.35.0 in /root/tools; lake build + Audit.lean re-run (unchanged tree). No exploration. Wolfram/mathbox NOT available.
 
 ## Session 65 (11:34 AM CT research run of 29 Nov, started on time 17:34 UTC; no wait) -- additions
 - Parity (LWW v2, SHA 7ac34131...2423d000 re-checked; no v3): route cards + fresh-context audits (all applied):

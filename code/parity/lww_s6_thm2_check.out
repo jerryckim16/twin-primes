@@ -1,0 +1,64 @@
+(A) A_2 = 0.747911632 (truncated at l <= 10000000; true value in [A_2*exp(-2.0e-07), A_2])
+    A_1 = 0.373955816   A_6 = 0.897493958   2*A_1 = 0.747911632
+PASS A_2 = 2 A_1 (l=2 factor is 1 - 1/2)
+PASS A_6 = A_2 / (1 - 1/6)
+PASS A_2 in (0,1)
+    controls: A_1 = 0.373956, 6/pi^2 = 0.607927, prod_{l>2}(1-1/l^2) = 0.810569
+(B) empirical ratios
+    h=  2 X=    10000 pi=   1229  count/pi=0.751017  (sum log p)/X=0.743410  A_h=0.747912
+    h=  2 X=   100000 pi=   9592  count/pi=0.749791  (sum log p)/X=0.747458  A_h=0.747912
+    h=  2 X=  1000000 pi=  78498  count/pi=0.747688  (sum log p)/X=0.746493  A_h=0.747912
+    h=  2 X= 10000000 pi= 664579  count/pi=0.748194  (sum log p)/X=0.747832  A_h=0.747912
+PASS h=2: |count/pi - A_h| < 2e-3 at X=1e7
+PASS h=2: |(sum log p)/X - A_h| < 2e-3 at X=1e7
+CONTROL OK (fails as expected) N1: A_1 (product incl. l=2) for h=2
+CONTROL OK (fails as expected) N2: 6/pi^2 for h=2
+CONTROL OK (fails as expected) N3: prod_{l>2}(1-1/l^2) for h=2
+    h=  1 X=    10000 pi=   1229  count/pi=0.375915  (sum log p)/X=0.373280  A_h=0.373956
+    h=  1 X=   100000 pi=   9592  count/pi=0.372498  (sum log p)/X=0.371448  A_h=0.373956
+    h=  1 X=  1000000 pi=  78498  count/pi=0.373131  (sum log p)/X=0.372599  A_h=0.373956
+    h=  1 X= 10000000 pi= 664579  count/pi=0.373956  (sum log p)/X=0.373807  A_h=0.373956
+PASS h=1: |count/pi - A_h| < 2e-3 at X=1e7
+PASS h=1: |(sum log p)/X - A_h| < 2e-3 at X=1e7
+CONTROL OK (fails as expected) N4: A_2 used for h=1
+    h=  6 X=    10000 pi=   1229  count/pi=0.896664  (sum log p)/X=0.888025  A_h=0.897494
+    h=  6 X=   100000 pi=   9592  count/pi=0.898040  (sum log p)/X=0.895417  A_h=0.897494
+    h=  6 X=  1000000 pi=  78498  count/pi=0.896864  (sum log p)/X=0.895544  A_h=0.897494
+    h=  6 X= 10000000 pi= 664579  count/pi=0.897470  (sum log p)/X=0.897055  A_h=0.897494
+PASS h=6: |count/pi - A_h| < 2e-3 at X=1e7
+PASS h=6: |(sum log p)/X - A_h| < 2e-3 at X=1e7
+    h= -2 X=    10000 pi=   1229  count/pi=0.752644  (sum log p)/X=0.744351  A_h=0.747912
+    h= -2 X=   100000 pi=   9592  count/pi=0.748019  (sum log p)/X=0.745615  A_h=0.747912
+    h= -2 X=  1000000 pi=  78498  count/pi=0.747191  (sum log p)/X=0.746060  A_h=0.747912
+    h= -2 X= 10000000 pi= 664579  count/pi=0.747770  (sum log p)/X=0.747425  A_h=0.747912
+PASS h=-2: |count/pi - A_h| < 2e-3 at X=1e7
+PASS h=-2: |(sum log p)/X - A_h| < 2e-3 at X=1e7
+PASS pointwise 2*1_{mu(m)=k} = mu^2(m) + k mu(m), m <= 2000002, k = +-1
+CONTROL OK (fails as expected) N5: (mu^2 - k mu)/2
+PASS mu^2 from mu agrees with squarefree sieve up to 2000002
+(C)/(F) sign counts
+PASS X=10000: #{mu(p+2)=+1}=452 = (S2+S1)/2, #{=-1}=471 = (S2-S1)/2 (S2=923, S1=-19)
+    X=   10000  S1/pi=-0.01546  #{+1}/pi=0.36778  #{-1}/pi=0.38324  A_2/2=0.37396  share(+1 | sqfree)=0.48971
+PASS X=100000: #{mu(p+2)=+1}=3586 = (S2+S1)/2, #{=-1}=3606 = (S2-S1)/2 (S2=7192, S1=-20)
+    X=  100000  S1/pi=-0.00209  #{+1}/pi=0.37385  #{-1}/pi=0.37594  A_2/2=0.37396  share(+1 | sqfree)=0.49861
+PASS X=1000000: #{mu(p+2)=+1}=29274 = (S2+S1)/2, #{=-1}=29418 = (S2-S1)/2 (S2=58692, S1=-144)
+    X= 1000000  S1/pi=-0.00183  #{+1}/pi=0.37293  #{-1}/pi=0.37476  A_2/2=0.37396  share(+1 | sqfree)=0.49877
+PASS X=2000000: #{mu(p+2)=+1}=55439 = (S2+S1)/2, #{=-1}=56025 = (S2-S1)/2 (S2=111464, S1=-586)
+    X= 2000000  S1/pi=-0.00393  #{+1}/pi=0.37224  #{-1}/pi=0.37618  A_2/2=0.37396  share(+1 | sqfree)=0.49737
+PASS 1/phi(d^2) <= tau(d)/d^2 for all d <= 200000
+(D) y=    10  sum_{y<d<=200000} |mu(d)|/phi(d^2) = 9.478e-02   log(y)/y = 2.303e-01   ratio=0.412
+(D) y=   100  sum_{y<d<=200000} |mu(d)|/phi(d^2) = 1.024e-02   log(y)/y = 4.605e-02   ratio=0.222
+(D) y=  1000  sum_{y<d<=200000} |mu(d)|/phi(d^2) = 9.949e-04   log(y)/y = 6.908e-03   ratio=0.144
+(D) y= 10000  sum_{y<d<=200000} |mu(d)|/phi(d^2) = 9.495e-05   log(y)/y = 9.210e-04   ratio=0.103
+PASS tail sum <= log(y)/y at y = 1e2, 1e3, 1e4 (constant 1 suffices here)
+(E) y=  10  #{p<=1e7: some d>y has d^2|p+2} =   32173   trivial bound sum_{d>y}(X+2)/d^2 = 948501
+PASS (E) count <= trivial bound at y=10
+(E) y=  30  #{p<=1e7: some d>y has d^2|p+2} =   10983   trivial bound sum_{d>y}(X+2)/d^2 = 324678
+PASS (E) count <= trivial bound at y=30
+(E) y= 100  #{p<=1e7: some d>y has d^2|p+2} =    3328   trivial bound sum_{d>y}(X+2)/d^2 = 96340
+PASS (E) count <= trivial bound at y=100
+(E) y= 300  #{p<=1e7: some d>y has d^2|p+2} =    1145   trivial bound sum_{d>y}(X+2)/d^2 = 30116
+PASS (E) count <= trivial bound at y=300
+controls: 5/5 failed as expected
+unexpected outcomes: 0
+runtime 3.1 s
