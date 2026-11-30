@@ -99,3 +99,9 @@
 - Why needed: LWW use [6, Cor. 8.13] (second-derivative test) and [6, Thm 8.4] (with a fixed k) in the proof of (5.4)-(5.5); our card replaces Thm 8.4 by the standard k-th derivative test with k chosen by subrange, so only the exact printed form of Thm 8.4 is unverified.
 - Tried (2026-11-29): book, not open access; no copy found.
 - Date: 2026-11-29. Status: needed (low priority).
+
+## Koukoulopoulos: "The Distribution of Prime Numbers", AMS Graduate Studies in Mathematics 203 (2019) (LWW's ref. 7; Siegel–Walfisz as used in LWW Section 6)
+- Why: LWW's Section 6 (Theorem 2) cites it for the Siegel–Walfisz input; our card (2026-11-30-lww-s6-thm2.md) used the
+  standard statement instead.
+- Tried: nothing beyond the reference list (commercial textbook; no open copy known). Not a blocking item.
+- Date: 2026-11-30 (Session 67, from the consolidated LWW report). Status: needed (low priority).
