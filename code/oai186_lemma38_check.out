@@ -47,11 +47,12 @@ PASS (3.34) integral <= true bin constant (bins use z at right endpoints, 1/z in
 PASS caps nonincreasing in the radial index and j-ranges contiguous from 0 (=> domains divisor-closed)
 PASS H0 c H1 c Hf pointwise in (radial index, cap) (every 7th j and all range endpoints)
 PASS [8] p. 24: 68225 h < xi0/rho (fragment caps below the companion's ambient cap)   [margin 1.097e-06]
-PASS randomised: deleting a fragment or shrinking a seed keeps a member inside H_O / H_0
+PASS randomised: deleting a fragment or shrinking a seed keeps a member inside H_O / H_0   [1734 members, 54 with a fragment above the smallest cap, 36 deletions changing shell]
+PASS randomised deletion test is not vacuous (members with binding-size fragments and shell changes occur)
 [N] negative controls
 PASS NEG Lemma 3.2 support claim for the NON-hereditary support {(35,1,1)} -> fails as required   [lambda((5,1,1)) = -45/2744]
 PASS NEG face identity with (3.7) missing its 1/B_R -> fails as required
-PASS NEG exact-face square = sum with erased roots forced coprime (finite level) -> fails as required   [4.325259 vs 4.027861]
+PASS NEG exact-face square = sum with erased roots forced coprime (finite level) -> fails as required   [2.920229 vs 2.826404]
 PASS NEG mass of (3.15) without the 1/m! equals e^gamma zeta -> fails as required
 PASS NEG harmonic limit for 1_{sampled set} (discontinuous everywhere) equals its nu-integral 0 -> fails as required   [harmonic sum 1.2345, nu-integral 0]
 PASS NEG Prop 3.5 first moment with average over all residues mod p -> fails as required
@@ -62,5 +63,5 @@ PASS NEG (3.32) without the 1/10000 retreat keeps s + 2r_c + 2z < 1 -> fails as 
 PASS NEG divisor-closure of a mask with increasing cap -> fails as required
 PASS NEG marginal continuity at t2 = 0.6 for a measure with an atom -> fails as required
 
-49 checks, 0 failures; of the checks, 12 are negative controls that fail as required
-runtime 5.3 s
+50 checks, 0 failures; of the checks, 12 are negative controls that fail as required
+runtime 5.1 s

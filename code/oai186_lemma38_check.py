@@ -23,7 +23,8 @@ Sections:
   [I] [14] (1.5) cap masks: caps nonincreasing along the radial index (so the domains are divisor-closed),
       H0 c H1 c Hf, randomised deletion test; and 68225 h < xi0/rho
   [N] negative controls (must fail)
-usage: python3.13 -I code/oai186_lemma38_check.py > code/oai186_lemma38_check.out"""
+usage: python3.13 -I code/oai186_lemma38_check.py > code/oai186_lemma38_check.out
+Audit (Session 68): (3.16) piece comparison moved to mpmath; [I] randomised deletion redrawn so caps bind."""
 import sys, time, random, math
 from fractions import Fraction as F
 from itertools import product
@@ -245,11 +246,14 @@ lap_ok = True
 worst = 0
 for s in [0.25, 1.0, 3.0, 7.0]:
     lhs = zf * simpson_grid(lambda m: math.exp(-s * zf * m * hgrid) * rho_g[m], 0, NG)
-    rhs = float(eg * zeta * mp.exp(mp.quad(lambda u: (mp.exp(-s * u) - 1) / u, [0, zf])))
-    piece = float(eg * u0 * mp.exp(mp.quad(lambda u: (mp.exp(-s * u) - 1) / u, [0, u0])) *
-                  mp.exp(mp.quad(lambda u: mp.exp(-s * u) / u, [u0, zf])))
-    worst = max(worst, abs(lhs - rhs), abs(piece - rhs))
-    lap_ok = lap_ok and abs(lhs - rhs) < 1e-9 and abs(piece - rhs) < 1e-20
+    # audit (Session 68): the piece factorisation is compared in 30-digit mpmath; the earlier float comparison
+    # with tolerance 1e-20 passed only by float-rounding luck (it fails for an immaterial change of rho*)
+    rhs_mp = mp.mpf(eg) * mp.mpf(zf) * mp.exp(mp.quad(lambda u: (mp.exp(-s * u) - 1) / u, [0, zf]))
+    piece_mp = mp.mpf(eg) * u0 * mp.exp(mp.quad(lambda u: (mp.exp(-s * u) - 1) / u, [0, u0])) * \
+        mp.exp(mp.quad(lambda u: mp.exp(-s * u) / u, [u0, zf]))
+    rhs, piece = float(rhs_mp), float(piece_mp)
+    worst = max(worst, abs(lhs - rhs))
+    lap_ok = lap_ok and abs(lhs - rhs) < 1e-9 and abs(piece_mp - rhs_mp) < mp.mpf(10) ** -20
 check("(3.16): Laplace transform of rho_D(t/zeta)dt = e^g zeta exp(int_0^zeta (e^-su - 1)du/u) = "
       "small-cofactor x fragment factor (zeta = xi0/rho*, u0 = 0.2, s in {1/4,1,3,7})", lap_ok, f"max err {worst:.2e}")
 Lz = math.log(zf / u0)
@@ -486,21 +490,33 @@ def member(mask, cfg, d):
 
 
 okdel = True
-for trial in range(400):
+# audit (Session 68): the original draw (fragments <= 30000 < every cap, seeds <= 900) never made a cap bind and
+# kept only ~5% members; the draw below reaches every shell and lets fragments exceed the smaller caps.
+nmem = nbig = nshell = 0
+for trial in range(1500):
     for name, d in [('outer', 40), ('base', 39)]:
-        cfg = [[random.randint(0, 900)] + [random.randint(1, 30000) for _ in range(random.choice([0, 0, 0, 1]))]
+        cfg = [[random.randint(0, 2400)] + [random.randint(1, 70000) for _ in range(1 if random.random() < 0.03 else 0)]
                for _ in range(d)]
         if not member(masks[name], cfg, d):
             continue
-        ci = random.randrange(d)
+        nmem += 1
+        mx = max((max(c[1:]) if len(c) > 1 else 0) for c in cfg)
+        nbig += mx > min(c_ for _, _, c_ in masks[name])
+        withf = [t for t in range(d) if len(cfg[t]) > 1]
+        ci = random.choice(withf) if withf and random.random() < 0.5 else random.randrange(d)
         cfg2 = [list(c) for c in cfg]
         if len(cfg2[ci]) > 1 and random.random() < 0.5:
             cfg2[ci].pop()
         else:
             cfg2[ci][0] = random.randint(0, cfg2[ci][0])
+        if cap_of(masks[name], sum(sum(c) for c in cfg2)) != cap_of(masks[name], sum(sum(c) for c in cfg)):
+            nshell += 1
         if not member(masks[name], cfg2, d):
             okdel = False
-check("randomised: deleting a fragment or shrinking a seed keeps a member inside H_O / H_0", okdel)
+check("randomised: deleting a fragment or shrinking a seed keeps a member inside H_O / H_0", okdel,
+      f"{nmem} members, {nbig} with a fragment above the smallest cap, {nshell} deletions changing shell")
+check("randomised deletion test is not vacuous (members with binding-size fragments and shell changes occur)",
+      nmem >= 100 and nbig >= 5 and nshell >= 5)
 
 # ---------------------------------------------------------------- [N]
 print("[N] negative controls")
