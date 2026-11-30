@@ -24,6 +24,8 @@ which (3.11) needs before any distribution estimate can be applied. The card che
 Not checked here:
 - The distribution estimates themselves (Cor 2.19, Prop 2.22, Prop 2.12(iii), App. A; [15], [19]).
 - Whether [15]'s own dense-divisibility class is the class of [8] Def 2.1 (the interface item; see Next).
+  [corrected in audit: resolved for Def 2.1 itself. [15] = arXiv:1402.0811v3, Def 2.1 (PDF p. 8), is verbatim [8]
+  Def 2.1 (every allocation j + k = i − 1), i.e. the starred class. See Audit, finding 2.]
 - The per-row numerics (guards, budgets, coverage; [14, Lem 1.1]). These were verified exactly in
   `notes/oai186-lemma11-analytic.md` (rows 9, 10, 18) and are only cited here.
 - The band replacement (Lemma 4.4), which is in `notes/oai186-finite-band.md` steps 1-4.
@@ -61,7 +63,8 @@ Not checked here:
     - §2: Lemma 2 and the proof of Thm 2: pp. 7-8.
   - The three items [8] cites ("[17, §1.1]" starred class, "[17, Thm. 2]" lower inclusion, "[17, Prop. 1]")
     have exactly these numbers and this content in arXiv v2. That the journal numbering agrees is assumed, not checked.
-- Not opened: [15] Polymath 8a (Def 2.1, Lem 2.10, Thm 2.8); [19] Stadlmann; [14] the companion (row numerics, cited
+- Not opened: [15] Polymath 8a (Def 2.1, Lem 2.10, Thm 2.8) [corrected in audit: Def 2.1 and the statement of
+  Lem 2.10 were read by the audit in arXiv:1402.0811v3; see Audit]; [19] Stadlmann; [14] the companion (row numerics, cited
   through `notes/oai186-lemma11-analytic.md`). Everything [8] takes from them is **[Cl]**.
 
 Script: `code/oai186_dense_div_check.py`, run with `python3.13 -I code/oai186_dense_div_check.py`. Output:
@@ -87,8 +90,8 @@ Notation as in [8]:
 | # | Step (restated) | Re-derivation / check | Status |
 |---|---|---|---|
 | 1 | **Def 2.1** (p. 4): m ∈ D^(r)(Y) iff, for all j + k = r − 1 and all 1 ≤ U ≤ Ym, m = uv with U/Y ≤ v ≤ U, u ∈ D^(j), v ∈ D^(k). [8] says this is S-W's starred class D*_{r,Y}. | S-W's D*_{i,y} (arXiv p. 2): for each j, {d \| n : d ∈ D*_j, n/d ∈ D*_{i−1−j}} is y-dense and contains 1 and n. The windows [v, Yv] cover [1, Ym] iff the admissible v contain 1 and m with consecutive ratios ≤ Y, so the two definitions are the same. [C]: chain criterion = literal U-sweep. S-W's lists up to 32 at y = 2 are reproduced for i = 1..5. 8424 ∈ D_{3,2} \ D*_{3,2} and 65520 ∈ D_{4,2} \ D*_{4,2}, as S-W state. D* = D for r ≤ 2 holds on m ≤ 3000. Control: the starred and unstarred classes differ at order 3 [NEG A]. | [Lit] + [P] + [C] |
-| 2 | Nesting D^(r+1)(Y) ⊆ D^(r)(Y) (p. 4); monotonicity D^(r)(Y) ⊆ D^(r)(Y′) for Y ≤ Y′ (used in §4.2.4, not stated). | Nesting, by induction on r: for j + k = r − 1, use the allocation (j+1, k) of order r + 1, then D^(j+1) ⊆ D^(j). Monotonicity, by induction on r: for U ≤ Ym, the Y-factorisation also works for Y′. For Ym < U ≤ Y′m, take v = m, u = 1; this is valid because m ∈ D^(r)(Y) ⊆ D^(k)(Y) ⊆ D^(k)(Y′). [C] for m ≤ 2000, r ≤ 3, five values of Y. Every Y-smooth m is in D^(r)(Y) for r ≤ 4 [C]. | [P] + [C] |
-| 3 | The p. 4 "elementary properties" (divisor/multiple with an adjusted Y; lcm of singly dense integers), from [15, Lem 2.10]. | Not used anywhere in the chain below. Finite check only [C]. The lcm claim, for squarefree integers, also follows from Tenenbaum's criterion. Control: a divisor does not keep the same Y (6 ∈ D^(1)(2), 3 ∉) [NEG A]. | [Cl] ([15] not opened); finite [C] |
+| 2 | Nesting D^(r+1)(Y) ⊆ D^(r)(Y) (p. 4); monotonicity D^(r)(Y) ⊆ D^(r)(Y′) for Y ≤ Y′ (used in §4.2.4; not displayed in [8], but contained in the cited [15, Lem 2.10(0)] [corrected in audit]). | Nesting, by induction on r: for j + k = r − 1, use the allocation (j+1, k) of order r + 1, then D^(j+1) ⊆ D^(j). Monotonicity, by induction on r: for U ≤ Ym, the Y-factorisation also works for Y′ (U/Y′ ≤ U/Y ≤ v, and its factors of orders j, k < r lie in the Y′-classes by the induction hypothesis [made explicit in audit]). For Ym < U ≤ Y′m, take v = m, u = 1 (1 lies in every class); this is valid because m ∈ D^(r)(Y) ⊆ D^(k)(Y) ⊆ D^(k)(Y′). [C] for m ≤ 2000, r ≤ 3, five values of Y. Every Y-smooth m is in D^(r)(Y) for r ≤ 4 [C]. | [P] + [C] |
+| 3 | The p. 4 "elementary properties" (divisor/multiple with an adjusted Y; lcm of singly dense integers), from [15, Lem 2.10]. | Not used anywhere in the chain below. Finite check only [C]. The lcm claim, for squarefree integers, also follows from Tenenbaum's criterion. Control: a divisor does not keep the same Y (6 ∈ D^(1)(2), 3 ∉) [NEG A]. | [Cl] ([15] not opened) [corrected in audit: statements [Lit] in [15] Lem 2.10(0)-(iii), arXiv:1402.0811v3 PDF p. 12; proofs not audited. Lem 2.10(0) also contains the monotonicity in Y used in step 15(d), so this citation is not wholly unused]; finite [C] |
 | 4 | **Lemma 2.2, first assertion**: for squarefree Q, if p^r ≤ YQ_{<p} for every p \| Q with p > Y, then Q ∈ D^(r)(Y). [8]: "the lower inclusion in [17, Thm. 2]". | [17] Thm 2 (p. 3): S_y ⊆ B_{θl} ⊆ D*_{i,y} ⊆ D_{i,y} ⊆ B_{θu}, with θ_l(n) = max(y, (yn)^{1/i}). B_{θl} is exactly [8]'s hypothesis (p_{j+1} ≤ y or p_{j+1}^i ≤ y p_1⋯p_j), with y ≥ 2 as in [8]. The S-W proof was read (pp. 7-8, Lemma 2 by induction on Ω(n), then Thm 2(ii) by induction on i) and re-derived line by line. Case R ≤ my/p^v: p goes into d_v, and p^v ≤ y d_v. Case R > my/p^v: R′ = R/p ≥ 1 because p^i > my is excluded; p goes into d_w, and p^w ≤ y d_w because p^i ≤ ym. Both cases are correct. [C]: exhaustive over squarefree Q ≤ 30000, r ≤ 4, Y ∈ {2, 3, 5, 10} (6782 hypothesis cases). The upper inclusion holds as well. Controls: exponent r − 1 fails (Q = 6, r = 2, Y = 2); the converse fails (210 ∈ D^(3)(5), but 7³ > 5·30) [NEG B]. | [Lit] + [P] + [C] |
 | 5 | **Lemma 2.2, second assertion**: if Q ∈ D^(r)(Y) and W is squarefree, Y-smooth and coprime to Q, then WQ ∈ D^(r)(Y). Its proof adjoins one prime p ≤ Y, p ∤ N at a time. | Induction on r over all N. For U ≤ YN, factor N at U and adjoin p to u (the order j < r instance of the statement). For U ≥ p, factor at U/p and adjoin p to v. The ranges cover [1, YNp] because p ≤ Y ≤ YN. [C]: N ≤ 4000, r ≤ 3, Y ∈ {2, 3, 7, 23/2}, 17 554 cases. Adjoining W = ∏_{p≤w0} p with w0 < Y: 78 cases. Control: a prime Y < p ≤ YN cannot always be adjoined at order 2 (N = 2, p = 3, Y = 2) [NEG C]. Remark [P, C]: if W contained every prime ≤ Y, the only Q > 0 coprime to W in D^(1)(Y) would be Q = 1. In [8], w0 = log log log x ≪ R^ξ, so this degenerate case does not occur. | [P] + [C] |
 | 6 | **Order-one insertion** (last sentence of Lemma 2.2's proof): if N ∈ D^(1), p ∤ N and p ≤ YN, then Np ∈ D^(1). | At order 1, both factors are in D^(0) = ℤ_{>0}. The two windows U ≤ YN and U ≥ p overlap because p ≤ YN. [C]: 84 581 cases. Control: p > YN fails [NEG C]. | [P] + [C] |
@@ -111,8 +114,10 @@ Props 2.3/2.4, the order-two insertion step, Lemmas 4.1/4.3 and Prop 4.2 was re-
    arXiv v2, Prop 1 is the characterisation D_{2,y} = D*_{2,y} = B_θ, which S-W explicitly state **without proof**.
    The wording "stated in" is accurate, and [8] supplies its own complete proof (step 8), so nothing rests on the
    unproved Prop 1. A reader should not take "[17, Prop. 1]" as a proved source.
-2. **TERSE (monotonicity in Y).** Passing from D^(r)(R^ξ) to D^(r)(x^δ) uses D^(r)(Y) ⊆ D^(r)(Y′) for Y ≤ Y′. [8] never
-   states this. It is proved here by induction (step 2) and checked [C].
+2. **TERSE (monotonicity in Y).** Passing from D^(r)(R^ξ) to D^(r)(x^δ) uses D^(r)(Y) ⊆ D^(r)(Y′) for Y ≤ Y′. [8] does
+   not display this, and does not invoke it at p. 26 [corrected in audit: the original "[8] never states this" was too
+   strong; [8] p. 4 cites [15, Lem 2.10(0)-(iii)], and Lem 2.10(0) states exactly this monotonicity]. It is also proved
+   here by induction (step 2) and checked [C].
 3. **TERSE (implicit uses in Prop 2.4).** Two facts in the proof are left implicit:
    - "D and each of its initial prime products are singly dense" is step 4 with r = 1 (Tenenbaum = [17, Lemma 1]).
    - "order-one insertion" is the last sentence of Lemma 2.2's proof.
@@ -130,7 +135,10 @@ Props 2.3/2.4, the order-two insertion step, Lemmas 4.1/4.3 and Prop 4.2 was re-
      8424 is in D_{3,2} but not in D*_{3,2} [C].
    - S-W (p. 2) say that Polymath uses the starred definition [Lit in S-W].
    - Whether [15, Def 2.1] and [15, Thm 2.8] use exactly this class is **[Cl]** here ([15] not opened). It is the
-     interface item for the next card.
+     interface item for the next card. [corrected in audit: [15, Def 2.1] is [Lit] identical to [8] Def 2.1, so the
+     difference is harmless: [8] proves membership in exactly [15]'s class, and D* ⊆ D in any case. 8424 is not
+     squarefree; no squarefree m ≤ 30000 lies in D_{r,y} \ D*_{r,y} for r = 3, 4 and y = 2, 3, 5 [C, audit]. What remains
+     for the next card is the use of the class in [15]'s Claim 2.3 / Thm 2.8 (q ∈ S_I ∩ D^(i)(x^δ), a coprime to P_I).]
 6. **Source version.** The journal version of [17] could not be opened (the DOI resolves to an Elsevier redirect
    page with no text, as recorded above). arXiv v2 was used. All three cited items match it.
 
@@ -159,7 +167,87 @@ Counts: 15 steps. 6 findings (4 TERSE, 1 formulation difference, 1 source-versio
 **Next first unresolved implication (in Thm 4.5's proof order):** the distribution inputs for these moduli.
 1. Check that [8]'s Cor 2.19 / Prop 2.12(iii) (pp. 8-11) correctly instantiate [15, Thm 2.8], and Prop 2.22
    (pp. 12-13) correctly instantiates [19, Prop. 1, §2.1.1] / App. A.4. This covers:
-   - the class D^(r)(x^δ) (interface item 5: open arXiv:1402.0811v3 Def 2.1 and Thm 2.8);
+   - the class D^(r)(x^δ) (interface item 5: open arXiv:1402.0811v3 Def 2.1 and Thm 2.8) [corrected in audit: Def 2.1
+     done, identical to [8] Def 2.1; remaining: S_I, the residue condition and the Type I/II/III classes of Thm 2.8];
    - the (ω, δ, σ) admissibility inequalities;
    - the uniform-residue form E_r of (2.5).
 2. Then the App. A.4 triple-dense adaptation, which rests on [19] (arXiv:2309.00425v3).
+
+## Audit (fresh-context, Session 68)
+
+**Verdict: the classification survives.** The chain Def 2.1 → Lemma 2.2 → Props 2.3/2.4 → Lemmas 4.1/4.3, Prop 4.2 →
+W[D, E] ∈ D^(r)(x^δ) is correct as printed. No ERROR, no GAP, no MISPRINT found. (3.11) stays **Open**; [8] stays
+**Claimed (preprint)**; 186 stays not adopted.
+
+Reproduction.
+- Sources re-fetched into the new empty directory `/tmp/claude-0/audit-dd/`. [8]: SHA-256 `456f05e0…0b930`. S-W
+  arXiv:2504.02699v2: `fe3b5a83…a63a7e`. Both match the card. Read with `pdftotext -layout` (pp. 4-6 and 24-26 of [8];
+  pp. 1-3 and 7-8 of S-W).
+- Also opened: [15] = Polymath 8a, arXiv:1402.0811v3 (`/tmp/claude-0/audit-dd/pm/`, SHA-256
+  `f4b4556f9451ea0524b974376b9dbe4478faf3734847897460274f6bae98b65c`). Def 2.1 is on PDF p. 8, Claim 2.3 on pp. 8-9,
+  Thm 2.8 on p. 11 and Lem 2.10 on p. 12. Statements read; proofs not audited.
+- `python3.13 -I code/oai186_dense_div_check.py`: 52 checks, 0 failures, 14 NEG. Output identical to the `.out` file
+  except the runtime line (40.2 s against 42.2 s). The script was not changed, so the `.out` file was not regenerated.
+- Mutation test. Seven mutated copies were run in the scratchpad (not kept). Each one was detected:
+  - Y-dense ratio `<=` changed to `<`: 22 failures.
+  - Lemma 2.2 exponent r changed to r − 1: [B] fails.
+  - Guard E0² ≤ XYD0 dropped from Prop 2.4(ii): F(ii) and its trace fail.
+  - Monotonicity direction reversed: [A] fails.
+  - Adjoining p ≤ 2Y allowed: [C] fails.
+  - Insertion slack Y min changed to 2Y min: both [D] checks fail.
+  - Starred class restricted to the single allocation j = 0: only the two 8424/65520 checks fail (see finding 3).
+
+Attack points.
+- **Monotonicity proof (step 2).** It is correct. In the range Ym < U ≤ Y′m, v = m and u = 1 works:
+  - U/Y′ ≤ m ≤ U holds because Y ≥ 1;
+  - m ∈ D^(k)(Y′) by nesting and the induction on r.
+
+  For U ≤ Ym, the old factorisation still works, with its factors moved to the Y′-classes by induction.
+  [15, Lem 2.10(0)] states the same result as "immediate from the definition", and the remark after its proof uses
+  the same v = m device.
+- **Insertion steps.** All three were re-derived independently, inequality by inequality:
+  - order one (Lemma 2.2, last sentence);
+  - adjoining p ≤ Y (Lemma 2.2, second assertion);
+  - order two (Prop 2.4).
+
+  For order two, the three ranges U ≤ YN, U ≥ p² and YN < U < p² cover [1, YNp]. In the third range,
+  p²/Y ≤ pd ≤ YN uses exactly p ≤ Yd and p ≤ YN/d. The complement at the target YNp/U gives the (1,0) orientation.
+
+  The applications in Prop 2.4(ii) were also re-derived:
+  - X/D0 < Q/D;
+  - Q_{≥p} ≤ D_{≥p}E_{≥p};
+  - √(XY/E0) ≤ XY/D0 ⇔ D0² ≤ XYE0.
+
+  S-W Lemma 2 (both cases, including R′ ≥ 1 and p^w ≤ y d_w from p^i ≤ ym) and Thm 2(ii) were re-read; they give
+  B_{θl} ⊆ D*, the starred class. Adjoining W at p. 26 needs only P⁺(W) ≤ w0 < R^{ξ_min} and Y ≥ 2, and both hold for
+  large x.
+- **Starred and unstarred classes.** The difference is harmless, and there is no mismatch.
+  - [15] Def 2.1 is word for word [8] Def 2.1: every allocation j + k = i − 1, with n = qr and y⁻¹R ≤ r ≤ R. So
+    [8]'s class is [15]'s class, which is S-W's starred D*.
+  - Every membership proof in [8] ends in D*: Lemma 2.2 through S-W's lower inclusion into D*, and the insertion
+    steps through all allocations.
+  - Since D* ⊆ D, nothing would break even if a downstream source used the larger class.
+  - The S-W separating examples (8424, 65520) are not squarefree. An audit search found no squarefree
+    m ≤ 30000 in D_{r,y} \ D*_{r,y} for r = 3, 4 and y = 2, 3, 5.
+
+  The remaining interface is outside this card, and the Next item already names it: [15] Claim 2.3 sums over
+  q ∈ S_I ∩ D^(i)(x^δ) with a coprime to P_I, and Thm 2.8 uses the Type I/II/III classes.
+
+Findings (audit).
+1. **OVERSTATEMENT (minor; corrected in place).** TERSE 2 and step 2 said that [8] "never states" monotonicity in Y.
+   [8] p. 4 cites [15, Lem 2.10(0)-(iii)], and Lem 2.10(0) contains it. [8] neither displays it nor invokes it at
+   p. 26, so the item stays TERSE with the wording corrected. Step 3's "not used anywhere in the chain" is accurate
+   for the divisor, multiple and lcm properties, but the same citation contains the monotonicity used in step 15(d).
+   This was noted in step 3.
+2. **STYLE (resolution; corrected in place).** Finding 5 and "Not checked" left [15, Def 2.1] as [Cl]. It is now
+   [Lit] and identical to [8] Def 2.1. The "formulation difference" concerns S-W's naming only, not a gap between
+   [8] and [15].
+3. **STYLE (test sensitivity).** The finite checks of steps 4-14 do not distinguish D* from D. With membership
+   restricted to one allocation, every check in [B]-[G] still passes. This matches the squarefree search above: in
+   the tested range the two classes coincide on squarefree integers. The starred content of steps 4-14 therefore
+   rests on the proofs ([P]) and not on [C]. The card's labels are already [P] + [C], so no status changes.
+4. **STYLE.** The monotonicity proof in step 2 did not say that 1 lies in every class, or that the Y-factors pass to
+   Y′ by induction. Both are now made explicit.
+
+Counts (audit): 0 ERROR, 0 GAP, 1 OVERSTATEMENT, 0 SLIP, 3 STYLE. The card's own counts stand: 4 TERSE (TERSE 2
+reworded), 1 formulation difference (now known to be harmless against [15, Def 2.1]), 1 source-version note.
