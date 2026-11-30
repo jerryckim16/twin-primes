@@ -6,6 +6,8 @@
   step on pp. 15-16. OpenAI's 186 paper ([8] App. A.4) handles it with a Taylor separation, and the derivative size it needs
   checks out. Also confirmed: a logically empty region in Stadlmann Lemma 19(6) (α4 < α3 and α4 ≥ α3), corrected in [8]
   footnote 3, and a misprint in Baker–Irving arXiv:1505.01815v1 p. 5, corrected in [8] footnote 1.
+  Later the same run (App. A.6 card, audited): two more Stadlmann misprints, p. 38 (Buchstab cutoff x for 2x; [8] footnote 2)
+  and (4.2) (range stops at α1 < 0.5); both carry mass O(x/log² x), so Stadlmann's mass bounds are unaffected.
 - **Why it matters.** The project's 240 bound is conditional on Stadlmann's analytic inputs; this is the kind of point an expert
   should confirm is routine. It does not change any number.
 - **Evidence label.** Literature reading (AI), with exact checks of the derivative size (code/oai186_appA4_check.py, 54 checks).

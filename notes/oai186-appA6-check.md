@@ -55,7 +55,7 @@ Each PDF fetched with curl on 30 Nov 2026 into its own new empty directory under
   its content: the decomposition [8] attributes to it is re-derived and checked (step 7).
 
 Script: `code/oai186_appA6_check.py`, run with `python3.13 -I`. Output: `code/oai186_appA6_check.out`.
-**84 checks, 0 failures, 14 of them negative controls** (each required to fail the claim it negates). Runtime 43 s.
+**88 checks, 0 failures, 16 of them negative controls** (each required to fail the claim it negates). Runtime 45 s. [corrected in audit: was 84 / 14 / 43 s; one tautological check removed, five audit checks added]
 All arithmetic exact (`Fraction`, integers); random points use a fixed seed. Random sampling (sections D, E, F) is
 evidence, not proof; the proofs are the [P] arguments in the step table.
 
@@ -90,17 +90,17 @@ evidence, not proof; the proofs are the [P] arguments in the step table.
 
 | # | Step | Check | Status |
 |---|---|---|---|
-| 1 | τ: (2.24) with the three upper bounds decreased by τ, at the example ω = 253/20000, δ ∈ {10^{-7}, 9·10^{-7}}, τ = 10^{-10} | holds [C: B] | [C] |
+| 1 | τ: (2.24) with the three upper bounds decreased by τ, at the example ω = 253/20000, δ ∈ {10^{-7}, 9·10^{-7}}, τ = 10^{-10} | holds [C: B]. [corrected in audit] Also (2.14) at σ = σm + τ, the hypothesis of Prop 2.18 used on the interchanged pair: holds, third inequality binding with margin 2·10^{-5} − 20δ − 2τ (1.8e-5 and 2.0e-6 at the two δ) [C: B]; NEG at δ = 10^{-6} [C] | [C] |
 | 2 | Lemma 2.20 covers smooth N ∈ [x^{c−τ}, x^{1/2}]: with σ := 1/2 − c + τ, (2.17) 4σ+28ω+8δ < 1 ⟺ 1/4+7ω+2δ+τ < c | identity and margin 3.9e-5 at the example [C: B]. Lemma 2.20 needs no SW on α [Lit p. 11] | [C]; Lemma 2.20 [Cl] |
 | 3 | Type II on [x^{a−τ}, x^{1/2}]: Prop 2.16 / 2.18 at σ = σm + τ with the smooth factor as the SW factor β | smooth sequences are SW ([15] Lem 3.4(iii) proof, Poisson) [Lit] | [Lit]; Props [Cl] |
 | 4 | **The window.** Smooth N ∈ (x^{1/2}, x^{b+τ}]: interchange, so the cofactor (length x/N ∈ [x^{a−τ}, x^{1/2})) is the β of Prop 2.16/2.18 and must be SW | the window (x^{1/2}, x^{θ+ε0}) with θ = 1/2+2ω, ε0 = (b−θ)/2 lies in [x^{1/2}, x^{b+τ}], and its cofactor lengths lie in [x^{a−τ}, x^{1/2}] [C: B]. NEG: without the interchange the union leaves the gap (0.5, 0.560245) [C] | [P + C], relative to Lemma A.8 |
 | 5 | (2.18) for N ≥ x^{θ+ε0}; θ + ε0 ≤ b + τ since 1/2 + 2ω < b | [C: B] | [C]; (2.18) [Cl] |
 | 6 | Coverage: [c−τ, 1/2] ∪ [a−τ, 1/2] ∪ [1/2, b+τ] ∪ [θ+ε0, 1] ⊇ [c−τ, 1] | exact, at the example and at 2853/2853 random (ω,δ) satisfying (2.24)−τ [C: B]. NEG: without Lemma 2.20 the range [c−τ, a−τ) is uncovered. Same three-case structure as [2] Lemma 5 (ranges checked at η = 0.0138825) [Lit + C] | [C] |
-| 7 | Lemma A.8, Baker-Weingartner decomposition. ψ(v,z) = Σ_{d\|v, P⁺(d)<z} µ(d); rsd ≤ M0 ⇒ free factor ≥ x/M0 = x^c (Type I, step 6); otherwise greedy first crossing d0 = hd with rh/P⁻(h) < H ≤ rh < Hz = x^b, P⁺(d) < P⁻(h); then rh and sdk ∈ (x^a, 2x^b] | Möbius identity exhaustive for v ≤ 3000 (NEG with P⁺(d) ≤ z) [C: C]. First crossing: exhaustive integer model (z = 50, H = 2000, M0 = 60000, 12 (r,s) pairs, 49403 cases): existence (rd0 > H because s < M0/H), uniqueness among **all** divisor splits, equality with the greedy split, H ≤ rh < Hz [C: C]. NEG: without P⁺(d) < P⁻(h), 48162 cases have more than one split. a + ξ = b, 1 − b = a, M0/H = x^ζ [C: A] | [P + C]; [3] not opened |
+| 7 | Lemma A.8, Baker-Weingartner decomposition. ψ(v,z) = Σ_{d\|v, P⁺(d)<z} µ(d); rsd ≤ M0 ⇒ free factor ≥ x/M0 = x^c (Type I, step 6); otherwise greedy first crossing d0 = hd with rh/P⁻(h) < H ≤ rh < Hz = x^b, P⁺(d) < P⁻(h); then rh and sdk ∈ (x^a, 2x^b] | Möbius identity exhaustive for v ≤ 3000 (NEG with P⁺(d) ≤ z) [C: C]. First crossing: exhaustive integer model (z = 50, H = 2000, M0 = 60000, 15 (r,s) pairs with r ∈ {1, 53, 1313, 1009, 1999}, 84167 cases; [corrected in audit: was "12 (r,s) pairs, 49403 cases", in fact 9 pairs since 59·61 > H is filtered; r = 1009, 1999 added because 1313 = 13·101 is not a product of primes ≥ z]): existence (rd0 > H because s < M0/H), uniqueness among **all** divisor splits, equality with the greedy split, H ≤ rh < Hz [C: C]. NEG: without P⁺(d) < P⁻(h), 82868 cases have more than one split. a + ξ = b, 1 − b = a, M0/H = x^ζ [C: A] | [P + C]; [3] not opened |
 | 8 | The six sifted functions: a partition with Σ_I α < a (r < H) and Σ_J α < ζ (s < M0/H) | [19] p. 36 partitions verified on random points of each region, (6) per [8] fn 3 [C: D]; [P]: (3) α2 < a/2 < ζ; (5) α1+α2 < a, α3 < α2 < a/2; (6) α3+α4 < a, α2 < ζ. NEG: printed (6) empty; grouping I={2,3}, J={4} fails on (6) | [P + C] |
 | 9 | Lemma A.8, SW (2.4) for the localized coefficients | re-derived [P]: drop P⁺(n) ≤ Y = e^{√L} (Rankin: N e^{−ε√L} for N ≥ x^ε) and p² \| n, p > Y (N/Y); n = pm with p > Y the largest prime; given m every region/ordering/first-crossing constraint is a half-line in log p, so p ranges over an interval; µ(pm) = −µ(m); for q ≤ L^B use the prime SW theorem at endpoints T ≥ Y, valid since (log T)^{2B} ≥ L^B; for q > L^B the trivial divisor-in-progressions bound (re-derived: fix the largest of j factors) with q/φ(q) ≤ τ(q) gives (2.4) with C_SW = 1 once B ≥ A + C0 + j; auxiliary coprimality costs ≤ τ(r0)N/Y. Convolution closure: [15] Lemma 3.4(iii) proof [Lit pp. 19-20] | [P] relative to the classical SW theorem, Rankin and divisor moments |
 | 10 | Lemma A.8, boxes and boundary majorant: ratio-(1+h) boxes, h = L^{−D}, singleton prime bins up to Z = L^E; ‖g‖₁ ≪ xL^{C1}(hL + Z^{-1} + M0^{-1/j}); \|∆(e)\| ≤ \|∆(g)\| + 2‖g‖₁/φ(q) for \|e\| ≤ g; D, E chosen first, then the Type I/II saving | [P]: the inequality for \|e\| ≤ g is immediate; Σ_{ℓ>Z} ℓ^{-1}(h + 1/ℓ) ≪ hL + 1/Z; the M0^{-1/j} term is the short-interval divisor count; Σ_{q≤Q} 1/φ(q) ≪ log 2Q. The order of choices is correct | [P]; Lemma A.1 [Cl] |
-| 11 | Lemma A.9: P ≡ T3 + T5 − T4 from [19] (4.2)-(4.5) | (4.2)-(4.5) read [Lit p. 36] (iterated Buchstab; not re-derived term by term). Initial semiprimes p1 ∈ [x^a, (3x)^{1/2}) by widened Type II (finding 4) | [Lit] |
+| 11 | Lemma A.9: P ≡ T3 + T5 − T4 from [19] (4.2)-(4.5) | (4.2)-(4.5) read [Lit p. 36] (iterated Buchstab; not re-derived term by term). Initial semiprimes p1 ∈ [x^a, (3x)^{1/2}) by widened Type II (finding 4). [added in audit] The first Buchstab step on [x, 2x], x = 10^4: exact with p1 < (3x)^{1/2}; NEG with p1 < x^{1/2}: 93 failures, all n = p1p2 with x^{1/2} ≤ p1 ≤ p2 [C: G] | [Lit + C] |
 | 12 | T3 ≡ 0: [19] Lemma 20 argument with τ for 10^{-10} | gaps 1 − c − 3a/2 = 0.054225 and ζ − (1 − 4ξ) = 0.01815 exact [C: A]; [19]'s versions (0.45144 > a, b − 0.19 − a = 0.00038, 4ζ > 1) [C: A]. 4000 random Γ0 configurations split into 1-4 pieces each are Type I (1924), II (2028) or III (48) [C: E]. NEG: without Type III, (1/3,1/3,1/3) is uncovered; with Type II shrunk to [a+0.02, b−0.02], 27 configurations are uncovered | [P (the [19] argument, re-read) + C] |
 | 13 | Prime → Λ/log at scale N ∈ [x^ζ, x^a]: cost x^{o(1)}(xN^{−1/2} + QN^{1/2}) | count of prime powers p^k ≍ N, k ≥ 2 in a class [P]; exponents 0.871685 and 0.732405 < 1 at Q = x^{0.53} [C: H]. NEG for N up to x^{0.95} | [P + C] |
 | 14 | T5 ≡ b1: [19] Lemma 21 split | α3 < ζ automatic; α2+α3+α4 ≥ 3ξ > a so Γ1 is Type II; n5 prime since (4/3)b + 2ξ > 1 [C: A]; b1 = Γ2 is (2.20) verbatim [Lit] | [P + C] |
@@ -124,7 +124,9 @@ evidence, not proof; the proofs are the [P] arguments in the step table.
 2. **FORM (in [19], made explicit by [8] fn 4).** [19] Lemma 18(I) (p. 34) does not assume that α is SW, while
    [2] Lemma 5, which its proof invokes, does (p. 7) [Lit, both]. [19] supplies SW where it applies (I): property
    (3) of the set B in Lemma 20 (p. 37), and "after verifying ... Siegel-Walfisz" in Lemma 19 (p. 35, no proof). So
-   [19]'s argument is sound in substance; the statement of Lemma 18(I) is missing a hypothesis. [8] fn 4 says
+   the statement of Lemma 18(I) is missing a hypothesis that [19] asserts at both points of use; [19] proves it at
+   neither (Lemma 19: "after verifying"; Lemma 20: (3) is a defining property of B) [corrected in audit: was "[19]'s
+   argument is sound in substance"; soundness rests on a proof such as [8] Lemma A.8]. [8] fn 4 says
    exactly this [Lit].
 3. **MISPRINT (in [19] p. 38, corrected by [8] fn 2).** In the proof of Lemma 22, the line above uses
    ψ(n1, (2x/(p2p3p4))^{1/2}), but the Buchstab sum is printed over α5 < (1 − α2 − α3 − α4)/2, i.e. p5 <
@@ -169,9 +171,69 @@ reduced to named analytic inputs.**
 - (3.11) remains **Open** in this project. 186 stays **not adopted**.
 
 Counts: 19 steps. 7 findings: 0 ERROR, 0 GAP, 3 TERSE, 2 MISPRINT (both in [19], both corrected by [8]), 2 FORM.
-Script: 84 checks, 14 negative controls, 0 failures, 43 s.
+Script: 88 checks, 16 negative controls, 0 failures, 45 s [corrected in audit].
 
 **Next first unresolved implication.** [8] Lemma A.3 (masked reciprocal phases) against [15] Prop 4.12 / Cor 4.16.
 It is the remaining unchecked step inside Lemma 2.20 (A.5), which is the "Type I" input of Prop 2.22 on
 [x^{c−τ}, x^{1/2}], and inside the larger-γ range of A.4. After that: recompute [19]'s two mass integrals
 (Lemma 21: ≤ 3·10^{-7}; Lemma 22: ≤ 10^{-5}), which bound κ_true ≤ 1/50000 in Prop 2.21.
+
+## Audit (fresh-context, Session 68)
+
+**Verdict: PASS with corrections. No ERROR. The classification survives: A.6 is verified at the level of
+combinatorics and exponent bookkeeping, the window is covered, and Prop 2.22 is reduced to the named [Cl] inputs.**
+
+Method. Fetched [8], [19], [2] into new empty directories under `/tmp/claude-0/audit-a6/`. The SHA-256 values
+match those above (456f05e0..., d356514b..., eafa5de7...). Read [8] pp. 9-13 and 37-38, [19] pp. 34-39 and [2] pp. 6-7
+with `pdftotext -layout`. Re-ran the original script with `python3.13 -I`. Its output matched the old `.out` except
+for the runtime line. Ran 10 mutants of the script. 9 were killed: shortened swap interval, Lemma 2.20 margin
++1e-4, greedy order reversed, fn 2 `<` made strict, fixed cutoff 2X' → 1.5X', central window shrunk, b2 triple
+condition dropped, (6) grouping changed, (2.18) start raised. The survivor is in finding 5.
+
+Attack results.
+- **Window.** At ω = 253/20000, δ ∈ {1e-7, 9e-7}, τ = 1e-10:
+  - Lemma 2.20 covers [x^{c−τ}, x^{1/2}], margin 1e-5 − 2δ − τ in c-units.
+  - Prop 2.18 at σm + τ covers [x^{a−τ}, x^{1/2}] for the SW factor. Interchanging the factors gives
+    (x^{1/2}, x^{b+τ}] ⊇ (x^{1/2}, x^{θ+ε0}).
+  - (2.18) covers [x^{θ+ε0}, x].
+
+  The cofactor of a window factor has length in [x^{a−τ}, x^{1/2}). This is the structure of [2] Lemma 5, case 2:
+  Lemma 4 there assumes N ≤ M and both factors SW [Lit p. 6], and case 2 runs to x^{3/5−η}.
+- **Misprints confirmed, not misreadings.**
+  - [19] p. 38 prints `ψ(n1,(2x/(p2p3p4))^{1/2})` and then the Buchstab sum over α5 < (1−α2−α3−α4)/2 [Lit, text
+    layer]. That range omits p5 ∈ [X'^{1/2}, (2X')^{1/2}). The omission has real instances: X' ≥ x^{2ξ} exactly when
+    α2+α3+α4 ≤ 1−2ξ, which the Υ1 region allows (e.g. (0.2, 0.19038, 0.19038)).
+  - [19] (4.2) runs to α1 < 0.5 although the identity starts from ψ(n,(3x)^{1/2}). An exact witness is now in the
+    script: 93 failures at x = 10^4, all of the form n = p1p2 with x^{1/2} ≤ p1 ≤ p2.
+
+  Both misprints affect an exact identity only. They carry mass O(x/log²x), so [19]'s mass bounds are untouched.
+- **Integer models are faithful.**
+  - fn 2 reversal. In the real setting n1 ∈ (x^c, 2x^{1−3ξ}] ⊂ [x^ξ, x^{3ξ}) since 6ξ > 1. The model checks
+    Z ≤ n1 < Z³ exhaustively for Z = 7, 11, 13.
+  - [19] cutoff NEG. The model has X' ∈ [Z², Z³/2), which matches the real sub-region above.
+  - First crossing. The split depends only on r's size and the prime set of d0.
+- **FORM claim (Lemma 18(I)).** Confirmed. (I) has no SW hypothesis [Lit p. 34]; (II) has one [Lit p. 35]; [2]
+  Lemma 5 assumes "α satisfies the Siegel-Walfisz theorem" [Lit p. 7].
+
+Findings.
+1. **GAP (in this card, not in [8]; closed, holds).** The window is handled by Prop 2.18 at σ = σm + τ, but step 1
+   checked only (2.24) − τ. The binding hypothesis is (2.14)c, 64ω + 20δ + 2σ < 1, whose margin is
+   2·10^{-5} − 20δ − 2τ: 1.8e-5 at δ = 1e-7 and 2.0e-6 at δ = 9e-7. At [8]'s cap δ = 1e-6 the inequality fails
+   (NEG). The card's [B] section now checks this. The same cap appears in `notes/oai186-distinputs-check.md` step 13.
+2. **OVERSTATEMENT.** Finding 2 said "[19]'s argument is sound in substance". [19] asserts SW at both points of
+   use, but it proves it at neither: Lemma 19 says "after verifying", and in Lemma 20 SW is a defining property (3)
+   of B. Reworded in place.
+3. **SLIP.** Step 7 said "12 (r,s) pairs, 49403 cases". The actual numbers were 9 pairs, because 59·61 > H is
+   filtered out. Also r = 1313 = 13·101 contains 13 < z, so it is not a named-prime product. Added r = 1009 and
+   r = 1999; the model now has 15 pairs and 84167 cases, all passing. Corrected in place.
+4. **SLIP.** One counted check in [A] was the tautology `2*B*(1/2) == B` ("prime SW at T ≥ Y"). It has been
+   removed from the count, and the identity is kept as a comment.
+5. **STYLE.** The first-crossing model never exercises the boundary rh = H·P⁻(h): 16 | H and h is squarefree. As a
+   result the strict and non-strict versions of `rh/P⁻(h) < H` both pass (the surviving mutant). This is harmless
+   because the boundary is a null set at real scale, and the uniqueness proof [P] does not need it.
+6. **STYLE.** Finding 4, the (4.2) misprint, had no computational witness, while finding 3 did. A witness has now
+   been added (above).
+
+Counts: 0 ERROR, 1 GAP (card-internal, closed), 1 OVERSTATEMENT, 2 SLIP, 2 STYLE. Script after the audit:
+88 checks, 16 negative controls, 0 failures, 45 s. `code/oai186_appA6_check.out` has been regenerated. The card's
+own findings 1-7 stand as amended. 186 stays **not adopted**.

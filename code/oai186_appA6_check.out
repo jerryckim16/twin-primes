@@ -24,7 +24,6 @@
   PASS [19] L22: alpha1 < 1-3xi < b
   PASS [19] L22: b > 0.59519 and zeta > alpha2 => alpha1 > alpha2 (b - zeta > zeta)
   PASS [19] 4.8 mass: 3e-7 + 1e-5 = 1.03e-5 <= 2e-5
-  PASS prime SW at T >= Y = e^sqrt(L): (log T)^(2B) >= L^B, i.e. 2B*(L/2) = B*L in log-log scale
 [B] the length window (x^(1/2), x^(1/2+2w+eps0)) and coverage of all smooth lengths >= x^(c-tau)
   PASS example w=253/20000, d=1e-07: (2.24) - tau holds
   PASS   Lemma 2.20 at sigma = 1/2-c+tau: 4s+28w+8d < 1 <=> 1/4+7w+2d+tau < c   [3.91996e-05]
@@ -32,6 +31,7 @@
   PASS   cofactor of a window factor has length in [x^(a-tau), x^(1/2)]
   PASS   union covers every smooth length [c-tau, 1]
   PASS NEG   coverage WITHOUT interchanging the factors   [gap (0.5, 0.560245)]
+  PASS   [audit] Prop 2.18 hypothesis (2.14) at sigma = sigma_m + tau   [third margin 1.79998e-05]
   PASS NEG   coverage WITHOUT Lemma 2.20 (only Type II from a-tau)
   PASS example w=253/20000, d=9e-07: (2.24) - tau holds
   PASS   Lemma 2.20 at sigma = 1/2-c+tau: 4s+28w+8d < 1 <=> 1/4+7w+2d+tau < c   [3.27996e-05]
@@ -39,8 +39,10 @@
   PASS   cofactor of a window factor has length in [x^(a-tau), x^(1/2)]
   PASS   union covers every smooth length [c-tau, 1]
   PASS NEG   coverage WITHOUT interchanging the factors   [gap (0.5, 0.560245)]
+  PASS   [audit] Prop 2.18 hypothesis (2.14) at sigma = sigma_m + tau   [third margin 1.9998e-06]
   PASS NEG   coverage WITHOUT Lemma 2.20 (only Type II from a-tau)
   PASS random (w,d) satisfying (2.24)-tau: window inside swapped Type II and full coverage   [2853/2853]
+  PASS NEG [audit] (2.14) third inequality at sigma_m + tau with d = 1e-6 (the cap of [8]'s example)
   PASS [19] L18(I): 0.33856 > 199/600 + 119 eta/240 at eta = 0.0138825   [9.927083333e-06]
   PASS [2] L5 ranges cover [x^(199/600+119eta/240), x]: [.., 2/5+eta] L3, [2/5+eta, 3/5-eta] L4 (SW both), [3/5-eta, 1] Type 0
   PASS [2] L5 case 1 condition 1/2+7/300+17eta/120 < 3/5-eta at eta = 0.0138825 (eta < 46/685)
@@ -48,12 +50,12 @@
 [C] Lemma A.8: first-crossing factorisation (exhaustive integer model) and the Moebius identity
   PASS psi(v,z) = sum_{d|v, P+(d)<z} mu(d) for v <= 3000, z in {5,7,11,13}
   PASS NEG same identity with P+(d) <= z (z = 11)   [8 failures]
-  PASS A.8: for every (r,s,d0) with rsd0 > M0, a factorisation exists (r d0 > H since s < M0/H)   [49403/49403]
-  PASS A.8: the factorisation d0 = h d is unique   [49403/49403]
+  PASS A.8: for every (r,s,d0) with rsd0 > M0, a factorisation exists (r d0 > H since s < M0/H)   [84167/84167]
+  PASS A.8: the factorisation d0 = h d is unique   [84167/84167]
   PASS A.8: it is the greedy one (largest primes first, stop at first rh >= H)
   PASS A.8: H <= rh < H z (= x^a .. x^b)
-  PASS NEG A.8 uniqueness WITHOUT the condition P+(d) < P-(h)   [48162 cases with >1]
-  PASS A.8: model is non-trivial (cases >= 10000)   [49403]
+  PASS NEG A.8 uniqueness WITHOUT the condition P+(d) < P-(h)   [82868 cases with >1]
+  PASS A.8: model is non-trivial (cases >= 10000)   [84167 cases, 15 (r,s) pairs]
 [D] [19] Lemma 19 partitions with footnote 3's corrected region (6)
   PASS L19(2): I=[1] sum < a, J=[] sum < zeta on the region   [20000/20000]
   PASS L19(3): I=[1] sum < a, J=[2] sum < zeta on the region   [4994/4994]
@@ -79,6 +81,8 @@
   PASS fn 2: P(n1) = psi(n1,Z) - 1[n1 = p5 p6, Z <= p5 <= p6] for Z <= n1 < Z^3 (Z = 13)
   PASS NEG [19] p. 38 Buchstab with alpha5 < (1-a2-a3-a4)/2 (cutoff from x, n1 up to 2x/(p2p3p4)) is exact   [352 boundary failures]
   PASS same line with the cutoff (2x/(p2p3p4))^(1/2) of the line above is exact
+  PASS NEG [audit] [19] (4.2) Buchstab step with alpha1 < 0.5 is exact on [x,2x]   [93 failures (n = p1 p2, x^(1/2) <= p1 <= p2)]
+  PASS [audit] same step with p1 < (3x)^(1/2) is exact on [x,2x]
   PASS fn 2: {a1+a2>b} minus {a3+a4<a} lies in a3+a4 in [a, a+log_x 2) (p3p4 in [x^a, 2x^a))
   PASS fn 2: {a3+a4<a} minus {a1+a2>b} is empty (n >= x)
 [H] A.9 power savings at Q = x^0.53
@@ -91,5 +95,5 @@
   PASS NEG D_(k,P) bound without the upper limit on P (P up to x^(1/2)) is a power saving at Q = x^0.53
   PASS NEG Lambda/log replacement for N up to x^0.95 at Q = x^0.53
 
-84 checks, 0 failures, 14 negative controls
-runtime 43.14 s
+88 checks, 0 failures, 16 negative controls
+runtime 45.47 s

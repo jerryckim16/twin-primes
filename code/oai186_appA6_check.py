@@ -81,8 +81,8 @@ check("[19] L22: b + 3 xi > 1 (n4 prime)", b + 3 * xi > 1)
 check("[19] L22: alpha1 < 1-3xi < b", 1 - 3 * xi < b)
 check("[19] L22: b > 0.59519 and zeta > alpha2 => alpha1 > alpha2 (b - zeta > zeta)", b - zeta > zeta)
 check("[19] 4.8 mass: 3e-7 + 1e-5 = 1.03e-5 <= 2e-5", F(3, 10**7) + F(1, 10**5) == F(103, 10**7) and F(103, 10**7) <= F(2, 10**5))
-check("prime SW at T >= Y = e^sqrt(L): (log T)^(2B) >= L^B, i.e. 2B*(L/2) = B*L in log-log scale",
-      all(2 * B * F(1, 2) == B for B in range(1, 50)))
+# [audit S68] the former check here was the tautology 2B*(1/2) == B; it is kept only as a recorded identity
+# (log T >= sqrt(L) => (log T)^(2B) >= L^B) and no longer counted as a check.
 
 # ---------------------------------------------------------------------------------------------------------
 print("[B] the length window (x^(1/2), x^(1/2+2w+eps0)) and coverage of all smooth lengths >= x^(c-tau)")
@@ -150,6 +150,12 @@ for d0 in (F(1, 10**7), F(9, 10**7)):
     ivs_ns, _, _ = routes(w0, d0, TAU, swap=False)
     neg("  coverage WITHOUT interchanging the factors", covered(ivs_ns, c - TAU, F(1)),
         f"gap ({fl(F(1,2))}, {fl(th+eps0)})")
+    # [audit S68] the interchanged factor pair is handled by Prop 2.18 (r = 3) at sigma = sigma_m + tau:
+    # (2.14) must hold there; its third inequality is the binding one (margin 2e-5 - 20 d - 2 tau)
+    sg = F(1, 2) - a + TAU
+    c214 = (72 * w0 + 24 * d0 < 1, 48 * w0 + 16 * d0 + 4 * sg < 1, 64 * w0 + 20 * d0 + 2 * sg < 1)
+    check("  [audit] Prop 2.18 hypothesis (2.14) at sigma = sigma_m + tau", all(c214),
+          f"third margin {fl(1 - 64 * w0 - 20 * d0 - 2 * sg)}")
     ivs_n2, _, _ = routes(w0, d0, TAU, use220=False)
     neg("  coverage WITHOUT Lemma 2.20 (only Type II from a-tau)", covered(ivs_n2, c - TAU, F(1)))
 
@@ -169,6 +175,8 @@ check("random (w,d) satisfying (2.24)-tau: window inside swapped Type II and ful
 # [2] Lemma 5 (Lit): three ranges, Type II (Lemma 4) in the middle needs alpha SW; coverage at [19]'s eta
 eta = F(138825, 10**7)
 lo2 = F(199, 600) + F(119, 240) * eta
+neg("[audit] (2.14) third inequality at sigma_m + tau with d = 1e-6 (the cap of [8]'s example)",
+    64 * w0 + 20 * F(1, 10**6) + 2 * (F(1, 2) - a + TAU) < 1)
 check("[19] L18(I): 0.33856 > 199/600 + 119 eta/240 at eta = 0.0138825", c > lo2, fl(c - lo2))
 check("[2] L5 ranges cover [x^(199/600+119eta/240), x]: [.., 2/5+eta] L3, [2/5+eta, 3/5-eta] L4 (SW both), [3/5-eta, 1] Type 0",
       covered([(lo2, F(2, 5) + eta), (F(2, 5) + eta, F(3, 5) - eta), (F(3, 5) - eta, F(1))], lo2, F(1)))
@@ -247,7 +255,7 @@ def sqfree_smooth(limit):
 
 
 D0 = sqfree_smooth(4 * 10**6)
-rs_pairs = [(r, s) for r in (1, 53, 59 * 61, 101 * 13) for s in (1, 7, 29) if r < H and s < M0 // H]
+rs_pairs = [(r, s) for r in (1, 53, 59 * 61, 101 * 13, 1009, 1999) for s in (1, 7, 29) if r < H and s < M0 // H]
 n_cases, n_exist, n_unique, n_range, n_neg_multi, n_neg2 = 0, 0, 0, 0, 0, 0
 for (r, s) in rs_pairs:
     for (d0, fs) in D0:
@@ -293,7 +301,7 @@ check("A.8: the factorisation d0 = h d is unique", n_unique == n_cases, f"{n_uni
 check("A.8: it is the greedy one (largest primes first, stop at first rh >= H)", n_neg2 == 0)
 check("A.8: H <= rh < H z (= x^a .. x^b)", n_range == n_cases)
 neg("A.8 uniqueness WITHOUT the condition P+(d) < P-(h)", n_neg_multi == 0, f"{n_neg_multi} cases with >1")
-check("A.8: model is non-trivial (cases >= 10000)", n_cases >= 10000, str(n_cases))
+check("A.8: model is non-trivial (cases >= 10000)", n_cases >= 10000, f"{n_cases} cases, {len(rs_pairs)} (r,s) pairs")
 
 # ---------------------------------------------------------------------------------------------------------
 print("[D] [19] Lemma 19 partitions with footnote 3's corrected region (6)")
@@ -527,6 +535,18 @@ for Xp in range(130, 600, 7):
 neg("[19] p. 38 Buchstab with alpha5 < (1-a2-a3-a4)/2 (cutoff from x, n1 up to 2x/(p2p3p4)) is exact",
     bad19 == 0, f"{bad19} boundary failures")
 check("same line with the cutoff (2x/(p2p3p4))^(1/2) of the line above is exact", bad19fix == 0)
+# [audit S68] [19] (4.2): one Buchstab step 1_P(n) = psi(n,z) - sum_{z<=p<W, p|n} psi(n/p,p) on [x,2x];
+# printed range alpha1 < 0.5 (W = x^(1/2)) versus psi(n,(3x)^(1/2)) (W = (3x)^(1/2)); x = 10^4, z = 6
+X42, z42 = 10**4, 6
+bad42p, bad42f = 0, 0
+for n in range(X42, 2 * X42 + 1):
+    tr = 1 if n in PRS else 0
+    divs = [p for p in PR if z42 <= p and n % p == 0]
+    bad42p += (psi(n, z42) - sum(psi(n // p, p) for p in divs if p * p < X42)) != tr
+    bad42f += (psi(n, z42) - sum(psi(n // p, p) for p in divs if p * p < 3 * X42)) != tr
+neg("[audit] [19] (4.2) Buchstab step with alpha1 < 0.5 is exact on [x,2x]", bad42p == 0,
+    f"{bad42p} failures (n = p1 p2, x^(1/2) <= p1 <= p2)")
+check("[audit] same step with p1 < (3x)^(1/2) is exact on [x,2x]", bad42f == 0)
 # complementary cutoff: with sum = log_x n in [1, 1+e) (e = log_x 2), {a1+a2 > b} and {a3+a4 < a} differ
 # only on {a3+a4 in [a, a+e)} (and the other difference is empty)
 e = F(1, 50)
