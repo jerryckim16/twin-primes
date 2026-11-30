@@ -1,7 +1,7 @@
 {
  "date": "2026-11-30T17:40:00Z",
  "python": "/usr/local/bin/python3.13 (python-flint 0.9.0)",
- "note": "Session 68 full run: 17 inner 186 jobs in 4 parallel streams, then 240 and 236. One DIFFERS: 186-inner-I2old_L1_L4_L5, only field components/L1/A_rad (Arb ball radius of A: 4.34e-63 new vs 3.86e-64 committed); midpoint A = 25776.802058413206, beta, table_A = 25777 and all other fields identical, so the certified ceiling is unchanged. Cause not determined (likely FLINT/Arb version or evaluation order). Validation run of the morning (240, 186-inner-I2old_L2_L3) is in regress_all_2026-11-30.json.",
+ "note": "Session 68 full run: 17 inner 186 jobs in 4 parallel streams, then 240 and 236. One DIFFERS: 186-inner-I2old_L1_L4_L5, only field components/L1/A_rad (Arb ball radius of A: 4.34e-63 new vs 3.86e-64 committed); midpoint A = 25776.802058413206, beta, table_A = 25777 and all other fields identical, so the certified ceiling is unchanged. Cause not determined (likely FLINT/Arb version or evaluation order). Validation run of the morning (240, 186-inner-I2old_L2_L3) is in regress_all_2026-11-30.json. Re-run of component L1 alone (same container, single process, 371 s) reproduces A_rad = 4.3446952580261114e-63 exactly, so the new radius is deterministic here; the committed 3.86e-64 (15 Nov) most likely came from a different python-flint/FLINT build. Both radii are far below the slack table_A - A = 0.198, so the certificate is unaffected.",
  "jobs": [
   {
    "job": "186-inner-I2new_L1_L2_L3",
