@@ -1,0 +1,66 @@
+[A] normalisations (3.1), Prop 3.4/3.5 ratio, Prop 3.10
+PASS (3.1): calC_x = rho*^-k C_x, P_x = rho*^-(k-1) C_x = rho* calC_x (20 random exact samples)
+PASS Prop 3.10: (x/W) B_R^-d / B_x = P_x with d = k-1 (20 samples)
+PASS outer/inner normalisation: calC_x / P_x = 1/rho* exactly (so M_x(A^2) = I/rho* in units of P_x)
+[B] Lemmas 3.2-3.3 on an exact toy model (k = 3, primes {5,7,11,13}, W = 6)
+PASS (3.4) inversion recovers y exactly (6 random hereditary supports)
+PASS Lemma 3.2: hereditary support of y => lambda(y) supported in it
+PASS Lemma 3.3 proof: lambda^(k)_d(y) with d_i = 1 equals lambda^(k-1)_{d_i^}(y^(i)) (all i)
+PASS (3.8): A^0_{i,y}(n) = B_{y^(i),i}(n), and A_y(n) = B_{y^(i),i}(n) when n+h_i has no capped prime
+PASS exact-face square expands with two erased roots coprime to the retained root, not to each other
+[C] the measure (3.15)-(3.16), (3.24)
+PASS int_0^inf rho_D = e^gamma (so nu has mass e^gamma u0 * zeta/u0 = e^gamma zeta)   [1.7810724179901 vs 1.7810724179902]
+PASS rho_D(2) = 1 - log 2 and rho_D(3) closed form   [rho(3) = 0.048608388291]
+PASS (3.16): Laplace transform of rho_D(t/zeta)dt = e^g zeta exp(int_0^zeta (e^-su - 1)du/u) = small-cofactor x fragment factor (zeta = xi0/rho*, u0 = 0.2, s in {1/4,1,3,7})   [max err 6.99e-14]
+PASS piece masses e^g u0 (log(zeta/u0))^m / m! sum to e^g zeta
+PASS (3.24): nu_zeta{max X <= z} has total-size law rho_D(t/z)dt (no extra z/zeta factor), z = 0.4
+[D] (3.21) input and marginal continuity
+PASS int_0^S rho_D(t/zeta) dt <= S at S = 2742997/2624989, zeta = xi0/rho* (Cauchy-Schwarz constant in (3.21))   [0.9830172718 <= 1.0449556170; S/zeta = 1.440877]
+   info: e^gamma zeta = 1.2916730554 (sup bound factor for the exact marginal, Prop 3.7 proof)
+PASS marginal of an indicator with a null (hyperplane) discontinuity is continuous (toy, jump at 1e-7 scale)   [jump 2.00e-07]
+[E] ILLUSTRATIVE finite-R harmonic sums (one coordinate, W = 6), discontinuous test 1{log_R r <= c}
+   R =    100: (1/B_R) sum = 1.312617; limit int_0^c rho_D(t/z)dt = 1.156949; difference +0.1557  (O(1/log R) expected)
+   R =   1000: (1/B_R) sum = 1.234528; limit int_0^c rho_D(t/z)dt = 1.156949; difference +0.0776  (O(1/log R) expected)
+   R =  10000: (1/B_R) sum = 1.213214; limit int_0^c rho_D(t/z)dt = 1.156949; difference +0.0563  (O(1/log R) expected)
+PASS illustrative only: |error| at R = 10^4 smaller than at R = 10^2   [convergence is O(1/log R); this proves nothing]
+[F] Prop 3.5 local moments (exact)
+PASS E_{p,i} U = -a^-2, E U^2 = a^-1 + a^-2 - a^-3, E U_j U_l = -a^-2 - 2a^-3 (avg over a != -h_i; 7 primes)
+PASS sum of absolute moment errors at one prime is O_k(p^-2): p^2 * err bounded (k = 40)   [max p^2*err = 1756.8]
+[G] Prop 3.10 kernel (exact)
+PASS K_p(S,T) = (1 - |S u T| + a_p |S n T|)/a_p^(|S|+|T|) is the exact mean of prod U (all residues)
+PASS sum |D_p| = (1 + d/a_p)(1 + 1/a_p)
+PASS sum |K_p - D_p| = O_k(p^-2): p^2 sum/(d+1)^2 bounded   [max 2.580]
+[H] Prop 3.11 numbers
+PASS (4.2)/(3.30): rho* S = 2742997/10^7 < 11/40 and rho* T1 = 251/1000 < 11/40; 2 rho* S < 1
+PASS zeta = xi0/rho*: R^zeta = x^xi0, so the cap (3.27) coincides with the ambient cap of R_m; rho* zeta < xi*
+PASS (3.32): 4499/200000 <= z_j < 863/25000 < xi0 < xi*   [min 4499/200000, max 0.03450826]
+PASS (3.32): s_j + 2 r_c + 2 z_j = 1 - 1/5000 for all j
+PASS c_ex - s_j = 2 z_j (so z_j^-1 = 2/(c_ex - s_j) as used in (3.35))
+PASS (3.33): unordered pair density (1/s) log((s - xi*)/xi*) from du dv/(uv), xi* <= u < s/2
+PASS (3.33) density increasing on [2xi*, a*]: s/(s-xi*) >= a*/(a*-xi*) > log(1 + t_max)   [t_max = 0.12633]
+PASS L_21(t) > log(1+t) at every 16th t_j and t_1024 (150-digit mpmath; alternating series, 0 < t < 1)
+PASS (3.35): (1/10^25) sum ceil(10^25 * 24 h L21(t_j)/(5 s_j (c_ex - s_j))) = 840334010068226419110401/2500000000000000000000000   [840334010068226419110401/2500000000000000000000000 = 0.336133604027291]
+PASS (3.35) < K_ex = 17/50
+PASS true bin constant <= (3.35) value (right-endpoint bound is an upper bound)   [bin const 0.335841158272, (3.34) integral 0.335765379295, (3.35) 0.336133604027]
+PASS (3.34) integral <= true bin constant (bins use z at right endpoints, 1/z increasing)
+[I] [14] (1.5) cap masks: divisor-closure
+PASS caps nonincreasing in the radial index and j-ranges contiguous from 0 (=> domains divisor-closed)
+PASS H0 c H1 c Hf pointwise in (radial index, cap) (every 7th j and all range endpoints)
+PASS [8] p. 24: 68225 h < xi0/rho (fragment caps below the companion's ambient cap)   [margin 1.097e-06]
+PASS randomised: deleting a fragment or shrinking a seed keeps a member inside H_O / H_0
+[N] negative controls
+PASS NEG Lemma 3.2 support claim for the NON-hereditary support {(35,1,1)} -> fails as required   [lambda((5,1,1)) = -45/2744]
+PASS NEG face identity with (3.7) missing its 1/B_R -> fails as required
+PASS NEG exact-face square = sum with erased roots forced coprime (finite level) -> fails as required   [4.325259 vs 4.027861]
+PASS NEG mass of (3.15) without the 1/m! equals e^gamma zeta -> fails as required
+PASS NEG harmonic limit for 1_{sampled set} (discontinuous everywhere) equals its nu-integral 0 -> fails as required   [harmonic sum 1.2345, nu-integral 0]
+PASS NEG Prop 3.5 first moment with average over all residues mod p -> fails as required
+PASS NEG K_p({j},{j}) with a_p -> p -> fails as required
+PASS NEG L_20(t) >= log(1+t) at t = t_max (150-digit mpmath) -> fails as required
+PASS NEG left-endpoint sum is an upper bound for the bin constant -> fails as required   [left 0.3353972363 < bin 0.3358411583]
+PASS NEG (3.32) without the 1/10000 retreat keeps s + 2r_c + 2z < 1 -> fails as required
+PASS NEG divisor-closure of a mask with increasing cap -> fails as required
+PASS NEG marginal continuity at t2 = 0.6 for a measure with an atom -> fails as required
+
+49 checks, 0 failures; of the checks, 12 are negative controls that fail as required
+runtime 5.3 s

@@ -1,5 +1,20 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-11-30 (update, Session 68) — The OpenAI two-point Chowla preprint (flagged as news in Session 51) is now located and its mechanism read: it uses multiplicativity of BOTH factors at the key step, so it says nothing about twin primes
+- **What.** OpenAI, "Ordinary two-point correlations of multiplicative functions" (Sept 24 2026, 87 pp., github.com/openai/math item 007;
+  produced by an internal OpenAI model; with a Lean formalisation of scope described in lean/docs/007.md). Claims the ordinary
+  (Cesàro) two-point Chowla conjecture, Σ λ(L1(n))λ(L2(n)) = O(X/(log X)^c) with absolute c > 0, and binary corrected Elliott when
+  one factor is uniformly nonpretentious. Route card notes/parity-attempts/2026-11-30-openai-two-point-chowla.md (attempt C of the
+  30 Nov review; fresh-context audit 0 errors, 1 gap, 3 overstatements, 4 slips; applied).
+- **Why it matters.** If correct, our notes calling two-point Chowla "open" are out of date (already noted in Session 51). For twins:
+  the argument's only contact with the correlation is a dilation identity f1(dm)f2(d(m+h)) = f1(d)f2(d) f1(m)f2(m+h), which needs
+  both factors multiplicative; Λ fails it at the first line. The audit adds: no theorem can leave the second factor arbitrary
+  (f2(n) = conj f1(n−h) gives full correlation). So the twin prime problem is untouched.
+- **What has been checked.** Only the location of the mechanism (pages, quotes, definitions, absence of entropy decrement /
+  Type II / BV), by a helper agent and a fresh-context auditor. **The correctness of the 87-page proof has NOT been checked.**
+  Evidence label: Literature reading of a Claimed preprint.
+- **Needs outside expert review:** yes (correctness of the preprint). The twin prime conjecture remains open.
+
 ## 2026-11-30 (update, Session 67) — Lü–Wang–Wu check closed with a consolidated report; wording corrected; the mechanism needs about 10^3 auxiliary primes, so nothing small (and nothing about twins) follows
 - **What.** notes/lww-check-report.md (136 lines): one table of every part of LWW's proof (18 checking cards, each with
   a fresh-context audit), the open points, the parity map and questions for an expert. New route card

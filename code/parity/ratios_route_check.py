@@ -7,7 +7,7 @@ Pure Python (no numpy), a few seconds (sieve to 1.03e8 bytes, ~100 MB).
 
 Checks (all are checks of OUR READING of Lee arXiv:2610.32672v2 and Gou-Wang-Xu arXiv:2611.18825v1,
 not independent proofs of anything conditional):
- C1  local identity (Lee Lemma 2.3 proof, p. 5; GWX (2.10), p. 8; Conrey-Snaith (2.12), p. 6):
+ C1  local identity (Lee Lemma 2.3 proof, p. 5; GWX (2.10), p. 7 [page corrected in audit, S68]; Conrey-Snaith (2.12), p. 6):
        (1-p^{-1-z})(1-2/p+p^{-1-z})/(1-1/p)^2 = 1-(p^{-z}-1)^2/(p-1)^2   (exact rationals)
  C2  the swapped ratios kernel is the singular-series Dirichlet series (Lee Lemma 5.1, p. 9;
      GWX (2.8)-(2.10)):  sum_k S(k) k^{-z} = zeta(z) zeta(1+z) A(z),  at z = 2.5, 3, 4.

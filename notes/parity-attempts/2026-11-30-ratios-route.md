@@ -1,14 +1,15 @@
 # Route card: the Ratios-Conjecture route to prime pairs (attempt B, 30 Nov 2026)
 
 Date 2026-11-30 · Session 68 · attempt B of the weekly review (notes/reviews/2026-11-30.md §4) · author: helper agent.
-Not audited yet. The twin prime conjecture is open; nothing here proves it, breaks parity, or claims either.
+Audited (fresh-context, Session 68; see the Audit section at the end) [corrected in audit]. The twin prime conjecture is open; nothing here proves it, breaks parity, or claims either.
 
 **Classification: located (no-go: re-encoding).** Both preprints derive Hardy–Littlewood for a *fixed* h from a
 2/2 zeta-ratios formula. The piece of the hypothesis that is actually used is, under RH, *exactly equivalent* (by a
 finite Fourier identity) to a smoothed HL(h). The twin information sits in the ratios formula's lower-order
 ("swapped") main term, whose arithmetic factor is the Dirichlet series sum_k S(k) k^{-z}. The hypothesis asserts that
 the true moment matches this term to better than its own size. That is the same "lower-order pair-correlation terms"
-input that rem:gm(d) already identified as a reformulation of HL(2). **First unresolved implication:** the ratios
+input that prop:gm(d) and Remark rem:mrt17 of the parity paper already identified as a reformulation of HL(2)
+(the label rem:gm of paper v0.16 no longer exists; its content is now prop:gm + rem:mrt17) [corrected in audit]. **First unresolved implication:** the ratios
 formula (Conrey–Snaith Conj. 2.1) at height U ≍ X with error o(U^{1-2η}) on Re-shift η (or o(U) at shifts ~1/log U).
 This is open, and the CFZ recipe step that predicts it ("retain only the diagonal pieces") is where parity is hidden.
 
@@ -18,7 +19,7 @@ h = 2 in Gou–Wang–Xu (GWX, arXiv:2611.18825) and S. Lee (arXiv:2610.32672)? 
 Is the hypothesis the standard CFZ/Conrey–Snaith one, inside its conjectured range? Is "Ratios ⟹ HL(h = 2)" a
 genuine reduction or a re-encoding, and where does the parity-sensitive input enter?
 - **Success (stated before working):** a precise, labelled minimal input that is not obviously equivalent to the
-  twin asymptotic, compared with rem:gm.
+  twin asymptotic, compared with prop:gm / rem:mrt17 (formerly rem:gm) [corrected in audit].
 - **No-go:** the input is the twin asymptotic in spectral dress (microscopic-scale uniformity, equivalent to HL
   for h = 2), or the conclusion is only averaged over h. Then one clear statement.
 
@@ -115,10 +116,12 @@ uniformly for 3/64 ≤ Re α, Re β, Re γ, Re δ ≤ 5/64 and |Im| ≤ U^ν. He
   W̃(a)W̃(b)x^{a+b} on Re a = Re b = η and against g'(U/T)/T in the height U. This gives
   ∫ g(t/T)|Q_x|² dt = T G(1)·(diagonal) + (T/2πi) ∫_{(2η)} (Mellin of W²)(z) C(z) G(1−z) dz + O(x^{2η}·T^{ϑ+ε}).
   Here C(z) = ζ(1+z)ζ(1−z)A(z) is the arithmetic factor of the **swapped** term.
-- (d) **Arithmetic identity** (Lee Lemma 5.1, p. 9; GWX (2.8)-(2.10), p. 8). C(z) = Ξ(z)·D_S(z) with
+- (d) **Arithmetic identity** (Lee Lemma 5.1, p. 9; GWX (2.8)-(2.10), pp. 7-8 [corrected in audit: (2.8) is on p. 7]). C(z) = Ξ(z)·D_S(z) with
   D_S(z) = sum_k S(k)k^{−z} = ζ(z)ζ(1+z)A(z).
   - Checked numerically in C2 to 1e-13 at z = 2.5, 3, 4. Negative control: dropping p = 2 fails by 70-90%.
-  - Checked exactly at the level of local factors in C1.
+  - [corrected in audit] C1 checks the *Lemma 2.3 / CS (2.12)* local identity (the swapped Euler factor is A(z)), not
+    Lemma 5.1. Lemma 5.1's local identity p(p−2+p^{−z})/(p−1)² = (1−1/(p−1)²)(1+p^{−z}/(p−2)) (odd p; factor 2^{1−z}
+    at p = 2) was checked by the auditor in exact rationals, p ∈ {3,5,7,11,101}, z ∈ {1,2,3,5}.
   - Moving the line to Re z = 3/2 and inserting the Dirichlet series gives T·sum_j S(j)∫W²φ(j/u)du/u = ±T S(h)K_{W,a}
     (Lee Prop. 5.3).
 - (e) **Two-sided bound without RH** (Lee Prop. 6.2). Since g_± ≥ 0, |Q+E|² ≥ |Q|² − 2|Q||E| gives one-sided
@@ -150,7 +153,9 @@ So the minimal input is HL(h) in Mellin/spectral variables. It is the twin asymp
 **S7. Where the precision sits (Proved here from the displays; script C5).**
 - In the differentiated 2/2 formula on Re a = Re b = η, the diagonal is U·D(2η). The swapped term (the only one
   carrying S(k)) has size U^{1−2η}.
-- The use of the hypothesis needs the ratios error to be **o(U^{1−2η})**: below the swapped term.
+- The proofs, which integrate the ratios error in absolute value against x^{a+b}, need it to be **o(U^{1−2η})**: below
+  the swapped term. [corrected in audit: this is what the method requires (a sufficient condition); the information
+  actually used is only the integrated statement (M_h) of S6.]
   - Lee: ϑ + 2η < 1, i.e. ϑ < 7/8 under RH. Unconditionally ϑ < ϑ* ≈ 0.803, to beat the zeros right of 9/16.
   - GWX: ω_Z > 2η, p. 20 and App. A, p. 39: "The condition ω > 2η compensates for the fixed Mellin-line factor X^{2η}".
 - In GWX App. A the Mellin lines move to η = 4/log X. Then the swapped term is a fixed fraction of the diagonal, and
@@ -164,7 +169,7 @@ So the minimal input is HL(h) in Mellin/spectral variables. It is the twin asymp
   - CS p. 3 recall that Bogomolny–Keating found them "through a careful analysis of the Hardy-Littlewood conjectures
     for prime pairs".
 
-**S8. Where the parity obstruction goes (Literature + our reading).**
+**S8. Where the parity obstruction goes (Literature for the quotes and App. B; Heuristic for the parity reading) [corrected in audit].**
 - The CFZ/CS recipe (CS07 p. 5): expand the numerators by the approximate functional equation and the denominators
   as sum μ(n)n^{−s}; "We only use the pieces which have the same number of χ(s) as χ(1−s) and we integrate
   term-by-term, retaining only the diagonal pieces. We then complete all of the sums."
@@ -185,18 +190,32 @@ So the minimal input is HL(h) in Mellin/spectral variables. It is the twin asymp
 - **Re-encoding.** The implication Ratios ⟹ HL(h) is a correct and clean transfer: an exact Fourier filter at height
   2πx plus Mellin inversion. Lee adds a positivity trick that avoids RH.
 - But the portion of the hypothesis used, (M_h), is equivalent under RH to the smoothed conclusion.
-- The full hypothesis (uniform in shifts and heights) is much *stronger* than HL(2): it gives all fixed h, Chowla-type
-  statements (App. B), a zero-free strip (Lee Lemma 2.2), and Legendre-type results (GWX Thm 1.3).
-- It is not averaged over h. The no-go clause that applies is the first one: spectral dress, at the precision of the
-  swapped term, equivalently at microscopic shifts.
-- **Relation to rem:gm.**
-  - rem:gm(d) / prop:gm(d): c(2) is the second difference of I(K), and the needed lower-order terms are equivalent to
+- [corrected in audit] The full 2/2 hypothesis implies more than HL(2) (it is not known to follow from HL): HL(h) for
+  every fixed h with a power saving, and, in Lee's RH-free formulation, a zero-free strip (Lee Lemma 2.2). Legendre
+  (GWX Thm 1.3) uses GWX's Hyp. 1.2 at *microscopic* real shifts (Thm 5.1, σ_H = 1/log H), outside Lee's range
+  [3/64, 5/64]; two-point Chowla (GWX App. B) needs the *separate* reciprocal-ratios Hyp. B.1, which GWX p. 42 call "an
+  additional hypothesis, separate from the three inputs to Theorems 1.1–1.4". Neither follows from Lee's Hyp. 2.1 as
+  stated. (Earlier text: "much stronger … gives Chowla-type statements (App. B) … Legendre-type results".)
+- It is not averaged over h. The no-go clause that applies is the first one in substance: the used part is HL(h) in
+  spectral dress (S6). [corrected in audit] Literally, the "microscopic-scale uniformity" form matches only GWX App. A
+  (Hyp. 2.4); Lee and GWX §4 use fixed macroscopic shifts with power-saving precision below the swapped term. That the
+  two are one requirement is Heuristic (S7), not "equivalent".
+- [added in audit] Caveat on S6: for any proof that transfers by an exact identity, the "part used" is automatically
+  equivalent to the conclusion, so S6 alone cannot decide reduction vs re-encoding. What decides it here is (i) the
+  arithmetic factor of the swapped term *is* the singular-series generating function D_S (Lemma 5.1), and (ii) the only
+  support for that factor at this precision is the recipe's diagonal step and consistency with HL itself (CS p. 3:
+  Bogomolny–Keating found these terms from the Hardy–Littlewood conjectures); random-matrix theory supplies no
+  arithmetic factor. Counterpoint, not changing the verdict: in function fields GWX (Thms 1.5-1.6) obtain prime pairs
+  unconditionally from Sawin's non-sieve estimates, so "re-encoding" means "no parity information is created by the
+  transfer", not "the input is unreachable by any method".
+- **Relation to prop:gm / rem:mrt17 (formerly rem:gm) [corrected in audit].**
+  - prop:gm(d), with rem:mrt17: c(2) is the second difference of I(K), and the needed lower-order terms are equivalent to
     HL(2).
-  - Lee §8, Prop. 8.2 (8.7), p. 15 is the same second-difference identity, F_x(j+1) − 2F_x(j) + F_x(j−1) =
+  - Lee §8, Prop. 8.2 (8.7), p. 15 is the same second-difference identity (in substance), F_x(j+1) − 2F_x(j) + F_x(j−1) =
     2 sum Λ(n)Λ(n+j), written for the continuous variable u.
-  - rem:gm stops at the mean gap because SPC (leading-order pair correlation) controls only averages over K ≳ log N.
+  - prop:gm(b),(c) stop at the mean gap because SPC (leading-order pair correlation) controls only averages over K ≳ log N.
   - The ratios conjecture supplies exactly the missing lower-order terms, to power-saving precision, as a hypothesis.
-  - Nothing new for the parity paper: it is the rem:gm(d) gap filled by assumption.
+  - Nothing new for the parity paper: it is the prop:gm(d) gap filled by assumption.
 
 **S10. Errors or slips found (presume our reading wrong first).**
 - **Lee: none found.** Re-derived and confirmed:
@@ -234,3 +253,76 @@ unchanged: it is the CFZ recipe's "diagonal-only" assertion for shifted convolut
 Ratios-type hypotheses for any binary additive prime problem (GWX Thms 1.1-1.4) all go through the same
 swapped-term mechanism. Unless a source shows a ratios-type input *weaker than* the swapped-term precision at height
 ≍ length, treat further cards on this route as re-encodings.
+
+## Audit (fresh-context, Session 68)
+
+**Verdict: classification survives — located (no-go: re-encoding).** No ERROR affects the verdict. The one ERROR is a
+misattribution of consequences in S9. The rest are precision fixes. Body corrections are marked "[corrected in audit]".
+
+**What was re-checked.**
+- Sources were re-fetched into new empty directories under /tmp/claude-0/audit-ratios/ (Lee v2, GWX v1, CS math/0509480v2,
+  and also CFZ 0711.0718v3). All four SHA-256 values match the card. Dates match the arXiv abs pages: Lee v1 23 Oct,
+  v2 3 Nov 2026; GWX v1 13 Nov 2026, only version.
+- Literature statements checked against the printed pages: Lee Hyp. 2.1 and (2.4), p. 3; ϑ* and Δ, p. 1; Lemma 2.2 with
+  (2.6)-(2.8), pp. 3-4; Lemma 2.3, p. 5; Lemma 3.1, p. 6; Prop. 4.2 and (4.13), pp. 7-8; Lemma 5.1, p. 9; Prop. 5.3,
+  p. 10; Lemma 6.1 and (6.2), p. 11; Props. 6.2-6.3, p. 12; Lemma 7.1, p. 13; Prop. 8.2, p. 15; declaration, p. 16.
+- GWX: Hyp. 1.2, p. 2; Thm 1.2, p. 3; (2.14) and Lemma 2.3, p. 9; Hyp. 2.4, p. 10; §4 with "0 < η < min{η*, ω_Z/2}", p. 20;
+  (4.4)-(4.9), p. 21; (4.11) with O_{h,ε}, p. 22; App. A quote, p. 39; Prop. A.2, p. 41; Hyp. B.1 and Thm B.2, p. 43.
+- CS: RH standing assumption, p. 4; recipe quote, p. 5; (2.10), (2.11a-c) and the uniformity sentence, p. 6; Thm 2.5,
+  pp. 6-7; (4.25), p. 20; the BK quote, p. 3. CFZ: p. 12 quote, Conj. 5.1 on p. 14.
+- All quotes are verbatim. Every exponent and range is correct: [3/64, 5/64], U^ν with ν ≤ 1/4, (39−√177)/32,
+  κ_h = 1 + 1/(25h), Δ(1/2) = 11/80, Δ(3/4) = 1/48, Δ(4/5) = 1/880, ϑ < 21/23, x^{−3/8}, x^{−23/16}, and
+  1 − Δ = η − 1/2 + b_ϑ + ϑ.
+- The script was run with /usr/bin/python3 -I in 1.4 s. Its output is byte-identical to ratios_route_check.out.
+
+**Mathematics.**
+- Lee: the following were re-derived and are correct: the zero-free strip argument, the two-sided positivity argument
+  (I_+ gives the lower bound, I_− the upper bound), Lemma 6.1 (max of b + d(b) at b_ϑ), and the Tauberian Lemma 7.1.
+- S6 (M_h) ⟺ smoothed HL(h) under RH is correct. The main terms of (4.9) evaluate *exactly* to D_x ± T S(h) K_{W,a}
+  (Prop. 5.3 involves no approximation). ∫g|P|² − ∫g|Q|² = O(x^{−23/16}) + O(x^{−1}). The Taylor step costs
+  O(x^{−1} log² x).
+- The equivalence is genuinely *equivalent*, but only for the used part. The full hypothesis is not known to be
+  equivalent to HL: it implies more (S9 as corrected).
+- No error claimed in the preprints is a misreading. The card claims none, and its GWX abstract remark is wording only
+  and accurate.
+
+**Findings.**
+1. ERROR (S9, "full hypothesis … gives Chowla-type statements (App. B) … Legendre-type results (GWX Thm 1.3)").
+   - App. B needs GWX's separate Hyp. B.1. GWX p. 42 call it "an additional hypothesis, separate from the three inputs".
+   - Legendre needs Hyp. 1.2 at real shifts 1/log H, outside Lee's range. The zero-free strip comes only from Lee's
+     RH-free formulation.
+   - Fixed in place. The verdict is unaffected.
+2. OVERSTATEMENT (S9, "much *stronger* than HL(2)"). This is not proved; there is no known converse.
+   - Fix: "implies more; not known to follow from HL" (in place).
+3. OVERSTATEMENT (S9, "equivalently at microscopic shifts"). Lee's hypothesis uses fixed macroscopic shifts.
+   - Only GWX App. A matches the pre-stated "microscopic-scale uniformity" clause literally. The link is Heuristic (S7).
+   - Fixed in place. The no-go still applies in substance via S6.
+4. OVERSTATEMENT (S7, "needs the ratios error to be o(U^{1−2η})"). This is what the absolute-value bookkeeping
+   requires, a sufficient condition.
+   - The information used is only the integrated (M_h).
+   - Fixed in place. The Distance sentence's "to precision o(U^{1−2η})" should be read the same way.
+5. GAP (S6/S9). For any identity-based transfer, "the used part ⟺ the conclusion" is automatic, so S6 by itself cannot
+   separate reduction from re-encoding.
+   - The real grounds are that the swapped factor is D_S and that its only support at this precision is the recipe plus
+     HL consistency (CS p. 3).
+   - Counterpoint added: GWX's function-field results come from non-sieve methods.
+   - Bullet added in S9.
+6. OVERSTATEMENT/label (S8). The bold "That assertion is the parity-sensitive input" was labelled "Literature + our
+   reading". It is Heuristic. The heading has been relabelled.
+7. SLIP (summary, Question, S9). The label `rem:gm` no longer exists in papers/parity-barrier/main.tex.
+   - The content is now prop:gm (line ~1528) and Remark rem:mrt17 (line ~1552). The "reformulation" sentence is in
+     rem:mrt17.
+   - Fixed in place.
+8. SLIP (S5(d); also the script docstring, C2). GWX (2.8) is on p. 7, not p. 8. Fixed in the card. The script docstring
+   is left as it is (comment only; the output is unaffected).
+9. SLIP (S5(d)). "Checked exactly at the level of local factors in C1" is wrong: C1 checks the Lemma 2.3/CS (2.12)
+   identity, not Lemma 5.1.
+   - The auditor checked Lemma 5.1's local identity separately in exact rationals. It holds.
+   - Fixed in place.
+10. STYLE.
+    - S1 cites p. 3 for the ranges of ϑ and ν, which Lee states on p. 1 ("Throughout").
+    - The script's C5 line says the swapped term is a "FIXED fraction … of U". Pointwise, both the diagonal and the
+      swapped term carry ≍ (log X)²/64 at η = 4/log X. "Of the diagonal" (as in the card) is the right phrasing.
+    - C4's "within about 1.5 √N-fluctuations" ignores the weights; it is only indicative.
+
+**Counts:** ERROR 1 · GAP 1 · OVERSTATEMENT 4 (incl. the S8 label) · SLIP 3 · STYLE 1 (three items).
