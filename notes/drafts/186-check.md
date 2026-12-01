@@ -49,9 +49,16 @@ Each item: proved relative to the named inputs; no ERROR or GAP found in [8].
   (exact in Z[zeta_p] for 3 <= p <= 61; p = 2 by the auditor's independent run), 5 data-sensitive controls; (A.6) = p S(A,B) of
   Fouvry-Kowalski-Michel [5] Prop. 2 exactly; C_p(a,b;h) = S(a/h,b/h) - p^{-2}; 9 sqrt(p) and 3 sqrt(p) bounds follow given
   Deligne/Katz/Weil (Claimed). Audited (0 errors, 0 gaps in [8]). Next unresolved: [8] p. 34, Lemma A.6 and its use in [15] §7.3.
+- Lemma A.6 and its use in [15] §7.3 (S70): `notes/oai186-lemmaA6-check.md`, 15 checks (exhaustive for D <= 500), 7 controls;
+  Lemma A.6 [P]; exactly three displays of [15] pp. 91-93 change, Type III bound unchanged. Audited (0 errors, 0 gaps in [8]).
+- Lemmas A.1-A.2, (A.2)-(A.3) (S70): `notes/oai186-lemmasA1-A2-check.md`, 26 checks, 9 data-sensitive controls; Lemma A.1 [P]
+  WITHOUT Shiu via an elementary Prop E (divisor-power sums in progressions; worse log power, harmless since D is chosen last;
+  possibly folklore); (A.2) [P]; (A.3) [P] relative to [15] p. 49. Audited (0 errors; Prop E re-derived and re-checked
+  independently, code/oai186_lemmasA1_A2_audit_check.py). TERSE in [8]: pp. 35/37 uses need a log-power bound (Prop E or [15] (1.4)).
+  Next unresolved: [15] §5.3 set-up from (5.19) to the Σ'_0 display (p. 49), and Stadlmann [19] Lemmas 23-24.
 
 ## 4. Not checked (stays Claimed / Open)
-- The deep inputs: Deligne/Katz (Lemma A.4), Polymath8a §5.3 and Lemma 4.9, Lemmas A.1-A.2, Bombieri-Vinogradov,
+- The deep inputs: Deligne/Katz (Lemma A.4), Polymath8a §5.3 and Lemma 4.9, [15] §5.3 set-up (Lemmas A.1-A.2 now checked, S70), Bombieri-Vinogradov,
   Polymath8a Thm 2.8, Prop. 3.7's (3.22) for smooth profiles (Mertens, Dickman), Prop. 3.4 = [12, Lem 5.1].
 - (3.11) for the actual moduli: **Open** until those are accepted.
 - The production run, (2.22)-(2.26) at full size, the Dickman pushforward, [14] Lemma 2.5's integrals.

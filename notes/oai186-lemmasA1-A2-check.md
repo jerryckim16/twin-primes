@@ -1,7 +1,41 @@
 # Rung 186: [8] §A.1, Lemma A.1 (divisor bounds, via Shiu) and Lemma A.2 (zero frequency), (A.1)-(A.3)
 
 2026-12-01, helper agent. Status of [8] throughout: **Claimed (preprint)**. Nothing here changes the project's bound.
-186 stays **not adopted**, DHL[40,2] is not verified, and the twin prime conjecture is open. Not yet audited.
+186 stays **not adopted**, DHL[40,2] is not verified, and the twin prime conjecture is open. Audited 1 Dec 2026
+(fresh context); see the block below.
+
+## Audit (fresh context, 1 Dec 2026)
+
+Adversarial re-check. [8] re-fetched into `/tmp/claude-0/aud-a12/pdf/` (SHA-256 `456f05e0...0b930`, matches), [15]
+v3 into `/tmp/claude-0/aud-a12/pm/` (`f4b4556f...b65c`, matches). Re-read [8] pp. 5, 7, 31-32, 34-38 and [15] Lemma 1.3
+(pp. 6-7), p. 19 (3.12)-step, p. 20 (Lemma 3.4(iii) proof), Cor 5.3 (p. 43), p. 49, §7.1-7.3. Independent code:
+`code/oai186_lemmasA1_A2_audit_check.py` (`/usr/bin/python3 -I`, 4 s; output `.out`): Step 1 of the LWW card,
+τ(n) ≤ 2^{2k−1}max_{d|n, d^k≤n}τ(d)^{2k}, on 17,700 (n, k) cases, k ≤ 5, n up to ~10^40 built from known
+factorisations (primorials, prime powers 2^79, products of 1-9 large primes with and without a factor 2, n = 1,
+all n < 3000, random mixed), exact divisor enumeration: 0 failures (max ratio 2^{−k}, e.g. at products of k − 1 distinct large primes; the
+constant-1, exponent-(2k−1) variant fails 1130 times); Prop E middle form on 105 random (I, q, a, m ≤ 3, k ≤ 4)
+with I of 100-5000 integers at heights 10^6-10^12 (τ by segmented factorisation): 0 failures.
+
+Re-derived without change: Step 1 (t = n^{1/(2k)}; Ω(n_1) ≤ 2k − 1; closed greedy blocks in (t, t²], at most 2k − 1
+of them; edge cases n = 1, n < 4^k (then n_2 = 1), prime powers, few large primes all fine); Prop E (CRT class mod dq,
+count ≤ ⌊K/(dq)⌋ + 1, Σ τ^j/d ≤ (1 + log y)^{2^j}); its use in Lemma A.1 (k with 1/k < 1 − ϑ, mass ≤ (H/q)(log x)^M,
+mean via the q = 1 case, D ≥ A + M + 2^{J+1}); Lemma A.2 with constant ⌊2cL/q0⌋ + 1; (A.3) from [15] p. 49 and the
+ratio. "D chosen last" matches [8]'s only (A.1)-type use (p. 38: "Fix j ≥ 2 ... bounded by τ_j(n)L^{C0},
+independently of the saving and mesh"; "Choose D, E after the desired saving"; Q ≤ x^{0.53}, so k = 3 works).
+TERSE 5 confirmed: [15] §7 is the Type III argument (Thm 7.1); its only "zero frequencies" (p. 83, sketch) are the
+completion main term, and there is no q0 = (q1, q2) or ℓr-shift sum to which Lemma A.2 could apply.
+
+| # | Class | Location | Finding | Fix (applied) |
+|---|---|---|---|---|
+| A1 | OVERSTATEMENT | Finding 1; "Use in Lemma A.1" | "covers everything [8] takes from Shiu" lists only the two direct citations (pp. 7, 31) and Cor 5.3. [8] also imports (1.4) at p. 38 ("Convolution closure [15, proof of Lem. 3.4(iii)]"; [15] p. 20 applies (1.4) to Σ_{d≡b(r)}α(d) with r ≤ log^B x) and inside [15] results kept as deep inputs ([15] p. 19, Lemma 1.3 for q ≤ x^{1/2+2ϖ} on short intervals; p. 49, Finding 4). The ones read are in Prop E's range q ≤ y^{1−η}, primitive class, so they are covered, but the [15]-internal uses were not all located. Prop E does not give (1.4) in its full stated range (q up to y, + x^{o(1)}); nothing read needs that | Finding 1 and the "Use" paragraph reworded (scope: direct citations, Cor 5.3, [15] Lemma 3.4(iii); not a census of [15]) |
+| A2 | GAP (card coverage) | Sources say pp. 35-38 read as "uses of A.1/A.2"; not analysed | [8] p. 35 ("By [15, §5.3, Cor. 5.3] and Lemma A.1, discard moduli whose part on primes ≤ D0 exceeds exp((log x)^{2/3})") and p. 37 (Lemma 2.20: "Lemmas A.1 and A.2 for the exceptional ... terms"): the exceptional set saves only a power of log (Lemma 5.2 of [15]), so the trivial bound must lose only (log x)^{O(1)}; Lemma A.1's stated x^ε(N/q + 1) would not do. The needed bound is [15] (1.4) (Shiu) or Prop E. Separately, p. 38 applies Lemma A.1 to majorants ≤ τ_j(n)L^{C0}, which are coefficient sequences, not divisor-bounded (Def 2.5) | New Finding 6: TERSE in [8] pp. 35, 37, 38 (outside §A.1), repaired by Prop E; "Use" paragraph notes the L^{C2} factor costs only D ≥ A + M + 2^{J+1} + C2 |
+| A3 | SLIP | Classification | "all three coprimality hypotheses shown necessary on data [C: B3N2, B3N3]": the controls cover (b2, q0) and (r, q0) only | Reworded: (b1, q0) follows by the symmetry n ↔ n + ℓr, b1 ↔ b2, ℓ ↔ −ℓ |
+| A4 | STYLE | Header | "Not yet audited" | Updated |
+
+Counts: 0 ERROR, 1 GAP (card coverage; does not affect any [P] claim), 1 OVERSTATEMENT, 1 SLIP, 1 STYLE. **Verdict:**
+Step 1 and Prop E are correct; Prop E's use in Lemma A.1 stands, and D can be chosen last as [8] does. "No error or
+gap in [8] §A.1 (pp. 31-32)" stands. Outside §A.1, [8]'s pp. 35/37 citations of Lemma A.1 need a log-power
+progression bound that Lemma A.1 as stated does not contain (TERSE; Prop E or [15] (1.4) supplies it).
 
 Labels: **[Lit]** read in the source at the page/equation given; **[P]** proved here, relative to the named inputs;
 **[C]** computed with the script below (exact unless marked float); **[Cl]** claimed in a source, proof not checked
@@ -82,7 +116,9 @@ Prop E), M = 2^{2km}. Summing with step 6: Σ_q τ(q)^J max_a|Δ| ≪ x(log x)^{
 coefficient bound only, so D ≥ A + M + 2^{J+1} gives (A.1). The log power is far worse than Shiu's, which is
 irrelevant: D is chosen last. The same Prop E gives Prop 2.11's input E(q) ≪ xφ(q)^{-1}(log x)^{O(1)} for q ≤ x^θ,
 θ < 1 (p. 7, [Lit]: interval of length ≍ x), and [15]'s "trivial bound" |Δ(α⋆β; a (d))| ≪ xD^{-1}τ(d)^{O(1)}log^{O(1)}x
-in Cor 5.3 (p. 43, from (1.4)) for d ≤ x^{1−η}, since |α⋆β| ≤ τ^{1+2C1}(log x)^{2C2}.
+in Cor 5.3 (p. 43, from (1.4)) for d ≤ x^{1−η}, since |α⋆β| ≤ τ^{1+2C1}(log x)^{2C2}. If u is only a coefficient sequence
+(|u| ≪ τ^{C1}(log x)^{C2}, as for [8]'s p. 38 majorants τ_j(n)L^{C0}), the same argument needs D ≥ A + M + 2^{J+1} + C2
+(audit A2). This is the direct Shiu content of [8], not a census of [15]'s internal uses (audit A1).
 
 ## Findings
 
@@ -90,8 +126,10 @@ in Cor 5.3 (p. 43, from (1.4)) for d ≤ x^{1−η}, since |α⋆β| ≤ τ^{1+2
    matched against [18] (not opened). Only the arithmetic is checkable: with Y = H, k = q ≤ x^ϑ, a condition of the form
    q ≤ Y^{1−α} holds for large x iff α < 1 − ϑ. **Resolved for the project** by Prop E: Lemma A.1, as stated, is [P]
    without Shiu. This answers the task question: the 2026-11-29 LWW argument, extended from the single progression ℓh − 2
-   to a general primitive progression and to τ^m, covers everything [8] takes from Shiu on the pages read (Lemma A.1,
-   Prop 2.11's proof, and [15] (1.4) in the range d ≤ x^{1−η} that [8] uses). It does not give Shiu's log power.
+   to a general primitive progression and to τ^m, covers [8]'s two direct citations of Shiu (Lemma A.1,
+   Prop 2.11's proof), [15] (1.4) in the range d ≤ x^{1−η} used by Cor 5.3, and the (1.4) step of [15] Lemma 3.4(iii)
+   imported at [8] p. 38 (audit A1). [15]-internal uses of (1.4) inside results kept as deep inputs were not all
+   located; those read are in Prop E's range. It does not give Shiu's log power, nor (1.4) for q close to y.
 2. **FORM (Lemma A.1 statement).** "Fix 0 < ϑ < 1" is needed only for (A.1); the first two bounds are standard divisor
    estimates, and the second holds for every residue class a, not only primitive ones. The order of choices (J, A, ϑ,
    coefficient bounds, then D, then x large) is stated correctly ("coefficient bounds independent of D").
@@ -111,14 +149,22 @@ in Cor 5.3 (p. 43, from (1.4)) for d ≤ x^{1−η}, since |α⋆β| ≤ τ^{1+2
    stated, and we could not locate it. Since Lemma A.2 is true ([P]), citing it cannot make the argument wrong; but
    if [8] meant a different zero-frequency term in §7, that term is not covered by this card.
 
+6. **TERSE ([8] pp. 35, 37, 38; outside §A.1; added by audit A2).** p. 35 and p. 37 cite Lemma A.1 for discarding
+   moduli with a large D0-smooth part; that set saves only powers of log x ([15] Lemma 5.2), so the trivial bound may
+   lose only (log x)^{O(1)}, which Lemma A.1's x^ε(N/q + 1) does not give. [15] (1.4) (via Cor 5.3, also cited) or
+   Prop E does. p. 38 applies Lemma A.1 to majorants ≤ τ_j(n)L^{C0}, coefficient sequences rather than divisor-bounded
+   ones; Prop E covers this at the cost of C0 in D.
+
 No ERROR, no GAP, no MISPRINT in [8] pp. 31-32. Counts: 14 steps; 5 findings: 0 ERROR, 0 GAP, 2 TERSE (1, 5), 3 FORM
-(2, 3, 4), 0 MISPRINT (finding 4 records a TERSE point in [15], not [8]).
+(2, 3, 4), 0 MISPRINT (finding 4 records a TERSE point in [15], not [8]). The audit added finding 6 (TERSE in [8] outside
+§A.1).
 
 ## Classification
 
 **Lemma A.1: proved here [P], unconditionally (elementary), as stated.** Shiu [18] is not needed; Polymath's divisor
 bound (1.2) is replaced by the standard τ(n) ≪_ε n^ε argument (step 2). **Lemma A.2, (A.2): proved here [P]**, with
-the explicit constant ⌊2cL/q0⌋ + 1, and all three coprimality hypotheses shown necessary on data [C: B3N2, B3N3].
+the explicit constant ⌊2cL/q0⌋ + 1, and the hypotheses (b2, q0) = 1, (r, q0) = 1 shown necessary on data [C: B3N2, B3N3]; (b1, q0) = 1
+follows by the symmetry n ↔ n + ℓr, b1 ↔ b2, ℓ ↔ −ℓ (audit A3).
 **(A.3) and the ratio: [P] relative to** the dispersion set-up of [15] §5.3, pp. 46-49 (step 11: the formula for Σ_0
 after completing the m-sum by [15] Lemma 4.9(ii)), which is [Lit], not re-derived. With this card, "Lemmas A.1-A.2"
 can be dropped from `notes/drafts/186-check.md` §4's deep-input list, replaced by "[15] §5.3 set-up (pp. 46-49)".
