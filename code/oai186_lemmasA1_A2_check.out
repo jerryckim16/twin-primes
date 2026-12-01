@@ -15,3 +15,17 @@
 == Part B: Lemma A.2, display (A.2) ([8] p. 31) ==
 [PASS] B1: (b1-b2)n + b1 l r = (b1-b2)m + b2 l r with m = n + l r (20000 random integer tuples)
 [PASS (negative control: wrong variant refuted on the data)] B1N: variant '(b1-b2)m + b1 l r' differs in 19408 tuples
+[PASS] B2: for (b1 b2 r, q0) = 1: #{|l|<=L : (b1-b2)n + b_i l r == 0 (q0)} <= floor(2L/q0) + 1, i = 1, 2, all n mod q0, q0 <= 30 (1874576 cases)
+[PASS] B3: (A.2) with explicit constant: LHS <= (floor(2L/q0)+1) sum|beta|^2, 400 random cases (signed beta, spikes, optional unit restrictions; max ratio 1.000, float display)
+[PASS (negative control: wrong variant refuted on the data)] B3N1: variant (L/q0) without '1+' fails: q0=53, L=10, b1=b2: LHS 571 > (2L/q0) sum beta^2 = 215.5
+[PASS (negative control: wrong variant refuted on the data)] B3N2: hypothesis (b2, q0) = 1 is needed: b2 = 0, q0 = 101, L = 400, spike: LHS 9660 > (floor(2L/q0)+1) sum beta^2 = 6400
+[PASS (negative control: wrong variant refuted on the data)] B3N3: hypothesis (r, q0) = 1 is needed: r = q0 = 37, L = 6: LHS 24446 > 2000
+== Part C: assembly of (A.3) ([8] p. 32 from [15] p. 49) ==
+[PASS] C1: sum_(Q<q1,q2<=2Q, (q1,q2)=q0) 1/[q1,q2] <= 4/q0 for Q in {5,12,30,60} and every q0
+[PASS (negative control: wrong variant refuted on the data)] C1N: variant weight 1/q0^2 fails for 163 (Q, q0) pairs
+[PASS] C2: sum_(D0<=q0<=Q) (1/q0)(1 + L/q0) <= H_Q + L/(D0-1) (D0 in {2,5,20})
+[PASS (negative control: wrong variant refuted on the data)] C2N: variant with L/(2 D0) fails in 8 cases
+[PASS] C3: ratio of (A.3) to MN^2/R equals (log x)^C (R/N + 1/D0) exactly (2000 random rationals)
+[PASS (negative control: wrong variant refuted on the data)] C3N: variant (R/N + R/(N D0)) differs in 2000 of 2000
+
+SUMMARY: 26 checks, 26 PASS, 0 FAIL; 11 negative controls (9 data-sensitive; B1N, C3N only show the comparator separates formulas); runtime 10 s

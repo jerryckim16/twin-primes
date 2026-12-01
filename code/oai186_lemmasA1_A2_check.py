@@ -374,4 +374,4 @@ n_fail = sum(1 for _, ok, _ in RESULTS if not ok)
 n_neg = sum(1 for _, _, neg in RESULTS if neg)
 print()
 print(f"SUMMARY: {n_all} checks, {n_all - n_fail} PASS, {n_fail} FAIL; {n_neg} negative controls "
-      f"(all data-sensitive); runtime {time.time() - T0:.0f} s")
+      f"(9 data-sensitive; B1N, C3N only show the comparator separates formulas); runtime {time.time() - T0:.0f} s")
