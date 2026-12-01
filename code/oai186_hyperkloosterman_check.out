@@ -1,0 +1,35 @@
+[PASS] A1: exact, p in 3..61, all a != 0: [5]'s sqrt(p)*Kl2(a) = sum_x e_p(a x + 1/x) equals [8]'s K2(a;p) = sum_u e_p(u + a/u) as exponent multisets (the inner substitution x -> 1/x); so [5]'s normalised sum is K2/sqrt(p)
+[PASS] A2: exact, p in 3..61: p*Kl3(0;p) = 1 in Z[zeta_p], i.e. Kl3(0;p) = 1/p and |Kl3(0;p)|^2 = p^-2 (matches [15] Rem 6.10 for m = 3 and [8]'s 'unit mask removes |Kl3(0;p)|^2 = p^-2')
+[PASS] A3: exact, p in 3..61: conj(Kl3(c;p)) = Kl3(-c;p) for all c, and K2(c;p) is real (symmetric exponent multiset), so (A.6) involves real numbers and no conjugation is lost
+[PASS] A4: float, p in 3..61, all c != 0: max |Kl3(c;p)| = 2.3513 at (p,c) = (61, 18) <= 3 (finite instances of Deligne's bound; the bound itself is [Cl])
+[PASS (negative control: the wrong claim was refuted as intended)] A4N: wrong normalisation 1/sqrt(p) instead of 1/p: max |p^-1/2 sum| = 18.364 > 3, so '|Kl3| <= 3' would FAIL; [8]'s 1/m normalisation (= [15] (6.10) with m = 3) is the right one
+[PASS] B1: float (from exact vectors), p in 3..61, all A, B != 0: max |sum_(t != 0,-1) K2(A/t)K2(B/(t+1))| / (p sqrt p) = 3.6620 at (p,A,B) = (59, 2, 57) <= 8 ((A.6); finite instances of [5] Prop 2)
+[PASS (negative control: the wrong claim was refuted as intended)] B1N: forgetting the factor p from the normalisation (claiming |sum K2 K2| <= 8 sqrt p) FAILS on these instances: (A.6) is [5] Prop 2 times p = (sqrt p)^2
+[PASS] B2: exact, p in 3..61: the sum in (A.6) equals p*S(A,B) of [5] p. 1 with u = t literally (same excluded points t = 0, -1); the only change of normalisation is Kl2 = K2/sqrt(p) (A1)
+[PASS] B3: exact, p in 3..61: the outer substitution u -> 1/t maps F_p - {0,-1} to itself and gives the equal sum sum_t K2(At)K2(Bt/(t+1)); so 'substitute u -> u^-1' is harmless under either reading (inner: A1; outer: a reindexing), but not needed to reach the display
+[PASS (negative control: the wrong claim was refuted as intended)] B3N: wrong form sum_t K2(At)K2(B/(t+1)) (only one argument inverted) differs from the (A.6) sum for 19488 (p,A,B): the exact checks B2/B3 do discriminate between forms
+[PASS] C1: exact, p in 3..61, all b/a in F_p^x: C_p(a,b;0) = p 1_{a=b} - 1 - p^-1 - p^-2 ([8]'s orthogonality formula; by hand: Parseval over multiplicative characters with |tau(chi)|^2 = p, tau(chi_0) = -1)
+[PASS (negative control: the wrong claim was refuted as intended)] C1N: dropping the -p^-1 - p^-2 terms (C_p(a,b;0) = p 1_{a=b} - 1) is FALSE exactly
+[PASS (negative control: the wrong claim was refuted as intended)] C1N2: the UNmasked sum over all v in F_p (adds Kl3(0)conj Kl3(0) = p^-2) does NOT satisfy the stated formula: the formula is specific to the unit mask v in F_p^x
+[PASS] C2: exact, p in 3..61, all alpha != 0 and all beta (beta = 0 included): [5] Prop 6, sum_(a in F_p^x) Kl3(a) conj Kl3(alpha a) e_p(beta a) = sum_(t != 0,-beta) Kl2(1/t)Kl2(alpha/(t+beta)) - p^-2
+[PASS] C3: exact, p in 3..61, all b/a, all h != 0: C_p(a,b;h) = S(a/h, b/h) - p^-2 with S = [5]'s sum (Prop 6 + t = h u/a); equivalently the UNmasked correlation equals S(a/h,b/h) exactly and the unit mask removes |Kl3(0;p)|^2 = p^-2. Hence |C_p| <= 8 sqrt p + p^-2 by [5] Prop 2 [Cl]
+[PASS (negative control: the wrong claim was refuted as intended)] C3N: sign control: C_p(a,b;h) = S(a/h,b/h) + p^-2 is FALSE exactly
+[PASS] C4: exact, p in 3..13, all a, b != 0, all h: C_p(a,b;h) = C_p(1, b/a; h/a) (v -> v/a), so C1, C3 cover all (a,b,h)
+[PASS] C5: float, p in 3..61, h != 0: max |C_p(a,b;h)|/sqrt p = 3.6621 at (p, b/a, h/a) = (59, 58, 30); unmasked max |S|/sqrt p = 3.6620 <= 8; both <= 9 (finite instances of [5] Prop 2)
+[PASS] C6: exact formula C1: for a != b, h = 0, |C_p| = 1 + 1/p + 1/p^2 <= 9 sqrt p (max ratio 0.8340); for a = b, h = 0, C_p = p - 1 - 1/p - 1/p^2 in (0, p]. So the case display of [8] holds; note p <= 9 sqrt p for p <= 81, so the case split only matters for p > 81
+[PASS (negative control: the wrong claim was refuted as intended)] C6N: claiming |C_p(a,a;0)| <= 2 sqrt p FAILS (ratio 7.68 at p = 61): the diagonal a = b, h = 0 is genuinely of size p and must be separated (it gives the gcd factor in Lemma A.5)
+[PASS] C7: exact, p in 3..61, all a != 0, all h: sum_(v in F_p^x) Kl3(av;p) e_p(hv) = K2(-a/h;p) - 1/p (h != 0) and = -1/p (h = 0) (orthogonality in x3); so |.| <= 2 sqrt p + 1/p <= 3 sqrt p given Weil |K2| <= 2 sqrt p [Cl]
+[PASS (negative control: the wrong claim was refuted as intended)] C7N: sign control: K2(+a/h) in place of K2(-a/h) is FALSE exactly for some (p,a,h)
+[PASS] C8: float, p in 3..61: max |unit-masked Fourier coefficient of v -> Kl3(av;p)| / sqrt p = 1.9680 <= 3 ([8]'s '3 sqrt p'; finite instances)
+[PASS] D1: exact in the group ring Z[Z/m], m = m1 m2 in {6,10,15,14,21,22,26,35,33,30,30,30}, all c mod m (units and non-units): m Kl3(c;m) = [m1 Kl3(c m2bar^3; m1)] [m2 Kl3(c m1bar^3; m2)], so [8]'s composite Kl3 is twisted-multiplicative as used in [15] Lemma 6.25
+[PASS (negative control: the wrong claim was refuted as intended)] D1N: without the cube (c m2bar in place of c m2bar^3) the factorisation is FALSE
+[PASS] D2: float, composite m in D1, unit c: max |Kl3(c;m)| / 3^omega(m) = 0.5273 <= 1 (the O(1)-term bound used for H < 1 in Lemma A.5, from [15] Rem 6.10 [Cl] and D1)
+[PASS] D3: float: the CRT-product evaluation of composite Kl3 used below agrees with brute force to 1e-9
+[PASS] D4: exact, 11793 cases (squarefree s, r1, r2 <= 30, (s, r1 r2) = 1, random a_i): s' = sd, u1, u2 pairwise coprime; r_i s = u_i s'; q = s' u1 u2; a2 r1^3 - a1 r2^3 = d^3 (a2 u1^3 - a1 u2^3); and (a2 u1^3 - a1 u2^3, s') = G^2 as printed (uses (s,d) = 1)
+[PASS (negative control: the wrong claim was refuted as intended)] D4N: with (s,d) > 1 (outside the hypotheses) the equality (a2u1^3 - a1u2^3, sd) = G^2 FAILS: the hypothesis (s, r1 r2) = 1 is used
+[PASS (negative control: the wrong claim was refuted as intended)] D4N2: [15]'s factor (a2 - a1, d) differs from [8]'s (a2 u1^3 - a1 u2^3, d) when u1 != u2 (e.g. r1 = 10, r2 = 15, a1 = a2 = 1): the two lemmas are not the same statement
+[PASS] D5: float, 236 moduli configurations (q = s[r1,r2] <= 42 plus 5 larger, incl. d > 1 and s > 1), 88346 coefficients F(n): |F(n)| <= prod of [8]'s local bounds (max ratio 0.9750) <= 9^omega(q) sqrt(q) (X,n,s')^1/2; max |F(n)|/(sqrt(q)(X,n,s')^1/2) = 3.2652, max |F(n)|/(sqrt(q) G) = 3.2652
+[PASS] D6: family s = 1, r1 = 2p, r2 = 3p, a2 = 1, a1 = 8/27 (p), n = 0, p in {5,...,23}\{19}: F(0) = (p - 1 - 1/p - 1/p^2)/6 exactly to 1e-9, consistent with [8]'s bound since G = sqrt(p)
+[PASS (negative control: the wrong claim was refuted as intended)] D6N: [15] Lemma 6.25 as printed (factor (a2 - a1, n, r1, r2)^1/2 = 1 here) would need |F(0)|/sqrt(q) bounded up to q^eps; observed ratios p=5: 0.114, p=7: 0.150, p=11: 0.203, p=13: 0.225, p=17: 0.263, p=23: 0.311 grow like sqrt(p)/(6 sqrt 6): the printed [15] form is refuted (known: notes/drafts/2026-11-14-note-to-polymath8a-lemma-6-25.md); [8]'s G is the corrected factor
+
+SUMMARY: 33 checks, 0 failures, 12 negative controls (each must and did refute its claim), runtime 20.2 s
