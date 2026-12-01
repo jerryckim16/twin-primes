@@ -280,7 +280,7 @@ for p, nmax in ((3, 9), (5, 6), (7, 5)):
             j = idx - (idx % p) + ((idx % p) + 1) % p
             C += mus[idx] * mus[j]
             tw += irr[idx] and irr[j]
-        crb = 4 * n * p ** (n - 0.5) + 12 * n * n * p ** (n - 1)
+        crb = 4 * n * p ** (n - 0.5) + 6 * n * n * p ** (n - 1)   # CR (1.3), r = 2: 2rn q^{n-1/2} + 3rn^2 q^{n-1}
         pred = Sq * p ** n / n ** 2
         print(f"    n={n}: q^n={p**n:6d}  C={C:6d}  C/q^n={C / p**n:+.4f}  CR-bound/q^n={crb / p**n:8.1f}"
               f"  twins={tw:5d}  twins/(S_q(1)q^n/n^2)={tw / pred:.3f}")

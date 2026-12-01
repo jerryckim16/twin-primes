@@ -3,6 +3,34 @@
 2026-12-01, helper agent. Status of [8] throughout: **Claimed (preprint)**. Nothing here changes the project's bound.
 186 stays **not adopted**, DHL[40,2] is not verified, and the twin prime conjecture is open.
 
+## Audit (fresh context, 1 Dec 2026)
+
+Independent re-check. [8] re-fetched into `/tmp/claude-0/aud-hk/pdf/` (SHA-256 matches), p. 33 read as text and as an
+image; [5] re-fetched (SHA-256 matches), Props. 2 and 6 read (p. 3 as an image). Every quotation below matches the page.
+The script was re-run (33/33 PASS, 21 s; output identical except runtime). Orthogonality (step 4) and the Fourier
+identity (step 7) were re-derived by hand. An independent float script (`/tmp/claude-0/aud-hk/code/indep.py`, brute
+force, outside this repo) confirms C_p(a,b;0), C_p(a,b;h) = S(a/h,b/h) − p^{-2}, the Fourier identity, and the p / 9√p / 3√p
+bounds for p ∈ {2, 3, 67, 71}, with deviation < 5e-13. **0 ERROR, 1 GAP, 2 OVERSTATEMENT, 3 SLIP, 1 STYLE.** None of
+these concerns [8]. The conclusion (no ERROR or GAP in [8] §A.3 *through Lemma A.5*) stands.
+- **GAP (coverage, Parts A-C).** The script uses only 3 ≤ p ≤ 61, but Lemma A.4 and the C_p bounds are stated for every
+  prime, and p = 2 enters Lemma A.5. Closed by the independent run above: at p = 2, C_2(1,1;0) = 1/4, C_2(1,1;1) = −1/4
+  (S is an empty sum), and the (A.6) sum is empty.
+- **OVERSTATEMENT (step 11, D6N).** Six primes p ≤ 23 cannot refute an asymptotic ≪ q^{1/2+ε} bound. The refutation of
+  [15] Lemma 6.25 as printed is the formula F(0) = (p − 1 − p^{-1} − p^{-2})/6 for all p, which is **[P]**: it follows from C1 at p
+  and the h = 0 case of C7 (= −1/ℓ) at ℓ = 2, 3. D6N only illustrates it. Fixed in place.
+- **OVERSTATEMENT (negative controls).** "12 negative controls" overcounts. C6N evaluates the closed formula only, and D4N2
+  records that two formulas differ; neither could catch a faulty check. C1N, C1N2, C3N and C7N pass automatically once
+  C1, C3 and C7 pass, so they guard only against a vacuous comparator. The data-sensitive controls are A4N, B1N, B3N, D1N and D4N.
+- **SLIP (step 11, script summary).** D6 is a float comparison (tolerance 1e-9, CRT product of float Kl3), not exact.
+  Fixed in place.
+- **SLIP (error budget).** The bound "≤ 140 terms of modulus ≤ 9" is wrong for B1, C5 and C8, which evaluate exact integer vectors
+  with coefficients up to ~p^4. The rounding error there is still < 1e-8 after normalisation, far below every margin, so
+  no conclusion changes. Fixed in place.
+- **SLIP (next implication).** The text lists Lemma A.6 first, but then calls the §7.3 rerun "the first of these". Fixed in place:
+  in page order, Lemma A.6 comes first.
+- **STYLE.** [Lit]/[Cl] labels are honest. Deligne (|Kl3| ≤ 3), Weil (|K2| ≤ 2√p) and the inputs to [5] Prop. 2 are
+  consistently [Cl]. The float instances are presented as instances, not as proofs. No change needed.
+
 Labels: **[Lit]** read in the source at the page/equation given; **[P]** proved here, relative to the named inputs;
 **[C]** computed with the script below (exact unless marked float); **[Cl]** claimed in a source, proof not checked
 here; **[O]** open. Findings are tagged ERROR / GAP / TERSE / MISPRINT / FORM.
@@ -50,8 +78,8 @@ Script: `code/oai186_hyperkloosterman_check.py`, run with `/usr/bin/python3 -I` 
 Output: `code/oai186_hyperkloosterman_check.out`. **33 checks, 0 failures, 12 negative controls. Runtime 20 s.**
 Exact checks work in Z[ζ_p] as integer exponent vectors (a vector is 0 iff it is constant), using p·Kl3 and K2 so
 everything is integral, with products by Kronecker substitution in big integers. Composite-modulus identities are
-compared in the group ring Z[Z/m], which is stronger than equality in C. The bounds are float, with ≤ 140 terms of
-modulus ≤ 9 per sum, so the rounding error is < 1e-11.
+compared in the group ring Z[Z/m], which is stronger than equality in C. The bounds are float (audit: rounding error < 1e-8 after normalisation, far below
+every margin; B1, C5, C8 evaluate integer vectors with coefficients up to ~p^4).
 
 ## What [8] says (p. 33, [Lit], image read)
 
@@ -93,7 +121,7 @@ for the rank-4 sheaf Kℓ2 ⊗ γ*Kℓ2 on U = P¹ − {0, −α, ∞}, and dim 
 | 8 | Composite Kl3 (CRT) | m·Kl3(c;m1m2) = [m1Kl3(c·m̄2³; m1)]·[m2Kl3(c·m̄1³; m2)] in Z[Z/m], all c (units and non-units), 12 factorisations up to m = 35 [C: D1]. Without the cube it fails [C: D1N, NEG]. This is [15] Lemma 4.4 as used in the proof of Lemma 6.25 [Lit p. 79]. For units, \|Kl3(c;m)\| ≤ 3^{ω(m)} (instances, max ratio 0.53) [C float: D2] | [P + C] |
 | 9 | Arithmetic of Lemma A.5's proof | s′ = sd, u1, u2 pairwise coprime; r_i s = u_i s′; q = s′u1u2; a2r1³ − a1r2³ = d³(a2u1³ − a1u2³); (a2u1³ − a1u2³, s′) = G² as printed. Exact, 11793 cases [C: D4]. The last identity uses (s,d) = 1 and fails without it [C: D4N, NEG] | [P + C] |
 | 10 | [15] Lem. 6.25 applied to (s′, u1, u2) | Hypotheses: (s′,u_i) = 1 and a_i ∈ (Z/u_i s′)^× = (Z/r_i s)^× hold. Since [u1,u2] = u1u2 with (u1,u2) = 1, the factor (a2 − a1, n, u1, u2) is 1, and every prime of u1u2 divides exactly one modulus ([15]'s case d2 = 1, a Fourier coefficient: step 7). At p \| s′ the local sum is C_p(b1,b2;m) with b1 ≡ b2 ⇔ a1u2³ ≡ a2u1³ (mod p), since b_i = a_i·(u_i s′/p)‾³. By step 6 this is ≤ p when b1 ≡ b2 and m ≡ 0, and ≤ 9√p otherwise. Hence every unit-masked complete coefficient is ≤ 9^{ω(q)} q^{1/2}(a2u1³ − a1u2³, n, s′)^{1/2} ≤ 9^{ω(q)}q^{1/2}G, with 9^{ω(q)} ≪_η q^η. Float check of all coefficients F(n), 236 configurations (q ≤ 42 plus 5 more, up to q = 210, with d > 1 and s > 1), 88346 values: \|F(n)\| ≤ product of the local bounds (max ratio 0.975), and max \|F(n)\|/(√q G) = 3.27 [C: D5] | [P + C] relative to steps 5-7 |
-| 11 | Why (s′, u1, u2) and not (s, r1, r2) | [15] Lemma 6.25 **as printed** has the factor (a2 − a1, n, r1, r2)^{1/2}, and this is false at primes of (r1,r2) when u1 ≠ u2. Family s = 1, r1 = 2p, r2 = 3p, a2 = 1, a1 ≡ 8/27 (p), n = 0: F(0) = (p − 1 − p^{-1} − p^{-2})/6 exactly [C: D6], so \|F(0)\|/√q grows like √p while the printed factor is 1 [C: D6N, NEG]. This is already known to the project: `notes/drafts/2026-11-14-note-to-polymath8a-lemma-6-25.md`, `code/audit_sy236/pm8a_lemma625/`. [8]'s G is the corrected factor, and moving d into s′ uses Lemma 6.25 only in its correct (coprime) case. [8]'s G and [15] Cor 6.26's factor genuinely differ [C: D4N2] | [P + C]; finding 3 |
+| 11 | Why (s′, u1, u2) and not (s, r1, r2) | [15] Lemma 6.25 **as printed** has the factor (a2 − a1, n, r1, r2)^{1/2}, and this is false at primes of (r1,r2) when u1 ≠ u2. Family s = 1, r1 = 2p, r2 = 3p, a2 = 1, a1 ≡ 8/27 (p), n = 0: F(0) = (p − 1 − p^{-1} − p^{-2})/6 for all such p [P: C1 at p, C7 (h = 0) at 2 and 3; C float to 1e-9: D6], so \|F(0)\|/√q grows like √p while the printed factor is 1 (D6N only illustrates this for p ≤ 23; audit). This is already known to the project: `notes/drafts/2026-11-14-note-to-polymath8a-lemma-6-25.md`, `code/audit_sy236/pm8a_lemma625/`. [8]'s G is the corrected factor, and moving d into s′ uses Lemma 6.25 only in its correct (coprime) case. [8]'s G and [15] Cor 6.26's factor genuinely differ [C: D4N2] | [P + C]; finding 3 |
 | 12 | Completion, H ≥ 1 | f(h) = 1_{(h,q)=1}Kl3(a1h;r1s)conj Kl3(a2h;r2s) is q-periodic, so the unit mask needs no Möbius step (unlike [15] Cor 6.26's proof). (4.12): \|Σ w_H f − (H′/q)Σ_{mod q} f\| ≪ q^{1/2}(log)^{O(1)} sup_{h≠0}\|FT_q f\|. With FT_q normalised by q^{-1/2} ((4.11)), this is ≪ (log)^{O(1)} q^{1/2+η}G. The main term is (H′/q)·\|F(0)\| ≪ (H/q)(log)^{O(1)}q^{1/2+η}G. Total ≪ x^ε(1 + H/q)√q G | [P] relative to Lem. 4.9 [Lit]; finding 5 |
 | 13 | H < 1 and q = 1 | H < 1: w_H(h) = ψ((h − h0)/H) has O(1) integer points. Each term is ≤ ‖ψ‖_∞ 9^{ω(q)} (step 8) ≪ x^ε ≤ x^ε√q G. q = 1: Kl3(·;1) = 1, and Σ_h w_H(h) ≪ (1 + H)(log x)^{O(1)} | [P] relative to Rem. 6.10 [Cl] |
 
@@ -137,7 +165,7 @@ for the rank-4 sheaf Kℓ2 ⊗ γ*Kℓ2 on U = P¹ − {0, −α, ∞}, and dim 
   read; here replaced by the explicit local bounds), and [15] Lemma 4.9 **[Lit]**.
 
 Counts: 13 steps. 6 findings: 0 ERROR, 0 GAP, 2 TERSE, 3 FORM, 1 MISPRINT (in [5]).
-Script: 33 checks, 12 negative controls, 0 failures, 20 s.
+Script: 33 checks, 12 negative controls (5 data-sensitive; audit), 0 failures, 20 s.
 
 **Next first unresolved implication.** [8] p. 34, the rest of §A.3. Not checked here:
 - Lemma A.6 (gcd average): Σ_{m∈I,n∈J}(D, c1m − c2n)^{1/2} ≤ τ(D)(L_I L_J + L_J√D) for (c1,D) = 1. This is
@@ -149,13 +177,12 @@ Script: 33 checks, 12 negative controls, 0 failures, 20 s.
   - "the replacement s′ = sd occurs only in the correlation estimate, leaving the scale S and dense divisor unchanged";
   - the assembly "together with Proposition 2.15 and Lemmas A.2 and A.3 … the application of [15, §7]" (the Type III
     estimate).
-- The first of these is the next implication: that [15] §7.3's diagonal/off-diagonal split, rerun with [8]'s G in
-  place of [15]'s factor, still gives [15]'s final Type III bound.
+- In page order, the next implication is Lemma A.6 (elementary). The first substantive one is that [15] §7.3's
+  diagonal/off-diagonal split, rerun with [8]'s G in place of [15]'s factor, still gives [15]'s final Type III bound (audit).
 
 ## Script summary
 
 `code/oai186_hyperkloosterman_check.py` (33 checks; ids A1-A4, B1-B3, C1-C8, D1-D6; negative controls A4N, B1N, B3N,
-C1N, C1N2, C3N, C6N, C7N, D1N, D4N, D4N2, D6N). Exact: A1-A3, B2, B3, C1-C4, C7, D1, D4 and the identity part of
-D6. Float, with the observed maximum ratio printed: A4 (2.351/3), B1 (3.662/8), C5 (3.662/9), C8 (1.968/3), D2
+C1N, C1N2, C3N, C6N, C7N, D1N, D4N, D4N2, D6N). Exact: A1-A3, B2, B3, C1-C4, C7, D1, D4. Float (D6 to 1e-9; audit), with the observed maximum ratio printed: A4 (2.351/3), B1 (3.662/8), C5 (3.662/9), C8 (1.968/3), D2
 (0.527), D5 (0.975 against the local-bound product; 3.27 against √q G). Primes 3 ≤ p ≤ 61 in Parts A-C (C4: p ≤ 13).
 Composite moduli q up to 210 in Part D. Runtime 20 s on one core.

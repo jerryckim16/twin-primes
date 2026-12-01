@@ -18,7 +18,7 @@ r*e_0.  We work with p*Kl3(c;p) = sum_{x1x2x3=c} e_p(x1+x2+x3) (vector N[c]) and
 (vector K[c]) so everything is integral.  Products/convolutions are done by Kronecker substitution in big integers
 (all coefficients are nonnegative and < 2^40).  Group-ring identities for composite moduli are compared as exact
 exponent-count vectors in Z[Z/m] (stronger than equality in C).  Inequalities are tested in double precision;
-every float sum has <= 140 terms of modulus <= 9, so the rounding error is < 1e-11, and all margins reported are
+every float sum has <= 140 terms of modulus <= 9, so the rounding error is small (audit 1 Dec: < 1e-8 for B1, C5, C8; see the card), and all margins reported are
 far larger than that.
 """
 import cmath
