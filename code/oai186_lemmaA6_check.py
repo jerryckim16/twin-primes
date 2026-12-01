@@ -239,7 +239,7 @@ check("A4N", found is not None, "the count without '+1' FAILS: "
 
 # ===================================================================== Part B: the application paragraph
 # [15] p. 90: Kl3(a l b1b2b3 / (b^3 m_i); r_i s), so a_i = A * inv(m_i) mod r_i s with A = a b1 b2 b3 inv(b)^3 a unit
-# mod r1 r2 s ([15] p. 91), (m_i, b r_i s) = 1 ([15] p. 90), r_i, s squarefree (S_I, Def. 2.2, p. 9), (r_i, s) = 1.
+# mod r1 r2 s ([15] p. 91), (m_i, b r_i s) = 1 ([15] p. 90), r_i, s squarefree (S_I, Def. 2.2, p. 8; s | d with d in D_I, a subset of S_I), (r_i, s) = 1.
 # [8]: d = (r1, r2), u_i = r_i/d, Delta = m1 u1^3 - m2 u2^3, T = m1 r1^3 - m2 r2^3 = d^3 Delta,
 #      G^2 := (a2 u1^3 - a1 u2^3, d)(a2 r1^3 - a1 r2^3, s)  (Lemma A.5)  should equal (d, Delta)(s, T).
 sqf = [n for n in range(1, 31) if squarefree(n)]
@@ -361,7 +361,8 @@ check("B3", okB3, f"exact, {nB3} cases (squarefree d <= 105, squarefree u_i <= 1
       f"M in {Ms}, m_i in [M, 2M]): the displayed sum <= tau(d)((M+1)^2 + (M+1) sqrt d), i.e. Lemma A.6 with "
       f"c_i = u_i^3; over d > 1, max LHS/(tau(d)(M^2 + M sqrt d)) = {worst3:.3f} at (d, u1, u2, M) = {arg3} (float)")
 
-# B3N: if (u_i, d) > 1 for both i (impossible when r_i = d u_i is squarefree) the bound FAILS.
+# B3N: with c_i = u_i^3 non-units mod d (u1 = u2 = d = p) the bound FAILS. This instance is not of the form
+# d = (r1, r2) (it has (u1, u2) = p); it only shows that Lemma A.6's hypothesis (c1, D) = 1 is needed.
 found = None
 for p in (5, 7, 11, 13):
     for M in (10, 20, 40, 80):

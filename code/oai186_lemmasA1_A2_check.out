@@ -1,0 +1,17 @@
+== Part A: Lemma A.1 ([8] p. 31) and an elementary replacement for Shiu ==
+[PASS] A1: tau(n) <= 2^(2k-1) max_(d|n, d^k<=n) tau(d)^(2k), all n <= 100000, k = 1,2,3 (max ratio 0.500, float display)
+[PASS (negative control: wrong variant refuted on the data)] A1N: variant without the factor 2^(2k-1) fails for 25122 pairs (n,k), k = 2,3 (e.g. every prime n: tau = 2 > 1)
+[PASS] A2: (j+1)^m <= C(j+2^m-1, 2^m-1) (tau^m <= tau_{2^m} at p^j), j < 200, m <= 8
+[PASS (negative control: wrong variant refuted on the data)] A2N: variant tau^m <= tau_(2^m - 1) fails at 404 prime-power cases
+[PASS] A3: sum_(d<=y) tau(d)^j/d <= H_y^(2^j), y in {10,50,150,400}, j = 1,2,3 (max ratio 0.700, float display)
+[PASS] A4a: q/phi(q) <= 2^omega(q) <= tau(q) for all q <= 200000
+[PASS] A4: sum_(q<=y) tau(q)^J/phi(q) <= H_y^(2^(J+1)), y in {20,100,400}, J = 1,2,3
+[PASS (negative control: wrong variant refuted on the data)] A4N: variant with exponent 2^J (dropping q/phi(q) <= tau(q)) fails in 3 of 9 cases
+[PASS] A5: sum_(n in I, n==a (q)) tau(n)^m <= 2^(m(2k-1)) sum_(d^k<=max I,(d,q)=1) tau(d)^(2km)(K//(dq)+1), 240 random (I,q,a,m,k), K up to 2e4, q <= 3000 (max ratio 1.19e-02, float display)
+[PASS] A5b: per-d counts: d | n, n == a (q), (a,q)=1 forces (d,q)=1, and count <= K//(dq) + 1
+[PASS (negative control: wrong variant refuted on the data)] A5N: variant count <= K/(dq) (no +1) fails in 1105 (d, trial) cases
+[PASS] A6a: q = 1 has zero discrepancy: Delta(u; 0 mod 1) = 0 exactly
+[PASS] A6: max_(a,q)=1 |Delta(u; a mod q)| <= sum_I [B(I,q) + B(I,1)/phi(q)] (A5 bound), u = tau on two intervals of lengths 3000, 1500 in [1e5, 2e5], 2 <= q <= 400 (sum_q tau(q) max|Delta| = 1.145e+05)
+== Part B: Lemma A.2, display (A.2) ([8] p. 31) ==
+[PASS] B1: (b1-b2)n + b1 l r = (b1-b2)m + b2 l r with m = n + l r (20000 random integer tuples)
+[PASS (negative control: wrong variant refuted on the data)] B1N: variant '(b1-b2)m + b1 l r' differs in 19408 tuples
