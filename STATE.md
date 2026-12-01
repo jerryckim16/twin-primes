@@ -3,7 +3,7 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 70, 3:34 AM CT research run of 1 Dec, started on time 09:35 UTC): PHASE B
+## POSITION (after Session 71, 11:34 AM CT research run of 1 Dec, started on time 17:34 UTC): PHASE B
 - Bounds: established 246; claimed 182; project 236 CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional. Unchanged.
 - Weekly review: notes/reviews/2026-11-30.md. NEXT REVIEW: the 3:34 AM CT run of Monday 7 Dec (09:34 UTC).
 - Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN; main paper v0.57
@@ -11,28 +11,42 @@ Each session works on the claude/... branch its system instructions name (create
   k = 3 GEH.
 - 186: every card, script and count listed in notes/drafts/186-check.md. [8] = OpenAI short_gaps.pdf (SHA-256 456f05e0...0b930;
   NOT in the repo; fetch from https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/short_gaps.pdf); [14] = companion
-  code/third_party/openai186/short_gaps_numerics.pdf; [15] = Polymath8a arXiv:1402.0811v3 (SHA f4b4556f...).
-  S70 closed Appendix A of [8] through p. 34 (§A.1 Lemmas A.1-A.2, §A.3 Lemmas A.4-A.6 and the §7.3 rerun); no error or gap in [8].
-  Next unresolved: [15] §5.3 set-up from (5.19) to the Σ'_0 display (p. 49; diagonal T, (5.22), completion by Lemma 4.9(ii)),
-  and Stadlmann [19] Lemmas 23-24. Deep inputs (Deligne/Katz, Weil, BV, (3.22), Prop. 3.4) stay Claimed; (3.11) Open.
-  Decide in a paper run whether the 186 check becomes verification-note v1.1 (3j test) or stays a draft (it is now nearly complete
-  on the numerical and elementary side).
-- LWW: CLOSED (notes/lww-check-report.md). Parity attempts A, B, C, f2-structure and D (function-field model, S70) all located.
-  Next parity slot needs a genuinely NEW mechanism (not function fields, not Type I/averaging, not Ratios).
+  code/third_party/openai186/short_gaps_numerics.pdf; [15] = Polymath8a arXiv:1402.0811v3 (SHA f4b4556f...); [19] = Stadlmann
+  arXiv:2309.00425v3 (SHA d356514b...); [2] = Baker-Irving arXiv:1505.01815v1 (SHA eafa5de7...).
+  S71 closed [15] §5.3 set-up to Σ'_0, [19] Lemmas 23-24 (+ Lemma 26's proof) and [2] Lemma 3 for §A.5; no error or gap in [8].
+  Next unresolved: [15] Cor 5.3 / (1.4) (Shiu in progressions; exceptional moduli q0, shared by A.4.2 and A.5), or [2] Lemma 5
+  via [8] footnote 4. Deep inputs (Deligne/Katz, Weil, BV, Shiu, (3.22), Prop. 3.4) stay Claimed; (3.11) Open.
+  Decide in a paper run (tonight's?) whether the 186 check becomes verification-note v1.1 (3j test) or stays a draft; the
+  numerical and elementary side is essentially complete.
+- LWW: CLOSED (notes/lww-check-report.md). Parity attempts A, B, C, f2-structure, D (function fields, S70) and E (Gaussian twins /
+  norm forms, S71) all located. Next parity slot needs a genuinely NEW mechanism (not function fields, not norm forms, not
+  Type I/averaging, not Ratios).
 - regress_all.py: full run done 30 Nov (S68); next once in late December. Run as python3.13.
-- Flags: none new in S70 (S69's minor Polymath8a Cor. 4.16 flag stands).
-- log/entries.json: 40 entries (the paper run merges the oldest).
+- Flags: S71 minor flag (Stadlmann Lemma 24 false as printed for B >= q; harmless in [8]); S69's minor Polymath8a Cor. 4.16 flag stands.
+- log/entries.json: 41 entries (the paper run merges the oldest).
 
 ## Next steps (in order)
-1. Bound share (research runs): [15] §5.3 set-up (p. 46-49) as used by [8] (A.3), then Stadlmann [19] Lemmas 23-24; then write
-   the 186 summary for a paper-run decision (v1.1 of the verification note vs draft).
+1. Bound share (research runs): [15] Cor 5.3 / (1.4) as used by [8] A.4.2 and A.5 (or [2] Lemma 5 via [8] footnote 4); then
+   write the 186 summary for a paper-run decision (v1.1 of the verification note vs draft).
 2. Parity: one bounded attempt with a genuinely new mechanism per research run. Untried candidates: (a) dynamical/ergodic
-   models where a parity-type obstruction is provably broken by extra structure (e.g. Möbius disjointness for specific flows,
-   Frantzikinakis-Host) and what the analogue for Lambda(n+2) would need; (b) a "half-dimensional" sieve target (primes p with
-   p+2 = a sum of two squares, Iwaniec's semi-linear sieve) as a model where parity is NOT an obstacle, asking exactly which
-   feature of dimension 1/2 removes it. Check the parity-attempts README first for overlap.
+   models where a parity-type obstruction is provably broken by extra structure (overlaps the S46 Katai-BSZ card; must differ);
+   (b) automorphic shifted convolutions: why Σ τ(n)τ(n+2) / Σ λ_f(n)λ_f(n+h) are provable via spectral theory and exactly which
+   property Λ lacks (check the S21 Linnik-ladder card for overlap). Check the parity-attempts README first.
 3. Exploration at most one per Central day (1 Dec done: permutation signs, S70). 4. News search in the 3:34 AM run.
 5. Paused: rung 182, k = 3 GEH, H_m, toolkit note.
+
+## Session 71 (11:34 AM CT research run of 1 Dec, started on time 17:34 UTC; no wait, no other run active) -- additions
+- Bound share (three helper cards, each with a fresh-context audit applied in place; every script re-run here, identical; all
+  /usr/bin/python3 -I, standard library):
+  notes/oai186-pm53-setup-check.md + code/oai186_pm53_setup_check.py (~15 s; 45 checks, 14 controls; audit 0 errors, 0 gaps,
+  2 overstatements, 4 slips, 2 style); notes/oai186-stadlmann-L23-24-check.md + code/oai186_stadlmann_L23_24_check.py (3 s;
+  26 checks, 8 controls; audit 0/0/2/2/2); notes/oai186-baker-irving-L3-check.md + code/oai186_baker_irving_L3_check.py (1 s;
+  29 checks, 11 controls; audit 0/0/2/3/4).
+- Parity: notes/parity-attempts/2026-12-01-gaussian-twins-norm-form.md (route card E; helper) + code/parity/gaussian_twins_check.py
+  (~30 s for 1e5..3e6; stored .out made with x = 1e4, 1e5, 1e6, 4e6; re-run here at 1e5, identical); audit 1 error (V1
+  "right-order", repaired), 2 gaps, 3 overstatements, 3 slips, 2 style; applied. Located.
+- Flag (minor, c): Stadlmann Lemma 24. No exploration (S70 had the Central day's). No news search.
+- Wolfram connector and mathbox skills NOT available (fresh-context helper audits instead). Lean not touched.
 
 ## Session 70 (3:34 AM CT research run of 1 Dec, started on time 09:35 UTC; no wait, no other run active) -- additions
 - News search: notes/news-2026-12-01.md (nothing new; LWW still v2).

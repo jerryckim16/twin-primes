@@ -57,8 +57,25 @@ Each item: proved relative to the named inputs; no ERROR or GAP found in [8].
   independently, code/oai186_lemmasA1_A2_audit_check.py). TERSE in [8]: pp. 35/37 uses need a log-power bound (Prop E or [15] (1.4)).
   Next unresolved: [15] §5.3 set-up from (5.19) to the Σ'_0 display (p. 49), and Stadlmann [19] Lemmas 23-24.
 
+- Polymath8a [15] §5.3 set-up, (5.19) to the Σ'_0 display, p. 49 (S71): `notes/oai186-pm53-setup-check.md`, 45 checks, 14 controls;
+  every step re-derived; [8]'s parameters meet all ten hypotheses used. MISPRINTS in [15]: p. 47 "support of β" → α; p. 45
+  "case (i)" → (iv). TERSE: (5.22) needs implicit coprimality; the p. 49 ℓ-sum carries τ(rq0)^{O(1)} (repaired by averaging; [8]
+  avoids it via Lemma A.2). Audited (0 errors, 0 gaps, 2 overstatements, 4 slips, 2 style; applied).
+- Stadlmann [19] Lemmas 23-24 and the proof of Lemma 26 (S71): `notes/oai186-stadlmann-L23-24-check.md`, 26 checks, 8 controls;
+  [8] uses them only through [19] Lemma 3. Lemma 24 is FALSE AS PRINTED for h-ranges B ≥ q (periodicity; q = B = 1 gives a factor
+  3); it holds for B ≤ q − qM^{-1+ε}; in [8]'s use B/q ≍ x^ε/M (exact check A4c). (A.5) misprint (q2 → q0q2). Lemma 24 proved here
+  in corrected form; Lemma 26 relative to Lemmas 23, 25; Lemma 23 stays Claimed. Audited (0 errors, 0 gaps, 2 overstatements,
+  2 slips, 2 style; applied). Minor flag (notes/flags-for-jerry.md, S71).
+- Baker-Irving [2] Lemma 3 as used in [8] §A.5 (S71): `notes/oai186-baker-irving-L3-check.md`, 29 checks, 11 controls
+  (arXiv:1505.01815v1, SHA eafa5de7...a5ef9e); proof = [15] §5.3 to (5.28) + [15] Cor 4.16 (first bound, Claimed); [8]'s §A.5
+  parameters meet its hypotheses ((2.17) margin infimum 3.19996e-5). New MISPRINT in [2] p. 6 (31ε → 33ε; harmless). TERSE in [8]:
+  RQ² ≪ x (used once, ℓ = 0 diagonal; holds with room) and q0 = 1 or q0 ≥ D0 (from [15] Cor 5.3, resting on Shiu, Claimed).
+  Audited (0 errors, 0 gaps, 2 overstatements, 3 slips, 4 style; applied).
+  Next unresolved: [15] Cor 5.3 / (1.4) (Shiu in progressions; exceptional moduli shared by A.4.2 and A.5), or [2] Lemma 5 via [8]
+  footnote 4.
+
 ## 4. Not checked (stays Claimed / Open)
-- The deep inputs: Deligne/Katz (Lemma A.4), Polymath8a §5.3 and Lemma 4.9, [15] §5.3 set-up (Lemmas A.1-A.2 now checked, S70), Bombieri-Vinogradov,
+- The deep inputs: Deligne/Katz (Lemma A.4), Polymath8a §5.3 and Lemma 4.9, [15] §5.3 beyond Σ'_0 (set-up to p. 49 checked S71; Lemmas A.1-A.2 checked S70), [15] Cor 5.3 / Shiu, Bombieri-Vinogradov,
   Polymath8a Thm 2.8, Prop. 3.7's (3.22) for smooth profiles (Mertens, Dickman), Prop. 3.4 = [12, Lem 5.1].
 - (3.11) for the actual moduli: **Open** until those are accepted.
 - The production run, (2.22)-(2.26) at full size, the Dickman pushforward, [14] Lemma 2.5's integrals.

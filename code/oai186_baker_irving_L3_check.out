@@ -1,0 +1,46 @@
+Part A: [2] p. 5 phase merge, Cor 4.16 parameters, gcd factors (exact, small moduli)
+[PASS] A1: [2] p.5: e_r(ah/(nq0q1q2)) e_q0q1(b1h/(nrq2)) = e_rq0q1(zh/(nq2)) with z = a (r), z = b1 (q0q1), (z, rq0q1) = 1; 11604 exact phase identities over 400 moduli tuples
+[control OK (wrong variant fails)] A1N: z := a*b1 in place of the CRT lift: phase identity fails in 7002/11604 cases
+[PASS] A2: [2] p.5 items 2-4 / [8] A.5 (d,d1,d2) = (q0, rq0q1, q2): (d1,d2)=1, [d1,d2]=rq0q1q2, delta_i=d_i, delta1'=rq1, delta2'=q2, d | [d1,d2]; 400 tuples
+[control OK (wrong variant fails)] A2N: (q0, q2) > 1 (r q0 q2 not squarefree): (d1, d2) = 1 claimed; fails in 3/3 examples
+[PASS] A3: (c1, delta1') = (h, rq1), (c1, delta1) = (h, rq0q1), (c2, delta2') = (h, q2); 71220 (tuple, z, h) cases
+[control OK (wrong variant fails)] A3N: [2]'s printed (h, q1) in place of (h, rq1): differs in 14929/71220 cases (MISPRINT M1)
+[PASS] A4: [8] fn. 1: sum_(1<=h<=H) (h,m) <= H tau(m) for all m, H <= 300 (max ratio 1.0000)
+[control OK (wrong variant fails)] A4N: with tau(m) replaced by 2 (no divisor loss): violated for 236/300 values of m (H = 300)
+[PASS] A5: C(n) cuts out <= (q0, l) classes mod q0 (the (q0,l) factor in [2] (2.4)); 25110 cases
+[PASS] A0: [15] (5.29): CRT split of e_[q1,q2]r(gamma h) into Phi_l, and [q0q1,q0q2]r = rq0q1q2; 2925 cases
+[PASS] A6: sum_{1<=l<=L} (q0, l) <= tau(q0) L for q0, L <= 120 (the l-sum after (5.31); l = 0 excluded)
+[control OK (wrong variant fails)] A6N: with l = 0 included the term (q0, 0) = q0 breaks the bound for q0 > 10 tau(q0) (holds for only 24 of 119 q0)
+Part B: [2] pp. 5-6 and [8] A.5 exponent bookkeeping (exact Fractions)
+[PASS] B1: [2] p.5 line 1 -> line 2: q0^{-1/2}(RQ^2/q0)^{1/6} = q0^{-2/3}(RQ^2)^{1/6}; q0^{-1}N/(RQ^2/q0^2) = q0 N/(RQ^2)
+[PASS] B2: [2] p.5 last display: x^eps Q^4 R/(q0^3 M) (q0^{-2/3}N^{1/2}(RQ^2)^{1/6}x^{d/6} + q0N/(RQ^2)) = x^eps Q^2/q0^2 (q0^{-5/3}N^{1/2}(RQ^2)^{7/6}x^{d/6}/M + N/M)
+[control OK (wrong variant fails)] B2N: q0^{-2/3} kept (no extra q0 from the h-count): the identity fails
+[PASS] B3: [8] p.37 display = [2] p.5 last display / (g0 Q^2 N/q0^2): x^eps{q0^{-5/3}(RQ^2)^{7/6}x^{d/6}/(M N^{1/2}) + 1/M}
+[PASS] B4: [2] p.4/p.6: RQ^2 = (RQ)^2/R <~ x^{1+4w+3e+d}/N from (5.12)-(5.13)
+[PASS] B5: [2] p.4: RQ^2 <~ x^{1/2+s+4w+d+3e}; (5.15) <=> 2s+8w+2d < 1 (up to e)
+[PASS] B6: [2] p.4: (2.2) 4s+28w+8d<1 implies the (5.15) condition 2s+8w+2d<1 (difference 2s+20w+6d >= 0)
+[PASS] B7: [2] p.6: first-term requirement <=> N^3 (RQ^2)^7 <~ x^{6-d-12e}
+[PASS] B8: [2] p.6: N^3 (RQ^2)^7 <~ N^{-4} x^{7+28w+21e+7d}
+[PASS] B9: [2] p.6: requirement is N^{-4} <~ x^{-1-28w-8d-33e}, i.e. N >~ x^{1/4+7w+2d+33e/4}
+[control OK (wrong variant fails)] B9N: [2]'s printed coefficient 31e (MISPRINT M2): 6-d-12e-(7+28w+21e+7d) has e-coefficient -33, not -31
+[PASS] B10: [2] p.6: 1/2-s > 1/4+7w+2d  <=>  4s+28w+8d < 1 = (2.2) = [8] (2.17)
+[PASS] B11: [8] p.37: first brace term = x^{(1+28w+8d-4g)/6}; negative iff g > 1/4+7w+2d
+[PASS] B12: [8] p.37: 1/M = x^{g-1} <= x^{-1/2} since g <= 1/2 (trivial form check)
+[PASS] B13: [8] p.37: N/Q >~ x^{2g-1/2-2w-d}, and (2g-1/2-2w-d)-(12w+3d) = 2(g-1/4-7w-2d) > 0
+[PASS] B14: A.5: RQ^2 exponent 1+4w+d-g = (3/4-3w-d) - (g-1/4-7w-2d) < 3/4 - 3w - d < 1
+Part C: [8]'s parameters (Prop 2.22 order-three example, Lemma 2.20 use)
+[PASS] C1: (2.17) 4s+28w+8d<1 at w=253/20000, s=1/2-c*+tau (tau=1e-10), d in (1e-6-1e-12, 1e-7, 1e-9): margins 3.19996e-05, 3.91996e-05, 3.99916e-05; equals 4((2.24)_1 margin - tau)
+[control OK (wrong variant fails)] C1N: d = 5e-6 (outside [8]'s d < 1e-6): (2.17) would hold; it fails
+[PASS] C2: 1/4 + 7w = 0.33855 exactly: (2.24)_1 and (2.17) need 2d + tau < 1e-5 (room 8e-6 at d < 1e-6, tau <= 1e-10)
+[PASS] C3: A.5 at [8]'s numbers, g in {c*-tau, 2/5, 1/2}: brace exponent < 0, N/Q exponent > 12w+3d, RQ^2 exponent < 1 ((5.15) holds)
+[PASS] C4: saving at the shortest smooth factor (g = c*-tau, d = 1e-6-1e-12) is only x^-5.333e-06: positive, so e must be tiny but fixed
+[control OK (wrong variant fails)] C4N: at the endpoint g = 1/4+7w+2d the brace exponent is 0 (no saving): strict inequality is needed
+[PASS] C5: Prop 2.22: 1/2 + 2w = 0.5253 < b* = 0.59519 (longer smooth factors via (2.18), not via [2] Lemma 3)
+[PASS] C6: (2.17) margin inf over d < 1e-6, tau <= 1e-10 is 4(8e-6 - 1e-10) = 3.19996e-05 (exact, not attained)
+[control OK (wrong variant fails)] C6N: 'margin >= 3.2e-5' (as first written in the card): fails at d = 1e-6 - 1e-12, tau = 1e-10
+Part D: the q0 >= D0 dichotomy ([15] p. 44 move of small primes; needed by [8] Lemma A.2 / (A.3))
+[PASS] D1: moving primes <= D0 from q to r: d = q'r' preserved, q' is D0-rough, r' <= r s (2282 factorisations, D0 = 7)
+[PASS] D2: for D0-rough q1, q2 (87^2 pairs): q0 = (q1, q2) is 1 or > D0
+[control OK (wrong variant fails)] D2N: without the move (all squarefree q): 1 < q0 <= D0 occurs in 11215 pairs
+runtime 0.8 s
+29 checks, 0 failures, 11 controls
