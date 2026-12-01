@@ -591,10 +591,34 @@ def Sigma0_coeff(bb1, bb2):
 
 pairs = [(1, 1), (1, 2), (2, 1), (2, 2), (3, 4)]
 vals = [Sigma0_coeff(*p) for p in pairs]
-check("D2", len(set(v[0] for v in vals)) == 1, f"coprime part of Sigma_0 (the main term X) is the same for (b1,b2) in {pairs} "
-      f"(X coefficient = {float(vals[0][0]):.4f}, float display)")
+check("D2", len(set(v[0] for v in vals)) == 1, f"(structural: Cpred reduces (5.23) mod 1 when q0 = 1; see D2b) coprime part of "
+      f"Sigma_0 (the main term X) is the same for (b1,b2) in {pairs} (X coefficient = {float(vals[0][0]):.4f}, float display)")
 check("D2N", len(set(v[1] for v in vals)) > 1, "the q0 > 1 part Sigma'_0 does depend on (b1, b2) (so it must be bounded, "
       "not cancelled)", neg=True)
+# D2 is structural: Cpred with q0 = 1 reduces the (5.23) congruence mod 1, so the coprime part cannot depend on (b1, b2)
+# by construction (audit, 1 Dec 2026).  D2b tests the same fact on the directly enumerated m-count of (5.22)
+# (count_m, no use of Cpred), and D2bN shows that the enumeration does see (b1, b2) once q0 > 1.
+bad = 0
+cases = 0
+for (q1, q2, r) in [(3, 5, 2), (5, 7, 2), (3, 7, 4), (15, 7, 2), (5, 21, 4), (1, 15, 7), (11, 3, 2)]:
+    assert gcd(q1, q2) == 1 and gcd(q1 * q2, r) == 1
+    for aa in units(r)[:2]:
+        for n in range(1, 2 * lcm(q1, q2) * r + 1, 3):
+            for l in [-4, -1, 1, 3]:
+                vals_b = {count_m(q1, q2, r, n, l, bb1, bb2, aa) for bb1 in units(q1) or [0] for bb2 in units(q2) or [0]}
+                cases += 1
+                if len(vals_b) != 1:
+                    bad += 1
+check("D2b", bad == 0, f"direct enumeration: for (q1,q2) = 1 the m-count of (5.22) does not depend on the units (b1, b2); "
+      f"{cases} (q1,q2,r,a,n,l) cases, all unit pairs each")
+depends = 0
+for (q1, q2, r) in [(15, 21, 2), (35, 5, 2), (21, 3, 2)]:
+    for n in range(1, 40):
+        for l in [1, 2, 5]:
+            vb = {count_m(q1, q2, r, n, l, bb1, bb2, 1) for bb1 in units(q1)[:4] for bb2 in units(q2)[:4]}
+            depends += len(vb) > 1
+check("D2bN", depends > 0, f"with q0 = (q1,q2) > 1 the same enumeration depends on (b1, b2) in {depends} cases "
+      f"(so D2b is not vacuous)", neg=True)
 
 # D3: [8]'s route for Sigma'_0 (Lemma A.2 with C(n, l) = C(n) U(n)):
 #     sum_{0<|l|<=L} sum_n |beta(n) beta(n+lr)| C(n) U(n) <= (floor(2L/q0) + 1) sum |beta|^2   for each (r, q1, q2), q0 > 1

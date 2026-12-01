@@ -22,8 +22,10 @@
 == Part D: completion by Lemma 4.9(ii) ([15] pp. 29-32, applied p. 48) and X, Sigma'_0 (p. 49) ==
 [PASS] D1: completion identity behind (4.14)-(4.15): q sum_i c_i sum_m psi(m) 1[m = a_i (q)] = sum_(h mod q) Psi(h) sum_i c_i e_q(a_i h), h = 0 term = M' sum_i c_i; exact in Z[zeta_q], 52 cases, q <= 30
 [PASS (negative control: wrong variant refuted)] D1N: variant with Psi(h) = sum psi(m) e_q(+mh) (wrong sign) fails in 42 of 52 cases
-[PASS] D2: coprime part of Sigma_0 (the main term X) is the same for (b1,b2) in [(1, 1), (1, 2), (2, 1), (2, 2), (3, 4)] (X coefficient = 3.0987, float display)
+[PASS] D2: (structural: Cpred reduces (5.23) mod 1 when q0 = 1; see D2b) coprime part of Sigma_0 (the main term X) is the same for (b1,b2) in [(1, 1), (1, 2), (2, 1), (2, 2), (3, 4)] (X coefficient = 3.0987, float display)
 [PASS (negative control: wrong variant refuted)] D2N: the q0 > 1 part Sigma'_0 does depend on (b1, b2) (so it must be bounded, not cancelled)
+[PASS] D2b: direct enumeration: for (q1,q2) = 1 the m-count of (5.22) does not depend on the units (b1, b2); 4252 (q1,q2,r,a,n,l) cases, all unit pairs each
+[PASS (negative control: wrong variant refuted)] D2bN: with q0 = (q1,q2) > 1 the same enumeration depends on (b1, b2) in 67 cases (so D2b is not vacuous)
 [PASS] D3: [8]'s replacement of [15]'s Lemma 1.3 step: sum_(0<|l|<=L) sum_n |beta(n)beta(n+lr)| C(n) U(n) <= (floor(2L/q0)+1) sum|beta|^2 with C, U exactly as in (5.24) and (5.22); 200 models
 [PASS (negative control: wrong variant refuted)] D3N: variant dropping the L/q0 term (bound sum|beta|^2) fails in 155 of 200 models
 [PASS] D4: sum_(D0<=q0<=Q) q0^-1 (1 + L/q0) <= H_Q + L/(D0-1) (gives MN log + (MN^2/R) D0^-1 log)
@@ -47,5 +49,5 @@
 [PASS] E11: [8] p. 13 example w0 = 1/500, d0 = 1/50, s = 1/10 + 1/1000: (2.11) r=2, 68w+14d<1, s+4w+d<1/2; 1/2+2w0 = 63/125
 [PASS] E12: (A.3)/[15] p. 49: MN log^C / (MN^2/R) = (R/N) log^C, and the D0 term gives D0^-1 log^C
 
-runtime 14.5 s
-43 checks, 0 failures, 13 controls
+runtime 18.0 s
+45 checks, 0 failures, 14 controls

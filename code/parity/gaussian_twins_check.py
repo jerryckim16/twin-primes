@@ -11,7 +11,10 @@ Exact elementary checks (Proved here; folklore):
    (E1) on Re(alpha) = -1, alpha+2 = -conj(alpha), so alpha prime <=> alpha+2 prime; twins there <=> b^2+1 prime.
    (E2) no twin pair (alpha, alpha+2) on the real axis.
    (E3) on Re(alpha) = 0: twins <=> |b| prime = 3 mod 4 and b^2+4 prime.
-Negative control: omega = 1 (local obstruction at 1+i; only finitely many pairs).
+Negative control: omega = 1 (local obstruction at 1+i; only finitely many pairs). This control is weak: it only
+   tests the trivial 2-adic obstruction. Audit (1 Dec 2026) added: omega = 1+i (the Holben-Jordan 1968 "Gaussian
+   twin" shift; S(1+i) = S(2) exactly) and the naive ratio count/(pred/S), i.e. the prediction with S := 1, to show
+   that the singular series is needed (naive ratio ~ S, not ~ 1).
 """
 import math, sys, time
 
@@ -74,26 +77,30 @@ def count(x, omegas, P, isg):
 def main():
     xs = [int(float(t)) for t in sys.argv[1:]] or [10**5, 10**6, 3 * 10**6]
     t0 = time.time()
-    omegas = [(2, 0), (0, 2), (6, 0), (2, 4), (1, 0)]
+    omegas = [(2, 0), (0, 2), (6, 0), (2, 4), (1, 1), (1, 0)]
     plim = 10**6
     S = {w: S_const(w, plim) for w in omegas}
     print("Singular series (primes <= %d):" % plim)
     for w in omegas: print("  omega=%s  S=%.6f" % (w, S[w]))
     print("  exact ratios: S(6)/S(2) should be 8/7=%.6f, S(2+4i)/S(2) should be 4/3=%.6f" % (8/7, 4/3))
     print("  computed:     %.6f, %.6f" % (S[(6, 0)] / S[(2, 0)], S[(2, 4)] / S[(2, 0)]))
+    print("  S(1+i)/S(2) should be 1: %.6f" % (S[(1, 1)] / S[(2, 0)]))
     for x in xs:
         R = math.isqrt(x)
-        P = sieve(x + 12 * R + 64)
+        P = sieve(x + 12 * R + 64)  # covers N(alpha+omega) <= x + 2|omega|sqrt(x) + |omega|^2, |omega|^2 <= 36
         isg = make_isg(P)
         res = count(x, omegas, P, isg)
         print("\nx = %d" % x)
         for w in omegas:
             c, s = res[w]; pred = S[w] * (4 / math.pi) ** 2 * s
-            print("  omega=%-7s count=%9d  pred=%11.1f  ratio=%s" % (w, c, pred, ("%.4f" % (c / pred)) if pred else "n/a (S=0)"))
+            naive = (4 / math.pi) ** 2 * s
+            print("  omega=%-7s count=%9d  pred=%11.1f  ratio=%s  naive(S=1) ratio=%.4f"
+                  % (w, c, pred, ("%.4f" % (c / pred)) if pred else "n/a (S=0)", c / naive))
         c2 = res[(2, 0)][0]
         print("  ratio count(6)/count(2) = %.4f (pred 8/7=1.1429); count(2+4i)/count(2) = %.4f (pred 4/3=1.3333)"
               % (res[(6, 0)][0] / c2, res[(2, 4)][0] / c2))
-        print("  count(2i) == count(2): %s (rotation by i)" % (res[(0, 2)][0] == c2))
+        print("  count(2i) == count(2): %s (rotation by i); count(1+i)/count(2) = %.4f (pred 1)"
+              % (res[(0, 2)][0] == c2, res[(1, 1)][0] / c2))
         # exact checks
         e1_line = sum(1 for b in range(-R, R + 1) if 1 + b*b <= x and isg(-1, b) and isg(1, b))
         e1_land = sum(1 for b in range(-R, R + 1) if 1 + b*b <= x and P[1 + b*b])

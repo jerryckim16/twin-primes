@@ -175,7 +175,8 @@ phiH = Fraction(sum(psi.values()), Msc)
 rhs_trunc = main + Fraction(Msc, q) * sum(phiH * cs[0] for h in (-1, 1))
 check("A3", rhs_trunc != lhs and rhs_trunc == 3 * lhs,
       f"q = 1, B = 1 >= q M^(-1+eps): Lemma 24's right side = {rhs_trunc} = 3 x left side {lhs}; the difference "
-      "is not O(M^-A sum|c_i|).  Lemma 24 needs B < q (in fact B <= q/2 or h restricted to (-q/2,q/2])", neg=True)
+      "is not O(M^-A sum|c_i|).  Lemma 24 needs B < q; B <= q/2 is a convenient sufficient form (see A6, A6N). "
+      "(For q = 1 the ratio 3 holds for every psi, so the non-smooth block psi used here is no loss.)", neg=True)
 
 # A3b: general B >= q: exact cyclotomic discrepancy is nonzero, q = 5, B = 5.
 q = 5
@@ -239,6 +240,45 @@ err = abs(lhsf - rhsf)
 check("A5", err < 1e-6 * sum(abs(c) for c in cf),
       f"[float illustration, not a proof] bump at M = {Mf}, q = {qf}, B = q M^(-0.4) = {Bf:.1f}: |LHS - truncated "
       f"RHS| = {err:.2e} (relative to sum|c| = 1.75)")
+
+# A4c [audit]: the ratio B/q itself, exactly.  q = [q1,q2] r = r q1 q2/q0 with dyadic r in [R,2R), q_i in [Q,2Q);
+# B = H(q0) = x^eps R Q^2/(q0 M).  Then (B/q) * (M/x^eps) = R Q^2/(r q1 q2) lies in (1/8, 1].
+ok = True
+for _ in range(3000):
+    R = rng.randint(1, 60)
+    Qv = rng.randint(1, 60)
+    r = rng.randint(R, 2 * R - 1) if R > 1 else 1
+    q1 = rng.randint(Qv, 2 * Qv - 1) if Qv > 1 else 1
+    q2 = rng.randint(Qv, 2 * Qv - 1) if Qv > 1 else 1
+    q0 = math.gcd(q1, q2)
+    qmod = lcm(q1, q2) * r
+    ratio = Fraction(R * Qv * Qv, q0) / qmod  # = (B/q) * M / x^eps
+    ok &= Fraction(1, 8) < ratio <= 1
+check("A4c", ok, "[audit] exact on 3000 random dyadic (R, Q, r, q1, q2): H(q0)/([q1,q2] r) = (x^eps/M) * t with "
+      "t in (1/8, 1]; so B/q ~ x^eps/M, which is <= 1/2 and >= M^(-1+eps) once x^eps >> 8 and M <= x")
+
+# A6 / A6N [audit, float illustration]: the real threshold is B < q (up to a margin q M^(-1+eps)), not B <= q/2.
+# q = 7 << M = 400: B = 6 (> q/2) double-counts the classes h = +-4..+-6, but there Psi(h/q) is negligible;
+# B = 7 adds h = +-7, where Psi(1) = Psi(0) = sum psi: the error is (2/q) * sum psi * sum c, i.e. about twice the
+# left side (which is ~ sum psi / q).
+def lemma24_float(q, psi, cs, avals, B, Msc):
+    lhs_ = sum(c * sum(v for m, v in psi.items() if (m - a) % q == 0) for c, a in zip(cs, avals))
+    rhs_ = sum(psi.values()) / q * sum(cs)
+    for h in range(-int(B), int(B) + 1):
+        if h == 0:
+            continue
+        ph_ = sum(v * cmath.exp(-2j * math.pi * m * h / q) for m, v in psi.items()) / Msc
+        rhs_ += Msc / q * ph_ * sum(c * cmath.exp(2j * math.pi * a * h / q) for c, a in zip(cs, avals))
+    return abs(lhs_ - rhs_)
+
+
+e6 = lemma24_float(7, psif, [1.0], [3], 6, Mf)
+e7 = lemma24_float(7, psif, [1.0], [3], 7, Mf)
+check("A6", e6 < 1e-6, f"[float illustration] q = 7, M = {Mf}, B = 6 in (q/2, q): |LHS - RHS| = {e6:.2e} "
+      "(classes counted twice, but at |h/q mod 1| >= 1/7 where Psi is negligible)")
+check("A6N", abs(e7 - 2 * sum(psif.values()) / 7) < 1e-6 * sum(psif.values()),
+      f"[float, negative control] claim 'Lemma 24 holds at B = q' FAILS: q = 7, B = 7: |LHS - RHS| = {e7:.4f} = "
+      f"(2/q) sum psi = {2 * sum(psif.values()) / 7:.4f}, not O(M^-A)", neg=True)
 
 # ======================================================================== Part B: Lemma 24 inside Lemma 26's proof
 print("Part B: the application of Lemma 24 to Lemma 23's Sigma(b1,b2) (proof of [19] Lemma 26)")

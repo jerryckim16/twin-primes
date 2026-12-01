@@ -3,60 +3,66 @@ Singular series (primes <= 1000000):
   omega=(0, 2)  S=1.676591
   omega=(6, 0)  S=1.916104
   omega=(2, 4)  S=2.235455
+  omega=(1, 1)  S=1.676591
   omega=(1, 0)  S=0.000000
   exact ratios: S(6)/S(2) should be 8/7=1.142857, S(2+4i)/S(2) should be 4/3=1.333333
   computed:     1.142857, 1.333333
+  S(1+i)/S(2) should be 1: 1.000000
 
 x = 10000
-  omega=(2, 0)  count=     1364  pred=     1367.0  ratio=0.9978
-  omega=(0, 2)  count=     1364  pred=     1367.0  ratio=0.9978
-  omega=(6, 0)  count=     1507  pred=     1558.3  ratio=0.9671
-  omega=(2, 4)  count=     1737  pred=     1820.4  ratio=0.9542
-  omega=(1, 0)  count=        4  pred=        0.0  ratio=n/a (S=0)
+  omega=(2, 0)  count=     1364  pred=     1367.0  ratio=0.9978  naive(S=1) ratio=1.6729
+  omega=(0, 2)  count=     1364  pred=     1367.0  ratio=0.9978  naive(S=1) ratio=1.6729
+  omega=(6, 0)  count=     1507  pred=     1558.3  ratio=0.9671  naive(S=1) ratio=1.8531
+  omega=(2, 4)  count=     1737  pred=     1820.4  ratio=0.9542  naive(S=1) ratio=2.1330
+  omega=(1, 1)  count=     1336  pred=     1367.4  ratio=0.9771  naive(S=1) ratio=1.6381
+  omega=(1, 0)  count=        4  pred=        0.0  ratio=n/a (S=0)  naive(S=1) ratio=0.0049
   ratio count(6)/count(2) = 1.1048 (pred 8/7=1.1429); count(2+4i)/count(2) = 1.2735 (pred 4/3=1.3333)
-  count(2i) == count(2): True (rotation by i)
+  count(2i) == count(2): True (rotation by i); count(1+i)/count(2) = 0.9795 (pred 1)
   (E1) Re=-1: alpha prime <=> alpha+2 prime for all |b|<=R: True; twins on line=38, #{|b|<=R: b^2+1 prime}=38
   (E2) real-axis twin pairs: 0
   (E3) Re=0 twins=8, #{|b| prime =3 mod 4, b^2+4 prime}=8
   share of lines Re in {-1,0}: 0.03372 of all twins
 
 x = 100000
-  omega=(2, 0)  count=     7922  pred=     8058.1  ratio=0.9831
-  omega=(0, 2)  count=     7922  pred=     8058.1  ratio=0.9831
-  omega=(6, 0)  count=     9181  pred=     9205.3  ratio=0.9974
-  omega=(2, 4)  count=    10667  pred=    10741.9  ratio=0.9930
-  omega=(1, 0)  count=        4  pred=        0.0  ratio=n/a (S=0)
+  omega=(2, 0)  count=     7922  pred=     8058.1  ratio=0.9831  naive(S=1) ratio=1.6483
+  omega=(0, 2)  count=     7922  pred=     8058.1  ratio=0.9831  naive(S=1) ratio=1.6483
+  omega=(6, 0)  count=     9181  pred=     9205.3  ratio=0.9974  naive(S=1) ratio=1.9110
+  omega=(2, 4)  count=    10667  pred=    10741.9  ratio=0.9930  naive(S=1) ratio=2.2199
+  omega=(1, 1)  count=     8096  pred=     8058.4  ratio=1.0047  naive(S=1) ratio=1.6844
+  omega=(1, 0)  count=        4  pred=        0.0  ratio=n/a (S=0)  naive(S=1) ratio=0.0008
   ratio count(6)/count(2) = 1.1589 (pred 8/7=1.1429); count(2+4i)/count(2) = 1.3465 (pred 4/3=1.3333)
-  count(2i) == count(2): True (rotation by i)
+  count(2i) == count(2): True (rotation by i); count(1+i)/count(2) = 1.0220 (pred 1)
   (E1) Re=-1: alpha prime <=> alpha+2 prime for all |b|<=R: True; twins on line=102, #{|b|<=R: b^2+1 prime}=102
   (E2) real-axis twin pairs: 0
   (E3) Re=0 twins=16, #{|b| prime =3 mod 4, b^2+4 prime}=16
   share of lines Re in {-1,0}: 0.01490 of all twins
 
 x = 1000000
-  omega=(2, 0)  count=    52984  pred=    53322.8  ratio=0.9936
-  omega=(0, 2)  count=    52984  pred=    53322.8  ratio=0.9936
-  omega=(6, 0)  count=    60731  pred=    60936.4  ratio=0.9966
-  omega=(2, 4)  count=    70752  pred=    71094.8  ratio=0.9952
-  omega=(1, 0)  count=        4  pred=        0.0  ratio=n/a (S=0)
+  omega=(2, 0)  count=    52984  pred=    53322.8  ratio=0.9936  naive(S=1) ratio=1.6659
+  omega=(0, 2)  count=    52984  pred=    53322.8  ratio=0.9936  naive(S=1) ratio=1.6659
+  omega=(6, 0)  count=    60731  pred=    60936.4  ratio=0.9966  naive(S=1) ratio=1.9096
+  omega=(2, 4)  count=    70752  pred=    71094.8  ratio=0.9952  naive(S=1) ratio=2.2247
+  omega=(1, 1)  count=    52918  pred=    53323.1  ratio=0.9924  naive(S=1) ratio=1.6639
+  omega=(1, 0)  count=        4  pred=        0.0  ratio=n/a (S=0)  naive(S=1) ratio=0.0001
   ratio count(6)/count(2) = 1.1462 (pred 8/7=1.1429); count(2+4i)/count(2) = 1.3353 (pred 4/3=1.3333)
-  count(2i) == count(2): True (rotation by i)
+  count(2i) == count(2): True (rotation by i); count(1+i)/count(2) = 0.9988 (pred 1)
   (E1) Re=-1: alpha prime <=> alpha+2 prime for all |b|<=R: True; twins on line=224, #{|b|<=R: b^2+1 prime}=224
   (E2) real-axis twin pairs: 0
   (E3) Re=0 twins=42, #{|b| prime =3 mod 4, b^2+4 prime}=42
   share of lines Re in {-1,0}: 0.00502 of all twins
 
 x = 4000000
-  omega=(2, 0)  count=   173312  pred=   172699.6  ratio=1.0035
-  omega=(0, 2)  count=   173312  pred=   172699.6  ratio=1.0035
-  omega=(6, 0)  count=   196549  pred=   197367.2  ratio=0.9959
-  omega=(2, 4)  count=   230017  pred=   230264.0  ratio=0.9989
-  omega=(1, 0)  count=        4  pred=        0.0  ratio=n/a (S=0)
+  omega=(2, 0)  count=   173312  pred=   172699.6  ratio=1.0035  naive(S=1) ratio=1.6825
+  omega=(0, 2)  count=   173312  pred=   172699.6  ratio=1.0035  naive(S=1) ratio=1.6825
+  omega=(6, 0)  count=   196549  pred=   197367.2  ratio=0.9959  naive(S=1) ratio=1.9082
+  omega=(2, 4)  count=   230017  pred=   230264.0  ratio=0.9989  naive(S=1) ratio=2.2331
+  omega=(1, 1)  count=   171926  pred=   172700.0  ratio=0.9955  naive(S=1) ratio=1.6691
+  omega=(1, 0)  count=        4  pred=        0.0  ratio=n/a (S=0)  naive(S=1) ratio=0.0000
   ratio count(6)/count(2) = 1.1341 (pred 8/7=1.1429); count(2+4i)/count(2) = 1.3272 (pred 4/3=1.3333)
-  count(2i) == count(2): True (rotation by i)
+  count(2i) == count(2): True (rotation by i); count(1+i)/count(2) = 0.9920 (pred 1)
   (E1) Re=-1: alpha prime <=> alpha+2 prime for all |b|<=R: True; twins on line=418, #{|b|<=R: b^2+1 prime}=418
   (E2) real-axis twin pairs: 0
   (E3) Re=0 twins=62, #{|b| prime =3 mod 4, b^2+4 prime}=62
   share of lines Re in {-1,0}: 0.00277 of all twins
 
-elapsed 31.7 s
+elapsed 36.5 s
