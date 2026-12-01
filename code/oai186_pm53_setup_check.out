@@ -1,0 +1,51 @@
+== Part A: reduction to (5.19) ([15] pp. 45-47) ==
+[PASS] A1: Delta = Delta1 + Delta2 and Delta1(f; a (qr)) = phi(P_I)^-1 sum_(b (P_I)*) Delta0(f; a, a, b), P_I = 2310, 28 (q, r, a) cases, random integer f on [1, 4000]
+[PASS (negative control: wrong variant refuted)] A1N: variant with phi(q)^-1 in place of phi(P_I)^-1 (b still over (Z/P_I)*) fails in 24 of 24 cases with q > 1
+[PASS] A2: expansion of the Dirichlet convolution under n = a (r), n = b (q): 32 cases exact
+[PASS] A3: Cauchy-Schwarz in (r, m) with weight psi_M >= 1 on supp(alpha): 60 random integer models
+[PASS (negative control: wrong variant refuted)] A3N: printed wording 'psi_M >= 1 on the support of beta' (p. 47, l. 1) does not suffice: with supp(alpha), supp(beta) disjoint, the inequality fails in 60 of 60 models (so the condition must be on supp(alpha))
+== Part B: expansion (5.20), the substitution n2 = n1 + l r, the diagonal T ([15] p. 47) ==
+[PASS] B1: (5.20): LHS of (5.19) = Sigma(b1,b1) - Sigma(b1,b2) - Sigma(b2,b1) + Sigma(b2,b2) exactly (Gaussian-integer model, c_(q,r) in {+-1,+-i}, complex beta; value 2948)
+[PASS (negative control: wrong variant refuted)] B1N: variant without complex conjugation differs ((-482, -772) vs 2948); the conjugates are printed in [15] (lost in pdftotext, visible in the page image)
+[PASS] B2: Sigma(b1,b2) re-parametrised by n2 = n + l r (n1 = n2 (r) since (m, r) = 1) equals the quadruple sum; max |l| = 14 <= (2N - N)/min r = 15
+[PASS] B2b: range 0 <= |l| << L = N/R: |l| <= (CN - cN)/R
+[PASS] B3: diagonal: |T(b1,b2)| <= max|beta|^2 max psi max tau * sum_(r,q1,q2) #(s in class mod r[q1,q2]) and each count <= len/(r[q1,q2]) + 1 (|T| = 87.9 <= 418176, float display)
+[PASS] B3b: progression count with modulus r[q1,q2] (0 when b1 != b2 mod (q1,q2)), 10584 cases
+[PASS (negative control: wrong variant refuted)] B3N: variant with modulus r q1 q2 (product, not lcm) fails in 1498 cases (q0 > 1)
+[PASS] B4: sum_(q1,q2<=Y) 1/[q1,q2] = sum gcd/(q1 q2) <= H_Y^3, Y in {10,30,60,90}
+[PASS (negative control: wrong variant refuted)] B4N: variant '<= H_Y' (one log only) fails for all 4 Y
+== Part C: (5.22)-(5.24): one class mod [q1,q2] r, the cutoff C(n) ([15] pp. 47-48) ==
+[PASS] C1: (5.22)+(5.23): #{m mod [q1,q2]r : mn=b1 (q1), m(n+lr)=b2 (q2), mn=a (r)} = C(n) * 1[(n,q1 r) = (n+lr, q2 r) = 1] in {0,1}, (q1 q2, r) = 1, b's units; 257325 cases
+[PASS (negative control: wrong variant refuted)] C1N: with (q1, r) > 1 (q1 = r = 3) the m-count mod [q1,q2]r is 3, not 0/1 (needs q1 r squarefree)
+[PASS] C2: C(n) is a union of (b1-b2, q0, l r b1) = (b1-b2, q0, l) <= (q0, l) classes mod q0 (or none), and one class of l mod q0 for fixed n; q0 <= 60, 143550 cases
+[PASS (negative control: wrong variant refuted)] C2N: with (r, q0) > 1 (r = q0 = 15, l = 1, b1 = b2) the count is 15 > (q0, l) = 1
+== Part D: completion by Lemma 4.9(ii) ([15] pp. 29-32, applied p. 48) and X, Sigma'_0 (p. 49) ==
+[PASS] D1: completion identity behind (4.14)-(4.15): q sum_i c_i sum_m psi(m) 1[m = a_i (q)] = sum_(h mod q) Psi(h) sum_i c_i e_q(a_i h), h = 0 term = M' sum_i c_i; exact in Z[zeta_q], 52 cases, q <= 30
+[PASS (negative control: wrong variant refuted)] D1N: variant with Psi(h) = sum psi(m) e_q(+mh) (wrong sign) fails in 42 of 52 cases
+[PASS] D2: coprime part of Sigma_0 (the main term X) is the same for (b1,b2) in [(1, 1), (1, 2), (2, 1), (2, 2), (3, 4)] (X coefficient = 3.0987, float display)
+[PASS (negative control: wrong variant refuted)] D2N: the q0 > 1 part Sigma'_0 does depend on (b1, b2) (so it must be bounded, not cancelled)
+[PASS] D3: [8]'s replacement of [15]'s Lemma 1.3 step: sum_(0<|l|<=L) sum_n |beta(n)beta(n+lr)| C(n) U(n) <= (floor(2L/q0)+1) sum|beta|^2 with C, U exactly as in (5.24) and (5.22); 200 models
+[PASS (negative control: wrong variant refuted)] D3N: variant dropping the L/q0 term (bound sum|beta|^2) fails in 155 of 200 models
+[PASS] D4: sum_(D0<=q0<=Q) q0^-1 (1 + L/q0) <= H_Q + L/(D0-1) (gives MN log + (MN^2/R) D0^-1 log)
+== Part E: exponent bookkeeping (Fractions; linear forms in w = varpi, d = delta, s = sigma, e = eps) ==
+[PASS] E1: R^(1/2) M^(1/2) (N^2 M R^-1)^(1/2) = MN: (5.19) with log^-A suffices for (5.18)
+[PASS (negative control: wrong variant refuted)] E1N: variant with R (not R^(1/2)) from the r-sum does not give MN
+[PASS] E2: (5.14): NQ << x^(1/2+2w+d+3e) from (5.12)-(5.13)
+[PASS] E3a: (5.15), cases (i)-(iii): RQ^2 << x^(1/2 + s + 4w + d + 3e), so s + 4w + d < 1/2 is what is needed
+[PASS] E3b: cases (i)-(iii) of Thm 5.1 force s + 4w + d < 1/2 by coefficient domination: (i): s+4w+d < 1/5; (ii): s+4w+d < 1/4; (iii): s+4w+d < 9/34
+[PASS] E3c: (5.15), case (iv): with N >> x^(1/2-2w-c), RQ^2 << x^(1/2 + 6w + d + 3e + c)
+[PASS] E3d: case (iv): 68w + 14d < 1 gives 6w + d < max(6/68, 1/14) = 3/34 < 1/2
+[PASS (negative control: wrong variant refuted)] E3N1: variant '6w + d < 1/14 from 68w + 14d < 1' fails at the vertex w = 1/68 (6/68 > 1/14): the bound needs both vertices
+[PASS (negative control: wrong variant refuted)] E3N2: in case (iv) (68w+14d<1 only, s < 1/2) s + 4w + d < 1/2 can fail (w=d=1/100, s=49/100): (iv) needs the lower bound N >> x^(1/2-2w-c), which only (iv) has. So '[15] p. 45: For case (i)' must read '(iv)' (MISPRINT)
+[PASS] E4: N^2 M R^-1 = (NM)(N/R): the diagonal x^(1+o(1)) is beaten iff N/R >= x^c for a fixed c > 0 ([15]: c = 3e; [8] (A.10) and A.5: c = 2e)
+[PASS] E5: (5.25): x^(4e) << H0 << x^(4w+d+4e) from (5.12), (5.13), (5.1)
+[PASS] E6: completion: |h| <= q M^(-1+e) is inside |h| <= H = x^e [q1,q2] r/M since M <= x, and M/q = x^e/H
+[PASS] E7: [8] (A.9)-(A.10): R0 Q^2 << x^(3/4 - 8w - 3d - 94e), so (5.15) holds with a power to spare in A.4.2
+[PASS] E8: [8] (2.14): 4(s + 4w + d) <= 4s + 48w + 16d < 1, so s + 4w + d < 1/4 < 1/2
+[PASS] E9: [8] A.5: RQ^2 << x^(3/4 - 3w - d + O(e)) < x
+[PASS] E10: (transcription comparison, not data-sensitive) [8] Prop 2.16 (p. 10) conditions = [15] Thm 5.1 (i),(ii),(iv) as read; Thm 5.8 (j,k) = (0,0),(1,0),(1,2),(0,0) with j+k = i-1
+[PASS] E11: [8] p. 13 example w0 = 1/500, d0 = 1/50, s = 1/10 + 1/1000: (2.11) r=2, 68w+14d<1, s+4w+d<1/2; 1/2+2w0 = 63/125
+[PASS] E12: (A.3)/[15] p. 49: MN log^C / (MN^2/R) = (R/N) log^C, and the D0 term gives D0^-1 log^C
+
+runtime 14.5 s
+43 checks, 0 failures, 13 controls
