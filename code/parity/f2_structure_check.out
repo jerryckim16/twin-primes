@@ -1,0 +1,67 @@
+x = 400000, h = 2; sieve and S_d computed in 1.0 s
+PASS Lemma 2(a) identity sum lam(n) f2(n+h) = sum a_d S_d  (x=20000, D=500): -91.833041 vs -91.833041
+PASS Lemma 2(a) sup attained by a_d = sgn S_d: 4937 = sum|S_d| = 4937
+PASS Lemma 1(b): f2 built from a_d equals lam(m-h) on ((x+h)/2, x+h] and 0 below
+PASS Lemma 1(b): correlation with the C_I(x+h) element = #{n: n+h > (x+h)/2} = 10001
+
+sum_{d<=D}|S_d| (sup over C_I(D)), x = 400000.  Lower bound (Lemma 2(c)) x/(2K+2) - 4 sqrt(x) at D = (x+h)/K.
+D            log D/log x |       lambda          rnd         fake |   sqrt(xD)         LB
+13                0.199 |         4305         2829         2515 |       2280        nan
+47                0.298 |         7056         5706         5292 |       4336        nan
+174               0.400 |        12854        11274        10718 |       8343        nan
+632               0.500 |        24621        23721        20877 |      15900        nan
+2297              0.600 |        47126        46876        39436 |      30312        nan
+8345              0.700 |        90255        90453        70979 |      57775       1552
+30314             0.800 |       172917       172083       120481 |     110116      10804
+110116            0.900 |       325474       323290       176152 |     209872      37470
+4000              0.643 |        62635        62357        50515 |      40000       -550
+40000             0.821 |       198500       197232       130004 |     126491      15652
+100000            0.893 |       310242       308270       166036 |     200000      37470
+200001            0.946 |       427270       424584       199370 |     282843      64137
+400002            1.000 |       627271       624585       399371 |     400001      97470
+PASS Lemma 2(c) LB at K=100 for lambda: 62635 >= -550
+PASS Lemma 2(c) LB at K=100 for rnd: 62357 >= -550
+PASS Lemma 2(c) LB at K=100 for fake=-lambda(n+2): 50515 >= -550
+PASS Lemma 2(c) LB at K=10 for lambda: 198500 >= 15652
+PASS Lemma 2(c) LB at K=10 for rnd: 197232 >= 15652
+PASS Lemma 2(c) LB at K=10 for fake=-lambda(n+2): 130004 >= 15652
+PASS Lemma 2(c) LB at K=4 for lambda: 310242 >= 37470
+PASS Lemma 2(c) LB at K=4 for rnd: 308270 >= 37470
+PASS Lemma 2(c) LB at K=4 for fake=-lambda(n+2): 166036 >= 37470
+PASS Lemma 2(c) LB at K=2 for lambda: 427270 >= 64137
+PASS Lemma 2(c) LB at K=2 for rnd: 424584 >= 64137
+PASS Lemma 2(c) LB at K=2 for fake=-lambda(n+2): 199370 >= 64137
+PASS Lemma 2(c) LB at K=1 for lambda: 627271 >= 97470
+PASS Lemma 2(c) LB at K=1 for rnd: 624585 >= 97470
+PASS Lemma 2(c) LB at K=1 for fake=-lambda(n+2): 399371 >= 97470
+
+Lemma 4 split: total = -TypeI(D) - T_D, with TypeI(D) = sum_{d<=D} mu(d) log d S_d
+  f = lambda: sum_{n<=x} f(n) Lambda(n+2) = 430.1  (x = 400000)
+     D=25       -TypeI =      -1384.7   -T_D =       1814.7   sum =        430.1   PASS
+     D=632      -TypeI =       -531.5   -T_D =        961.5   sum =        430.1   PASS
+     D=15905    -TypeI =      -3430.2   -T_D =       3860.3   sum =        430.1   PASS
+     D=40000    -TypeI =      -2639.5   -T_D =       3069.5   sum =        430.1   PASS
+  f = rnd: sum_{n<=x} f(n) Lambda(n+2) = 2620.1  (x = 400000)
+     D=25       -TypeI =       1393.6   -T_D =       1226.5   sum =       2620.1   PASS
+     D=632      -TypeI =       1749.5   -T_D =        870.7   sum =       2620.1   PASS
+     D=15905    -TypeI =       2369.8   -T_D =        250.3   sum =       2620.1   PASS
+     D=40000    -TypeI =       4216.5   -T_D =      -1596.4   sum =       2620.1   PASS
+  f = fake=-lambda(n+2): sum_{n<=x} f(n) Lambda(n+2) = 398839.4  (x = 400000)
+     D=25       -TypeI =      -4294.4   -T_D =     403133.8   sum =     398839.4   PASS
+     D=632      -TypeI =     -59212.7   -T_D =     458052.1   sum =     398839.4   PASS
+     D=15905    -TypeI =    -419052.6   -T_D =     817892.0   sum =     398839.4   PASS
+     D=40000    -TypeI =    -656248.2   -T_D =    1055087.6   sum =     398839.4   PASS
+PASS Lemma 4: T_D (e,d)-form = sum_{d>D} mu(d) log d S_d for lambda, D=632: -961.525 vs -961.525
+PASS Lemma 5(b): sum fake(n)Lambda(n+2) = -sum_{3<=m<=x+2} lam(m)Lambda(m) exactly: 398839.383
+  ratio sum fake*Lambda(n+2) / x = 0.9971 (expected -> 1)
+PASS Lemma 6 identity sum_{d~M,m} lam(d)lam(m)lam(dm-h) = sum_n lam(n)lam(n+h)tau_M(n+h): 118 = 118
+
+High part per e (D = x^(1/2)): A_e = sum_{D<d<=(x+2)/e} mu(d) log d lam(ed-2)  vs  B_e = same with lam(ed)
+  e=1   A_e/triv = -0.0005   B_e/triv = +1.0000  (B_e = lam(e)*triv exactly: yes)
+  e=2   A_e/triv = +0.0029   B_e/triv = -1.0000  (B_e = lam(e)*triv exactly: yes)
+  e=3   A_e/triv = +0.0001   B_e/triv = -1.0000  (B_e = lam(e)*triv exactly: yes)
+  e=5   A_e/triv = -0.0026   B_e/triv = -1.0000  (B_e = lam(e)*triv exactly: yes)
+  e=10  A_e/triv = -0.0012   B_e/triv = +1.0000  (B_e = lam(e)*triv exactly: yes)
+  e=30  A_e/triv = +0.0097   B_e/triv = -1.0000  (B_e = lam(e)*triv exactly: yes)
+
+0 failures; runtime 2.2 s

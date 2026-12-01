@@ -1,0 +1,67 @@
+Part A: local (one prime) facts
+[PASS] A1: for p = 3..31 (all local configs, lam_1 = 0, all t != 0; 2091848 cases): f(X+t) - f(X) == 0 in F_p(X) iff f == 0. Hence for nonzero-phase p the translated difference is nonconstant exactly when p does not divide the shift h ([8]: 'vanishes exactly when p | h'); 'bounded primes' = {2} only (A1N)
+[PASS (negative control: the negated claim was refuted as intended)] A1N: p = 2: f = 1/X + 1/(X+1) is nonzero but f(X+1) - f(X) == 0; the claim 'translated difference vanishes only if p | h' is FALSE at p = 2, so [8]'s 'outside bounded primes' is needed
+[PASS] A2a[p=5]: masked F_p and [15]'s factor-by-factor P^1 values differ only at poles of zero-coefficient terms, in at most 2 <= 2 points (re-check of A4a of the mass-A3 card)
+[PASS] A2b[p=5]: [15]'s CRT identity (factor product = e_p(f) for the combined reduced f) FAILS in exactly the degenerate shared-prime configurations lam1 = lam2, alpha1 + alpha2 = 0 != alpha1 (4 configs, lam1=0), each at the single point v = -lam1 (product 0, combined value 1); no other failure
+[PASS] A2c[p=5]: masked F_p and the combined [15] e_p(f_p) differ only on Z_p, in <= 2 points (the 'at most two terms')
+[PASS] A2a[p=7]: masked F_p and [15]'s factor-by-factor P^1 values differ only at poles of zero-coefficient terms, in at most 2 <= 2 points (re-check of A4a of the mass-A3 card)
+[PASS] A2b[p=7]: [15]'s CRT identity (factor product = e_p(f) for the combined reduced f) FAILS in exactly the degenerate shared-prime configurations lam1 = lam2, alpha1 + alpha2 = 0 != alpha1 (6 configs, lam1=0), each at the single point v = -lam1 (product 0, combined value 1); no other failure
+[PASS] A2c[p=7]: masked F_p and the combined [15] e_p(f_p) differ only on Z_p, in <= 2 points (the 'at most two terms')
+[PASS] A2a[p=11]: masked F_p and [15]'s factor-by-factor P^1 values differ only at poles of zero-coefficient terms, in at most 2 <= 2 points (re-check of A4a of the mass-A3 card)
+[PASS] A2b[p=11]: [15]'s CRT identity (factor product = e_p(f) for the combined reduced f) FAILS in exactly the degenerate shared-prime configurations lam1 = lam2, alpha1 + alpha2 = 0 != alpha1 (10 configs, lam1=0), each at the single point v = -lam1 (product 0, combined value 1); no other failure
+[PASS] A2c[p=11]: masked F_p and the combined [15] e_p(f_p) differ only on Z_p, in <= 2 points (the 'at most two terms')
+[PASS] A2a[p=13]: masked F_p and [15]'s factor-by-factor P^1 values differ only at poles of zero-coefficient terms, in at most 2 <= 2 points (re-check of A4a of the mass-A3 card)
+[PASS] A2b[p=13]: [15]'s CRT identity (factor product = e_p(f) for the combined reduced f) FAILS in exactly the degenerate shared-prime configurations lam1 = lam2, alpha1 + alpha2 = 0 != alpha1 (12 configs, lam1=0), each at the single point v = -lam1 (product 0, combined value 1); no other failure
+[PASS] A2c[p=13]: masked F_p and the combined [15] e_p(f_p) differ only on Z_p, in <= 2 points (the 'at most two terms')
+[PASS] A2d: instance d1 = d2 = 5, c1 = 1, c2 = -1, l1 = l2 = 0, n in [1,1000]: sum of [15]'s LHS = 800, sum of e_q(f(n)) = 1000. The identity used in [15] Cor 4.16's proof fails on n = 0 (5) (a set of size N/p, not O(1)); the Cor 4.16 bound itself is not violated here (B = 1, bound ~ N)
+[PASS] A2e: rational-number reading of [15] p.24: e_7(7/n) at n = 7, 14, 49 gives exponents 1, 4, None (None = value 0): not 7-periodic although 7 | c; the rational-function reading gives 1 at all three. [8]'s E_m (unit mask, c * t^-1 mod m) is periodic and unambiguous
+[PASS] A3a[p=5]: nonzero-phase masked complete sums sum_v F_p(v) e_p(hv), all 120 configs x all h: max |S|/sqrt(p) = 1.4472 <= 3.0 (finite instance of the Weil input [15] Lem 4.2; float)
+[PASS] A3b[p=5]: zero-phase masked sums (exact): h = 0 gives p - |Z_p|; h != 0 gives -sum_{z in Z_p} e_p(hz), modulus <= 2
+[PASS] A3c[p=5]: exclusive nonzero-phase prime (exact): sum_{v != -lam} e_p(alpha/(v+lam)) = -1, i.e. normalized mean -1/p
+[PASS] A3a[p=7]: nonzero-phase masked complete sums sum_v F_p(v) e_p(hv), all 336 configs x all h: max |S|/sqrt(p) = 1.6986 <= 3.0 (finite instance of the Weil input [15] Lem 4.2; float)
+[PASS] A3b[p=7]: zero-phase masked sums (exact): h = 0 gives p - |Z_p|; h != 0 gives -sum_{z in Z_p} e_p(hz), modulus <= 2
+[PASS] A3c[p=7]: exclusive nonzero-phase prime (exact): sum_{v != -lam} e_p(alpha/(v+lam)) = -1, i.e. normalized mean -1/p
+[PASS] A3a[p=11]: nonzero-phase masked complete sums sum_v F_p(v) e_p(hv), all 1320 configs x all h: max |S|/sqrt(p) = 2.4264 <= 3.0 (finite instance of the Weil input [15] Lem 4.2; float)
+[PASS] A3b[p=11]: zero-phase masked sums (exact): h = 0 gives p - |Z_p|; h != 0 gives -sum_{z in Z_p} e_p(hz), modulus <= 2
+[PASS] A3c[p=11]: exclusive nonzero-phase prime (exact): sum_{v != -lam} e_p(alpha/(v+lam)) = -1, i.e. normalized mean -1/p
+[PASS] A3a[p=13]: nonzero-phase masked complete sums sum_v F_p(v) e_p(hv), all 2184 configs x all h: max |S|/sqrt(p) = 2.1328 <= 3.0 (finite instance of the Weil input [15] Lem 4.2; float)
+[PASS] A3b[p=13]: zero-phase masked sums (exact): h = 0 gives p - |Z_p|; h != 0 gives -sum_{z in Z_p} e_p(hz), modulus <= 2
+[PASS] A3c[p=13]: exclusive nonzero-phase prime (exact): sum_{v != -lam} e_p(alpha/(v+lam)) = -1, i.e. normalized mean -1/p
+[PASS] A3a[p=17]: nonzero-phase masked complete sums sum_v F_p(v) e_p(hv), all 4896 configs x all h: max |S|/sqrt(p) = 2.7332 <= 3.0 (finite instance of the Weil input [15] Lem 4.2; float)
+[PASS] A3b[p=17]: zero-phase masked sums (exact): h = 0 gives p - |Z_p|; h != 0 gives -sum_{z in Z_p} e_p(hz), modulus <= 2
+[PASS] A3c[p=17]: exclusive nonzero-phase prime (exact): sum_{v != -lam} e_p(alpha/(v+lam)) = -1, i.e. normalized mean -1/p
+[PASS] A3a[p=19]: nonzero-phase masked complete sums sum_v F_p(v) e_p(hv), all 6840 configs x all h: max |S|/sqrt(p) = 2.8557 <= 3.0 (finite instance of the Weil input [15] Lem 4.2; float)
+[PASS] A3b[p=19]: zero-phase masked sums (exact): h = 0 gives p - |Z_p|; h != 0 gives -sum_{z in Z_p} e_p(hz), modulus <= 2
+[PASS] A3c[p=19]: exclusive nonzero-phase prime (exact): sum_{v != -lam} e_p(alpha/(v+lam)) = -1, i.e. normalized mean -1/p
+[PASS] A3a[p=23]: nonzero-phase masked complete sums sum_v F_p(v) e_p(hv), all 12144 configs x all h: max |S|/sqrt(p) = 2.5692 <= 3.0 (finite instance of the Weil input [15] Lem 4.2; float)
+[PASS] A3b[p=23]: zero-phase masked sums (exact): h = 0 gives p - |Z_p|; h != 0 gives -sum_{z in Z_p} e_p(hz), modulus <= 2
+[PASS] A3c[p=23]: exclusive nonzero-phase prime (exact): sum_{v != -lam} e_p(alpha/(v+lam)) = -1, i.e. normalized mean -1/p
+[PASS (negative control: the negated claim was refuted as intended)] A3N: claim 'every masked local complete sum is <= 3.0 sqrt(p)' is FALSE at a zero-phase prime (p = 23, alpha = 0, h = 0: |S|/sqrt(p) = 4.587); the zero-phase primes must be expanded/removed first
+[PASS] A4a[p=5]: masked translated difference vs [15]'s e_p(g) (g = f(X+t)-f(X) reduced): differ only on Z_p U (Z_p - t), max 2 <= 4 points ([8]: 'at most ... four terms')
+[PASS] A4b[p=5]: nonzero-phase f, all t != 0, all twists h': max |sum_v F(v+t) conj F(v) e_p(h'v)|/sqrt(p) = 1.1168 <= 6.0 (finite instance of Weil; float)
+[PASS] A4c[p=5]: t = 0 (p | h): the correlation is the mask 1_{v not in Z_p} (zero phase); exact sums p - |Z_p| (h' = 0) and -sum_z e_p(h'z) (h' != 0)
+[PASS] A4a[p=7]: masked translated difference vs [15]'s e_p(g) (g = f(X+t)-f(X) reduced): differ only on Z_p U (Z_p - t), max 2 <= 4 points ([8]: 'at most ... four terms')
+[PASS] A4b[p=7]: nonzero-phase f, all t != 0, all twists h': max |sum_v F(v+t) conj F(v) e_p(h'v)|/sqrt(p) = 1.4011 <= 6.0 (finite instance of Weil; float)
+[PASS] A4c[p=7]: t = 0 (p | h): the correlation is the mask 1_{v not in Z_p} (zero phase); exact sums p - |Z_p| (h' = 0) and -sum_z e_p(h'z) (h' != 0)
+[PASS] A4a[p=11]: masked translated difference vs [15]'s e_p(g) (g = f(X+t)-f(X) reduced): differ only on Z_p U (Z_p - t), max 2 <= 4 points ([8]: 'at most ... four terms')
+[PASS] A4b[p=11]: nonzero-phase f, all t != 0, all twists h': max |sum_v F(v+t) conj F(v) e_p(h'v)|/sqrt(p) = 1.9638 <= 6.0 (finite instance of Weil; float)
+[PASS] A4c[p=11]: t = 0 (p | h): the correlation is the mask 1_{v not in Z_p} (zero phase); exact sums p - |Z_p| (h' = 0) and -sum_z e_p(h'z) (h' != 0)
+[PASS] A4a[p=13]: masked translated difference vs [15]'s e_p(g) (g = f(X+t)-f(X) reduced): differ only on Z_p U (Z_p - t), max 2 <= 4 points ([8]: 'at most ... four terms')
+[PASS] A4b[p=13]: nonzero-phase f, all t != 0, all twists h': max |sum_v F(v+t) conj F(v) e_p(h'v)|/sqrt(p) = 2.2276 <= 6.0 (finite instance of Weil; float)
+[PASS] A4c[p=13]: t = 0 (p | h): the correlation is the mask 1_{v not in Z_p} (zero phase); exact sums p - |Z_p| (h' = 0) and -sum_z e_p(h'z) (h' != 0)
+Part B: composite facts
+[PASS] B1: 60 random instances (m0 up to 5*7*11*13*17 factors, |Z_p| <= 2, and unions of two shifts <= 4): the zero-phase expansion is an exact identity; number of terms <= 3^omega (sum) and <= 5^omega (correlations), max ratios 1.000, 1.000
+[PASS (negative control: the negated claim was refuted as intended)] B1N: 1_{v not in Z1} 1_{v not in Z2} = 1 - sum_{Z1} - sum_{Z2} is FALSE when Z1, Z2 overlap (p = 7, Z1 = {0,3}, Z2 = {3,5}, v = 3 gives -1 vs 0); the expansion must use the union (<= 4 points, 5 terms)
+[PASS] B2: 400 random instances (q = [d1,d2] from primes 5..13, d | q, degenerate choices of c, l included): the E-masked summand is q-periodic, each prime p | d gives a constant on n = a (d), and over n = a + dv it factors exactly (masks and phases) into the local F_p(v), p | m (exact rational arithmetic)
+[PASS] B3: same instances: |(1/m) sum_{v mod m} F(v)| <= B = prod (c_i, delta_i')/delta_i' (float, max ratio 1.0000); this is the 'normalized means give B' step
+[PASS (negative control: the negated claim was refuted as intended)] B3N: with delta_i in place of delta_i' (ignoring d) the mean bound FAILS on some instance: the primes of d must be removed from B, as in [15] Cor 4.16 and [8]
+[PASS] B4: same instances, every factorization m = r s: the r-part of the masked F (masks included) is r-periodic, so F(v + k r) = F_r(v) F_s(v + k r) holds exactly with masks (the q-van der Corput shift)
+[PASS] B5: exact: sum_{h<=H} (s,h) <= H tau(s) for all squarefree s < 1200, H < 120 (86870 cases), and sum_{k!=l<=K} (s,k-l) <= 2K^2 tau(s) (the divisor-bound input of the gcd summation; the bound is sum_{t|s} t floor(H/t) <= H tau(s))
+[PASS] B5b: exact: [15]'s step 1_{N >= s/(s,h)} <= sqrt((s,h)N/s) and [8]'s indicator-free Y sqrt((s0,h))/sqrt(s0) <= Y (s0,h)/sqrt(s0); both reduce the off-diagonal to the divisor sum of B5
+[PASS] B6: exact grid r0, s0 < 40, Y in [1,100] step 1/4: (i) Y >= s0 => sqrt(r0 s0) <= sqrt(Y r0); (ii) r0 > Y => Y <= sqrt(Y r0); (iii) r0 <= Y, K = floor(Y/r0) => K >= 1 and Y/K < 2 r0; (iv) Y <= s0 => Y/sqrt(s0) <= sqrt(s0). These are the per-term case splits of the masked rerun (as in [15]: 'assume N <= s', 'r <= N')
+[PASS (negative control: the negated claim was refuted as intended)] B6N: the sharper 'Y/K <= r0' is FALSE on the grid (floor loss): the factor 2 (absorbed in <<) is needed
+[PASS (negative control: the negated claim was refuted as intended)] B6N2: for Y = 10 s0, Y/sqrt(s0) > sqrt(s0): the off-diagonal bound K^2 sqrt(s0) needs Y <= s0; the case Y > s0 must go to the completion bound (B6 (i))
+[PASS] B7: 60 random instances (31 zero-phase primes, 5 of them degenerate shared primes with nonzero coefficients), interval sums over v: the masked S equals sum_{e | m0} (-1)^omega(e) sum_z (sum over v = z (e) of the summand with zero-phase masks removed), exactly (exponent count vectors); here the zero-phase primes are detected from the local reduced phase, including the degenerate shared case
+[PASS (negative control: the negated claim was refuted as intended)] B7N: claim 'dropping the zero-phase masks (keeping only the e = 1 term) leaves S unchanged' is FALSE (18 of 60 instances differ): the masks at zero-phase primes are not negligible as sets of points and must be expanded, as [8] does
+
+SUMMARY: 63 checks, 0 failures, 7 negative controls (each must and did refute its claim), runtime 21.1 s

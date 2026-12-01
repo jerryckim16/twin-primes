@@ -1,0 +1,57 @@
+# Draft: the project's check of the 186 rung (companion and main paper [8])
+
+Status: **working draft (notes, not a paper).** Started 30 Nov 2026 (Session 69, paper run) when the detail of
+Remark `rem:186-status` of the main paper was moved here (review of 30 Nov, §5 and §8). Whether this becomes
+verification-note v1.1 (a frozen paper; needs the 3j test) is decided in a later paper run.
+
+[8] = OpenAI, *short gaps* 186 paper (short_gaps.pdf, SHA-256 456f05e0...0b930; not in the repository); [14] = its
+numerical companion (`code/third_party/openai186/short_gaps_numerics.pdf`). 186 is **Claimed** and is **not adopted** by this project, even conditionally. All statements
+below are relative to the named inputs; the analytic theorems of [8] are not verified by us.
+
+## 1. Numerical halves of the criterion (both re-evaluated by two programs)
+- Main terms I_H, J_{λ,H}: recomputed, inside the published enclosures (main paper, Prop. `prop:oai186-main`).
+- Loss bound L^+: raw bounds re-evaluated by two programs for all but 1.2e-6 of the loss; agreement 1e-12 on the
+  components; the 10.6% resting on one program cannot change the sign of the margin above 1/50000 (Prop.
+  `prop:oai186-budget`). Margin: the loss may be 1.84% too small before μ ≤ 1/50000 and 12.8% before μ ≤ 0.
+
+## 2. The companion's lemmas (each verified as stated; Computed unless said)
+| Item | First program | Second program | Note |
+|---|---|---|---|
+| Lemma 1.4 (order-three failures, max(A,C) ≤ 7L/3 on 19 rows) | 81 exact checks | 1.46e6 | `notes/oai186-lemma14-check{,2}.md` |
+| Lemma 1.5 (full-radius factor W_r, 61 low bins) | 44 | 5.1e5 | `notes/oai186-lemma15-check{,2}.md` |
+| Lemma 1.6 (containment of 61 low-witness intervals; 7050 failing roots) | 42 | 1.8e5 | needs "assigned" = bin of a witness of the failing source row |
+| Lemma 1.7 (rank-two bins; 30 × 98264 pairs; 23996 failing configurations) | 36 | 2.2e7 | needs "physical cell" = owner coordinate's total incl. largest fragment |
+| Lemma 2.3 (Eulerian cell kernels; 1842 cells) | 41 | 3.8e6 | 20 bins delay kernel, 41 renewal; holds either way |
+| Lemma 2.4 (Palm envelopes; 155 end-to-end instances, tightest 0.949) | 36 | 1.9e6 | `notes/oai186-lemma24-check{,2}.md` |
+| Lemma 2.2 (delay recurrence enclosing ρ(j/M)) | Proved here; 2736 checks, 134 caps | – | printed 6c^{-3} holds; 5c^{-3} would do |
+| Contractions (2.16)-(2.21) | 127 | 1999 | `code/oai186_contractions_check{,2}.py` |
+| Directed arithmetic §2.3, (2.26) for r ≤ 98264, renewal majorant (2.3) | 31 checks, 19 controls | – | `notes/oai186-directed-check.md` |
+| Lemma 1.1 hypotheses on all 67 rows (margins ≥ 1e-6) | 196, 17 controls | – | `notes/oai186-lemma11-analytic.md` |
+| Cap forms (2.12)-(2.15) (k ≤ 5 exact; k = 40 vs authors' engine on reduced grids) | 400 (+16 misreadings caught) | 89 (engine) | `notes/oai186-capforms-check.md` |
+
+## 3. The analytic chain of [8] (Sessions 64-68; each card fresh-context audited, corrections applied in place)
+Each item: proved relative to the named inputs; no ERROR or GAP found in [8].
+- Finite-band realisation, [8] §4.2.4 and Lemma 4.4 (S67): `notes/oai186-finite-band.md`, 53 checks. Only strict
+  positivity of the margin is consumed (supports the "margin > 0" reading of `notes/oai186-restoration-threshold.md`).
+- [14] Lemma 2.8 (S67): `notes/oai186-lemma28-check.md`, 119 checks, bound 9.517e-6 < 1/50000.
+- [8] Lemma 3.8 (S68): `notes/oai186-lemma38-check.md`, 50 checks; relative to (3.22) for smooth profiles, Props. 3.4, 3.5.
+- Rest of Prop. 3.5 (S68): `notes/oai186-prop35-check.md`, 47 checks.
+- Dense-divisibility chain, Def. 2.1 → Prop. 4.2 (S68): `notes/oai186-dense-div-check.md`, 52 checks; elementary.
+- Instantiation of Polymath8a / Stadlmann, Cor. 2.19, Props. 2.16-2.18, 2.22 (S68): `notes/oai186-distinputs-check.md`, 83 checks.
+- App. A.4 (S68): `notes/oai186-appA4-check.md`, 54 checks. App. A.6, Lemmas A.8-A.9 (S68): `notes/oai186-appA6-check.md`, 88 checks.
+- Lemma A.3 and Stadlmann's mass integrals (S68): `notes/oai186-mass-A3-check.md`, 44 checks; κ_true = 9.334e-6 < 1/50000
+  (rigorous arb); a misprint in Polymath8a Cor. 4.16 (N ≥ d missing), repaired in [8].
+- The masked q-van der Corput rerun inside Lemma A.3 (S69): `notes/oai186-masked-qvdc-check.md`, 63 checks, 7 controls;
+  proved relative to Weil ([15] Lemma 4.2, Claimed here) and [15] Lemma 4.9; audited (0 errors, 0 gaps in [8]). Found on the
+  way: a minor GAP in [15]'s proof of Cor 4.16 (the CRT identity fails on one residue class at degenerate shared primes;
+  statement unaffected, sketch). Next unresolved: [8] §A.3 hyper-Kloosterman correlations (p. 33; Lemma A.4 (A.6), A.5).
+
+## 4. Not checked (stays Claimed / Open)
+- The deep inputs: Deligne/Katz (Lemma A.4), Polymath8a §5.3 and Lemma 4.9, Lemmas A.1-A.2, Bombieri-Vinogradov,
+  Polymath8a Thm 2.8, Prop. 3.7's (3.22) for smooth profiles (Mertens, Dickman), Prop. 3.4 = [12, Lem 5.1].
+- (3.11) for the actual moduli: **Open** until those are accepted.
+- The production run, (2.22)-(2.26) at full size, the Dickman pushforward, [14] Lemma 2.5's integrals.
+- The restoration step: reading "needs only margin > 0" (12.8% slack) is one reader's, for an expert.
+
+## 5. Regression
+`code/cap6/regress_all.py` full run 30 Nov (S68): 18/19 identical; one job differs only in an Arb error radius.
