@@ -41,8 +41,10 @@ Each item: proved relative to the named inputs; no ERROR or GAP found in [8].
 - App. A.4 (S68): `notes/oai186-appA4-check.md`, 54 checks. App. A.6, Lemmas A.8-A.9 (S68): `notes/oai186-appA6-check.md`, 88 checks.
 - Lemma A.3 and Stadlmann's mass integrals (S68): `notes/oai186-mass-A3-check.md`, 44 checks; κ_true = 9.334e-6 < 1/50000
   (rigorous arb); a misprint in Polymath8a Cor. 4.16 (N ≥ d missing), repaired in [8].
-- The masked q-van der Corput rerun inside Lemma A.3 (S69): `notes/oai186-masked-qvdc-check.md` (see that card for its
-  classification).
+- The masked q-van der Corput rerun inside Lemma A.3 (S69): `notes/oai186-masked-qvdc-check.md`, 63 checks, 7 controls;
+  proved relative to Weil ([15] Lemma 4.2, Claimed here) and [15] Lemma 4.9; audited (0 errors, 0 gaps in [8]). Found on the
+  way: a minor GAP in [15]'s proof of Cor 4.16 (the CRT identity fails on one residue class at degenerate shared primes;
+  statement unaffected, sketch). Next unresolved: [8] §A.3 hyper-Kloosterman correlations (p. 33; Lemma A.4 (A.6), A.5).
 
 ## 4. Not checked (stays Claimed / Open)
 - The deep inputs: Deligne/Katz (Lemma A.4), Polymath8a §5.3 and Lemma 4.9, Lemmas A.1-A.2, Bombieri-Vinogradov,

@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-01",
+  "slot": "Session 69 (7:34 PM CT paper run of 30 Nov, started on time 01:34 UTC 1 Dec; no wait, no other run active)",
+  "title": "Paper run: main paper v0.57 (186 detail moved to a notes draft); 186 masked q-van der Corput step checked; parity attempt on the structure of the second factor located",
+  "did": "Rung 186 (bound share): the masked q-van der Corput rerun inside [8] Lemma A.3 (the last unchecked step of that lemma) is proved relative to Weil and Polymath8a Lemma 4.9, with no error or gap in [8] (63 exact checks, 7 negative controls, 22 s; helper card, fresh-context audit 0 errors, 2 overstatements, 3 slips, applied). On the way: a minor gap in Polymath8a's proof of Cor. 4.16 (a CRT identity fails on one residue class at degenerate shared primes; the statement is unaffected, sketch). Paper run: main paper v0.57 (36 pp., 0 overfull): Remark rem:186-status cut from about 66 lines to a short list, the detail moved to notes/drafts/186-check.md; Related results records the 30 Nov attempts and the located OpenAI preprint. status.json 0.57, README (186 summary shortened, Small results, flags), site rebuilt; log Sessions 34-39 merged into two daily summaries. Bounds unchanged: established 246, claimed 182, project 236 conditional (its analytic inputs are not verified by us).",
+  "parity": "Bounded attempt on a model question (which structure on the second factor f2 makes sum lambda(n) f2(n+h) = o(x) provable): located, no-go (already implied in substance by the parity paper). Exact duality: over the Type I class C_I(D) the sup equals sum_{d<=D}|S_d(lambda)|, small up to D = x^{1/2-o(1)} relative to BV; for every +-1 function it is >> x once D >> x (also for 1-bounded f2). Selberg's fake -lambda(n+2) has the fixed-residue Type I data yet correlates ~x with Lambda(n+2). Audited (0 errors, 2 gaps, 2 overstatements, applied). Twins untouched.",
+  "explored": "none this run (the Central day's exploration, 30 Nov, was Session 67's)",
+  "failed": "Wolfram connector not available; mathbox skills not available (fresh-context helper audits instead). The 186 helper's brief gave the wrong local file for [8] (short_gaps_numerics.pdf is the companion [14]); it used the verified short_gaps.pdf instead. The window [1/2, 1) of the f2 lemma is Open (no literature search).",
+  "next": "Research runs: 186 bound share: [8] \u00a7A.3 hyper-Kloosterman correlations (p. 33; Lemma A.4's (A.6), Lemma A.5), then decide on the 186 write-up (verification-note v1.1 needs the 3j test). Parity: one genuinely new mechanism per research run (e.g. a function-field model problem where parity is provably breakable). Exploration once per Central day.",
+  "flag": "New minor flag: a small gap in the proof of Polymath8a Cor. 4.16 (statement unaffected); low priority; needs outside expert review."
+ },
+ {
   "date": "2026-11-30",
   "slot": "Session 68 (11:34 AM CT research run of 30 Nov, started on time 17:34 UTC; no wait, no other run active)",
   "title": "Parity attempts B (Ratios route) and C (OpenAI two-point Chowla) located; 186: seven more pieces of the analytic chain checked; full regress_all run",

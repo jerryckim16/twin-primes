@@ -1,5 +1,3617 @@
 # Research log
 
+## 2026-12-01 - Session 69 (7:34 PM CT paper run of 30 Nov, started on time 01:34 UTC 1 Dec; no wait, no other run active): Paper run: main paper v0.57 (186 detail moved to a notes draft); 186 masked q-van der Corput step checked; parity attempt on the structure of the second factor located
+
+- R
+- u
+- n
+- g
+-  
+- 1
+- 8
+- 6
+-  
+- (
+- b
+- o
+- u
+- n
+- d
+-  
+- s
+- h
+- a
+- r
+- e
+- )
+- :
+-  
+- t
+- h
+- e
+-  
+- m
+- a
+- s
+- k
+- e
+- d
+-  
+- q
+- -
+- v
+- a
+- n
+-  
+- d
+- e
+- r
+-  
+- C
+- o
+- r
+- p
+- u
+- t
+-  
+- r
+- e
+- r
+- u
+- n
+-  
+- i
+- n
+- s
+- i
+- d
+- e
+-  
+- [
+- 8
+- ]
+-  
+- L
+- e
+- m
+- m
+- a
+-  
+- A
+- .
+- 3
+-  
+- (
+- t
+- h
+- e
+-  
+- l
+- a
+- s
+- t
+-  
+- u
+- n
+- c
+- h
+- e
+- c
+- k
+- e
+- d
+-  
+- s
+- t
+- e
+- p
+-  
+- o
+- f
+-  
+- t
+- h
+- a
+- t
+-  
+- l
+- e
+- m
+- m
+- a
+- )
+-  
+- i
+- s
+-  
+- p
+- r
+- o
+- v
+- e
+- d
+-  
+- r
+- e
+- l
+- a
+- t
+- i
+- v
+- e
+-  
+- t
+- o
+-  
+- W
+- e
+- i
+- l
+-  
+- a
+- n
+- d
+-  
+- P
+- o
+- l
+- y
+- m
+- a
+- t
+- h
+- 8
+- a
+-  
+- L
+- e
+- m
+- m
+- a
+-  
+- 4
+- .
+- 9
+- ,
+-  
+- w
+- i
+- t
+- h
+-  
+- n
+- o
+-  
+- e
+- r
+- r
+- o
+- r
+-  
+- o
+- r
+-  
+- g
+- a
+- p
+-  
+- i
+- n
+-  
+- [
+- 8
+- ]
+-  
+- (
+- 6
+- 3
+-  
+- e
+- x
+- a
+- c
+- t
+-  
+- c
+- h
+- e
+- c
+- k
+- s
+- ,
+-  
+- 7
+-  
+- n
+- e
+- g
+- a
+- t
+- i
+- v
+- e
+-  
+- c
+- o
+- n
+- t
+- r
+- o
+- l
+- s
+- ,
+-  
+- 2
+- 2
+-  
+- s
+- ;
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- c
+- a
+- r
+- d
+- ,
+-  
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- a
+- u
+- d
+- i
+- t
+-  
+- 0
+-  
+- e
+- r
+- r
+- o
+- r
+- s
+- ,
+-  
+- 2
+-  
+- o
+- v
+- e
+- r
+- s
+- t
+- a
+- t
+- e
+- m
+- e
+- n
+- t
+- s
+- ,
+-  
+- 3
+-  
+- s
+- l
+- i
+- p
+- s
+- ,
+-  
+- a
+- p
+- p
+- l
+- i
+- e
+- d
+- )
+- .
+-  
+- O
+- n
+-  
+- t
+- h
+- e
+-  
+- w
+- a
+- y
+- :
+-  
+- a
+-  
+- m
+- i
+- n
+- o
+- r
+-  
+- g
+- a
+- p
+-  
+- i
+- n
+-  
+- P
+- o
+- l
+- y
+- m
+- a
+- t
+- h
+- 8
+- a
+- '
+- s
+-  
+- p
+- r
+- o
+- o
+- f
+-  
+- o
+- f
+-  
+- C
+- o
+- r
+- .
+-  
+- 4
+- .
+- 1
+- 6
+-  
+- (
+- a
+-  
+- C
+- R
+- T
+-  
+- i
+- d
+- e
+- n
+- t
+- i
+- t
+- y
+-  
+- f
+- a
+- i
+- l
+- s
+-  
+- o
+- n
+-  
+- o
+- n
+- e
+-  
+- r
+- e
+- s
+- i
+- d
+- u
+- e
+-  
+- c
+- l
+- a
+- s
+- s
+-  
+- a
+- t
+-  
+- d
+- e
+- g
+- e
+- n
+- e
+- r
+- a
+- t
+- e
+-  
+- s
+- h
+- a
+- r
+- e
+- d
+-  
+- p
+- r
+- i
+- m
+- e
+- s
+- ;
+-  
+- t
+- h
+- e
+-  
+- s
+- t
+- a
+- t
+- e
+- m
+- e
+- n
+- t
+-  
+- i
+- s
+-  
+- u
+- n
+- a
+- f
+- f
+- e
+- c
+- t
+- e
+- d
+- ,
+-  
+- s
+- k
+- e
+- t
+- c
+- h
+- )
+- .
+-  
+- P
+- a
+- p
+- e
+- r
+-  
+- r
+- u
+- n
+- :
+-  
+- m
+- a
+- i
+- n
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- v
+- 0
+- .
+- 5
+- 7
+-  
+- (
+- 3
+- 6
+-  
+- p
+- p
+- .
+- ,
+-  
+- 0
+-  
+- o
+- v
+- e
+- r
+- f
+- u
+- l
+- l
+- )
+- :
+-  
+- R
+- e
+- m
+- a
+- r
+- k
+-  
+- r
+- e
+- m
+- :
+- 1
+- 8
+- 6
+- -
+- s
+- t
+- a
+- t
+- u
+- s
+-  
+- c
+- u
+- t
+-  
+- f
+- r
+- o
+- m
+-  
+- a
+- b
+- o
+- u
+- t
+-  
+- 6
+- 6
+-  
+- l
+- i
+- n
+- e
+- s
+-  
+- t
+- o
+-  
+- a
+-  
+- s
+- h
+- o
+- r
+- t
+-  
+- l
+- i
+- s
+- t
+- ,
+-  
+- t
+- h
+- e
+-  
+- d
+- e
+- t
+- a
+- i
+- l
+-  
+- m
+- o
+- v
+- e
+- d
+-  
+- t
+- o
+-  
+- n
+- o
+- t
+- e
+- s
+- /
+- d
+- r
+- a
+- f
+- t
+- s
+- /
+- 1
+- 8
+- 6
+- -
+- c
+- h
+- e
+- c
+- k
+- .
+- m
+- d
+- ;
+-  
+- R
+- e
+- l
+- a
+- t
+- e
+- d
+-  
+- r
+- e
+- s
+- u
+- l
+- t
+- s
+-  
+- r
+- e
+- c
+- o
+- r
+- d
+- s
+-  
+- t
+- h
+- e
+-  
+- 3
+- 0
+-  
+- N
+- o
+- v
+-  
+- a
+- t
+- t
+- e
+- m
+- p
+- t
+- s
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- l
+- o
+- c
+- a
+- t
+- e
+- d
+-  
+- O
+- p
+- e
+- n
+- A
+- I
+-  
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- .
+-  
+- s
+- t
+- a
+- t
+- u
+- s
+- .
+- j
+- s
+- o
+- n
+-  
+- 0
+- .
+- 5
+- 7
+- ,
+-  
+- R
+- E
+- A
+- D
+- M
+- E
+-  
+- (
+- 1
+- 8
+- 6
+-  
+- s
+- u
+- m
+- m
+- a
+- r
+- y
+-  
+- s
+- h
+- o
+- r
+- t
+- e
+- n
+- e
+- d
+- ,
+-  
+- S
+- m
+- a
+- l
+- l
+-  
+- r
+- e
+- s
+- u
+- l
+- t
+- s
+- ,
+-  
+- f
+- l
+- a
+- g
+- s
+- )
+- ,
+-  
+- s
+- i
+- t
+- e
+-  
+- r
+- e
+- b
+- u
+- i
+- l
+- t
+- ;
+-  
+- l
+- o
+- g
+-  
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+- s
+-  
+- 3
+- 4
+- -
+- 3
+- 9
+-  
+- m
+- e
+- r
+- g
+- e
+- d
+-  
+- i
+- n
+- t
+- o
+-  
+- t
+- w
+- o
+-  
+- d
+- a
+- i
+- l
+- y
+-  
+- s
+- u
+- m
+- m
+- a
+- r
+- i
+- e
+- s
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ,
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 8
+- 2
+- ,
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- i
+- t
+- s
+-  
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- a
+- r
+- e
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- b
+- y
+-  
+- u
+- s
+- )
+- .
+
+Flag for Jerry: New minor flag: a small gap in the proof of Polymath8a Cor. 4.16 (statement unaffected); low priority; needs outside expert review.
+
+Parity attempt: Bounded attempt on a model question (which structure on the second factor f2 makes sum lambda(n) f2(n+h) = o(x) provable): located, no-go (already implied in substance by the parity paper). Exact duality: over the Type I class C_I(D) the sup equals sum_{d<=D}|S_d(lambda)|, small up to D = x^{1/2-o(1)} relative to BV; for every +-1 function it is >> x once D >> x (also for 1-bounded f2). Selberg's fake -lambda(n+2) has the fixed-residue Type I data yet correlates ~x with Lambda(n+2). Audited (0 errors, 2 gaps, 2 overstatements, applied). Twins untouched.
+
+Explored: none this run (the Central day's exploration, 30 Nov, was Session 67's)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+- ;
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- a
+- u
+- d
+- i
+- t
+- s
+-  
+- i
+- n
+- s
+- t
+- e
+- a
+- d
+- )
+- .
+-  
+- T
+- h
+- e
+-  
+- 1
+- 8
+- 6
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+- '
+- s
+-  
+- b
+- r
+- i
+- e
+- f
+-  
+- g
+- a
+- v
+- e
+-  
+- t
+- h
+- e
+-  
+- w
+- r
+- o
+- n
+- g
+-  
+- l
+- o
+- c
+- a
+- l
+-  
+- f
+- i
+- l
+- e
+-  
+- f
+- o
+- r
+-  
+- [
+- 8
+- ]
+-  
+- (
+- s
+- h
+- o
+- r
+- t
+- _
+- g
+- a
+- p
+- s
+- _
+- n
+- u
+- m
+- e
+- r
+- i
+- c
+- s
+- .
+- p
+- d
+- f
+-  
+- i
+- s
+-  
+- t
+- h
+- e
+-  
+- c
+- o
+- m
+- p
+- a
+- n
+- i
+- o
+- n
+-  
+- [
+- 1
+- 4
+- ]
+- )
+- ;
+-  
+- i
+- t
+-  
+- u
+- s
+- e
+- d
+-  
+- t
+- h
+- e
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- s
+- h
+- o
+- r
+- t
+- _
+- g
+- a
+- p
+- s
+- .
+- p
+- d
+- f
+-  
+- i
+- n
+- s
+- t
+- e
+- a
+- d
+- .
+-  
+- T
+- h
+- e
+-  
+- w
+- i
+- n
+- d
+- o
+- w
+-  
+- [
+- 1
+- /
+- 2
+- ,
+-  
+- 1
+- )
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- f
+- 2
+-  
+- l
+- e
+- m
+- m
+- a
+-  
+- i
+- s
+-  
+- O
+- p
+- e
+- n
+-  
+- (
+- n
+- o
+-  
+- l
+- i
+- t
+- e
+- r
+- a
+- t
+- u
+- r
+- e
+-  
+- s
+- e
+- a
+- r
+- c
+- h
+- )
+- .
+
+Next: Research runs: 186 bound share: [8] §A.3 hyper-Kloosterman correlations (p. 33; Lemma A.4's (A.6), Lemma A.5), then decide on the 186 write-up (verification-note v1.1 needs the 3j test). Parity: one genuinely new mechanism per research run (e.g. a function-field model problem where parity is provably breakable). Exploration once per Central day.
+
+## 2026-11-30 - Session 68 (11:34 AM CT research run of 30 Nov, started on time 17:34 UTC; no wait, no other run active): Parity attempts B (Ratios route) and C (OpenAI two-point Chowla) located; 186: seven more pieces of the analytic chain checked; full regress_all run
+
+- R
+- u
+- n
+- g
+-  
+- 1
+- 8
+- 6
+-  
+- (
+- b
+- o
+- u
+- n
+- d
+-  
+- s
+- h
+- a
+- r
+- e
+- )
+- :
+-  
+- s
+- e
+- v
+- e
+- n
+-  
+- a
+- u
+- d
+- i
+- t
+- e
+- d
+-  
+- c
+- a
+- r
+- d
+- s
+-  
+- o
+- n
+-  
+- O
+- p
+- e
+- n
+- A
+- I
+- '
+- s
+-  
+- 1
+- 8
+- 6
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- [
+- 8
+- ]
+- ,
+-  
+- e
+- a
+- c
+- h
+-  
+- p
+- r
+- o
+- v
+- e
+- d
+-  
+- r
+- e
+- l
+- a
+- t
+- i
+- v
+- e
+-  
+- t
+- o
+-  
+- n
+- a
+- m
+- e
+- d
+-  
+- C
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- o
+- r
+-  
+- s
+- t
+- a
+- n
+- d
+- a
+- r
+- d
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+- ,
+-  
+- w
+- i
+- t
+- h
+-  
+- n
+- o
+-  
+- e
+- r
+- r
+- o
+- r
+-  
+- o
+- r
+-  
+- g
+- a
+- p
+-  
+- f
+- o
+- u
+- n
+- d
+-  
+- i
+- n
+-  
+- [
+- 8
+- ]
+- :
+-  
+- L
+- e
+- m
+- m
+- a
+-  
+- 3
+- .
+- 8
+-  
+- (
+- 5
+- 0
+-  
+- e
+- x
+- a
+- c
+- t
+-  
+- c
+- h
+- e
+- c
+- k
+- s
+- )
+- ,
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- s
+- t
+-  
+- o
+- f
+-  
+- P
+- r
+- o
+- p
+-  
+- 3
+- .
+- 5
+-  
+- (
+- 4
+- 7
+- )
+- ,
+-  
+- t
+- h
+- e
+-  
+- d
+- e
+- n
+- s
+- e
+- -
+- d
+- i
+- v
+- i
+- s
+- i
+- b
+- i
+- l
+- i
+- t
+- y
+-  
+- c
+- h
+- a
+- i
+- n
+-  
+- f
+- o
+- r
+-  
+- t
+- h
+- e
+-  
+- a
+- c
+- t
+- u
+- a
+- l
+-  
+- m
+- o
+- d
+- u
+- l
+- i
+-  
+- (
+- 5
+- 2
+- )
+- ,
+-  
+- t
+- h
+- e
+-  
+- i
+- n
+- s
+- t
+- a
+- n
+- t
+- i
+- a
+- t
+- i
+- o
+- n
+-  
+- o
+- f
+-  
+- P
+- o
+- l
+- y
+- m
+- a
+- t
+- h
+- 8
+- a
+-  
+- a
+- n
+- d
+-  
+- S
+- t
+- a
+- d
+- l
+- m
+- a
+- n
+- n
+-  
+- (
+- 8
+- 3
+- )
+- ,
+-  
+- A
+- p
+- p
+- .
+-  
+- A
+- .
+- 4
+-  
+- (
+- 5
+- 4
+- )
+- ,
+-  
+- A
+- p
+- p
+- .
+-  
+- A
+- .
+- 6
+-  
+- (
+- 8
+- 8
+- )
+- ,
+-  
+- a
+- n
+- d
+-  
+- L
+- e
+- m
+- m
+- a
+-  
+- A
+- .
+- 3
+-  
+- w
+- i
+- t
+- h
+-  
+- a
+-  
+- r
+- i
+- g
+- o
+- r
+- o
+- u
+- s
+-  
+- a
+- r
+- b
+-  
+- r
+- e
+- c
+- o
+- m
+- p
+- u
+- t
+- a
+- t
+- i
+- o
+- n
+-  
+- o
+- f
+-  
+- S
+- t
+- a
+- d
+- l
+- m
+- a
+- n
+- n
+- '
+- s
+-  
+- t
+- w
+- o
+-  
+- m
+- a
+- s
+- s
+-  
+- i
+- n
+- t
+- e
+- g
+- r
+- a
+- l
+- s
+-  
+- (
+- k
+- a
+- p
+- p
+- a
+- _
+- t
+- r
+- u
+- e
+-  
+- =
+-  
+- 9
+- .
+- 3
+- 3
+- 4
+- e
+- -
+- 6
+- ,
+-  
+- u
+- n
+- d
+- e
+- r
+-  
+- t
+- h
+- e
+-  
+- 1
+- /
+- 5
+- 0
+- 0
+- 0
+- 0
+-  
+- t
+- h
+- a
+- t
+-  
+- [
+- 8
+- ]
+-  
+- u
+- s
+- e
+- s
+- )
+- .
+-  
+- S
+- e
+- v
+- e
+- r
+- a
+- l
+-  
+- m
+- i
+- s
+- p
+- r
+- i
+- n
+- t
+- s
+-  
+- i
+- n
+-  
+- t
+- h
+- e
+-  
+- s
+- o
+- u
+- r
+- c
+- e
+- s
+-  
+- w
+- e
+- r
+- e
+-  
+- c
+- o
+- n
+- f
+- i
+- r
+- m
+- e
+- d
+- ,
+-  
+- a
+- l
+- l
+-  
+- a
+- l
+- r
+- e
+- a
+- d
+- y
+-  
+- c
+- o
+- r
+- r
+- e
+- c
+- t
+- e
+- d
+-  
+- i
+- n
+-  
+- [
+- 8
+- ]
+- .
+-  
+- r
+- e
+- g
+- r
+- e
+- s
+- s
+- _
+- a
+- l
+- l
+- .
+- p
+- y
+-  
+- w
+- a
+- s
+-  
+- r
+- u
+- n
+-  
+- i
+- n
+-  
+- f
+- u
+- l
+- l
+-  
+- (
+- 1
+- 9
+-  
+- j
+- o
+- b
+- s
+- ,
+-  
+- a
+- b
+- o
+- u
+- t
+-  
+- 7
+-  
+- c
+- o
+- r
+- e
+- -
+- h
+- o
+- u
+- r
+- s
+- )
+- :
+-  
+- 1
+- 8
+-  
+- i
+- d
+- e
+- n
+- t
+- i
+- c
+- a
+- l
+- ;
+-  
+- o
+- n
+- e
+-  
+- d
+- i
+- f
+- f
+- e
+- r
+- s
+-  
+- o
+- n
+- l
+- y
+-  
+- i
+- n
+-  
+- a
+- n
+-  
+- A
+- r
+- b
+-  
+- e
+- r
+- r
+- o
+- r
+-  
+- r
+- a
+- d
+- i
+- u
+- s
+-  
+- (
+- 4
+- .
+- 3
+- e
+- -
+- 6
+- 3
+-  
+- a
+- g
+- a
+- i
+- n
+- s
+- t
+-  
+- 3
+- .
+- 9
+- e
+- -
+- 6
+- 4
+- )
+- ,
+-  
+- d
+- e
+- t
+- e
+- r
+- m
+- i
+- n
+- i
+- s
+- t
+- i
+- c
+-  
+- i
+- n
+-  
+- t
+- h
+- i
+- s
+-  
+- b
+- u
+- i
+- l
+- d
+- ,
+-  
+- w
+- i
+- t
+- h
+-  
+- t
+- h
+- e
+-  
+- c
+- e
+- r
+- t
+- i
+- f
+- i
+- e
+- d
+-  
+- v
+- a
+- l
+- u
+- e
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ,
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 8
+- 2
+- ,
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- i
+- t
+- s
+-  
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- a
+- r
+- e
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- b
+- y
+-  
+- u
+- s
+- )
+- .
+
+Flag for Jerry: Updated the two-point Chowla news flag (the preprint is located; its mechanism needs both factors multiplicative, so nothing about twins; correctness not checked). New low-priority flag: a probable omitted step in Stadlmann's Lemma 6 and confirmed misprints in Stadlmann, Baker-Irving and Polymath8a Cor 4.16, all already repaired in OpenAI's 186 paper; no number changes. Needs outside expert review.
+
+Parity attempt: Attempt B (the Ratios-Conjecture route to prime pairs, Lee arXiv:2610.32672v2 and Gou-Wang-Xu arXiv:2611.18825v1): located, no-go (a re-encoding). The part of the hypothesis that is used is one second moment of zeta'/zeta at height about x, which under RH is exactly equivalent to smoothed HL(h); it is needed below the size of the lower-order term carrying the singular series. Audited (1 error in the card, fixed). Attempt C (the OpenAI two-point Chowla preprint): located (github.com/openai/math item 007) and read; no-go. Its only contact with the correlation is a dilation identity that needs both factors to be multiplicative, and Lambda fails it. Audited (0 errors). Twins untouched.
+
+Explored: none this run (the Central day's exploration, 30 Nov, was Session 67's)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+- ;
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- a
+- u
+- d
+- i
+- t
+- s
+-  
+- i
+- n
+- s
+- t
+- e
+- a
+- d
+- )
+- .
+-  
+- B
+- a
+- k
+- e
+- r
+- -
+- W
+- e
+- i
+- n
+- g
+- a
+- r
+- t
+- n
+- e
+- r
+-  
+- (
+- A
+- c
+- t
+- a
+-  
+- A
+- r
+- i
+- t
+- h
+- .
+-  
+- 2
+- 0
+- 1
+- 4
+- )
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- j
+- o
+- u
+- r
+- n
+- a
+- l
+-  
+- v
+- e
+- r
+- s
+- i
+- o
+- n
+-  
+- o
+- f
+-  
+- S
+- a
+- r
+- a
+- j
+- i
+- a
+- n
+- -
+- W
+- e
+- i
+- n
+- g
+- a
+- r
+- t
+- n
+- e
+- r
+-  
+- c
+- o
+- u
+- l
+- d
+-  
+- n
+- o
+- t
+-  
+- b
+- e
+-  
+- o
+- p
+- e
+- n
+- e
+- d
+-  
+- (
+- r
+- e
+- c
+- o
+- r
+- d
+- e
+- d
+-  
+- i
+- n
+-  
+- n
+- o
+- t
+- e
+- s
+- /
+- s
+- o
+- u
+- r
+- c
+- e
+- s
+- -
+- n
+- e
+- e
+- d
+- e
+- d
+- .
+- m
+- d
+- ;
+-  
+- n
+- o
+- t
+- h
+- i
+- n
+- g
+-  
+- d
+- e
+- p
+- e
+- n
+- d
+- s
+-  
+- o
+- n
+-  
+- t
+- h
+- e
+- m
+- )
+- .
+-  
+- O
+- n
+- e
+-  
+- r
+- e
+- g
+- r
+- e
+- s
+- s
+-  
+- j
+- o
+- b
+-  
+- d
+- i
+- f
+- f
+- e
+- r
+- s
+-  
+- i
+- n
+-  
+- a
+- n
+-  
+- A
+- r
+- b
+-  
+- e
+- r
+- r
+- o
+- r
+-  
+- r
+- a
+- d
+- i
+- u
+- s
+-  
+- o
+- n
+- l
+- y
+-  
+- (
+- s
+- e
+- e
+-  
+- d
+- i
+- d
+- )
+- .
+
+Next: Paper run tonight: shorten rem:186-status and point to the S67-S68 186 cards; decide whether the 186 check write-up goes in a notes draft first (verification-note v1.1 needs the 3j test); log merge to at most 40 entries. Research: 186, the masked q-van der Corput step in [8] Lemma A.3, then the deep inputs list; parity: a genuinely new mechanism (the review's A-C are all done).
+
+## 2026-11-30 - Session 67 (3:34 AM CT research run of 30 Nov, started on time 09:34 UTC; no wait, no other run active): Weekly review; Lü–Wang–Wu check closed (consolidated report, minimal-K card); 186 finite band and Lemma 2.8 checked
+
+- W
+- e
+- e
+- k
+- l
+- y
+-  
+- r
+- e
+- v
+- i
+- e
+- w
+-  
+- w
+- r
+- i
+- t
+- t
+- e
+- n
+-  
+- (
+- n
+- o
+- t
+- e
+- s
+- /
+- r
+- e
+- v
+- i
+- e
+- w
+- s
+- /
+- 2
+- 0
+- 2
+- 6
+- -
+- 1
+- 1
+- -
+- 3
+- 0
+- .
+- m
+- d
+- )
+- :
+-  
+- w
+- i
+- n
+- d
+-  
+- d
+- o
+- w
+- n
+-  
+- t
+- h
+- e
+-  
+- L
+- W
+- W
+-  
+- c
+- h
+- e
+- c
+- k
+- ,
+-  
+- f
+- r
+- e
+- e
+- z
+- e
+-  
+- t
+- h
+- e
+-  
+- L
+- e
+- a
+- n
+-  
+- n
+- o
+- t
+- e
+-  
+- a
+- t
+-  
+- v
+- 1
+- .
+- 3
+- ,
+-  
+- m
+- o
+- v
+- e
+-  
+- t
+- h
+- e
+-  
+- 1
+- 8
+- 6
+-  
+- d
+- e
+- t
+- a
+- i
+- l
+-  
+- o
+- u
+- t
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- m
+- a
+- i
+- n
+-  
+- p
+- a
+- p
+- e
+- r
+- ,
+-  
+- n
+- e
+- w
+-  
+- p
+- a
+- r
+- i
+- t
+- y
+-  
+- a
+- t
+- t
+- e
+- m
+- p
+- t
+- s
+-  
+- A
+- -
+- C
+- .
+-  
+- C
+- o
+- n
+- s
+- o
+- l
+- i
+- d
+- a
+- t
+- e
+- d
+-  
+- L
+- W
+- W
+-  
+- r
+- e
+- p
+- o
+- r
+- t
+-  
+- (
+- 1
+- 8
+-  
+- c
+- h
+- e
+- c
+- k
+- i
+- n
+- g
+-  
+- c
+- a
+- r
+- d
+- s
+- ,
+-  
+- e
+- a
+- c
+- h
+-  
+- a
+- u
+- d
+- i
+- t
+- e
+- d
+- ;
+-  
+- n
+- o
+-  
+- e
+- r
+- r
+- o
+- r
+-  
+- i
+- n
+-  
+- L
+- W
+- W
+-  
+- f
+- o
+- u
+- n
+- d
+-  
+- b
+- y
+-  
+- a
+- n
+-  
+- A
+- I
+-  
+- c
+- h
+- e
+- c
+- k
+- ;
+-  
+- n
+- e
+- e
+- d
+- s
+-  
+- e
+- x
+- p
+- e
+- r
+- t
+-  
+- r
+- e
+- v
+- i
+- e
+- w
+- )
+- .
+-  
+- R
+- u
+- n
+- g
+-  
+- 1
+- 8
+- 6
+- :
+-  
+- [
+- 8
+- ]
+- '
+- s
+-  
+- f
+- i
+- n
+- i
+- t
+- e
+- -
+- b
+- a
+- n
+- d
+-  
+- r
+- e
+- a
+- l
+- i
+- s
+- a
+- t
+- i
+- o
+- n
+-  
+- (
+- §
+- 4
+- .
+- 2
+- .
+- 4
+- ,
+-  
+- L
+- e
+- m
+- m
+- a
+-  
+- 4
+- .
+- 4
+- )
+-  
+- p
+- r
+- o
+- v
+- e
+- d
+-  
+- r
+- e
+- l
+- a
+- t
+- i
+- v
+- e
+-  
+- t
+- o
+-  
+- s
+- t
+- a
+- t
+- e
+- d
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- (
+- 5
+- 3
+-  
+- e
+- x
+- a
+- c
+- t
+-  
+- c
+- h
+- e
+- c
+- k
+- s
+- ,
+-  
+- a
+- u
+- d
+- i
+- t
+- e
+- d
+- ;
+-  
+- f
+- i
+- r
+- s
+- t
+-  
+- u
+- n
+- r
+- e
+- s
+- o
+- l
+- v
+- e
+- d
+- :
+-  
+- [
+- 8
+- ]
+-  
+- L
+- e
+- m
+- m
+- a
+-  
+- 3
+- .
+- 8
+- )
+- ,
+-  
+- a
+- n
+- d
+-  
+- [
+- 1
+- 4
+- ]
+-  
+- L
+- e
+- m
+- m
+- a
+-  
+- 2
+- .
+- 8
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- a
+- s
+-  
+- s
+- t
+- a
+- t
+- e
+- d
+-  
+- (
+- 1
+- 1
+- 9
+-  
+- e
+- x
+- a
+- c
+- t
+-  
+- c
+- h
+- e
+- c
+- k
+- s
+- ,
+-  
+- 0
+-  
+- f
+- a
+- i
+- l
+- u
+- r
+- e
+- s
+- ;
+-  
+- b
+- o
+- u
+- n
+- d
+-  
+- 9
+- .
+- 5
+- 1
+- 7
+- e
+- -
+- 6
+-  
+- <
+-  
+- 1
+- /
+- 5
+- 0
+- 0
+- 0
+- 0
+- ;
+-  
+- a
+- u
+- d
+- i
+- t
+- e
+- d
+-  
+- w
+- i
+- t
+- h
+-  
+- a
+-  
+- t
+- h
+- i
+- r
+- d
+-  
+- v
+- o
+- l
+- u
+- m
+- e
+-  
+- m
+- e
+- t
+- h
+- o
+- d
+- )
+- .
+-  
+- O
+- u
+- r
+-  
+- n
+- o
+- t
+- e
+- s
+-  
+- h
+- a
+- d
+-  
+- m
+- i
+- s
+- r
+- e
+- a
+- d
+-  
+- c
+- r
+- i
+- t
+- e
+- r
+- i
+- o
+- n
+-  
+- (
+- 4
+- .
+- 2
+- 5
+- )
+- ;
+-  
+- c
+- o
+- r
+- r
+- e
+- c
+- t
+- e
+- d
+-  
+- (
+- n
+- o
+-  
+- c
+- o
+- m
+- p
+- u
+- t
+- a
+- t
+- i
+- o
+- n
+-  
+- u
+- s
+- e
+- d
+-  
+- i
+- t
+- )
+- .
+-  
+- r
+- e
+- g
+- r
+- e
+- s
+- s
+- _
+- a
+- l
+- l
+- .
+- p
+- y
+-  
+- v
+- a
+- l
+- i
+- d
+- a
+- t
+- e
+- d
+-  
+- o
+- n
+-  
+- t
+- w
+- o
+-  
+- j
+- o
+- b
+- s
+-  
+- (
+- b
+- o
+- t
+- h
+-  
+- i
+- d
+- e
+- n
+- t
+- i
+- c
+- a
+- l
+- )
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- 2
+- 4
+- 6
+-  
+- /
+-  
+- 1
+- 8
+- 2
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- /
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+- .
+
+Flag for Jerry: Updated the LWW flag: check closed with a consolidated report; 'significant evidence' wording withdrawn (AI-only check); the mechanism needs about 10^3 auxiliary primes; 186 readings listed for an expert. Needs outside expert review.
+
+Parity attempt: Attempt A (minimal number K_0 of auxiliary prime sets in the LWW mechanism): located, no-go for small K. K enters only through (J+1)^{-K}, J = floor(L^0.01): Theorem 1 needs K > 1123, the S39/S40 transfer K > 1323 (LWW's constants: 4401, 4601); Heuristic retunes of J give about 15-20, never 1 or 2. Twins are K = 0, with no saving. Audited (1 error in a secondary number, fixed).
+
+Explored: Digital sign functions (Thue-Morse, Rudin-Shapiro) along twin primes: t(p)t(p+2) depends only on p mod 2^k, so these correlations are 2-adic local (TM -0.3338 vs -1/3 predicted, RS 0.0003 vs 0, 440,311 pairs below 1e8). Dead end.
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+- ;
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- a
+- u
+- d
+- i
+- t
+- s
+-  
+- i
+- n
+- s
+- t
+- e
+- a
+- d
+- )
+- .
+-  
+- r
+- e
+- g
+- r
+- e
+- s
+- s
+- _
+- a
+- l
+- l
+- .
+- p
+- y
+-  
+- f
+- i
+- r
+- s
+- t
+-  
+- a
+- t
+- t
+- e
+- m
+- p
+- t
+-  
+- f
+- a
+- i
+- l
+- e
+- d
+-  
+- b
+- e
+- c
+- a
+- u
+- s
+- e
+-  
+- p
+- y
+- t
+- h
+- o
+- n
+- -
+- f
+- l
+- i
+- n
+- t
+-  
+- i
+- s
+-  
+- i
+- n
+- s
+- t
+- a
+- l
+- l
+- e
+- d
+-  
+- o
+- n
+- l
+- y
+-  
+- f
+- o
+- r
+-  
+- p
+- y
+- t
+- h
+- o
+- n
+- 3
+- .
+- 1
+- 3
+-  
+- h
+- e
+- r
+- e
+- ;
+-  
+- r
+- e
+- -
+- r
+- u
+- n
+-  
+- w
+- i
+- t
+- h
+-  
+- p
+- y
+- t
+- h
+- o
+- n
+- 3
+- .
+- 1
+- 3
+- .
+-  
+- F
+- u
+- l
+- l
+-  
+- r
+- e
+- g
+- r
+- e
+- s
+- s
+- _
+- a
+- l
+- l
+-  
+- r
+- u
+- n
+-  
+- (
+- ~
+- 1
+- 0
+-  
+- c
+- o
+- r
+- e
+- -
+- h
+- o
+- u
+- r
+- s
+- )
+-  
+- n
+- o
+- t
+-  
+- d
+- o
+- n
+- e
+- .
+
+Next: Parity attempt B (Ratios-Conjecture route to prime pairs), then C (OpenAI two-point Chowla preprint). Bound share: [8] Lemma 3.8. Paper run tonight: shorten rem:186-status, pointers to S67 results, log merge.
+
 ## 2026-11-30 - Session 66 (7:34 PM CT paper run of 29 Nov, started on time 01:34 UTC 30 Nov; no wait, no other run active): Paper run: LWW Theorem 2 checked (no error found); main paper v0.56, Lean note v1.3 (exact Möbius removal of the S2 coprimality restriction)
 
 - R
@@ -29859,21 +33471,29 @@ Did not work or is blocked:
 
 Next: Weekly review on 23 Nov (Monday): decide the parity paper v1.1 treatment of LWW and this implication, and the next small-results line. Parity attempts: a genuinely new mechanism (Merikoski's multiplicative large sieve route, or the almost-all MRT17 form under GRH/EH).
 
-## 2026-11-20 - Session 39 (11:34 AM CT slot of 20 Nov; started on time 17:34 UTC; no wait, no other run active): Lü-Wang-Wu's Type II step would also prove an Elliott-Halberstam-strength result (flag update); Lean: orbit lemma; main paper v0.39
+## 2026-11-20 - Daily summary of Sessions 37-39 (19-20 Nov; full entries in log/archive-2026-11-20.json): Lü-Wang-Wu's Type II step would also prove an Elliott-Halberstam-strength result (flag update); Lean: orbit lemma; main paper v0.39; News: a 2026 preprint claims mu(p+2) cancels over primes (flag; parity paper v1.0.1 status note); odd-order Chowla and the parity class (located); Lean: Fano facts; main paper v0.38; Almost-prime k-tuples and the parity class (located: limit floor(3k/2), sharp only at k = 2); Lean: S2 expansion with a prime-type condition; main paper v0.37
 
-- Parity share: read further into Lü-Wang-Wu (arXiv:2610.20242v2, pp. 4-11 and 14-19; the audit helper also read Section 5). In their Type II step, after writing n+2 = a h with a a product of K auxiliary primes, Cauchy-Schwarz over h discards mu(h) (eq. (4.6)); the target is used only through boundedness and mu(ah) = (-1)^K mu(h), and all the saving comes from their Prop. 4.2 and a major-arc bound for the Vaughan coefficient mu(m) of the prime variable.
-- Consequence (Proved here in outline, conditional on their Prop. 4.2 and Section 5, one gap: the Type I main term): the same argument with Lambda(h) in place of mu(h) loses only a factor (log x)^{1/2}, so it would give infinitely many primes p with p+2 = a l, l prime, a = x^{o(1)}, i.e. P^+(p+2) > p^{1-o(1)}. The best unconditional exponent in print is 0.677 (Baker-Harman 1998; 0.679 claimed by R. Li, arXiv:2508.18285v3); near 1 it is known only under Elliott-Halberstam. A consistency red flag pointing at their Prop. 4.2, not an error found. Twin primes correspond to K = 0, where nothing is gained.
-- A fresh-context adversarial audit confirmed the reading and the conditional implication, found one wrong justification (Siegel-Walfisz for moduli about exp(L^{0.2}); fixed) and the main-term gap; a disagreement on a side remark about parity is recorded in the route card (notes/parity-attempts/2026-11-20-lww-orbit-test.md).
-- Lean (programme 4): lean/TwinPrimes/Orbit.lean (orbit_sign, orbit_two_step and a concrete instance with A = {3,5,7}, s = -1), the finite core of the route card; written by a helper agent, statements checked here; lake build and Audit.lean pass.
-- Main paper v0.39 (33 pp.): Lean item 12, a Related-results paragraph on the observation, and the superseded penalised capped bound 3.9597 of the 240 section reduced to one paragraph. Parity paper unchanged (frozen v1.0.1). Bounds unchanged: established 246, claimed 182, reproduced 236 (conditional) / 240 (conditional) / 246.
+- Session 39: Lü-Wang-Wu's Type II step would also prove an Elliott-Halberstam-strength result (flag update); Lean: orbit lemma; main paper v0.39.
+- Session 38: News: a 2026 preprint claims mu(p+2) cancels over primes (flag; parity paper v1.0.1 status note); odd-order Chowla and the parity class (located); Lean: Fano facts; main paper v0.38.
+- Session 37: Almost-prime k-tuples and the parity class (located: limit floor(3k/2), sharp only at k = 2); Lean: S2 expansion with a prime-type condition; main paper v0.37.
 
-Flag for Jerry: Update to the Lü-Wang-Wu flag: their Type II estimate, if correct, would also give the largest prime factor of p+2 above p^{1-o(1)} infinitely often (only 0.677 is known unconditionally), so their Prop. 4.2 is the place an expert should check first.
+Parity attempt: Session 39: Route card on what the Lü-Wang-Wu Type II argument uses: located (conditional implication with one gap); the parity paper stays frozen at v1.0.1 (24 pp.), nothing added to it. | Session 38: Odd-order Chowla inputs: located (they turn chi_f <= 2 into chi <= 2; all twin and gap targets are 2-colourable, so no gain; smallest separating targets have 6 positions; Fano Lean-checked). The parity paper is frozen; v1.0.1 adds only a status note on the Lü-Wang-Wu claim (24 pp.). | Session 37: Almost-prime k-tuples: located (consistency test; blocked iff r <= floor(3k/2) - 1, sharp at k = 2 by Chen, far below all known values for k >= 3). The parity paper is frozen at v1.0 (24 pp.); unchanged.
 
-Parity attempt: Route card on what the Lü-Wang-Wu Type II argument uses: located (conditional implication with one gap); the parity paper stays frozen at v1.0.1 (24 pp.), nothing added to it.
-
-Explored: Do primes along dilation sets {a h - 2 : a a K-product} show extra structure? code/explore/dilation_variance.py: variance matches the independent-Bernoulli model (ratio 0.91-1.06) and K-products are indistinguishable from random controls: dead end.
+Explored: Session 39: Do primes along dilation sets {a h - 2 : a a K-product} show extra structure? code/explore/dilation_variance.py: variance matches the independent-Bernoulli model (ratio 0.91-1.06) and K-products are indistinguishable from random controls: dead end. | Session 38: Three primes in arithmetic progression among n + 210 i (i < n0) as a target: the fair class blocks it for n0 <= 9, the odd-order class only for n0 <= 8 (van der Waerden), so n0 = 9 is the one size where odd-order information would matter; a curiosity, inconclusive (code/explore/ap3_targets_classes.py). | Session 37: Weighted almost-prime targets sum a_i Omega_i <= r in the parity class (1371 LP cases): blocking is LP duality on an up-set, fair and weakly fair always agree, no new target family; dead end (code/explore/weighted_omega_targets.py).
 
 Did not work or is blocked:
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 3
+- 9
+- :
+-  
 - W
 - o
 - l
@@ -30190,23 +33810,21 @@ Did not work or is blocked:
 - n
 - )
 - .
-
-Next: Weekly review on Monday 23 Nov: how a parity-paper v1.1 treats LWW (now including this consistency observation); close the main-term gap of the transfer argument (Bombieri-Vinogradov for mu averaged over the auxiliary moduli) or record that it needs an expert; continue the Lean programme.
-
-## 2026-11-20 - Session 38 (3:34 AM CT slot of 20 Nov; started on time 09:34 UTC; no wait, no other run active): News: a 2026 preprint claims mu(p+2) cancels over primes (flag; parity paper v1.0.1 status note); odd-order Chowla and the parity class (located); Lean: Fano facts; main paper v0.38
-
-- News search (3:34 AM run): nothing new on the bounds, but a new preprint, Lü-Wang-Wu, arXiv:2610.20242 (v1 14 Oct, v2 19 Nov 2026, 75 pp.), claims sum_{p<=x} mu(p+2) = o(pi(x)), the Möbius function on shifted primes, a standard model case of the parity problem that was known only on average over the shift. We read its outline (Sections 1, 2.2-2.3, 4.1): Vaughan's identity for Lambda(n), auxiliary small primes of n+2 via the multiplicativity of mu, then Cauchy-Schwarz and a counting problem for b m n - a r s = 2(a - b). Claimed, not verified; notes in notes/sources-lww26.md. Numerical sanity check (not a verification): at x = 10^9, sum mu(p+2)/pi(x) = -0.000060, sum lambda(p+2)/pi(x) = -0.000126, and both counts of their Theorem 2 within 0.01% of (1/2)(0.74791...) pi(x) (code/parity/lww_numerics.py). It would not give twin primes: Lambda(n+2) has no such multiplicativity, and in our reformulation (parity paper, Prop. ss-split) the twin asymptotic still needs shift -2, a full log x saving and uniformity over e <= x/D. Flag for Jerry; parity paper v1.0.1 adds only a status note (the places that called the problem open now say Claimed).
-- Parity attempt (route card only; the paper stays frozen): odd-order Chowla. Tao-Teräväinen proved the odd-order cases of logarithmically averaged Chowla; if a sieve could use them along its weights, a fake pattern weight would need all odd Fourier coefficients zero, i.e. Psi(s) = Psi(-s). Then a hypergraph target is blocked iff it is 2-colourable (chi <= 2), against fractional chromatic number chi_f <= 2 for the fair class. Every blocked twin, bounded-gap, DHL, window, almost-prime, Chen and linear E2 target also has a 2-colouring blocking pair, so odd-order information changes nothing for them; within the class the twin obstruction 1 - lambda(n)lambda(n+2) is even and needs the two-point input along the sieve weights (unweighted and log-averaged, that input is Tao's 2016 theorem; along the weights it is open). The smallest separating targets have 6 positions (exhaustive over the 2646 maximal intersecting families on 6 points, exact certificates for k <= 5); the Fano plane separates already with its 7 line triples. Fresh-context audit (independent scripts): all computations confirmed; 2 framing errors (the two-point input is a theorem unweighted; the E2 polynomial-gauge case was overstated) and 4 gaps, all fixed in the card.
-- Small results (programme 4, Lean only): lean/TwinPrimes/Fano.lean, four theorems by decide (Fano not 2-colourable; the fair line-free weight; the certificate sum s_i + sum_L prod s_i >= 2 on line-free patterns; lines pairwise meet). lake build and Audit.lean pass (propext, Quot.sound, Classical.choice only).
-- Bound share: main paper v0.38 (33 pages; Theorem thm:lean item 11; Related results mention the parity paper's status note). Bounds unchanged: established 246; claimed 182; reproduced here 236 (conditional on Song-Yue Thm 4.18, not verified), 240 (conditional on Stadlmann's estimates), 246 unconditional. Papers changed: main paper v0.38, parity paper v1.0.1. The twin prime conjecture remains open.
-
-Flag for Jerry: A 2026 preprint (Lü-Wang-Wu, arXiv:2610.20242) claims sum_{p<=x} mu(p+2) = o(pi(x)), a standard parity-problem model case; Claimed, not verified here; it would not give twin primes; needs outside expert review.
-
-Parity attempt: Odd-order Chowla inputs: located (they turn chi_f <= 2 into chi <= 2; all twin and gap targets are 2-colourable, so no gain; smallest separating targets have 6 positions; Fano Lean-checked). The parity paper is frozen; v1.0.1 adds only a status note on the Lü-Wang-Wu claim (24 pp.).
-
-Explored: Three primes in arithmetic progression among n + 210 i (i < n0) as a target: the fair class blocks it for n0 <= 9, the odd-order class only for n0 <= 8 (van der Waerden), so n0 = 9 is the one size where odd-order information would matter; a curiosity, inconclusive (code/explore/ap3_targets_classes.py).
-
-Did not work or is blocked:
+-  
+- |
+-  
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 3
+- 8
+- :
+-  
 - W
 - o
 - l
@@ -30437,20 +34055,21 @@ Did not work or is blocked:
 - e
 - d
 - .
-
-Next: Weekly review on Monday 23 Nov: how a v1.1 of the parity paper should treat the Lü-Wang-Wu claim (what a mu-on-shifted-primes theorem gives for twins); whether the chi vs chi_f remark is worth one sentence; the next small-results line. Parity attempt: a genuinely new mechanism (e.g. whether the LWW Type II mechanism has any analogue for a two-sided prime problem, only after reading their Section 4).
-
-## 2026-11-20 - Session 37 (7:34 PM CT slot of 19 Nov; started on time 01:34 UTC 20 Nov; no wait, no other run active): Almost-prime k-tuples and the parity class (located: limit floor(3k/2), sharp only at k = 2); Lean: S2 expansion with a prime-type condition; main paper v0.37
-
-- Parity attempt (route card only; the parity paper stays frozen at v1.0). New target family: almost-prime k-tuples, Omega(L_1(n)...L_k(n)) <= r infinitely often (DHL_Omega[k; r]). In the Liouville-pattern class the compatible sign patterns are exactly those with at least 2k - r minus signs, so the target is indistinguishable from DHL[k, 2k - r] and is blocked iff r <= floor(3k/2) - 1 (LP for both fairness variants and an exact check for k <= 10; the k = 3 cases Lean-checked). At k = 2 this is exactly Chen's r = 3; for k >= 3 every published value, even under GEH (6, 8, 11, 14, 17, 21, 24, 27 for k = 3, ..., 10; Lewulis 2022, Table A), lies well above the class limit (4, 6, 7, 9, 10, 12, 13, 15), so this class does not explain them. Sources read: Lewulis arXiv:2203.09432v1 and 1806.09034v3, Maynard 1205.4610 and 1205.5021, Franze 1111.2003. A corollary of the bipartite criterion; possibly folklore. Fresh-context audit: 3 errors and 7 gaps in the draft (page reference, an attribution, Lean coverage, wording), all fixed.
-- Small results (programme 4, Lean only): Counting.lean gains the S2 analogue: for an arbitrary condition g (e.g. n + h' prime), the sum of lambda(n+h)^2 over n = v0 mod W with g(n) expands as sum y_d y_e times the counts #{n : n = v0 (W), [d,e] | n+h, g(n)}, and if each count is within E of a main term X, the total error is at most sum |y_d y_e| E (s2_expand, s2_error, a decide sanity example). The arithmetic input (Bombieri-Vinogradov) is an explicit hypothesis. Written by a helper agent; statements checked here. Parity.lean gains omega4_no_weakly_fair_weight and omega3_weight. lake build and Audit.lean pass (propext, Quot.sound, Classical.choice only).
-- Bound share: main paper v0.37 (33 pages; Theorem thm:lean item 10, history item). Bounds unchanged: established 246; claimed 182; reproduced here 236 (conditional on Song-Yue Thm 4.18, not verified), 240 (conditional on Stadlmann's estimates), 246 unconditional. Log: the eight entries of 12 Nov merged into one daily summary (originals in log/archive-2026-11-12.json). The twin prime conjecture remains open.
-
-Parity attempt: Almost-prime k-tuples: located (consistency test; blocked iff r <= floor(3k/2) - 1, sharp at k = 2 by Chen, far below all known values for k >= 3). The parity paper is frozen at v1.0 (24 pp.); unchanged.
-
-Explored: Weighted almost-prime targets sum a_i Omega_i <= r in the parity class (1371 LP cases): blocking is LP duality on an up-set, fair and weakly fair always agree, no new target family; dead end (code/explore/weighted_omega_targets.py).
-
-Did not work or is blocked:
+-  
+- |
+-  
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 3
+- 7
+- :
+-  
 - W
 - o
 - l
@@ -30699,19 +34318,31 @@ Did not work or is blocked:
 - d
 - .
 
-Next: Weekly review on Monday 23 Nov: decide on a parity-paper v1.1 (E2 cards; this card at most one sentence) and the next active small-results line. Parity attempts: a genuinely new mechanism. Lean: an exact toy evaluation of the quadratic form, or the S2 main term for a toy y_d.
+Next: Weekly review on Monday 23 Nov: how a parity-paper v1.1 treats LWW (now including this consistency observation); close the main-term gap of the transfer argument (Bombieri-Vinogradov for mu averaged over the auxiliary moduli) or record that it needs an expert; continue the Lean programme.
 
-## 2026-11-19 - Session 36 (11:34 AM CT, 19 Nov; started on time 17:34 UTC; no wait, no other run active): E2 pairs through polynomial parametrisations and Chen-type multipliers (located); Lean: Selberg expansion in a residue class; main paper v0.36
+## 2026-11-19 - Daily summary of Sessions 34-36 (18-19 Nov; full entries in log/archive-2026-11-19.json): E2 pairs through polynomial parametrisations and Chen-type multipliers (located); Lean: Selberg expansion in a residue class; main paper v0.36; Bilinear structure in the middle of a twin pair (located); Lean: Selberg expansion and its error term; main paper v0.35; Green-Sawhney's Gowers-norm Type II sums and twin primes (located); Lean limit step from asymptotics to the sieve inequality; main paper v0.34
 
-- Parity attempt (route card only; the parity paper stays frozen at v1.0). The Session 33 no-go for E2 pairs n, n+2 (in the fair-weight model, for every d not divisible by 4) is extended from linear forms to arbitrary polynomial parametrisations in any number of variables, including Chen-type variable multipliers x = u L(m). The sign vector eps_v = chi_4(P_v(m0)) f(g_v), with g_v the content of the top-degree part of the vertex polynomial and f(n) = lambda(n) chi_4(odd part of n), has product -lambda(c)lambda(c') on every event, so every system in which no vertex indicator lies in the F_2-span of the event supports is blocked (in particular every system whose events have an even number of vertices). Two programs: a sympy/LP search (about 370 events per d; 610 random systems for d = 2, 6, 10, all blocked, the product identity holding on every event) and an independent exact check of 60 blocking certificates (196 events, 124 of them odd, Chen-type ones included). Open: the 'forced vertex' case (odd events), blocked in every case found but not proved.
-- Small results (programme 4, Lean only): Counting.lean gains the Chinese-remainder step: for (d, W) = 1 the conditions n = v0 mod W and d | n+h define one class mod Wd (via a Bezout lemma proved in core Lean), the count lies between floor(N/(Wd)) and floor(N/(Wd)) + 1, and the Selberg expansion restricted to n = v0 mod W holds with error at most W M sum |y_d y_e| (11 theorems crt_*). lake build and Audit.lean pass (axioms propext, Quot.sound, Classical.choice only). Written by a helper agent; statements checked here.
-- Bound share: main paper v0.36 (33 pages): Theorem thm:lean gains item 9; the account of Kintali's support condensed to a short list (detail stays in the frozen verification note); history appendix put in order. Bounds unchanged: established 246; claimed 182; reproduced here 236 (conditional on Song-Yue Thm 4.18, not verified), 240 (conditional on Stadlmann's estimates), 246 unconditional. The twin prime conjecture remains open.
+- Session 36: E2 pairs through polynomial parametrisations and Chen-type multipliers (located); Lean: Selberg expansion in a residue class; main paper v0.36.
+- Session 35: Bilinear structure in the middle of a twin pair (located); Lean: Selberg expansion and its error term; main paper v0.35.
+- Session 34: Green-Sawhney's Gowers-norm Type II sums and twin primes (located); Lean limit step from asymptotics to the sieve inequality; main paper v0.34.
 
-Parity attempt: E2 pairs at distance 2 through polynomial parametrisations and Chen-type multipliers: proved (located), model-restricted; first unresolved implication the forced-vertex case. The parity paper is frozen at v1.0 (24 pp.); unchanged.
+Parity attempt: Session 36: E2 pairs at distance 2 through polynomial parametrisations and Chen-type multipliers: proved (located), model-restricted; first unresolved implication the forced-vertex case. The parity paper is frozen at v1.0 (24 pp.); unchanged. | Session 35: Bilinear structure in the middle (index) variable of a twin pair: located (no-go modulo bilinear two-point Chowla, which would confirm the obstruction; folklore in substance). The parity paper is frozen at v1.0 (24 pp.); unchanged. | Session 34: Type II sums from Gowers norms (Green-Sawhney) and a fixed-shift twin condition. Classification: located (literature + elementary observations; folklore in substance); first unresolved implication: a bilinear structure for lambda(n)lambda(n+2), or Gowers-uniformity of Lam(x)Lam(x+2) minus a model. Route card 2026-11-19-green-sawhney-gowers-type-ii.md. Parity paper: v1.0 frozen, unchanged.
 
-Explored: Ramanujan-Fourier (Gadiyar-Padma) coefficients of the prime weight: a fake weight with every twin pair deleted has, after rescaling to the same mean, the same coefficients to 4e-7 (q <= 60, X = 1e7) and zero twin correlation; dead end for a trivial reason (c_q(p) = mu(q) for p not dividing q, so the coefficients see only the mean) (code/explore/ramanujan_twin_blind.py).
+Explored: Session 36: Ramanujan-Fourier (Gadiyar-Padma) coefficients of the prime weight: a fake weight with every twin pair deleted has, after rescaling to the same mean, the same coefficients to 4e-7 (q <= 60, X = 1e7) and zero twin correlation; dead end for a trivial reason (c_q(p) = mu(q) for p not dividing q, so the coefficients see only the mean) (code/explore/ramanujan_twin_blind.py). | Session 35: Liouville function at twin-prime centres k (6k +- 1 prime): the mean of lambda(k) is -0.014 at K = 1e6 (z = -2.8) but -0.0004 and +0.0002 at 1e7 and 1e8 (z = -0.22, +0.21), following a sieve-only proxy; dead end (code/explore/liouville_twin_centres.py). | Session 34: Carrying a twin weight through the Green-Sawhney sum: T = sum Lam(x)Lam(x+2)Lam(y)1[x^2+4y^2 prime] is 0.971 of the Bateman-Horn prediction at X = 1e9, and the 'carried' form with Lam(y) replaced by a Cramer model agrees at small Q (0.991, 1.002 at Q = 30, 100). Dead end: no unexpected structure; code/explore/gs_twin_carry.py.
 
 Did not work or is blocked:
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 3
+- 6
+- :
+-  
 - W
 - o
 - l
@@ -31101,21 +34732,21 @@ Did not work or is blocked:
 - g
 - )
 - .
-
-Next: Weekly review on Monday 23 Nov: decide whether the E2 cards (S32, S33, S36) become one remark in a parity-paper v1.1 after a wider literature check, and the next active small-results line. Parity attempts: a genuinely new mechanism (Merikoski's multiplicative large sieve route, MRT17 under GRH/EH). Lean: the S2 analogue or an exact toy evaluation of the quadratic form.
-
-## 2026-11-19 - Session 35 (3:34 AM CT, 19 Nov; started on time 09:34 UTC; no wait, no other run active): Bilinear structure in the middle of a twin pair (located); Lean: Selberg expansion and its error term; main paper v0.35
-
-- Parity attempt (route card only; the parity paper stays frozen at v1.0). For twin primes p, p+2 the middle m = p+1 = 6k can be y-smooth and then factors as m = ab in any ranges, a Type II structure in the index variable. The parity-fake weight 1 - lambda(m-1)lambda(m+1), which vanishes on every twin middle, has the same middle-bilinear data up to sums of alpha_a beta_b lambda(ab-1)lambda(ab+1), so such data cannot break parity unless (bilinear) two-point Chowla fails at precision o(|M|/log^2 X). Tao's 2016 theorem handles single fixed-a, log-weighted slices (one coefficient choice, consistent with this but not a case of it), and at X = 1e8 (a, b in (3000, 6000]) the cut-norm lower bound of the middle twist is that of a random sign matrix (0.026 AB), against exactly AB for the sifted twist lambda(ab). Kontorovich's pseudo-twin theorem (arXiv:math/0507569v3, read pp. 1-6) breaks parity with bilinear structure in the sifted variable, consistent with this. A fresh-context adversarial audit found 3 errors in the first draft (a false reduction to Chowla in progressions, an overstated use of Tao's theorem, the wrong error scale), all fixed.
-- Small results (programme 4, Lean only): new lean/TwinPrimes/Counting.lean. #{n < N : d | n} = ceil(N/d) (and two-sided bounds in residue classes); the Selberg expansion sum_{n<N}(sum_{d|n} y_d)^2 = sum_{d,e} y_d y_e #{n < N : [d,e] | n}; and the division-free error bound |S1 - N sum y_d y_e/[d,e]| <= sum |y_d y_e|. lake build and Audit.lean pass (axioms propext, Quot.sound, Classical.choice only). Written by a helper agent; statements checked here.
-- Bound share: main paper v0.35 (33 pages): Theorem thm:lean gains item 8; the account of the exact recomputation of the Song-Yue witness is shortened (detail stays in the frozen verification note). Bounds unchanged: established 246; claimed 182; reproduced here 236 (conditional on Song-Yue Thm 4.18, not verified), 240 (conditional on Stadlmann's estimates), 246 unconditional. The twin prime conjecture remains open.
-- News search (3:34 AM run, three searches): nothing new on the 2026 claims (240, 236, 212, 186, 182) or on the parity problem.
-
-Parity attempt: Bilinear structure in the middle (index) variable of a twin pair: located (no-go modulo bilinear two-point Chowla, which would confirm the obstruction; folklore in substance). The parity paper is frozen at v1.0 (24 pp.); unchanged.
-
-Explored: Liouville function at twin-prime centres k (6k +- 1 prime): the mean of lambda(k) is -0.014 at K = 1e6 (z = -2.8) but -0.0004 and +0.0002 at 1e7 and 1e8 (z = -0.22, +0.21), following a sieve-only proxy; dead end (code/explore/liouville_twin_centres.py).
-
-Did not work or is blocked:
+-  
+- |
+-  
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 3
+- 5
+- :
+-  
 - W
 - o
 - l
@@ -31324,21 +34955,21 @@ Did not work or is blocked:
 - e
 - s
 - .
-
-Next: Weekly review on Monday 23 Nov (E2 cards as a possible v1.1 remark; next small-results line). Lean: the Selberg expansion restricted to n = v0 mod W. Parity: a genuinely new mechanism.
-
-## 2026-11-19 - Session 34 (7:34 PM CT, 18 Nov; started on time 01:35 UTC 19 Nov; no wait, no other run active): Green-Sawhney's Gowers-norm Type II sums and twin primes (located); Lean limit step from asymptotics to the sieve inequality; main paper v0.34
-
-- Parity attempt (route card only; the parity paper stays frozen at v1.0). Green and Sawhney (arXiv:2410.04189v3) break parity for primes x^2 + n y^2 with x, y prime: Type II structure from the multiplicativity of one norm form, with the Type I/II estimates proved from Gowers-norm smallness of one coordinate weight. We read Section 1, Prop. 3.4 and Section 4 and checked whether a fixed-shift twin condition can be placed in this framework. Every placement fails: inside a coordinate the needed U^k-smallness already contains the twin asymptotic with a power-of-log error; in the outer detector no bilinear structure is known (the FI98 (B) input); on a conic or a line the two-dimensional averaging is lost; carried as the non-small factor, the weight violates the majorant of Prop. 3.4, GS's error term is (log log X)^2 too weak, and the main term still counts twins.
-- Checks: the main term of GS Prop. 4.1 (n = 4) numerically to X = 1e9 (ratio to pi kappa_4/2 times int dt/log t: 0.944, 0.969, 0.982 at 1e7, 1e8, 1e9; kappa_4 = 2.21344; code/parity/gs_norm_form_check.py). A fresh-context adversarial audit against the paper's text found 3 errors in the first draft (an item stated at a trivially true strength, the U^1 step, and a misread majorant), all fixed.
-- Small results (programme 4, Lean only): Reduction.lean gains the limit step in abstract form. If a/a' < c/c' and, for every m, eventually S1 <= (1+1/m)(a/a')B and S2 >= (m/(m+1))(c/c')B with B > 0, then eventually S1 < S2 (explicit m = 2ac'+2). Applied to the sieve sums for every admissible tuple this gives the sieve inequality and DHL[k,2], and for k = 50 the bound 246. lake build and Audit.lean pass (axioms propext, Quot.sound, Classical.choice). The asymptotics stay a hypothesis.
-- Bound share: main paper v0.34 (33 pages, from 34): Theorem thm:lean gains item 7; the 186 loss-bound account (about 150 lines) is condensed into one three-item list, with the detail left in the frozen verification note. Bounds unchanged: established 246; claimed 182; reproduced here 236 (conditional on Song-Yue Thm 4.18, not verified), 240 (conditional on Stadlmann's estimates), 246 unconditional. The twin prime conjecture remains open.
-
-Parity attempt: Type II sums from Gowers norms (Green-Sawhney) and a fixed-shift twin condition. Classification: located (literature + elementary observations; folklore in substance); first unresolved implication: a bilinear structure for lambda(n)lambda(n+2), or Gowers-uniformity of Lam(x)Lam(x+2) minus a model. Route card 2026-11-19-green-sawhney-gowers-type-ii.md. Parity paper: v1.0 frozen, unchanged.
-
-Explored: Carrying a twin weight through the Green-Sawhney sum: T = sum Lam(x)Lam(x+2)Lam(y)1[x^2+4y^2 prime] is 0.971 of the Bateman-Horn prediction at X = 1e9, and the 'carried' form with Lam(y) replaced by a Cramer model agrees at small Q (0.991, 1.002 at Q = 30, 100). Dead end: no unexpected structure; code/explore/gs_twin_carry.py.
-
-Did not work or is blocked:
+-  
+- |
+-  
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 3
+- 4
+- :
+-  
 - W
 - o
 - l
@@ -31577,7 +35208,7 @@ Did not work or is blocked:
 - d
 - .
 
-Next: Weekly review (first run on Monday 23 Nov, Central time): decide on a parity-paper v1.1 remark (E2 cards) and the next active small-results line. Parity: one new mechanism per run as a route card. Lean programme (4): possibly the GPY/Maynard sum identities in finite form. Rung 182 stays paused.
+Next: Weekly review on Monday 23 Nov: decide whether the E2 cards (S32, S33, S36) become one remark in a parity-paper v1.1 after a wider literature check, and the next active small-results line. Parity attempts: a genuinely new mechanism (Merikoski's multiplicative large sieve route, MRT17 under GRH/EH). Lean: the S2 analogue or an exact toy evaluation of the quadratic form.
 
 ## 2026-11-18 - Daily summary of Sessions 31-33 (17-18 Nov; full entries in log/archive-2026-11-18.json): Fejér averages, pair correlation and the scale log X (parity paper v0.16); main paper v0.31; Parity paper frozen as v1.0 (33 -> 24 pages, five-lane referee pass); main paper v0.32; E2 pairs at a fixed difference: a 2-adic no-go for 4 ∤ d; Lean step from the sieve inequality to DHL; main paper v0.33
 

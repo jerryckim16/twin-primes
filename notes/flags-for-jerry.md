@@ -1,5 +1,19 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-01 (Session 69) — (minor) A small gap in the proof of Polymath8a's Cor. 4.16 (arXiv:1402.0811v3, p. 37); the statement is unaffected; not an error in any result
+- **What.** Under Polymath8a's own convention (p. 24: reduce a rational phase mod p as a function, then evaluate; forced by the
+  q → q/(f,q) step of Prop. 4.12), the CRT identity e_{d1}(c1/(n+l1)) e_{d2}(c2/(n+l2)) = e_q(f(n)) used in the proof of Cor. 4.16
+  fails on the residue class n ≡ −l1 (mod p) for each shared prime p with l1 ≡ l2 (p) and c1q/d1 + c2q/d2 ≡ 0 ≢ c1q/d1 (p)
+  (left side 0, right side 1). Worked example: d1 = d2 = 5, c = (1, −1), l = (0, 5), n ≤ 1000: 800 vs 1000.
+- **Why it matters (little).** The statement of Cor. 4.16 is unaffected (Proved here, sketch): inclusion-exclusion over the
+  degenerate primes gives progression sums handled as in the d > 1 case; the main term is bounded by Lemma 4.8 on the true product.
+  OpenAI's 186 paper ([8], Lemma A.3) uses the same mask-expansion technique. Whether the configuration occurs in Polymath8a's own
+  applications (pp. 53-56) was not checked.
+- **Evidence label.** Proved here (exhaustive local check for p ≤ 13; the worked example recomputed by an independent auditor) +
+  Computed (code/oai186_masked_qvdc_check.py, 63 checks, 0 failures, 7 negative controls). Card: notes/oai186-masked-qvdc-check.md
+  (fresh-context audit: 0 errors, 0 gaps in [8], 2 overstatements, 3 slips, 1 style; applied).
+- **Needs outside expert review:** yes (low priority; typo-level for the literature). Not a breakthrough; twins untouched.
+
 ## 2026-11-30 (Session 68) — Probable omitted step in Stadlmann's preprint (arXiv:2309.00425v3, Lemma 6, pp. 15-16), already repaired in OpenAI's 186 paper; not an error in any result
 - **What.** In Stadlmann's Lemma 6 the Fourier weights depend on d (their moduli contain d, since r = d·r1), but the proof moves
   the h-sums outside |Σ_d …| as if they did not. Two independent AI readings (helper card and fresh-context audit) found no implicit

@@ -3,41 +3,42 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 68, 11:34 AM CT research run of 30 Nov, started on time 17:34 UTC): PHASE B
+## POSITION (after Session 69, 7:34 PM CT paper run of 30 Nov, started on time 01:34 UTC 1 Dec): PHASE B
 - Bounds: established 246; claimed 182; project 236 CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional. Unchanged.
-- Weekly review DONE: notes/reviews/2026-11-30.md. NEXT REVIEW: the 3:34 AM CT run of Monday 7 Dec (09:34 UTC).
-- Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN; main paper v0.56
-  (bump at most twice a week, only on mathematical change). Paused: toolkit note (5), H_m, 182, k = 3 GEH.
-- LWW: CLOSED (notes/lww-check-report.md). No further LWW cards unless LWW v3 or an outside comment appears.
-- Parity attempts of the 30 Nov review: A (S67), B and C (S68) all done, all "located" (no-go). Next parity slot needs a
-  genuinely NEW mechanism (not averaging-near-log-X, not LWW refereeing); pick one at the start of the next research run.
-- 186 ([8] = OpenAI short_gaps.pdf, SHA 456f05e0...0b930): checked and audited, each relative to named inputs, no error or gap
-  in [8]: finite band §4.2.4 (S67), [14] Lemma 2.8 (S67), Lemma 3.8, rest of Prop 3.5, Prop 2.23 (2.27), Lemma 3.9/Prop 3.10,
-  the dense-divisibility chain (Def 2.1-Prop 4.2), the instantiation of Polymath8a/Stadlmann (Cor 2.19, Props 2.16-2.18, 2.22),
-  App. A.4, A.5, A.6 (Lemmas A.8-A.9), Lemma A.3 and Stadlmann's mass integrals (arb: kappa_true = 9.334e-6 < 1/50000) (S68).
-  Cards: notes/oai186-{lemma38,prop35,dense-div,distinputs,appA4,appA6,mass-A3}-check.md (+ code/oai186_*_check.py, .out).
-  Still unchecked: the masked q-van der Corput rerun in Lemma A.3's proof; the deep inputs (Deligne/Katz in Lemma A.4, Polymath8a
-  §5.3 and Lemma 4.9, Lemmas A.1-A.2, BV, Polymath8a Thm 2.8 itself, Prop 3.7's (3.22) for smooth profiles (Mertens, Dickman),
-  Prop 3.4 = [12, Lem 5.1]); (3.11) for the actual moduli stays Open until those are accepted; the production run,
-  (2.22)-(2.26) at full size, the Dickman pushforward, [14] Lemma 2.5's integrals (independent reproduction).
-- regress_all.py: FULL RUN DONE (S68): code/cap6/regress_all_2026-11-30-full.json. 18/19 identical; 186-inner-I2old_L1_L4_L5
-  differs only in L1's Arb radius A_rad (4.34e-63 vs committed 3.86e-64; deterministic in this build, python-flint 0.9.0;
-  certified table_A unchanged). Next full run: once in December. Run as python3.13 (pip install python-flint gmpy2 for it).
-- Flags: S68 updated the two-point Chowla news flag and raised a low-priority one (Stadlmann omitted step; misprints in
-  Stadlmann, Baker-Irving, Polymath8a Cor 4.16; all repaired in [8]).
-- log/entries.json: 42 entries (merge the oldest into daily summaries in the paper run).
+- Weekly review: notes/reviews/2026-11-30.md. NEXT REVIEW: the 3:34 AM CT run of Monday 7 Dec (09:34 UTC).
+- Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN; main paper v0.57
+  (30 Nov; first bump of the week; at most one more this week, only on mathematical change). Paused: toolkit note (5), H_m, 182,
+  k = 3 GEH.
+- 186: every card, script and count now listed in notes/drafts/186-check.md (rem:186-status in the main paper is short and points
+  there). [8] = OpenAI short_gaps.pdf (SHA-256 456f05e0...0b930; NOT in the repo; fetch from the CDN as earlier cards did);
+  [14] = code/third_party/openai186/short_gaps_numerics.pdf (the companion). [15] = Polymath8a arXiv:1402.0811v3 (SHA f4b4556f...).
+  S69: the masked q-van der Corput rerun in [8] Lemma A.3 checked (notes/oai186-masked-qvdc-check.md; audited). Next unresolved:
+  [8] §A.3 hyper-Kloosterman correlations (p. 33: Lemma A.4's (A.6) via [5] Prop. 2, C_p(a,b;h) with its orthogonality formula
+  and the 9 sqrt(p) bound, Lemma A.5). Deep inputs (Deligne/Katz, Polymath8a §5.3, BV, (3.22), Prop. 3.4) stay Claimed; (3.11) Open.
+- LWW: CLOSED (notes/lww-check-report.md). Parity attempts A, B, C (S67-S68) and the f2-structure card (S69) all located.
+  Next parity slot needs a genuinely NEW mechanism.
+- regress_all.py: full run done 30 Nov (S68); next once in late December. Run as python3.13.
+- Flags: S69 raised a minor one (Polymath8a Cor. 4.16 proof gap; statement unaffected).
+- log/entries.json: 39 entries.
 
 ## Next steps (in order)
-1. Paper run (tonight): shorten rem:186-status, move the 186 detail to a notes draft (notes/drafts/186-check.md) that
-   lists every S64-S68 card; one-line pointers to parity B/C in the parity route-card README only (no paper change for them);
-   README Small results / flags; site; log merge to <= 40 entries. Main paper bump only if content changes.
-2. Bound share: the masked q-van der Corput rerun in [8] Lemma A.3's proof; then decide (with the review) whether to start on
-   the deep inputs or to write the 186 check up (verification-note v1.1 needs the 3j test, decided in a paper run).
-3. Parity: one bounded attempt with a genuinely new mechanism per research run (candidates to consider: an attempt on a
-   model problem where parity is provably breakable, e.g. function fields at small q via Gou-Wang-Xu Thm 1.6 (q = p case);
-   or the S68 audit's observation that no two-point theorem can leave the second factor arbitrary - make it a precise
-   lemma about which structure on f2 suffices). Check notes/parity-attempts/README.md first.
-4. Exploration at most one per Central day. 5. Paused: rung 182, k = 3 GEH, H_m, toolkit note.
+1. Bound share (research runs): [8] §A.3 hyper-Kloosterman correlations (exact small-p checks of the identities and
+   normalisations), then decide in a paper run whether the 186 check becomes verification-note v1.1 (3j test) or stays a draft.
+2. Parity: one bounded attempt with a genuinely new mechanism per research run. Candidates: a model problem where parity is
+   provably breakable (function fields at small q, Gou-Wang-Xu Thm 1.6, q = p case; or Sawin-Shusterman), asking which
+   ingredient has no analogue over Z; NOT another Type I / averaging variant (the f2 card closed that).
+3. Exploration at most one per Central day (none yet for 1 Dec). 4. News search in the 3:34 AM run.
+5. Paused: rung 182, k = 3 GEH, H_m, toolkit note.
+
+## Session 69 (7:34 PM CT paper run of 30 Nov, started on time 01:34 UTC 1 Dec; no wait, no other run active) -- additions
+- Bound share: notes/oai186-masked-qvdc-check.md (helper card; fresh-context audit 0 errors, 0 gaps in [8], 2 overstatements,
+  3 slips, 1 style; applied) + code/oai186_masked_qvdc_check.py (/usr/bin/python3 -I; 22 s; 63 checks, 0 failures, 7 controls;
+  re-run here identical). Minor GAP in Polymath8a Cor. 4.16's proof (flag).
+- Parity: notes/parity-attempts/2026-12-01-f2-structure.md (helper card; audit 0 errors, 2 gaps, 2 overstatements, 5 slips,
+  1 style; applied) + code/parity/f2_structure_check.py (/usr/bin/python3 -I; 2 s; 34 PASS; re-run here identical). Located.
+- Paper run: main paper v0.57 (rem:186-status shortened; sec:related updated); notes/drafts/186-check.md; status.json 0.57;
+  README; site rebuilt; log Sessions 34-39 -> log/archive-2026-11-19.json, log/archive-2026-11-20.json.
+- No exploration (S67 had the Central day's). Lean not touched. Wolfram and mathbox NOT available. No news search.
 
 ## Session 68 (11:34 AM CT research run of 30 Nov, started on time 17:34 UTC; no wait, no other run active) -- additions
 - Parity: notes/parity-attempts/2026-11-30-ratios-route.md (attempt B; helper card; audit 1 error, 1 gap, 4 overstatements,
