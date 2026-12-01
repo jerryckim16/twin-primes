@@ -1,0 +1,31 @@
+== Part A: Lemma A.1 ([8] p. 31) and an elementary replacement for Shiu ==
+[PASS] A1: tau(n) <= 2^(2k-1) max_(d|n, d^k<=n) tau(d)^(2k), all n <= 100000, k = 1,2,3 (max ratio 0.500, float display)
+[PASS (negative control: wrong variant refuted on the data)] A1N: variant without the factor 2^(2k-1) fails for 25122 pairs (n,k), k = 2,3 (e.g. every prime n: tau = 2 > 1)
+[PASS] A2: (j+1)^m <= C(j+2^m-1, 2^m-1) (tau^m <= tau_{2^m} at p^j), j < 200, m <= 8
+[PASS (negative control: wrong variant refuted on the data)] A2N: variant tau^m <= tau_(2^m - 1) fails at 404 prime-power cases
+[PASS] A3: sum_(d<=y) tau(d)^j/d <= H_y^(2^j), y in {10,50,150,400}, j = 1,2,3 (max ratio 0.700, float display)
+[PASS] A4a: q/phi(q) <= 2^omega(q) <= tau(q) for all q <= 200000
+[PASS] A4: sum_(q<=y) tau(q)^J/phi(q) <= H_y^(2^(J+1)), y in {20,100,400}, J = 1,2,3
+[PASS (negative control: wrong variant refuted on the data)] A4N: variant with exponent 2^J (dropping q/phi(q) <= tau(q)) fails in 3 of 9 cases
+[PASS] A5: sum_(n in I, n==a (q)) tau(n)^m <= 2^(m(2k-1)) sum_(d^k<=max I,(d,q)=1) tau(d)^(2km)(K//(dq)+1), 240 random (I,q,a,m,k), K up to 2e4, q <= 3000 (max ratio 1.19e-02, float display)
+[PASS] A5b: per-d counts: d | n, n == a (q), (a,q)=1 forces (d,q)=1, and count <= K//(dq) + 1
+[PASS (negative control: wrong variant refuted on the data)] A5N: variant count <= K/(dq) (no +1) fails in 1105 (d, trial) cases
+[PASS] A6a: q = 1 has zero discrepancy: Delta(u; 0 mod 1) = 0 exactly
+[PASS] A6: max_(a,q)=1 |Delta(u; a mod q)| <= sum_I [B(I,q) + B(I,1)/phi(q)] (A5 bound), u = tau on two intervals of lengths 3000, 1500 in [1e5, 2e5], 2 <= q <= 400 (sum_q tau(q) max|Delta| = 1.145e+05)
+== Part B: Lemma A.2, display (A.2) ([8] p. 31) ==
+[PASS] B1: (b1-b2)n + b1 l r = (b1-b2)m + b2 l r with m = n + l r (20000 random integer tuples)
+[PASS (negative control: wrong variant refuted on the data)] B1N: variant '(b1-b2)m + b1 l r' differs in 19408 tuples
+[PASS] B2: for (b1 b2 r, q0) = 1: #{|l|<=L : (b1-b2)n + b_i l r == 0 (q0)} <= floor(2L/q0) + 1, i = 1, 2, all n mod q0, q0 <= 30 (1874576 cases)
+[PASS] B3: (A.2) with explicit constant: LHS <= (floor(2L/q0)+1) sum|beta|^2, 400 random cases (signed beta, spikes, optional unit restrictions; max ratio 1.000, float display)
+[PASS (negative control: wrong variant refuted on the data)] B3N1: variant (L/q0) without '1+' fails: q0=53, L=10, b1=b2: LHS 571 > (2L/q0) sum beta^2 = 215.5
+[PASS (negative control: wrong variant refuted on the data)] B3N2: hypothesis (b2, q0) = 1 is needed: b2 = 0, q0 = 101, L = 400, spike: LHS 9660 > (floor(2L/q0)+1) sum beta^2 = 6400
+[PASS (negative control: wrong variant refuted on the data)] B3N3: hypothesis (r, q0) = 1 is needed: r = q0 = 37, L = 6: LHS 24446 > 2000
+== Part C: assembly of (A.3) ([8] p. 32 from [15] p. 49) ==
+[PASS] C1: sum_(Q<q1,q2<=2Q, (q1,q2)=q0) 1/[q1,q2] <= 4/q0 for Q in {5,12,30,60} and every q0
+[PASS (negative control: wrong variant refuted on the data)] C1N: variant weight 1/q0^2 fails for 163 (Q, q0) pairs
+[PASS] C2: sum_(D0<=q0<=Q) (1/q0)(1 + L/q0) <= H_Q + L/(D0-1) (D0 in {2,5,20})
+[PASS (negative control: wrong variant refuted on the data)] C2N: variant with L/(2 D0) fails in 8 cases
+[PASS] C3: ratio of (A.3) to MN^2/R equals (log x)^C (R/N + 1/D0) exactly (2000 random rationals)
+[PASS (negative control: wrong variant refuted on the data)] C3N: variant (R/N + R/(N D0)) differs in 2000 of 2000
+
+SUMMARY: 26 checks, 26 PASS, 0 FAIL; 11 negative controls (9 data-sensitive; B1N, C3N only show the comparator separates formulas); runtime 10 s

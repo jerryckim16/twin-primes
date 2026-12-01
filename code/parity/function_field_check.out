@@ -1,0 +1,80 @@
+== Check 1: Pellet's formula mu(f) = (-1)^n chi(disc f), all monic f (mu by DDF, disc by Sylvester)
+PASS Pellet over F_3, deg 1..6: 1092 monic f (729 squarefree), 0 failures
+PASS   negative control (drop (-1)^n) detected over F_3: 183 failures
+PASS   negative control (Res(f,f') in place of disc) detected over F_3 (chi(-1) = -1): 510 failures
+PASS Pellet over F_5, deg 1..6: 19530 monic f (15625 squarefree), 0 failures
+PASS   negative control (drop (-1)^n) detected over F_5: 2605 failures
+PASS   control Res(f,f') in place of disc is harmless over F_5 (chi(-1) = +1): 0 failures
+PASS Pellet over F_7, deg 1..4: 2800 monic f (2401 squarefree), 0 failures
+PASS   negative control (drop (-1)^n) detected over F_7: 301 failures
+PASS   negative control (Res(f,f') in place of disc) detected over F_7 (chi(-1) = -1): 336 failures
+PASS   negative control: Pellet with the quadratic character of F_2 fails in char 2: 127 of 256 squarefree monic f of degree 1..8 violate it
+
+== Check 2: C(q,n) = sum_{f in M_n} mu(f) mu(f+1), twin irreducibles, against CR (1.3) and S_q(1) q^n/n^2
+  q = 3: S_q(1) = 0.396104
+    n=2: q^n=     9  C=    -3  C/q^n=-0.3333  CR-bound/q^n=    12.6  twins=    0  twins/(S_q(1)q^n/n^2)=0.000
+    n=3: q^n=    27  C=     0  C/q^n=+0.0000  CR-bound/q^n=    24.9  twins=    1  twins/(S_q(1)q^n/n^2)=0.842
+    n=4: q^n=    81  C=    -9  C/q^n=-0.1111  CR-bound/q^n=    41.2  twins=    0  twins/(S_q(1)q^n/n^2)=0.000
+    n=5: q^n=   243  C=    36  C/q^n=+0.1481  CR-bound/q^n=    61.5  twins=    6  twins/(S_q(1)q^n/n^2)=1.558
+    n=6: q^n=   729  C=    18  C/q^n=+0.0247  CR-bound/q^n=    85.9  twins=    6  twins/(S_q(1)q^n/n^2)=0.748
+    n=7: q^n=  2187  C=   -18  C/q^n=-0.0082  CR-bound/q^n=   114.2  twins=   15  twins/(S_q(1)q^n/n^2)=0.848
+    n=8: q^n=  6561  C=    51  C/q^n=+0.0078  CR-bound/q^n=   146.5  twins=   36  twins/(S_q(1)q^n/n^2)=0.887
+    n=9: q^n= 19683  C=   -33  C/q^n=-0.0017  CR-bound/q^n=   182.8  twins=  105  twins/(S_q(1)q^n/n^2)=1.091
+  q = 5: S_q(1) = 0.709544
+    n=2: q^n=    25  C=    -5  C/q^n=-0.2000  CR-bound/q^n=     8.4  twins=    5  twins/(S_q(1)q^n/n^2)=1.127
+    n=3: q^n=   125  C=     0  C/q^n=+0.0000  CR-bound/q^n=    16.2  twins=   10  twins/(S_q(1)q^n/n^2)=1.015
+    n=4: q^n=   625  C=   -25  C/q^n=-0.0400  CR-bound/q^n=    26.4  twins=   25  twins/(S_q(1)q^n/n^2)=0.902
+    n=5: q^n=  3125  C=    25  C/q^n=+0.0080  CR-bound/q^n=    38.9  twins=   98  twins/(S_q(1)q^n/n^2)=1.105
+    n=6: q^n= 15625  C= -1340  C/q^n=-0.0858  CR-bound/q^n=    53.9  twins=  280  twins/(S_q(1)q^n/n^2)=0.909
+  q = 7: S_q(1) = 0.812706
+    n=2: q^n=    49  C=    -7  C/q^n=-0.1429  CR-bound/q^n=     6.5  twins=    7  twins/(S_q(1)q^n/n^2)=0.703
+    n=3: q^n=   343  C=   -91  C/q^n=-0.2653  CR-bound/q^n=    12.2  twins=   21  twins/(S_q(1)q^n/n^2)=0.678
+    n=4: q^n=  2401  C=   -49  C/q^n=-0.0204  CR-bound/q^n=    19.8  twins=  112  twins/(S_q(1)q^n/n^2)=0.918
+    n=5: q^n= 16807  C=   392  C/q^n=+0.0233  CR-bound/q^n=    29.0  twins=  560  twins/(S_q(1)q^n/n^2)=1.025
+  (CR's bound exceeds q^n at every listed (q,n): it says nothing here; no read theorem covers q <= 7.)
+
+== Check 3: mu(r + s^p) depends only on s mod r' (s monic of fixed degree m); controls r + s^2, r + s
+    p=3 r=[0, 0, 1] (deg r'=1) m=3: 27 s, 3 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=3 r=[0, 1, 1] (deg r'=1) m=3: 27 s, 3 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=3 r=[1, 0, 1] (deg r'=1) m=5: 243 s, 3 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=3 r=[1, 0, 2] (deg r'=1) m=5: 243 s, 3 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=3 r=[2, 2, 2, 1, 2] (deg r'=3) m=4: 81 s, 27 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=3 r=[1, 2, 2, 2, 1] (deg r'=3) m=4: 81 s, 27 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=3 r=[2, 1, 2, 1, 1] (deg r'=3) m=5: 243 s, 27 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=3 r=[2, 2, 1, 1, 1] (deg r'=3) m=5: 243 s, 27 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=3 r=[1, 0, 1, 2, 1, 1] (deg r'=4) m=5: 243 s, 81 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=3 r=[1, 1, 0, 0, 2, 2] (deg r'=4) m=5: 243 s, 81 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=3 r=[2, 1, 2, 2, 1, 1] (deg r'=4) m=6: 729 s, 81 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=3 r=[0, 2, 0, 2, 1, 2] (deg r'=4) m=6: 729 s, 81 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=5 r=[3, 1, 2] (deg r'=1) m=3: 125 s, 5 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=5 r=[4, 2, 4] (deg r'=1) m=3: 125 s, 5 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=5 r=[0, 1, 2, 1] (deg r'=2) m=3: 125 s, 25 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=5 r=[4, 0, 4, 3] (deg r'=2) m=3: 125 s, 25 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=5 r=[4, 1, 2, 0, 3] (deg r'=3) m=4: 625 s, 125 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+    p=5 r=[3, 4, 0, 3, 2] (deg r'=3) m=4: 625 s, 125 classes mod r', 0 non-constant; sum of class values over a full residue system = 0
+PASS char-p line structure (all classes constant): 18 lines, 754 classes, 0 non-constant
+PASS   negative control: r + s^2 (F_3, F_5) and r + s (F_3) are NOT functions of s mod r': 838 of 936 classes non-constant
+
+== Check 4: CCG Example 3.2 over F_3: f(T) = T^12 + (u+1)T^6 + u^4, mu(f(g)) = chi(g(0))^2 chi(g(1)^2+1)
+PASS CCG (3.6) for all deg g = 1 (deg f(g) = 12): 6 g, 0 failures; mu=+1: 2, -1: 2, 0: 2; mean nonzero mu = +0.0000
+PASS CCG (3.6) for all deg g = 2 (deg f(g) = 24): 18 g, 0 failures; mu=+1: 4, -1: 8, 0: 6; mean nonzero mu = -0.3333
+PASS CCG (3.6) for all deg g = 3 (deg f(g) = 36): 54 g, 0 failures; mu=+1: 12, -1: 24, 0: 18; mean nonzero mu = -0.3333
+  (for n >= 2 the mean nonzero value is exactly -1/3 = -0.3333, as CCG state; the separable control below)
+    control T^2 + u, deg g = 3: mean nonzero mu = +0.0000 over 40 squarefree values
+    control T^2 + u, deg g = 4: mean nonzero mu = -0.0847 over 118 squarefree values
+    control T^2 + u, deg g = 5: mean nonzero mu = +0.0000 over 364 squarefree values
+
+== Check 5 (illustrative): lambda on integer lines vs quadratic characters of small conductor
+    lambda(1 + 1s)              : best agreement 32/32 with eps*Jacobi((s+c)/E), odd E <= 1499, all c
+    lambda(2 + 3s)              : best agreement 28/32 with eps*Jacobi((s+c)/E), odd E <= 1499, all c
+    lambda(1000003 + 7s)        : best agreement 28/32 with eps*Jacobi((s+c)/E), odd E <= 1499, all c
+    lambda(999999 + 2s)         : best agreement 29/32 with eps*Jacobi((s+c)/E), odd E <= 1499, all c
+    random signs #0             : best agreement 27/32 with eps*Jacobi((s+c)/E), odd E <= 1499, all c
+    random signs #1             : best agreement 28/32 with eps*Jacobi((s+c)/E), odd E <= 1499, all c
+    random signs #2             : best agreement 28/32 with eps*Jacobi((s+c)/E), odd E <= 1499, all c
+  (shifted lines lambda(a+ms), a > 1: max 29/32; random-sign controls max 28/32: same range, no character structure visible.)
+    exact witnesses (E, c, eps) for lambda(1+s), s=1..32: [(163, 1, 1)]
+PASS lambda(n) = (n/163) for all 1 <= n <= 40 (all primes <= 37 are non-residues mod 163), first failure n = 41: first n with lambda(n) != (n/163): 41; (41/163) = 1, lambda(41) = -1
+  (Exact match on an initial segment comes from complete multiplicativity of the Jacobi symbol plus chi_{-163}(p) = -1 for p <= 37: the 'pretentious / Siegel-zero' picture, not a line structure.)
+
+SUMMARY: 16 PASS, 0 FAIL; 11.1 s

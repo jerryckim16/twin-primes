@@ -3,6 +3,27 @@
 Each entry: date, session, idea, what was tried, outcome (dead end / inconclusive / promising), why.
 "Promising" is not a result: it goes to the ideas ledger (origin "exploration") and needs the usual checks.
 
+## 2026-12-01, Session 70 -- Signs of natural permutations of Z/n as parity detectors (combinatorics of permutations / Zolotarev-Frobenius)
+- **Idea.** Over F_q[T], Pellet's formula writes mu(f) as the sign of Frobenius permuting the roots of f. Over Z, the
+  nearest "sign of a canonical permutation attached to n" is Zolotarev-Frobenius-Lerch: sign(x -> a x on Z/n) is the
+  Jacobi symbol (a|n). Is there any natural permutation of Z/n or (Z/n)^* whose sign tracks lambda(n) or mu(n), i.e.
+  a "Pellet formula over Z" of permutation type? (Different from S41, which tried base-p digit polynomials.)
+- **Tried.** code/explore/permutation_signs.py 20000 (/usr/bin/python3 -I, standard library; 154 s; .out):
+  family x -> a x on Z/n (a = 2, 3, 5, -1), inversion and x -> x^k (k = 3, 5, 7, when gcd(k, phi(n)) = 1) on (Z/n)^*,
+  odd n < 20000. 55,265 checks, 0 failures: Zolotarev-Lerch sign = Jacobi(a|n) for every n and a; the product rule
+  sign(s x t on A x B) = sign(s)^|B| sign(t)^|A| (200 random cases); sign(inversion on (Z/p)^*) = (-1)^((p-3)/2);
+  and every unit-group permutation has sign +1 whenever omega(n) >= 2; a negative control ("sign(inv) = mu") fails as it must.
+- **Why (Proved here, elementary, possibly folklore).** Under CRT a coordinatewise permutation of
+  (Z/n)^* = prod (Z/p^e)^* has sign prod sign(s_p)^(|rest|), and every |(Z/p^e)^*| is even for odd p, so the sign
+  is +1 once omega(n) >= 2. On Z/n (odd factor sizes) the sign of x -> a x is multiplicative in n, giving a Dirichlet
+  character (Jacobi), so sum lambda(n) sign(n) = o(x) and carries no parity information. The apparent correlations in
+  the .out (+0.27 to +0.44 for the unit-group signs on omega >= 2) are just the mean of lambda over the selected n
+  (sign is identically +1 there); the a-multiplication rows are character sums (|mean| < 0.02).
+- **Outcome: dead end.** Signs of CRT-compatible permutations are either characters or trivial. A permutation sign
+  equal to lambda(n) would have to mix the prime factors non-coordinatewise, i.e. "know" the factorisation, which is
+  the whole difficulty. The F_q[T] analogue works because Frobenius is a single global permutation of the roots of f;
+  Z has no such object (consistent with S41 and with the Session 70 function-field route card).
+
 ## 2026-11-30, Session 67 -- Digital sign functions (Thue-Morse, Rudin-Shapiro) along twin primes (combinatorics on words / automatic sequences)
 - **Idea.** Mauduit-Rivat-type theorems control digital functions along the primes; a digital sign g with g(p)g(p+2)
   correlated with twin structure would be a parity-type target of a new kind. Is t(p)t(p+2) (Thue-Morse) or

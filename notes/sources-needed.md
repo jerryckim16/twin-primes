@@ -116,3 +116,10 @@
 - Why needed: [8] Lemma A.8 and Stadlmann's Lemma 19 cite its Lemma 14 (a divisor-splitting step). Our card notes/oai186-appA6-check.md re-derived the step and checked it exhaustively on an integer model instead.
 - Tried (2026-11-30, Session 68 helper): arXiv API searches (au:Weingartner AND ti:Diophantine; au:"Baker R" AND au:Weingartner) returned empty feeds (HTTP 200); a DOI guessed by the helper returned HTTP 502 (not a confirmed DOI).
 - Date: 2026-11-30. Status: needed (low priority; nothing depends on the citation).
+
+## Katz: "Gauss sums, Kloosterman sums, and monodromy groups", Ann. of Math. Studies 116, Princeton UP, 1988
+- Why: [8] (OpenAI 186 preprint) Lemma A.4 cites Thm 4.1.1(1)-(2), p. 49 for |Kl3(c;p)| <= 3 ("rank three, weight two")
+  and Thm 4.1.1 "rank two" for the 3 sqrt(p) Fourier bound (notes/oai186-hyperkloosterman-check.md). Used only as a
+  Claimed deep input (Deligne/Katz); Polymath8a p. 69 and Fouvry-Kowalski-Michel p. 2 cite the same theorem.
+- Tried: no URL in [8]'s bibliography; a book, not open access; no download attempted. 1 Dec 2026.
+- Status: needed (low priority)

@@ -1,0 +1,10 @@
+N = 20000, odd n in [3, N)
+inv    count   9999  mean(sign*lambda) +0.2075  mean(sign*mu) +0.2235  | omega>=2: count   7685 mean(sign*lambda) +0.2713
+mul-1  count   9999  mean(sign*lambda) +0.0091  mean(sign*mu) -0.0017  | omega>=2: count   7685 mean(sign*lambda) +0.0046
+mul2   count   9999  mean(sign*lambda) +0.0191  mean(sign*mu) -0.0001  | omega>=2: count   7685 mean(sign*lambda) +0.0165
+mul3   count   6666  mean(sign*lambda) +0.0138  mean(sign*mu) -0.0003  | omega>=2: count   4361 mean(sign*lambda) +0.0080
+mul5   count   7999  mean(sign*lambda) +0.0191  mean(sign*mu) +0.0010  | omega>=2: count   5691 mean(sign*lambda) +0.0163
+pow3   count   3080  mean(sign*lambda) +0.2753  mean(sign*mu) +0.2922  | omega>=2: count   1918 mean(sign*lambda) +0.4411
+pow5   count   6284  mean(sign*lambda) -0.0411  mean(sign*mu) -0.0256  | omega>=2: count   4547 mean(sign*lambda) +0.3125
+pow7   count   7877  mean(sign*lambda) +0.2088  mean(sign*mu) +0.2248  | omega>=2: count   5949 mean(sign*lambda) +0.2782
+checks 55265, failures 0
