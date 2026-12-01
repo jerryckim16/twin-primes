@@ -45,6 +45,10 @@ Each item: proved relative to the named inputs; no ERROR or GAP found in [8].
   proved relative to Weil ([15] Lemma 4.2, Claimed here) and [15] Lemma 4.9; audited (0 errors, 0 gaps in [8]). Found on the
   way: a minor GAP in [15]'s proof of Cor 4.16 (the CRT identity fails on one residue class at degenerate shared primes;
   statement unaffected, sketch). Next unresolved: [8] §A.3 hyper-Kloosterman correlations (p. 33; Lemma A.4 (A.6), A.5).
+- §A.3 hyper-Kloosterman correlations, Lemmas A.4-A.5 (S70): `notes/oai186-hyperkloosterman-check.md`, 33 checks, 0 failures
+  (exact in Z[zeta_p] for 3 <= p <= 61; p = 2 by the auditor's independent run), 5 data-sensitive controls; (A.6) = p S(A,B) of
+  Fouvry-Kowalski-Michel [5] Prop. 2 exactly; C_p(a,b;h) = S(a/h,b/h) - p^{-2}; 9 sqrt(p) and 3 sqrt(p) bounds follow given
+  Deligne/Katz/Weil (Claimed). Audited (0 errors, 0 gaps in [8]). Next unresolved: [8] p. 34, Lemma A.6 and its use in [15] §7.3.
 
 ## 4. Not checked (stays Claimed / Open)
 - The deep inputs: Deligne/Katz (Lemma A.4), Polymath8a §5.3 and Lemma 4.9, Lemmas A.1-A.2, Bombieri-Vinogradov,
