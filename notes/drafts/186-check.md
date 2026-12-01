@@ -4,8 +4,8 @@ Status: **working draft (notes, not a paper).** Started 30 Nov 2026 (Session 69,
 Remark `rem:186-status` of the main paper was moved here (review of 30 Nov, §5 and §8). Whether this becomes
 verification-note v1.1 (a frozen paper; needs the 3j test) is decided in a later paper run.
 
-[8] = OpenAI, *short gaps* 186 paper and its numerical companion (`code/third_party/openai186/short_gaps_numerics.pdf`,
-SHA 456f05e0...0b930). 186 is **Claimed** and is **not adopted** by this project, even conditionally. All statements
+[8] = OpenAI, *short gaps* 186 paper (short_gaps.pdf, SHA-256 456f05e0...0b930; not in the repository); [14] = its
+numerical companion (`code/third_party/openai186/short_gaps_numerics.pdf`). 186 is **Claimed** and is **not adopted** by this project, even conditionally. All statements
 below are relative to the named inputs; the analytic theorems of [8] are not verified by us.
 
 ## 1. Numerical halves of the criterion (both re-evaluated by two programs)
