@@ -1,0 +1,32 @@
+Part A: [19] Lemma 24 (completion of sums), exact finite form and its truncation
+[PASS] A1: exact in Z[zeta_q], 132 random cases, q <= 60: sum_i c_i sum_m psi(m)1_(m=a_i (q)) = (1/q) sum psi sum c + (M/q) sum_(h in (-q/2,q/2], h != 0) phi_H(h) sum_i c_i e(a_i h/q) with phi_H as in (A.4) (discrete, q-periodic in h); this is the untruncated Lemma 24
+[PASS] A2: exact: phi_H(h + q) = phi_H(h) for the discrete phi_H of (A.4) (q <= 24, |h| <= q); so an h-range 0 < |h| <= B with B >= q counts residue classes twice
+[PASS (negative control: the negated claim was refuted as intended)] A3: q = 1, B = 1 >= q M^(-1+eps): Lemma 24's right side = 303 = 3 x left side 101; the difference is not O(M^-A sum|c_i|).  Lemma 24 needs B < q; B <= q/2 is a convenient sufficient form (see A6, A6N). (For q = 1 the ratio 3 holds for every psi, so the non-smooth block psi used here is no loss.)
+[PASS (negative control: the negated claim was refuted as intended)] A3b: exact: q = 5, B = 5: the identity with h over the integers 0 < |h| <= B is FALSE (residues counted twice)
+[PASS] A4: exact exponents at omega = 253/20000, delta = 9e-7, eps = delta/10^101, gamma in [(A.9) lower, 1/2]: q M^(-1+eps/2) << H(q0) <= q/2 for large x, so Lemma 24 is applied in its valid range (B/q ~ x^eps/M)
+[PASS] A4b: exact exponents: sum over r, l, q1, q2 of Lemma 24's error M^-A sum|c_n| is << N^2 M R^-1 x^-c already for A = 1 (Q^2 R <= x^(1+4w+delta+6eps-gamma) < M^2)
+[PASS] A5: [float illustration, not a proof] bump at M = 400, q = 997, B = q M^(-0.4) = 90.8: |LHS - truncated RHS| = 6.54e-12 (relative to sum|c| = 1.75)
+[PASS] A4c: [audit] exact on 3000 random dyadic (R, Q, r, q1, q2): H(q0)/([q1,q2] r) = (x^eps/M) * t with t in (1/8, 1]; so B/q ~ x^eps/M, which is <= 1/2 and >= M^(-1+eps) once x^eps >> 8 and M <= x
+[PASS] A6: [float illustration] q = 7, M = 400, B = 6 in (q/2, q): |LHS - RHS| = 6.32e-13 (classes counted twice, but at |h/q mod 1| >= 1/7 where Psi is negligible)
+[PASS (negative control: the negated claim was refuted as intended)] A6N: [float, negative control] claim 'Lemma 24 holds at B = q' FAILS: q = 7, B = 7: |LHS - RHS| = 0.8034 = (2/q) sum psi = 0.8034, not O(M^-A)
+Part B: the application of Lemma 24 to Lemma 23's Sigma(b1,b2) (proof of [19] Lemma 26)
+[PASS] B1: exhaustive in m on 352 random instances (squarefree q1 r, q2 r, all units): the three congruences define exactly one class y mod [q1,q2]r when C*(n) = 1 and none otherwise ([15] (5.22), [19] Lemma 23's y)
+[PASS (negative control: the negated claim was refuted as intended)] B1N: claim 'a class y exists whenever C*(n) = 1' FAILS when (q1, r) > 1 (q1 = r = 3): the CRT step needs q1 r, q2 r squarefree ([19]: | P(x^delta); [8]: | P_I)
+[PASS] B2: exact (Fractions mod 1) on 861 instances, 12 h each: e_([q1,q2]r)(y h) = Phi_l(h,n,r,q0,q1',q2') of [19] Lemma 26 / [15] (5.29), and [q1,q2] r = r q0 q1' q2'
+[PASS (negative control: the negated claim was refuted as intended)] B2N: claim 'q0 = (q1,q2) is a unit mod q2/q0' FAILS for q2 = 4: the split (5.29) needs q2 squarefree
+[PASS] B3: exhaustive n mod q0 on 588 cases: #{n : C0(n) = 1, units} <= (q0, l)
+[PASS] B4: exact: sum_{q0<=Q} (q0,l)/q0 <= tau(l) H_Q (l <= 150, Q <= 400) and sum_{l<=L} tau(l) <= L H_L (L <= 400); so the assumed Sigma* bound gives |Sigma1*| << M N (N/R) x^-eps log^2 x << N^2 M R^-1 log^-A x
+[PASS (negative control: the negated claim was refuted as intended)] B4N: claim 'sum_{q0<=Q} (q0,l) <= tau(l) H_Q' FAILS (Q = 400, l = 12): the q0^-2 in the target of Lemma 26 is needed against the q0 M/(R Q^2) normalisation of (A.5)
+[PASS] B5: exact on 2000 random dyadic (r, q1, q2): 1/(r[q1,q2]) = q0/(r q1 q2) is within a factor 8 of q0/(R Q^2), the weight in (A.5)
+Part C: Lemma 23 / Lemma 26 hypotheses against [8]'s ranges (exact exponent arithmetic)
+[PASS] C1: exact at [8]'s order-three example omega = 253/20000, delta in {1e-7, 9e-7, 1e-6 - 1e-12}, sigma = sigma_m + tau (tau = margin/8), eps = delta/10^101: (2.14) strict; (A.9) covers gamma down to 1/2 - sigma; (A.9) lies inside Lemma 23's (4w+2d, 1/2] and Lemma 3's (12w+6d, 1/2-2w-8eps); eps < 10^-100 delta
+[PASS] C1b: exact on 400 random admissible (omega0, delta0, sigma), enlarged by margin/1000: (A.9) inside Lemma 23's and Lemma 3's gamma ranges; (A.9)'s lower end <= 1/2 - sigma iff the third (2.14) inequality (with 800 eps room)
+[PASS (negative control: the negated claim was refuted as intended)] C1N: claim '(A.9) covers N = x^(1/2-sigma_m) at delta = 2e-6' FAILS: the order-three example needs delta < 1e-6
+[PASS] C2: exact exponents: [8] (A.10) (r from D^(3) orientation (1,1), transferred c <= x^(eps/2), BV below x^(1/2-eps)) lies inside [19] (A.1)-(A.2), for the order-three and order-two example parameters
+[PASS] C3: exact exponents: Lemma 23's gamma > 4w+2d gives R Q^2 << x^(1-delta+6eps) < x ([15] (5.15)) and q0 H(q0) <= x^(4w+delta+7eps) = H0 ([8] (A.12))
+[PASS (negative control: the negated claim was refuted as intended)] C3N: claim 'R Q^2 << x' FAILS at gamma = 4w + delta: the lower bound gamma > 4w+2d of Lemma 23 is what gives [15] (5.15), used for the l = 0 diagonal ([15] p. 47) inside Lemma 23's summary
+Part D: coprimality reductions
+[PASS] D1: exact: classes coprime to P_I are units for every r, q1, q2 | P_I, and (q0, a b1 b2) = 1
+[PASS] D2: exhaustive (D0 = 7, 300 x 300 rough q_i): q0 = (q1,q2) = 1 or q0 > D0 (needed by Lemma 25 / [8] A.2)
+runtime 3.6 s
+26 checks, 0 failures, 8 controls

@@ -1,5 +1,20 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-01 (Session 71) — (minor) Stadlmann's Lemma 24 (arXiv:2309.00425v3, App. A, p. 42) is false as printed without an upper bound on the h-range; harmless in every use we found
+- **What.** Lemma 24 (a completion bound) assumes only B ≥ qM^{-1+ε} on the h-range. Its φ_H is a discrete sum, periodic in h
+  mod q, so for B ≥ q residue classes are counted more than once. With q = 1, B = 1 (inside the printed hypotheses once M → ∞)
+  the right side is exactly 3 times the left side. It holds up to the error term for B ≤ q − qM^{-1+ε}; B ≤ q/2 (the form used in
+  Polymath8a Lemma 4.9's proof) suffices. Also: a misprint in (A.5) ((n+ℓr, q2) should be (n+ℓr, q0q2)) and an unstated
+  M ≥ (log x)^C for the error term.
+- **Why it matters (little).** In the only place where OpenAI's 186 paper [8] relies on it (through [19] Lemma 3 → Lemma 26),
+  B/q ≍ x^ε/M (exact check A4c: ratio in (1/8, 1]), far inside the valid range. No number changes. Same run: two misprints in
+  Polymath8a §5.3 (p. 47 "support of β" should be α; p. 45 "case (i)" should be (iv)), and one in Baker–Irving arXiv:1505.01815v1 p. 6 (31ε should be 33ε),
+  each confirmed by a fresh-context audit.
+- **Evidence label.** Computed (code/oai186_stadlmann_L23_24_check.py: 26 checks, 0 failures, 8 negative controls) + Literature
+  reading (AI). Card: notes/oai186-stadlmann-L23-24-check.md (fresh-context audit: 0 errors, 0 gaps, 2 overstatements (one
+  sharpened the fix to B ≤ q − qM^{-1+ε}), 2 slips, 2 style; applied).
+- **Needs outside expert review:** yes (low priority; typo-level). Not a breakthrough; twins untouched.
+
 ## 2026-12-01 (Session 69) — (minor) A small gap in the proof of Polymath8a's Cor. 4.16 (arXiv:1402.0811v3, p. 37); the statement is unaffected; not an error in any result
 - **What.** Under Polymath8a's own convention (p. 24: reduce a rational phase mod p as a function, then evaluate; forced by the
   q → q/(f,q) step of Prop. 4.12), the CRT identity e_{d1}(c1/(n+l1)) e_{d2}(c2/(n+l2)) = e_q(f(n)) used in the proof of Cor. 4.16
