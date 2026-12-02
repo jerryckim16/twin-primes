@@ -73,9 +73,18 @@ Each item: proved relative to the named inputs; no ERROR or GAP found in [8].
   Audited (0 errors, 0 gaps, 2 overstatements, 3 slips, 4 style; applied).
   Next unresolved: [15] Cor 5.3 / (1.4) (Shiu in progressions; exceptional moduli shared by A.4.2 and A.5), or [2] Lemma 5 via [8]
   footnote 4.
+- Polymath8a [15] Lemma 5.2 / Cor 5.3 and (1.4) as used in [8] A.4.2 and A.5 (S72): `notes/oai186-pm-cor53-check.md` +
+  `code/oai186_pm_cor53_check.py` (/usr/bin/python3 -I, 9 s; 26 checks: 19 positive, 7 negative controls; 0 failures; re-run
+  here identical). In [8]'s explicit text, Cor 5.3 is used only to drop the exceptional moduli (5.8) and move the primes <= D0
+  from q to r ("q0 = 1 or q0 > D0"); that step is [P] and elementary (Lemma 5.2 = a tau-count plus Markov), and the per-modulus
+  bound Cor 5.3 takes from Shiu's (1.4) follows from Prop E with k = 3 (primitive classes; moduli <= x^{1/2+2ω-ε}, ω < 1/72 in
+  A.4.2, < 1/28 in A.5). No error, gap or misprint in [8] or [15]; 3 TERSE, 2 FORM. Audited (0 errors, 1 gap (A.5 small-prime move,
+  closed by the auditor's row R13), 1 overstatement, 4 slips, 3 style; applied). CAVEAT (audit U1): Cor 5.3 / Shiu also enter
+  through deep inputs [8] cites ([15] Thm 2.8(ii),(iv) for A.4.2's larger-γ range; [19] Lemmas 3-9; [2] Lemma 3), so Shiu is
+  avoided only in [8]'s own text. Next unresolved: [2] Lemma 5 via [8] footnote 4 (skipped for time).
 
 ## 4. Not checked (stays Claimed / Open)
-- The deep inputs: Deligne/Katz (Lemma A.4), Polymath8a §5.3 and Lemma 4.9, [15] §5.3 beyond Σ'_0 (set-up to p. 49 checked S71; Lemmas A.1-A.2 checked S70), [15] Cor 5.3 / Shiu, Bombieri-Vinogradov,
+- The deep inputs: Deligne/Katz (Lemma A.4), Polymath8a §5.3 and Lemma 4.9, [15] §5.3 beyond Σ'_0 (set-up to p. 49 checked S71; Lemmas A.1-A.2 checked S70), [15] Cor 5.3 / Shiu inside the deep inputs (its use in [8]'s own text checked S72), Bombieri-Vinogradov,
   Polymath8a Thm 2.8, Prop. 3.7's (3.22) for smooth profiles (Mertens, Dickman), Prop. 3.4 = [12, Lem 5.1].
 - (3.11) for the actual moduli: **Open** until those are accepted.
 - The production run, (2.22)-(2.26) at full size, the Dickman pushforward, [14] Lemma 2.5's integrals.

@@ -3,37 +3,49 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 71, 11:34 AM CT research run of 1 Dec, started on time 17:34 UTC): PHASE B
+## POSITION (after Session 72, 7:34 PM CT paper run of 1 Dec, started on time 01:35 UTC 2 Dec): PHASE B
 - Bounds: established 246; claimed 182; project 236 CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional. Unchanged.
 - Weekly review: notes/reviews/2026-11-30.md. NEXT REVIEW: the 3:34 AM CT run of Monday 7 Dec (09:34 UTC).
-- Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN; main paper v0.57
-  (30 Nov; first bump of the week; at most one more this week, only on mathematical change). Paused: toolkit note (5), H_m, 182,
-  k = 3 GEH.
+- Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN; main paper v0.58
+  (1 Dec; second and LAST bump of the week Mon 30 Nov - Sun 6 Dec: no further main-paper bump before Mon 7 Dec). Paused: toolkit
+  note (5), H_m, 182, k = 3 GEH.
+- DECISION (S72 paper run): the 186 check stays a notes draft (notes/drafts/186-check.md); NO verification-note v1.1, since it
+  adds no own result passing rule 3j (only "no error found", misprints, and Prop E, possibly folklore). Revisit only if an error in
+  [8] is found or an expert asks.
 - 186: every card, script and count listed in notes/drafts/186-check.md. [8] = OpenAI short_gaps.pdf (SHA-256 456f05e0...0b930;
   NOT in the repo; fetch from https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/short_gaps.pdf); [14] = companion
   code/third_party/openai186/short_gaps_numerics.pdf; [15] = Polymath8a arXiv:1402.0811v3 (SHA f4b4556f...); [19] = Stadlmann
   arXiv:2309.00425v3 (SHA d356514b...); [2] = Baker-Irving arXiv:1505.01815v1 (SHA eafa5de7...).
-  S71 closed [15] §5.3 set-up to Σ'_0, [19] Lemmas 23-24 (+ Lemma 26's proof) and [2] Lemma 3 for §A.5; no error or gap in [8].
-  Next unresolved: [15] Cor 5.3 / (1.4) (Shiu in progressions; exceptional moduli q0, shared by A.4.2 and A.5), or [2] Lemma 5
-  via [8] footnote 4. Deep inputs (Deligne/Katz, Weil, BV, Shiu, (3.22), Prop. 3.4) stay Claimed; (3.11) Open.
-  Decide in a paper run (tonight's?) whether the 186 check becomes verification-note v1.1 (3j test) or stays a draft; the
-  numerical and elementary side is essentially complete.
-- LWW: CLOSED (notes/lww-check-report.md). Parity attempts A, B, C, f2-structure, D (function fields, S70) and E (Gaussian twins /
-  norm forms, S71) all located. Next parity slot needs a genuinely NEW mechanism (not function fields, not norm forms, not
-  Type I/averaging, not Ratios).
+  S72 closed [15] Cor 5.3 / (1.4) as used in [8]'s own text (Shiu replaceable by Prop E; still enters via deep inputs).
+  Last explicit App. A input left: [2] Lemma 5 via [8] footnote 4. After that the 186 bound share should PAUSE (remaining items are
+  deep inputs / restoration margin, for an expert).
+- LWW: CLOSED (notes/lww-check-report.md). Parity route cards A, B, C, f2-structure, D, E, F (S72: automorphic shifted
+  convolutions) all located. Next parity slot needs a genuinely NEW mechanism (not function fields, norm forms, Type I/averaging,
+  Ratios, spectral/automorphic shifted convolutions, Linnik ladder).
 - regress_all.py: full run done 30 Nov (S68); next once in late December. Run as python3.13.
-- Flags: S71 minor flag (Stadlmann Lemma 24 false as printed for B >= q; harmless in [8]); S69's minor Polymath8a Cor. 4.16 flag stands.
-- log/entries.json: 41 entries (the paper run merges the oldest).
+- Flags: S72 minor (Harcos thesis +2γ misprint); S71 minor (Stadlmann Lemma 24); S69 minor (Polymath8a Cor. 4.16).
+- log/entries.json: 40 entries (next paper run merges the oldest non-summary day, Sessions 43-45 of 22 Nov).
 
 ## Next steps (in order)
-1. Bound share (research runs): [15] Cor 5.3 / (1.4) as used by [8] A.4.2 and A.5 (or [2] Lemma 5 via [8] footnote 4); then
-   write the 186 summary for a paper-run decision (v1.1 of the verification note vs draft).
-2. Parity: one bounded attempt with a genuinely new mechanism per research run. Untried candidates: (a) dynamical/ergodic
-   models where a parity-type obstruction is provably broken by extra structure (overlaps the S46 Katai-BSZ card; must differ);
-   (b) automorphic shifted convolutions: why Σ τ(n)τ(n+2) / Σ λ_f(n)λ_f(n+h) are provable via spectral theory and exactly which
-   property Λ lacks (check the S21 Linnik-ladder card for overlap). Check the parity-attempts README first.
-3. Exploration at most one per Central day (1 Dec done: permutation signs, S70). 4. News search in the 3:34 AM run.
+1. Bound share (research runs): [2] Lemma 5 via [8] footnote 4 (one card + audit); then pause the 186 share; consider restarting
+   a paused programme at the 7 Dec review (e.g. H_m or k = 3 GEH) rather than more 186 reading.
+2. Parity: one bounded attempt with a genuinely new mechanism per research run. Untried candidate: dynamical/ergodic models
+   where a parity-type obstruction is provably broken by extra structure (must differ from the S46 Katai-BSZ card); or an
+   approximant of GROWING level for Λ (Λ_R) and whether any residual can have rigid twists (the gap left by card F).
+   Check the parity-attempts README first.
+3. Exploration at most one per Central day (2 Dec CT not yet used). 4. News search in the 3:34 AM run.
 5. Paused: rung 182, k = 3 GEH, H_m, toolkit note.
+
+## Session 72 (7:34 PM CT paper run of 1 Dec, started on time 01:35 UTC 2 Dec; no wait, no other run active) -- additions
+- Bound share: notes/oai186-pm-cor53-check.md + code/oai186_pm_cor53_check.py (helper card; /usr/bin/python3 -I, 9 s; 26 checks,
+  7 controls, 0 failures; re-run here identical); fresh-context audit 0 errors, 1 gap (closed: R13 for A.5), 1 overstatement (U1:
+  Shiu still enters through deep inputs), 4 slips, 3 style; applied. notes/drafts/186-check.md updated.
+- Parity: notes/parity-attempts/2026-12-02-shifted-convolutions.md (route card F; helper) + code/parity/shifted_conv_check.py
+  (~10 s; 56 PASS; re-run here identical apart from timing); audit 1 minor error, 3 gaps (1 closed), 4 overstatements, 5 slips,
+  3 style; applied. Located. Minor flag (c): Harcos thesis Thm 1.3 +2γ misprint.
+- Paper run: main paper v0.58 (36 pp.; rem:186-status, sec:related, history); status.json 0.58 (lean-reduction marked frozen);
+  README (186 line, flag, v0.58); site rebuilt; log Sessions 40-42 -> log/archive-2026-11-21.json.
+- No exploration (S70 had the Central day's). Lean not touched. Wolfram connector and mathbox skills NOT available.
 
 ## Session 71 (11:34 AM CT research run of 1 Dec, started on time 17:34 UTC; no wait, no other run active) -- additions
 - Bound share (three helper cards, each with a fresh-context audit applied in place; every script re-run here, identical; all

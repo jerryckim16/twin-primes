@@ -1,0 +1,76 @@
+sieves done  3.6s
+
+== A  Ramanujan expansion of the leading constant ==
+PASS A sum_{q<=20000} c_q(1)/q^2 = sigma_-1(h)/zeta(2)  sum=0.6079272 target=0.6079271
+PASS A sum_{q<=20000} c_q(2)/q^2 = sigma_-1(h)/zeta(2)  sum=0.9118906 target=0.9118907
+PASS A sum_{q<=20000} c_q(3)/q^2 = sigma_-1(h)/zeta(2)  sum=0.8105694 target=0.8105695
+PASS A sum_{q<=20000} c_q(6)/q^2 = sigma_-1(h)/zeta(2)  sum=1.2158544 target=1.2158542
+PASS A sum_{q<=20000} c_q(12)/q^2 = sigma_-1(h)/zeta(2)  sum=1.4184965 target=1.4184966
+
+== B  binary additive divisor problem: computed vs DFI main term ==
+PASS B DFI main term, h=1 X=100000: |S-M| <= 3 X^{2/3}  S=9816614 M=9817320.2 (S-M)/X^{2/3}=-0.328 (S-M)/S=-7.19e-05
+PASS B control (leading term only) is far off: |S-I| > 50 X^{2/3}, h=1 X=100000  (S-Ingham_leading)/S=0.179
+PASS B control (constant +2gamma as printed) is far off: |S-M+| > 50 X^{2/3}, h=1 X=100000  (S-M+)/S=0.333
+PASS B DFI main term, h=1 X=1000000: |S-M| <= 3 X^{2/3}  S=137253454 M=137251735.1 (S-M)/X^{2/3}=0.172 (S-M)/S=1.25e-05
+PASS B control (leading term only) is far off: |S-I| > 50 X^{2/3}, h=1 X=1000000  (S-Ingham_leading)/S=0.155
+PASS B control (constant +2gamma as printed) is far off: |S-M+| > 50 X^{2/3}, h=1 X=1000000  (S-M+)/S=0.285
+PASS B DFI main term, h=2 X=100000: |S-M| <= 3 X^{2/3}  S=13705836 M=13705042.9 (S-M)/X^{2/3}=0.368 (S-M)/S=5.79e-05
+PASS B control (leading term only) is far off: |S-I| > 50 X^{2/3}, h=2 X=100000  (S-Ingham_leading)/S=0.118
+PASS B control (constant +2gamma as printed) is far off: |S-M+| > 50 X^{2/3}, h=2 X=100000  (S-M+)/S=0.344
+PASS B DFI main term, h=2 X=1000000: |S-M| <= 3 X^{2/3}  S=193727308 M=193727685.6 (S-M)/X^{2/3}=-0.038 (S-M)/S=-1.95e-06
+PASS B control (leading term only) is far off: |S-I| > 50 X^{2/3}, h=2 X=1000000  (S-Ingham_leading)/S=0.102
+PASS B control (constant +2gamma as printed) is far off: |S-M+| > 50 X^{2/3}, h=2 X=1000000  (S-M+)/S=0.293
+PASS B DFI main term, h=3 X=100000: |S-M| <= 3 X^{2/3}  S=12047295 M=12047105.0 (S-M)/X^{2/3}=0.088 (S-M)/S=1.58e-05
+PASS B control (leading term only) is far off: |S-I| > 50 X^{2/3}, h=3 X=100000  (S-Ingham_leading)/S=0.108
+PASS B control (constant +2gamma as printed) is far off: |S-M+| > 50 X^{2/3}, h=3 X=100000  (S-M+)/S=0.345
+PASS B DFI main term, h=3 X=1000000: |S-M| <= 3 X^{2/3}  S=170526259 M=170525279.8 (S-M)/X^{2/3}=0.098 (S-M)/S=5.74e-06
+PASS B control (leading term only) is far off: |S-I| > 50 X^{2/3}, h=3 X=1000000  (S-Ingham_leading)/S=0.093
+PASS B control (constant +2gamma as printed) is far off: |S-M+| > 50 X^{2/3}, h=3 X=1000000  (S-M+)/S=0.294
+PASS B DFI main term, h=6 X=100000: |S-M| <= 3 X^{2/3}  S=16771350 M=16771125.2 (S-M)/X^{2/3}=0.104 (S-M)/S=1.34e-05
+PASS B control (leading term only) is far off: |S-I| > 50 X^{2/3}, h=6 X=100000  (S-Ingham_leading)/S=0.039
+PASS B control (constant +2gamma as printed) is far off: |S-M+| > 50 X^{2/3}, h=6 X=100000  (S-M+)/S=0.356
+PASS B DFI main term, h=6 X=1000000: |S-M| <= 3 X^{2/3}  S=240214410 M=240205261.1 (S-M)/X^{2/3}=0.915 (S-M)/S=3.81e-05
+PASS B control (leading term only) is far off: |S-I| > 50 X^{2/3}, h=6 X=1000000  (S-Ingham_leading)/S=0.034
+PASS B control (constant +2gamma as printed) is far off: |S-M+| > 50 X^{2/3}, h=6 X=1000000  (S-M+)/S=0.303
+PASS B DFI main term, h=12 X=100000: |S-M| <= 3 X^{2/3}  S=18562883 M=18561266.6 (S-M)/X^{2/3}=0.750 (S-M)/S=8.71e-05
+PASS B control (leading term only) is far off: |S-I| > 50 X^{2/3}, h=12 X=100000  (S-Ingham_leading)/S=-0.013
+PASS B control (constant +2gamma as printed) is far off: |S-M+| > 50 X^{2/3}, h=12 X=100000  (S-M+)/S=0.364
+PASS B DFI main term, h=12 X=1000000: |S-M| <= 3 X^{2/3}  S=268030025 M=268032826.9 (S-M)/X^{2/3}=-0.280 (S-M)/S=-1.05e-05
+PASS B control (leading term only) is far off: |S-I| > 50 X^{2/3}, h=12 X=1000000  (S-Ingham_leading)/S=-0.010
+PASS B control (constant +2gamma as printed) is far off: |S-M+| > 50 X^{2/3}, h=12 X=1000000  (S-M+)/S=0.308
+PASS B control (h=1 main term used for h=2) fails  (S_2 - M_1)/S_2=0.292
+B time 4.0s
+
+== C  newform 11a = eta(z)^2 eta(11z)^2 ==
+a_1..a_12 = [1, -2, -1, 2, 1, 2, -2, 0, -2, -2, 1, -2]
+PASS C a_1=1, a_2=-2, a_3=-1, a_5=1, a_7=-2 (11a)
+PASS C multiplicativity a_mn = a_m a_n, (m,n)=1, m,n<300
+PASS C Hecke relation a_{p^2} = a_p^2 - p (p != 11, p < 400)
+PASS C Hasse bound |a_p| <= 2 sqrt p, p <= 60000
+PASS C Rankin-Selberg control sum lambda_f(n)^2 ~ cX (c in [0.3,3])  sum/X=0.5897
+PASS C cusp shifted convolution sum lambda_f(n)lambda_f(n+1) small: |s| < 5 X^{0.6}  s=-0.2 s/X^{1/2}=-0.00 s/X=-3.55e-06
+PASS C cusp shifted convolution sum lambda_f(n)lambda_f(n+2) small: |s| < 5 X^{0.6}  s=-96.0 s/X^{1/2}=-0.39 s/X=-1.60e-03
+PASS C sum Lambda(n)lambda_f(n)/X small (<0.02)  s/X=3.74e-03 s/X^{1/2}=0.92
+PASS C sum Lambda(n)lambda_f(n+2)/X small (<0.02)  s/X=-5.61e-03 s/X^{1/2}=-1.37
+PASS C sum liouville(n)lambda_f(n+2)/X small (<0.02)  s/X=-1.29e-03 s/X^{1/2}=-0.32
+PASS C control sum Lambda(n)Lambda(n+2)/X ~ 2C_2 (within 5%)  s/X=1.3120 2C_2=1.3203
+PASS C control sum mu(n)mu(n+2)/X small (<0.02)  s/X=1.83e-04
+PASS C control sum liouville(n)liouville(n+2)/X small (<0.02)  s/X=3.17e-04
+PASS C Eisenstein-type sum Lambda(n) r_2(n+2)/4 /X is of order 1 (parity-blind main term; >0.3)  s/X=0.6672
+C time 6.2s
+
+== D  smooth additive twists: variance over reduced a of S_w(a/c), w = bump on (X,2X) ==
+c=   7 (c^2/X=0.000) | d: V/X=5.110e-26 |mean|/X=1.083e-02 | Lambda: V/X=5.071e-05 |mean|/X=1.172e-03 | rnd: V/X=6.707e-05 |mean|/X=7.353e-06 | d3: V/X=3.348e-11 |mean|/X=1.431e-01
+c=  30 (c^2/X=0.002) | d: V/X=3.076e-16 |mean|/X=1.845e-03 | Lambda: V/X=1.178e-04 |mean|/X=8.794e-04 | rnd: V/X=6.477e-05 |mean|/X=3.244e-06 | d3: V/X=1.309e-06 |mean|/X=6.170e-02
+c= 101 (c^2/X=0.020) | d: V/X=1.948e-09 |mean|/X=3.792e-04 | Lambda: V/X=4.399e-04 |mean|/X=7.035e-05 | rnd: V/X=9.626e-05 |mean|/X=1.682e-06 | d3: V/X=2.232e-03 |mean|/X=3.682e-03
+c= 210 (c^2/X=0.088) | d: V/X=3.216e-08 |mean|/X=1.334e-04 | Lambda: V/X=5.612e-04 |mean|/X=1.466e-04 | rnd: V/X=9.758e-05 |mean|/X=4.283e-07 | d3: V/X=1.957e-03 |mean|/X=8.496e-03
+c= 331 (c^2/X=0.219) | d: V/X=5.673e-06 |mean|/X=6.529e-05 | Lambda: V/X=5.315e-04 |mean|/X=2.132e-05 | rnd: V/X=8.124e-05 |mean|/X=9.742e-07 | d3: V/X=5.181e-02 |mean|/X=3.637e-04
+PASS D d_3 (GL(3) Eisenstein; Voronoi dual length ~ c^3/X): V_d3/V_Lambda < 1e-3 for c^3 <= X/100  ['7:6.6e-07', '30:1.1e-02', '101:5.1e+00', '210:3.5e+00', '331:9.7e+01']
+PASS D degree ladder: for every c >= 30, V_d3/V_Lambda > 100 * V_d/V_Lambda (d_3 loses rigidity at smaller c)
+PASS D V_d/V_Lambda < 1e-3 for every c with c^2 <= X/10 (Voronoi: dual sum of length c^2/X essentially empty)  ['7:1.0e-21', '30:2.6e-12', '101:4.4e-06', '210:5.7e-05', '331:1.1e-02']
+PASS D V_d/V_Lambda increases with c (leakage as c^2/X grows)
+PASS D Lambda: mean growth exponent of V in X (1e5 -> 5e5) in [0.8,1.2]  0.926
+PASS D control: random +-1 exponent in [0.8,1.2]  0.980
+D time 8.9s
+
+TOTAL: 56 PASS, 0 FAIL, 8.9s
