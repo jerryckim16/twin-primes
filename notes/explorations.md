@@ -3,6 +3,29 @@
 Each entry: date, session, idea, what was tried, outcome (dead end / inconclusive / promising), why.
 "Promising" is not a result: it goes to the ideas ledger (origin "exploration") and needs the usual checks.
 
+## 2026-12-02, Session 73 -- Integer-valued Beurling generalized primes with prescribed twin counts (Beurling generalized primes)
+- **Idea.** A field not used before: Beurling systems. If a set P of integers has pi_P(x) = li(x) + O(1) and its
+  multiplicative closure (counted with multiplicity) has N_P(x) = A x + O(x^{1/2}) (an RH-quality "PNT-level" package),
+  is the twin count #{p <= x : p, p+2 in P} constrained at all? If not, no argument using only Beurling-type counting
+  information (pi and N asymptotics, even with square-root error terms) can reach twins.
+- **Tried.** code/explore/beurling_twins.py 1e7 (python3.13 -I with numpy; 13.8 s; .out). Six integer-valued systems
+  up to X = 1e7: Z (true primes; sanity check N(x) = floor(x) exactly), greedy "rounding" systems G_all, G_4Z (only
+  multiples of 4), G_notwin (all n, skip n if n-2 taken), G_pairs (take n, n+2 together), and a Cramer random system
+  R_all (P(n in P) = 1/log n, seed 1). Greedy systems: |pi_P(x) - li(x)| <= 0.7 at all checkpoints; for every system
+  max_{1e4 <= x <= 1e7} |N_P(x) - A x|/sqrt(x) <= 1.05 (A fitted: 0.81, 0.34, 0.77, 0.69, 1.14). Twin counts at 1e7, in
+  units of x/log^2 x: Z 1.43 (2C_2 = 1.32 with the usual slow convergence), G_all 4 twins total, G_4Z 0, G_notwin 1
+  twin total, G_pairs 8.06 and growing like (log x)/2 (twins ~ pi_P/2), R_all 1.08 (Cramer constant 1, no singular
+  series). G_notwin and G_pairs are also equidistributed mod every q <= 30 (max |q * share - 1| <= 0.025 on
+  (X/100, X]), so even "level of distribution at small moduli" does not constrain them; G_4Z is the congruence-type
+  extreme.
+- **Outcome: dead end** (Heuristic / exploratory). With matching pi- and N-asymptotics (numerically square-root
+  error, not proved here) the twin count can be 0, about 1 (random), or of order x/log x. So the twin conjecture is
+  not a consequence of Beurling-type counting data, numerically confirmed but expected: the Beurling axioms use only
+  order and multiplication, and "p + 2" is additive structure they never see. Even equidistribution mod small q does
+  not help (G_notwin). What distinguishes Z is the additive-multiplicative coupling (sieve local densities, Type I/II
+  sums over the same integers), which is exactly where the project already works. No literature claim is made; the
+  Diamond-Montgomery-Vorhauer random-Beurling-prime construction was not opened and is not cited.
+
 ## 2026-12-01, Session 70 -- Signs of natural permutations of Z/n as parity detectors (combinatorics of permutations / Zolotarev-Frobenius)
 - **Idea.** Over F_q[T], Pellet's formula writes mu(f) as the sign of Frobenius permuting the roots of f. Over Z, the
   nearest "sign of a canonical permutation attached to n" is Zolotarev-Frobenius-Lerch: sign(x -> a x on Z/n) is the
