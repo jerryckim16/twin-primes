@@ -1,0 +1,38 @@
+Part A: [2] Lemma 4 (p. 6-7) and Lemma 5 (p. 7) constants, exact linear-form identities
+[PASS] A1: (1.4): theta_0(eta) = 1/2 + 7/300 + 17 eta/120 = 1/2 + 2 varpi_0(eta), varpi_0 = 7/600 + 17 eta/240
+[PASS] A2: Lemma 4: (160/3)w + 16d + (34/9)s < 1 at s = 1/10 - eta  <=>  w < 7/600 - 3d/10 + 17eta/240
+[control OK (wrong variant fails)] A2N: same with 17eta/120 (the theta-coefficient) in place of 17eta/240: identity fails
+[PASS] A3: Lemma 4: 64w + 18d + 2s < 1 at s = 1/10 - eta  <=>  w < 1/80 - 9d/32 + eta/32
+[PASS] A4: (1/80 + eta/32) - varpi_0(eta) = (19/480)(2/95 - eta): [2]'s 'eta < 2/95' is exact
+[PASS] A5: Lemma 4 / Thm 2.8(iv): 68w + 14d < 1 <=> w < 1/68 - 7d/34; 1/68 - varpi_0 = (17/240)(62/1445 - eta)
+[PASS] A6: Lemma 5 case 1: theta_0(eta) < 3/5 - eta  <=>  eta < 46/685 (exact)
+[control OK (wrong variant fails)] A6N: with 46/658 (digit swap) in place of 46/685: identity fails
+[PASS] A7: Lemma 5 case 3: 1/4 + 7 varpi_0(eta) = 199/600 + 119eta/240 (Lemma 5's hypothesis on N)
+[control OK (wrong variant fails)] A7N: with 119eta/120: identity fails
+[PASS] A8: Lemma 3 (2.2) at sigma = 1/2 - gamma  <=>  gamma > 1/4 + 7w + 2d (the 'N >= x^{1/4+7w+2d}' of case 3)
+[PASS] A9: [15] Def 2.6 Type I^(4) range [1/2 - s, 1/2 - 2w - c] nonempty iff s > 2w; at s = 1/10 - eta, w = varpi_0: iff eta < 46/685
+[PASS] A10: 2/95 = 0.021053 < 62/1445 = 0.042907 < 46/685 = 0.067153 < 1/10: Lemma 5's eta < 2/95 implies all others (sigma = 1/10 - eta > 0, case-3 range <= 1/2)
+[PASS] A11: cases 1-3 cover every g in [gamma_0(eta), 1] (89646 exact points, 201 eta values in [0, 2/95))
+[control OK (wrong variant fails)] A11N: without case 2 (Lemma 4) the points g = 1/2, 11/20 are uncovered (40 of 40)
+[PASS] A12: case 2: min(g, 1-g) in [2/5+eta, 1/2] always; shorter factor = alpha (needs alpha SW) in 20100 of 40401 grid points (exactly g > 1/2), = psi otherwise
+[control OK (wrong variant fails)] A12N: 'the smooth factor is always the shorter one in case 2' (no interchange needed): false at g = 3/5 - eta
+Part B: [19] Lemma 18(I) (pp. 34-35): eta = 0.0138825, delta = 1e-10, level 0.5253, gamma >= 0.33856 - delta
+[PASS] B0: level 0.5253 = 1/2 + 2w with w = 0.01265 = 253/20000
+[PASS] B1: theta_0(0.0138825) = 0.5253 + 2.083333e-08 (exact 1/48000000); room eps = theta_0 - 0.5253 > 0 for Def 1
+[PASS] B2: eta = 0.0138825 < 2/95, 62/1445, 46/685 (Lemma 5's and Lemma 4's hypotheses)
+[PASS] B3: 199/600 + 119eta/240 = 0.338550072917 < 0.33856 - 1e-10; margin 9.926983e-06
+[PASS] B4: at w = 0.01265, d = 1e-10: Thm 2.8(iii) margins 5.5396e-07, 1.8165e-02; (iv) 1.3980e-01; Lemma 3 (2.2) 3.9999e-05; case 1 6.0817e-02
+[PASS] B5: Thm 2.8(iii) first condition caps delta at (10/3)(varpi_0(eta) - 0.01265) = 3.472222e-08; 1e-10 is inside
+[control OK (wrong variant fails)] B5N: delta = 1e-7 (> 3.472e-08) in Lemma 4 at eta = 0.0138825, level 0.5253: condition fails
+[PASS] B6: {q | P : (q,a) = 1} = {q | P/(a,P)} and (a, P/(a,P)) = 1 (484 pairs (P, a)): [19]'s form reduces to [2] Def 1
+Part C: [8] (2.19), Lemma 2.20, Prop 2.22 numbers against Lemma 5's case 3
+[PASS] C1: varpi_0(eta) = 253/20000 at eta = 59/4250 = 0.0138823529; theta_0 = 0.5253 exactly
+[PASS] C2: Lemma 5's N-threshold at that eta = 1/4 + 7w = 0.33855 = c* - 1e-5, i.e. (2.17)'s threshold in [8] at d -> 0
+[PASS] C3: [19]'s eta exceeds 59/4250 by 1.4706e-07 (that excess is the room eps of B1)
+[control OK (wrong variant fails)] C3N: at eta = 59/4250 exactly, theta_0 > 0.5253 (it is equal, so Def 1's x^{theta - eps} falls short of [19]'s eps-free q <= x^0.5253; [8]'s E_r has x^{1/2+2w-eps}). Negation of C1's equality (audit X7)
+Part D: [8] fn 4: mu_{<z} = mu * psi(., z), with psi(1, z) = 1 and P+(1) := 1 (exact, n <= 3000)
+[PASS] D1: mu(n) 1_{P+(n) < z} = sum_{de = n} mu(d) psi(e, z) for n <= 3000, 11 values of z
+[PASS] D2: inverse form psi(v, z) = sum_{d | v, P+(d) < z} mu(d) (as in [8] Lemma A.8's proof), same range
+[control OK (wrong variant fails)] D1N: with P+(n) <= z in place of < z: fails in 96 (n, z) cases (z prime)
+runtime 8.0 s
+24 checks, 0 failures, 8 controls

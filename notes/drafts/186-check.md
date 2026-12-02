@@ -82,6 +82,16 @@ Each item: proved relative to the named inputs; no ERROR or GAP found in [8].
   closed by the auditor's row R13), 1 overstatement, 4 slips, 3 style; applied). CAVEAT (audit U1): Cor 5.3 / Shiu also enter
   through deep inputs [8] cites ([15] Thm 2.8(ii),(iv) for A.4.2's larger-γ range; [19] Lemmas 3-9; [2] Lemma 3), so Shiu is
   avoided only in [8]'s own text. Next unresolved: [2] Lemma 5 via [8] footnote 4 (skipped for time).
+- Baker-Irving [2] Lemma 5 and [8] footnote 4 (S73): `notes/oai186-baker-irving-L5-check.md` +
+  `code/oai186_baker_irving_L5_check.py` (/usr/bin/python3 -I, ~9 s; 24 checks, 8 negative controls, 0 failures; re-run here
+  identical). [8] cites [2] Lemma 5 only in footnote 4 (p. 13), a remark on Stadlmann's route ([19] Lemma 18(I)); [8]'s Prop 2.22
+  replaces each of Lemma 5's three cases by its own inputs, so Lemma 5 is NOT a proof step of [8]. Lemma 5 itself: proved here
+  relative to [2] Lemma 3 (S71 card), [15] Thm 2.8(iii)-(iv) (Claimed) and [15]'s Type 0 argument; constants re-derived exactly;
+  the three cases cover every N. Every checkable claim of footnote 4 is right. No error or misprint; 1 TERSE (SW use in case 2),
+  FORM items, and (audit X1) a support technicality (f = α∗ψ not supported in [x, 2x]; standard, [8] Lemma A.8 handles it).
+  Audited (0 errors, 1 gap (closed as minor finding F5), 2 overstatements, 1 slip, 5 style; applied).
+  With this, the explicit App. A inputs of [8] are all carded; the 186 share PAUSES (remaining: deep inputs, e.g. [15]
+  Cor 4.16 / Prop 4.12, Deligne/Katz, and the restoration margin, for an expert).
 
 ## 4. Not checked (stays Claimed / Open)
 - The deep inputs: Deligne/Katz (Lemma A.4), Polymath8a §5.3 and Lemma 4.9, [15] §5.3 beyond Σ'_0 (set-up to p. 49 checked S71; Lemmas A.1-A.2 checked S70), [15] Cor 5.3 / Shiu inside the deep inputs (its use in [8]'s own text checked S72), Bombieri-Vinogradov,
