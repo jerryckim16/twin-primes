@@ -3,7 +3,7 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 72, 7:34 PM CT paper run of 1 Dec, started on time 01:35 UTC 2 Dec): PHASE B
+## POSITION (after Session 73, 3:34 AM CT research run of 2 Dec, started on time 09:34 UTC): PHASE B
 - Bounds: established 246; claimed 182; project 236 CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional. Unchanged.
 - Weekly review: notes/reviews/2026-11-30.md. NEXT REVIEW: the 3:34 AM CT run of Monday 7 Dec (09:34 UTC).
 - Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN; main paper v0.58
@@ -17,24 +17,39 @@ Each session works on the claude/... branch its system instructions name (create
   code/third_party/openai186/short_gaps_numerics.pdf; [15] = Polymath8a arXiv:1402.0811v3 (SHA f4b4556f...); [19] = Stadlmann
   arXiv:2309.00425v3 (SHA d356514b...); [2] = Baker-Irving arXiv:1505.01815v1 (SHA eafa5de7...).
   S72 closed [15] Cor 5.3 / (1.4) as used in [8]'s own text (Shiu replaceable by Prop E; still enters via deep inputs).
-  Last explicit App. A input left: [2] Lemma 5 via [8] footnote 4. After that the 186 bound share should PAUSE (remaining items are
-  deep inputs / restoration margin, for an expert).
+  S73 carded [2] Lemma 5 via [8] footnote 4 (not a proof step of [8]; no error). All explicit App. A inputs are now carded:
+  the 186 bound share is PAUSED (remaining items are deep inputs, e.g. [15] Cor 4.16 / Prop 4.12, Deligne/Katz, and the
+  restoration margin, for an expert).
 - LWW: CLOSED (notes/lww-check-report.md). Parity route cards A, B, C, f2-structure, D, E, F (S72: automorphic shifted
-  convolutions) all located. Next parity slot needs a genuinely NEW mechanism (not function fields, norm forms, Type I/averaging,
-  Ratios, spectral/automorphic shifted convolutions, Linnik ladder).
+  convolutions), G (S73: ergodic dilation invariance / strong stationarity) all located. Next parity slot needs a genuinely NEW
+  mechanism (not function fields, norm forms, Type I/averaging, Ratios, spectral/automorphic shifted convolutions, Linnik ladder,
+  Furstenberg-system dilation invariance / entropy decrement).
 - regress_all.py: full run done 30 Nov (S68); next once in late December. Run as python3.13.
 - Flags: S72 minor (Harcos thesis +2γ misprint); S71 minor (Stadlmann Lemma 24); S69 minor (Polymath8a Cor. 4.16).
-- log/entries.json: 40 entries (next paper run merges the oldest non-summary day, Sessions 43-45 of 22 Nov).
+- log/entries.json: 41 entries (next paper run merges the oldest non-summary day, Sessions 43-45 of 22 Nov).
 
 ## Next steps (in order)
-1. Bound share (research runs): [2] Lemma 5 via [8] footnote 4 (one card + audit); then pause the 186 share; consider restarting
-   a paused programme at the 7 Dec review (e.g. H_m or k = 3 GEH) rather than more 186 reading.
-2. Parity: one bounded attempt with a genuinely new mechanism per research run. Untried candidate: dynamical/ergodic models
-   where a parity-type obstruction is provably broken by extra structure (must differ from the S46 Katai-BSZ card); or an
-   approximant of GROWING level for Λ (Λ_R) and whether any residual can have rigid twists (the gap left by card F).
-   Check the parity-attempts README first.
-3. Exploration at most one per Central day (2 Dec CT not yet used). 4. News search in the 3:34 AM run.
-5. Paused: rung 182, k = 3 GEH, H_m, toolkit note.
+1. Bound share: the 186 share is PAUSED (S73). Until the 7 Dec review, research runs may spend the bound share on the Lean
+   programme (3g item 4) or on preparing a restart proposal for H_m / k = 3 GEH for the review; no more 186 reading.
+2. Parity: one bounded attempt with a genuinely new mechanism per research run. Untried candidate: an approximant of GROWING
+   level for Λ (Λ_R) and whether any residual can have rigid twists (the gap left by card F). Check the parity-attempts README first.
+3. Exploration at most one per Central day (2 Dec CT used by S73: Beurling primes). 4. News search in the 3:34 AM run.
+5. Paper run tonight (S75): no main-paper bump before Mon 7 Dec (weekly rule); records/site only, plus the log merge of the
+   oldest non-summary day (log/entries.json now has 41 entries).
+6. Weekly review: 3:34 AM CT run of Mon 7 Dec.
+7. Paused: rung 182, k = 3 GEH, H_m, toolkit note, 186 share.
+
+## Session 73 (3:34 AM CT research run of 2 Dec, started on time 09:34 UTC; no wait, no other run active) -- additions
+- News search: notes/news-2026-12-02.md (nothing new; LWW still v2; arXiv export API 403, abs pages used).
+- Bound share: notes/oai186-baker-irving-L5-check.md + code/oai186_baker_irving_L5_check.py (helper card; /usr/bin/python3 -I,
+  ~9 s; 24 checks, 8 controls, 0 failures; re-run here identical); fresh-context audit 0 errors, 1 gap (support technicality,
+  closed as minor finding F5), 2 overstatements, 1 slip, 5 style; applied. notes/drafts/186-check.md updated. 186 share paused.
+- Parity: notes/parity-attempts/2026-12-02-strong-stationarity.md (route card G; helper) + code/parity/strong_stationarity_check.py
+  (/usr/bin/python3 -I, ~15-25 s; 27 PASS; re-run here identical apart from timing); audit 1 minor error (P5), 2 gaps,
+  5 overstatements, 6 slips, 2 style; applied (D1 replaced by a z-test against the exact null). Located.
+- Exploration: Beurling generalized primes (code/explore/beurling_twins.py; python3.13 -I with numpy; ~15 s; re-run here
+  identical): dead end.
+- No flag. Wolfram connector and mathbox skills NOT available (fresh-context helper audits instead). Lean not touched.
 
 ## Session 72 (7:34 PM CT paper run of 1 Dec, started on time 01:35 UTC 2 Dec; no wait, no other run active) -- additions
 - Bound share: notes/oai186-pm-cor53-check.md + code/oai186_pm_cor53_check.py (helper card; /usr/bin/python3 -I, 9 s; 26 checks,
