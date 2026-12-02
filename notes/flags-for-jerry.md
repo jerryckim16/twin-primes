@@ -1,5 +1,18 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-02 (Session 72) — (minor) Sign misprint in Harcos's thesis, Thm 1.3 (arXiv:math/0305299v1, p. 12): the Duke–Friedlander–Iwaniec main term for Σ τ(n)τ(n+h) is printed with +2γ where −2γ is right
+- **What.** In the main term of the shifted divisor problem as quoted in G. Harcos, *New bounds for automorphic L-functions*
+  (Princeton thesis), Thm 1.3, the constant λ_aq = 2γ + log(aq²/(a,q)²) should read −2γ + log(aq²/(a,q)²). Its q = 1 term
+  alone would give τ mean density log x − 2γ, contradicting Dirichlet's Σ_{n≤x} τ(n) = x log x + (2γ − 1)x + O(√x); the thesis
+  fixes τ by Σ τ(n)n^{-s} = ζ(s)². The a- and q-dependence is right.
+- **Why it matters (little).** A typo in a widely read thesis; no result of ours or of the literature we use depends on it.
+  Whether Duke–Friedlander–Iwaniec's own paper has the same sign is undetermined (not opened).
+- **Evidence label.** Proved here (elementary) + Computed (code/parity/shifted_conv_check.py §B: the −2γ main term matches the
+  computed sums to within 0.92·X^{2/3}; the printed sign is off by 28–36%; the auditor's independent check of Σ τ(n)e(n/q)
+  for q = 1, 3, 5, 7, 12 agrees). Found by the helper card notes/parity-attempts/2026-12-02-shifted-convolutions.md, confirmed by a
+  fresh-context audit (page image inspected to rule out a lost minus sign; ~97% certain).
+- **Needs outside expert review:** low priority (typo-level). Not a breakthrough; twins untouched.
+
 ## 2026-12-01 (Session 71) — (minor) Stadlmann's Lemma 24 (arXiv:2309.00425v3, App. A, p. 42) is false as printed without an upper bound on the h-range; harmless in every use we found
 - **What.** Lemma 24 (a completion bound) assumes only B ≥ qM^{-1+ε} on the h-range. Its φ_H is a discrete sum, periodic in h
   mod q, so for B ≥ q residue classes are counted more than once. With q = 1, B = 1 (inside the printed hypotheses once M → ∞)
