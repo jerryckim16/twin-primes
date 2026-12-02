@@ -1,0 +1,37 @@
+== Part A: [15] Lemma 5.2 (exceptional moduli are rare), finite combinatorial steps ==
+[PASS] A1: s(d) := prod_(p|d, p<=D0) p > D0^t  =>  #{p|d: p<=D0} >= t+1 and tau(d) >= 2^(t+1); all d <= 200000, D0 in {3,5,7,10,13,30}, t <= 3 (290061 (d,D0,t) with s > D0^t)
+[PASS (negative control: wrong variant refuted on the data)] A1N: variant with '>=' in place of '>' in (5.8): s(d) >= D0^t but only <= t small primes in 57483 cases (e.g. d = D0 prime, t = 1)
+[PASS] A2: |E(D)| <= 2^-(t+1) sum_(D<=d<=2D) tau(d) for the model E(D) = {d: s(d) > D0^t}, 36 (D0,t,D); Dirichlet identity sum_(d<=y) tau = sum_e floor(y/e) (max ratio 0.185)
+[PASS] A3: 2^u >= u^(3(A+1)) = (log x)^(A+1) for u = log^(1/3) x >= u0(A), with ((u+1)/u)^(3(A+1)) <= 2 past max(u0, 6(A+1)) (so it persists): A=1: u0=30, A=10: u0=266, A=100: u0=3577
+== Part B: Cor 5.3's trivial bound |Delta(alpha*beta; a (d))| << x D^-1 tau(d)^O(1) log^O(1) x ==
+[PASS] B1: (tau^c * tau^c)(n) <= tau(n)^(1+2c), n <= 100000, c = 1,2,3 (so |alpha*beta| <= tau^(1+2C1) (log x)^(2C2) for coefficient sequences, [8] Def 2.6 / [15] Def 2.5)
+[PASS (negative control: wrong variant refuted on the data)] B1N: variant exponent 2c (no +1) fails in 39206 (n,c) cases (e.g. n = p^2, c = 1: 10 > 9)
+[PASS] B2: Prop E middle form at k = 3: sum_(n in I, n==a (q)) tau^m <= 2^(5m) sum_(d^3<=max I,(d,q)=1) tau(d)^(6m)(K//(dq)+1), 210 random (I,q,a), m <= 3, K <= 5e4, q <= (max I)^(2/3) (max ratio 1.18e-03)
+[PASS] B2b: per-d counts inside Prop E: (a,q)=1 forces (d,q)=1 and #{n in I: n==a (q), d|n} <= K//(dq)+1
+[PASS (negative control: wrong variant refuted on the data)] B2N: without (a,q)=1 the step '(d,q)=1 is forced' fails (198 non-primitive (q,a) with a witness n, d)
+[PASS] B3: q/phi(q) <= 2^omega(q) <= tau(q) for q <= 200000 (mean term of Delta: phi(d)^-1 sum_(n,d)=1 |f| <= tau(d) d^-1 sum |f|)
+[PASS (negative control: wrong variant refuted on the data)] B3N: variant phi(q)^-1 <= q^-1 fails for 199999 q (trivial control: every q >= 2)
+[PASS] B4: max_(a,q)=1 |Delta(tau^m 1_I; a (q))| <= PropE(I,q) + tau(q)/q PropE(I,1), I = [100000,200000], 186 (q,m), q <= X^(2/3) (max ratio 2.83e-07)
+== Part C: moving the primes <= D0 from q to r ([15] p. 44, [8] p. 35); q0 = 1 or q0 > D0 ==
+[PASS] C1: non-exceptional squarefree d = qr: moving c = prod_(p|q,p<=D0) p gives d = (q/c)(rc), q/c D0-rough, c <= s(d) <= threshold; 267844 (d, q) pairs, d <= 20000, 4 models (D0, threshold)
+[PASS] C2: q0 = (q^(1), q^(2)) with both D0-rough: q0 = 1 or q0 > D0 (all prime factors > D0), 1330817 pairs <= 4000, D0 = 5, 7, 11
+[PASS (negative control: wrong variant refuted on the data)] C2N: without moving the small primes (arbitrary squarefree q^(i) < 600), 1 < q0 <= D0 occurs in 37377 pairs
+[PASS] C3: [15] Lemma 2.10(i), i = 1: divisor m of n in D(y) lies in D(y n/m); multiple nc lies in D(yc); 46693 cases, n <= 3000, y in {2, 3, 5/2}
+[PASS (negative control: wrong variant refuted on the data)] C3N: without the loss factor: m | n in D(y) but m not in D(y) (11875 cases); nc not in D(y) (32 cases). So 'singly c x^delta0-dense, hence x^delta-dense' needs delta > delta0
+== Part D: [8]'s parameters against what Cor 5.3's proof uses (exact rationals) ==
+[PASS] D1: sup theta: A.4.2 0.527778 (= 19/36 + 1e-100/24), A.5 4/7 = 0.571429, Prop 2.22 0.5253; all < 2/3 (margins 5/36 - 1e-100/24 and 2/21)
+[PASS] D2: Prop E with k = 3 applies: 1/3 < 1 - theta for A.4.2, A.5 and Prop 2.22 (X^(1/3) <= X/d for large x)
+[PASS (negative control: wrong variant refuted on the data)] D2N: variant k = 2 fails: 1/2 >= 1 - 0.5253 (so k = 3 is the least k)
+[PASS] D3: (2.14) open: for 151 random admissible (w0, d0, s), (w0 + h, d0 + h) with h = slack/2 stays admissible, so delta > delta0 can be chosen ([8] p. 35 'enlarge', p. 7 'increase w and d slightly')
+[PASS] D4: after the move r <= x^(-2 eps) N once log x >= eps^-3 (exp(log^(2/3) x) <= x^eps); matches (A.10) R0 << x^(-2 eps) N
+== Part E: Cor 5.3 assembly on a model (D0 = 7, threshold 35; moduli d | P_I in [D, 2D]) ==
+   D=150: |E|=1, sum_E |Delta| = 70.75, Prop E sum = 1.013e+25
+   D=300: |E|=2, sum_E |Delta| = 64.03, Prop E sum = 8.497e+24
+   D=600: |E|=7, sum_E |Delta| = 348.3, Prop E sum = 1.657e+25
+   D=1200: |E|=14, sum_E |Delta| = 318.5, Prop E sum = 1.884e+25
+[PASS] E0: model alpha*beta (signed tau weights, scales 220, 220) satisfies |alpha*beta| <= tau^3
+[PASS] E1: sum_(d in E(D), d | P_I) |Delta(alpha*beta; a0 (d))| <= sum_E [PropE(d) + tau(d)/d PropE(1)], 4 dyadic D, a0 fixed primitive mod P_I (primes <= 47)
+[PASS] E2: Cauchy-Schwarz step: (sum_E tau(d))^2 <= |E| sum_(D<=d<=2D) tau(d)^2
+[PASS] E3: model Lemma 5.2: s(d) > 35 (primes <= 7) forces >= 3 small primes (checked per d); |E| <= 2^-3 sum tau
+
+SUMMARY: 26 checks (19 positive, 7 negative controls), 0 FAIL; runtime 8.9 s

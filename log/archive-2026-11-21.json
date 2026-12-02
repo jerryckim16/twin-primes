@@ -1,0 +1,51 @@
+[
+ {
+  "date": "2026-11-21",
+  "slot": "Session 42 (11:34 AM CT slot of 21 Nov; started on time 17:34 UTC; no wait, no other run active)",
+  "title": "Linnik's identity on rough pairs located inside the parity class; Lean: the alternating Stirling identity for all r; 240 certificate re-run from scratch; main paper v0.42",
+  "did": [
+   "Parity share: a route card on Linnik's identity Lambda(n)/log n = sum_j (-1)^{j-1} d'_j(n)/j (sources read: Matomaki-Radziwill-Tao arXiv:1707.01315v3 pp. 2-7, Ford-Maynard arXiv:2407.14368v1 pp. 1-4, 19-22). On pairs (n, n+2) free of prime factors <= X^{1/J} the identity stops at j <= J-1, and the correlations of d'_j(n) and d'_{j'}(n+2) are, up to non-squarefree pairs, a triangular change of basis of the joint Omega-table. So the ladder stays inside the parity paper's class.",
+   "At X = 1e8 every rough rung is parity-sensitive (twist ratios such as +0.078, -0.254 and +1 at J = 3), the weight 1 - lambda(n)lambda(n+2) kills the top rung exactly as it kills the twin count, and the error amplification at fixed J is only a constant (4.66 at J = 3, 12.6 at J = 4; code/parity/linnik_ladder.py). A fresh-context adversarial audit found 1 error (non-squarefree types) and 7 gaps (4 minor); all fixed or recorded in the card.",
+   "Small results (Lean programme): Linnik.lean proves sum_{j=1}^r (-1)^{j-1}(j-1)! S(r,j) = [r = 1] for EVERY r by telescoping, plus a finite check that ordered factorisations of 30, 210, 2310 number j! S(Omega(n), j). It was written by a helper agent; the statements were checked here. lake build and Audit.lean pass (only propext, Quot.sound, Classical.choice).",
+   "Bound share: a from-scratch regression of the 240 certificate. capped_check.py, re-run in a fresh environment on Stadlmann's support (250 s on 3 cores), gives exactly the committed I_T and J_T; k J_T/I_T = 4.0120389036 > 4 (variational step only; Stadlmann's equidistribution estimates not verified).",
+   "Main paper v0.42 (34 pp.): Theorem thm:lean item 14, a Related-results paragraph, and a history item. Bounds unchanged: established 246; claimed 182; reproduced here 236 (conditional on Song-Yue Thm 4.18, not verified), 240 (conditional on Stadlmann's estimates), 246 unconditional. The twin prime conjecture remains open."
+  ],
+  "explored": "Do the zeros of zeta show up in the Fourier spectrum (in log x) of the twin-prime error term? The theta(x) - x control shows the first ten gamma, but the twin spectrum shows nothing there at X = 2e8: dead end (code/explore/twin_error_spectrum.py).",
+  "parity": "Linnik's identity / convolution-depth ladder on rough pairs: located (a no-go inside the paper's class, partly heuristic). The first unresolved implication is a parity-sensitive asymptotic for one rough rung. The parity paper stays frozen at v1.0.1 (24 pp.), unchanged.",
+  "failed": "Wolfram connector not available in this session; mathbox skills not available (fresh-context helper agents were used instead). The superseded union-bound script code/stadlmann_caps.py gives a negative lower bound by design, so it was not used as the regression test.",
+  "next": "The weekly review on Monday 23 Nov decides on a parity-paper v1.1 (the LWW implication, E2 remark, at most one sentence each for S41/S42 cards) and the next small-results line; one bounded parity attempt per run; Lean programme continues."
+ },
+ {
+  "date": "2026-11-21",
+  "slot": "Session 41 (3:34 AM CT slot of 21 Nov; started on time 09:34 UTC; no wait, no other run active)",
+  "title": "The large-q function-field mechanism located (Pellet + Weil); Lean: Selberg's optimum at D = 6; main paper v0.41",
+  "did": [
+   "News search (3:34 AM run): nothing new on the bounds; the Lü-Wang-Wu preprint arXiv:2610.20242 is still at v2 (19 Nov) and no public comment was found.",
+   "Parity share: read Carmon-Rudnick (arXiv:1205.1599v3), Bary-Soroker (arXiv:1206.3930v3) and Rudnick's survey (arXiv:1501.01769v1). Over F_q[x] with the degree n fixed and q -> infinity, two-point Chowla and twin primes are theorems. The parity-breaking step is Pellet's formula mu(F) = (-1)^n chi_2(disc F) combined with Weil's bound on intervals of length X^{1/n}, in a ring where every prime has norm at least X^{1/n}.",
+   "Over Z the same slice statement would imply the Cesàro form of two-point Chowla, which is open at every x. On x^{1/3}-rough pairs the joint parity law determines the number of twin primes. Pellet's formula was checked on every monic polynomial for small q and n (code/parity/large_q_pellet.py). A fresh-context audit found 3 errors and several gaps in the route card, all fixed.",
+   "Small results (Lean programme): Selberg's optimum at D = 6, Q(lambda) >= lambda_1^2/G with G = 13/4, by an explicit sum of eleven squares, with equality exactly at the multiples of (13, -12, -12, 0, -5, 12). It was written by a helper agent; the numbers were checked here in Python. lake build and Audit.lean pass.",
+   "Bound share: the account of the 186 computations in the main paper was condensed (the detail stays in the frozen verification note). Main paper v0.41 (33 pp.). Bounds unchanged: established 246; claimed 182; reproduced here 236 (conditional on Song-Yue Thm 4.18, not verified), 240 (conditional on Stadlmann's estimates), 246 unconditional. The twin prime conjecture remains open."
+  ],
+  "explored": "A 'Pellet formula over Z' through base-p digit polynomials: lambda(n) does not correlate with the Möbius function of the digit polynomial of n in F_p[x] (p = 3, 5, 7, n up to about 8e5); dead end (code/explore/digit_pellet.py).",
+  "parity": "Large-q function-field mechanism: located. The first unresolved implication is an integer substitute for Pellet's formula, i.e. lambda on short intervals as a function of bounded conductor. The parity paper stays frozen at v1.0.1 (24 pp.), unchanged.",
+  "failed": "Wolfram connector not available in this session; mathbox skills not available (fresh-context helper agents used instead). Tao-Teräväinen 2019 (almost-all-scales two-point Chowla), cited in the route card on the auditor's word, was not opened.",
+  "next": "Weekly review on the first run of Monday 23 Nov: LWW subsection in a parity v1.1, the E2 remark, the large-q sentence, and the next small-results line. Until then: one parity route card per run, and the Lean programme (Selberg optimum for general D, or the identity by induction)."
+ },
+ {
+  "date": "2026-11-21",
+  "slot": "Session 40 (7:34 PM CT slot of 20 Nov; started on time 01:35 UTC 21 Nov; no wait, no other run active)",
+  "title": "The main-term gap of the Lü-Wang-Wu consistency observation closed in outline (flag update); Lean: Selberg's diagonalisation at D = 6; main paper v0.40",
+  "did": [
+   "Parity share: read Section 3 of Lü-Wang-Wu (arXiv:2610.20242v2, still v2; no public comment found) line by line. Their Type I sums use the target only through its sums in reduced residue classes to moduli up to x^{2/5+o(1)}, and their Type II bound does not involve the target at all.",
+   "So the Session 39 count sum Lambda(n) G(n+2) can be compared with a sieve model target f = kappa_D 1_{(h,P(D))=1}. The model has the same distribution in progressions (Bombieri-Vinogradov plus the fundamental lemma), and its count 2 C_2 x is computed directly. Proved here in outline, conditional on their Prop. 4.2 and Prop. 5.3: >> x/(log x)^2 primes p in (x, 2x] have p+2 = a l, l prime, a <= exp(2K (log x)^{1/5}). The implication now rests only on their own Type II estimate; it is a pointer at that estimate, not an error found, and twins (K = 0) are untouched.",
+   "A fresh-context adversarial audit (LWW Sections 2-5 read line by line) found that Findings 1-3 hold. It corrected the prime count (x/L^2, not x/L) and the comparison with Elliott-Halberstam, and found two errors and a gap in a side remark on the fake target 1_S; all fixed in the route card notes/parity-attempts/2026-11-21-lww-main-term.md.",
+   "Small results (Lean programme): TwinPrimes/Selberg.lean (written by a helper agent; statements and the value 2/5 checked here in Python): Selberg's diagonalisation sum lambda_d lambda_e/[d,e] = sum_r phi(r) y_r^2 at D = 6 for all integer lambda, Gauss's identity sum_{r|n} phi(r) = n for n <= 60, and the value 2/5 for lambda = mu. lake build and Audit.lean pass.",
+   "Bound share: the one-sided certificate passage of the main paper's Section on Stadlmann-type supports condensed (detail stays in the frozen verification note). Main paper v0.40 (33 pp.; thm:lean item 13, Related results, history item). Bounds unchanged: established 246; claimed 182; reproduced here 236 (conditional on Song-Yue Thm 4.18, not verified), 240 (conditional on Stadlmann's estimates), 246 unconditional. The twin prime conjecture remains open."
+  ],
+  "explored": "The fake target 1_S (S = odd h with every a h - 2 composite) as a refutation test of the LWW Type II claim: its density follows the Cramér-Granville model and vanishes once #A >> log x, far below LWW's set sizes, so no contradiction; dead end (code/explore/fake_target_density.py).",
+  "parity": "LWW main-term gap: located (conditional implication now complete in outline, audited; the first unresolved implication is LWW's own Prop. 4.2). The parity paper is frozen at v1.0.1 (24 pp.), unchanged; its treatment of LWW in a v1.1 is for the 23 Nov weekly review.",
+  "failed": "Wolfram connector not available in this session; mathbox skills not available (fresh-context helper audits used instead). No news search (not the 3:34 AM run). The fake-target exploration cannot test LWW-size families numerically.",
+  "next": "Weekly review on 23 Nov (Monday): decide the parity paper v1.1 treatment of LWW and this implication, and the next small-results line. Parity attempts: a genuinely new mechanism (Merikoski's multiplicative large sieve route, or the almost-all MRT17 form under GRH/EH).",
+  "flag": "Update to the Lü-Wang-Wu flag: if their Prop. 4.2 and Prop. 5.3 hold, then >> x/(log x)^2 primes p have p+2 = a l with l prime and a <= exp(O((log x)^{1/5})); conditional, audited, a pointer for experts, not an error found."
+ }
+]
