@@ -117,7 +117,7 @@ def T_values(R, mu, phi):
 # ================================================================== A  exact structure
 print("== A  exact structure ==")
 XA = 30000
-RA = 30000 ** 0.4  # ~ 61.6
+RA = 30000 ** 0.4  # ~ 61.8
 RAi = int(RA)
 NA = XA + 4
 isp_list = [False] * (NA + 1)
@@ -304,12 +304,13 @@ for x in (10 ** 6, 10 ** 7):
         cR = T0R - math.log(R)
         print("  theta=%.1f R=%9.1f | RR(+2)/x=%.4f T_R(2)=%.4f | R.L(+2)/x=%.4f L.R(+2)/x=%.4f | "
               "sum L_R^2/x - log R=%.4f (T_R(0)-log R=%.4f) | sum L L_R/x - log R=%.4f | "
-              "||E||^2/x=%.3f log(x/R)=%.3f | EE(+2)/x=%.4f  CS ratio=%.4f | Mtilde_R=%.4f"
-              % (th, R, rr2, T2R, rl, lr, rr0 - math.log(R), cR, ll_r - math.log(R), ee0, math.log(x / R), ee2, abs(ee2) / ee0, Mt))
+              "||E||^2/x=%.3f log(x/R)=%.3f | EE(+2)/x=%.4f  CS ratio=%.4f | Mtilde_R=%.4f | RR(+2) - x T_R(2) = %.0f (R^2 = %.3g)"
+              % (th, R, rr2, T2R, rl, lr, rr0 - math.log(R), cR, ll_r - math.log(R), ee0, math.log(x / R), ee2, abs(ee2) / ee0, Mt, (rr2 - T2R) * x, R * R))
         if th <= 0.4:
-            if R >= 500:
-                check("B pure sum Lambda_R(n)Lambda_R(n+2)/x within 2%% of 2C2 (x=%.0e, theta=%.1f, R >= 500; GY Thm 1.1 range)" % (x, th),
-                      abs(rr2 - 2 * C2) < 0.02 * 2 * C2, "%.4f" % rr2)
+            # [audit] the former check "within 2% of 2C2 once R >= 500" admitted a single case and was gated after
+            # seeing the data; GY Thm 1.1 gives no rate for the o(1).  Printed only; T_R(2) -> 2C2 is tested below.
+            print("   (info) pure sum/x - 2C2 = %+.4f (x=%.0e, theta=%.1f, R=%.1f); finite-R main term T_R(2) - 2C2 = %+.4f"
+                  % (rr2 - 2 * C2, x, th, R, T2R - 2 * C2))
             check("B pure sum equals x T_R(2) up to O(R^2) (|diff| <= 3 R^2/x)  (x=%.0e, theta=%.1f)" % (x, th),
                   abs(rr2 - T2R) * x <= 3 * R * R + 1e-9, "diff*x = %.1f, R^2 = %.1f" % ((rr2 - T2R) * x, R * R))
             check("B mixed sums Lambda_R(n)Lambda(n+2), Lambda(n)Lambda_R(n+2) within 0.02 of Mtilde_R = sum_{d<=R odd} mu(d)log(R/d)/phi(d) (x=%.0e, theta=%.1f; GY Thm 1.4, BV range)" % (x, th),
@@ -435,23 +436,31 @@ for (th, q), r in res.items():
         if not (r["vR"] > 1e-6 * r["vL"]):
             ok5 = False
 check("C1 Lambda_R twist mean = W X G_R(q) to 1e-6 W X for q <= R, qR <= X^0.8 (Poisson: only q | d contributes)", ok1)
-# G_R(q) -> mu(q)/phi(q) as R/q -> infinity (direct evaluation, R up to 10^6)
+# G_R(q) -> mu(q)/phi(q) as R/q -> infinity (GY Lemma 2.1, j = 0, k = q, at R/q).  Evaluated through the m-sum
+# G_R(q) = (mu(q)/q) sum_{m <= R/q, (m,q)=1} mu(m) log((R/q)/m)/m, for R = 10^3..10^7 while R/q <= len(mu).
+# [audit] The former absolute threshold 0.01 at R = 10^6 was not a prediction (Lemma 2.1 gives no usable constant)
+# and q = 210 passed with 1% margin.  Replaced by a scale-free convergence test: |error| at R = 10^6 is at most
+# 1/10 of |error| at R = 10^3, for every q.
 glines = []
 ok2 = True
 for q in (3, 5, 7, 30, 210):
     phq = q
     for p_ in set(_pf(q)):
         phq = phq // p_ * (p_ - 1)
-    errs = []
-    for R in (10 ** 3, 10 ** 4, 10 ** 5, 10 ** 6):
-        dq = np.arange(q, R + 1, q)
-        Gq = float((mu[dq] * np.log(R / dq) / dq).sum())
-        errs.append(Gq * phq / int(mu[q]) - 1)
-    glines.append("q=%d: %s" % (q, " ".join("%+.1e" % e for e in errs)))
-    if not (abs(errs[-1]) < 0.01 and abs(errs[-1]) < abs(errs[0])):
+    errs = {}
+    for R in (10 ** 3, 10 ** 4, 10 ** 5, 10 ** 6, 10 ** 7):
+        y = R / q
+        if int(y) >= len(mu):
+            continue
+        m_ = np.arange(1, int(y) + 1)
+        m_ = m_[(np.gcd(m_, q) == 1) & (mu[1:int(y) + 1] != 0)]
+        Gq = int(mu[q]) / q * float((mu[m_] * np.log(y / m_) / m_).sum())
+        errs[R] = Gq * phq / int(mu[q]) - 1
+    glines.append("q=%d: %s" % (q, " ".join("%+.1e" % errs[R] for R in sorted(errs))))
+    if not (abs(errs[10 ** 6]) <= 0.1 * abs(errs[10 ** 3])):
         ok2 = False
-check("C1 G_R(q) phi(q)/mu(q) - 1 -> 0 (|.| < 0.01 at R = 10^6 and smaller than at R = 10^3): Lambda_R reproduces the major arc",
-      ok2, "; ".join(glines))
+check("C1 G_R(q) phi(q)/mu(q) - 1 -> 0 (|.| at R = 10^6 at most 1/10 of |.| at R = 10^3; R = 10^3..10^7 printed): "
+      "Lambda_R reproduces the major arc", ok2, "; ".join(glines))
 check("C2 Lambda_R twists rigid: Var_a(Lambda_R) < 1e-8 Var_a(Lambda) whenever qR <= X^0.8", ok3)
 check("C3 E_R inherits Lambda's non-rigidity: |Var_a(E_R)/Var_a(Lambda) - 1| < 1e-3 whenever qR <= X^0.8", ok4)
 check("C4 leakage control: once q > R and qR > 3X, Var_a(Lambda_R) is no longer negligible (> 1e-6 Var_a(Lambda))", ok5,
@@ -478,8 +487,12 @@ vE1, vN1 = total_var(250000, 0.4, qps)
 vE2, vN2 = total_var(1000000, 0.4, qps)
 eE = math.log(vE2 / vE1) / math.log(4)
 eN = math.log(vN2 / vN1) / math.log(4)
-check("C5 sum over primes q in [100,400] of Var_a(E_R) grows like X^e, e in [0.8, 1.3] (X = 2.5e5 -> 1e6, theta = 0.4): not rigid",
-      0.8 <= eE <= 1.3, "e = %.3f (%d moduli)" % (eE, len(qps)))
-check("C5 random +-1 control exponent in [0.8, 1.2]", 0.8 <= eN <= 1.2, "e = %.3f" % eN)
+# [audit] The former window e in [0.8, 1.3] was labelled "not rigid", but e = 0.85 would be consistent with rigidity
+# (Var = O(X^{1-eta})).  A two-point finite-X exponent cannot certify non-rigidity.  The check now tests consistency
+# with the exponent 1 predicted a priori (GRH + linear independence heuristic for Lambda; exact in mean for +-1).
+check("C5 sum over primes q in [100,400] of Var_a(E_R) grows like X^e with |e - 1| <= 0.1 (X = 2.5e5 -> 1e6, theta = 0.4): "
+      "consistent with the predicted exponent 1; illustration only, does not certify non-rigidity",
+      abs(eE - 1) <= 0.1, "e = %.3f (%d moduli)" % (eE, len(qps)))
+check("C5 random +-1 control exponent with |e - 1| <= 0.1", abs(eN - 1) <= 0.1, "e = %.3f" % eN)
 print("C time %.1fs" % (time.time() - T0))
 print("\nTOTAL: %d PASS, %d FAIL, %.1fs" % (NPASS, NFAIL, time.time() - T0))
