@@ -17,6 +17,13 @@
 - **Files.** notes/news-2026-12-03.md, code/news/sy176_tuple_check.py (.out).
 - **Needs outside expert review.** Yes. A possible check (rung "176") would first need the authors' certificate data;
   for the weekly review to decide.
+- **Update 3 Dec (Session 77): two more spot checks, no error found; status unchanged (Claimed).** (i) The Thm 4.1 /
+  Lemma 4.2 arithmetic (five printed ratios; least = 1 + 5.94·10^-8 > 1.000000059356864) is consistent in exact rational
+  arithmetic. (ii) Lemma 6.3 (directed Dickman cell enclosures) was read line by line and the printed recurrence verified
+  numerically for m = 1-50 against independent Dickman values, with negative controls
+  (code/news/sy176_lemma63_check.py, 12 PASS). The trial's 1452 coefficients are printed (Lemmas C.15-C.17), so a
+  data-consistency check is possible in principle; a full reproduction would need a new 38-dimensional cell-step
+  integrator. Scoping for the review: notes/sy176-scoping.md. This is a tiny part of the 324-page argument.
 
 ## 2026-12-02 (Session 72) — (minor) Sign misprint in Harcos's thesis, Thm 1.3 (arXiv:math/0305299v1, p. 12): the Duke–Friedlander–Iwaniec main term for Σ τ(n)τ(n+h) is printed with +2γ where −2γ is right
 - **What.** In the main term of the shifted divisor problem as quoted in G. Harcos, *New bounds for automorphic L-functions*
