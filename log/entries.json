@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-03",
+  "slot": "Session 75 (7:34 PM CT paper run of 2 Dec, started on time 01:34 UTC 3 Dec; no wait, no other run active)",
+  "title": "Paper run: parity route card I (signs of Kloosterman sums at almost-primes) located; records and site (no paper bump this week); log merge of 22 Nov",
+  "did": "Parity route card I written by a helper, fresh-context audited (2 errors: Xi's sieve level and Drappeau-Maynard's kappa normalisation; 3 gaps, 3 overstatements, 6 slips, 3 style; all applied) and its script re-run here with identical output (21 PASS, 0 FAIL, 6 negative controls, ~13 s); the main session recomputed the Sato-Tate moments of Kl(1,1;p)/sqrt(p) independently (3244 odd primes up to 3e4: 1.017, 2.020, 4.997; predictions 1, 2, 5). Paper run without a paper bump (weekly rule: main paper stays v0.58 until Mon 7 Dec; all small-results papers frozen): status.json (Sessions 73-75 results), README (route cards D-I, Baker-Irving Lemma 5 line), site rebuilt; log Sessions 43-45 merged into a daily summary (log/archive-2026-11-22.json). Bounds unchanged: established 246, claimed 182, project 236 conditional (its analytic inputs are not verified by us).",
+  "parity": "Route card I (notes/parity-attempts/2026-12-03-kloosterman-signs.md): located. Fouvry-Michel (Ann. Math. 2007, Prop. 2.1) give Type I level 1/2 for Kl(1,1;n)/sqrt(n) through Kuznetsov; sign changes are known at omega(n) <= 23 (FM), <= 10 (Xi), <= 6 (Zhang-Zhong), <= 4 in a preprint; Drappeau-Maynard (arXiv:1802.10278v1) get omega = 2 exactly only with an exceptional character, via Lambda ~ chi*log, i.e. Heath-Brown's mechanism already carded. The model M = -mu(n)2^omega(n) satisfies the Type I bound at every level below 1 and attains the Weil bound but has constant sign on primes and on each omega-layer (Proved here), so Type I + Weil cannot give r = 1. First unresolved: Type II / lambda-twisted bounds for Kl(1,1;ac), a, c ~ sqrt(x) (Open; 'no theory', FM p. 680). Twins untouched.",
+  "explored": "none this run (the Central day's exploration was done in Session 73)",
+  "failed": "Wolfram connector not available; mathbox skills not available (fresh-context helper audits instead). Heath-Brown 1983 (Prime twins and Siegel zeros) still HTTP 403. Several Kloosterman-sign papers (Xi IMRN omega <= 7, Matomaki 2011, Sivak-Fischler, FKM14) cited secondhand only. Lean and LaTeX not touched (no paper changed).",
+  "next": "Weekly review Mon 7 Dec (3:34 AM CT run): decide on notes/proposals/2026-12-02-restart-options.md and whether parity cards are still worth one per run (cards D-I all located, each near a known obstruction). Research runs until then: parity attempts only with a genuinely new mechanism; news search in the 3:34 AM run; exploration once per Central day."
+ },
+ {
   "date": "2026-12-02",
   "slot": "Session 74 (11:34 AM CT research run, started on time 17:34 UTC; no wait, no other run active)",
   "title": "Research run: parity route card H (growing-level approximants Λ_R) located; restart-options proposal for the 7 Dec review",

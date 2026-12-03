@@ -710,6 +710,11 @@
    "label": "Proved here (possibly folklore) + Computed",
    "text": "Session 74 parity card H (divisor-sum approximants Lambda_R of growing level): any approximant of level D with qD <= X^{1-eps} has a-independent twists at a/q, so the residual's twists are as non-rigid as Lambda's; Lambda_R Lambda_R(+2) is known only for R <= X^{1/2-eps}, where HL(2) is equivalent to sum E_R E_R(+2) = o(X). Located; first unresolved: rigidity for X^{1-eps}/q < R < 2X (Open).",
    "where": "notes/parity-attempts/2026-12-02-growing-level.md; code/parity/growing_level_check.py"
+  },
+  {
+   "label": "Proved here (possibly folklore) + Computed",
+   "text": "Session 75 parity card I (signs of Kloosterman sums at almost-primes): Fouvry-Michel's spectral Type I level 1/2 plus a sieve gives sign changes at omega <= 23 (now <= 6 published, <= 4 in preprints); Drappeau-Maynard reach omega = 2 only under an exceptional character (Heath-Brown's Siegel-zero mechanism, already carded). The model M = -mu(n)2^omega(n) satisfies the Type I bound at every level below 1 and attains the Weil bound yet has constant sign on primes and on each omega-layer, so Type I + Weil cannot give r = 1. Located; first unresolved: Type II / lambda-twisted bounds for Kl(1,1;ac) (Open). Audited (2 errors, 3 gaps, 3 overstatements fixed).",
+   "where": "notes/parity-attempts/2026-12-03-kloosterman-signs.md; code/parity/kloosterman_signs_check.py"
   }
  ],
  "ideas": [
@@ -1372,6 +1377,12 @@
    "origin": "own",
    "status": "ruled out",
    "note": "Both located: Lambda is not multiplicative, so dilation transfer fails; growing level only changes the principal-character part."
+  },
+  {
+   "idea": "Signs of Kloosterman sums at almost-primes as a parity model with spectral input (card I, Session 75)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Located: the only parity break there is the exceptional-character input, i.e. Heath-Brown's mechanism; the spectral input is level 1/2 Type I."
   }
  ],
  "phase": "B",
