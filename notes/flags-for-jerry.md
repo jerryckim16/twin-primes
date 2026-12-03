@@ -1,5 +1,23 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-03 (Session 76) — New claimed record: Song–Yue arXiv:2612.03693v1 (2 Dec 2026) claims H_1 ≤ 176, below the 182 previously claimed
+- **What.** A 324-page preprint by Zhao Song and Song Yue (the authors of the 236 paper the project reproduced conditionally)
+  claims DHL[38, 2], and hence H_1 ≤ 176, from an admissible 38-tuple of diameter 176.
+  - Method: a "hereditary" Maynard weight, OpenAI-style recovery of the residual square, a five-prime minorant,
+    finite-field Fourier bounds (Katz-type), and support covers.
+  - The final positivity margin (Thm 4.1, PDF p. 36) is p/d ≥ 1.000000059, i.e. about **6·10^-8 relative**.
+- **Why it matters.** If correct, it is the lowest claimed bound. The project's "claimed" number moves from 182 to 176.
+  The established bound (246) and the project's reproduced bound (236, conditional) do not change. It says nothing about
+  twin primes: sieve methods stop at 6 even under GEH (parity barrier).
+- **Evidence label.** Claimed (preprint v1, one day old).
+- **Checked by us.** Only the admissible 38-tuple: 38 distinct shifts, diameter 176, admissible, and the omitted residues
+  match the paper (code/news/sy176_tuple_check.py, PASS). The abstract and §2 overview were read.
+- **Not checked.** The sieve argument, the exact enclosures, and whether such a thin margin survives the analytic error
+  terms. No code or data are mentioned in the text.
+- **Files.** notes/news-2026-12-03.md, code/news/sy176_tuple_check.py (.out).
+- **Needs outside expert review.** Yes. A possible check (rung "176") would first need the authors' certificate data;
+  for the weekly review to decide.
+
 ## 2026-12-02 (Session 72) — (minor) Sign misprint in Harcos's thesis, Thm 1.3 (arXiv:math/0305299v1, p. 12): the Duke–Friedlander–Iwaniec main term for Σ τ(n)τ(n+h) is printed with +2γ where −2γ is right
 - **What.** In the main term of the shifted divisor problem as quoted in G. Harcos, *New bounds for automorphic L-functions*
   (Princeton thesis), Thm 1.3, the constant λ_aq = 2γ + log(aq²/(a,q)²) should read −2γ + log(aq²/(a,q)²). Its q = 1 term

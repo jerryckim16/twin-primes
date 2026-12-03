@@ -1,0 +1,16 @@
+38 distinct, diameter 176: True
+p=2: omitted [1]
+p=3: omitted [1]
+p=5: omitted [2]
+p=7: omitted [5]
+p=11: omitted [4]
+p=13: omitted [2]
+p=17: omitted [12]
+p=19: omitted [15]
+p=23: omitted [22]
+p=29: omitted [13, 22]
+p=31: omitted [3, 17]
+p=37: omitted [3, 11, 21, 25, 27, 31, 32]
+admissible: True ; paper's omitted residues are omitted: True
+control (replace 176 by 177) admissible: False
+RESULT: PASS

@@ -3,6 +3,23 @@
 Each entry: date, session, idea, what was tried, outcome (dead end / inconclusive / promising), why.
 "Promising" is not a result: it goes to the ideas ledger (origin "exploration") and needs the usual checks.
 
+## 2026-12-03, Session 76 -- Can a learned classifier predict lambda(p+2) from the residues of p? (statistical learning)
+- **Idea.** A field not used before: supervised learning. A sieve sees only local data, i.e. residues of p. If any function
+  of finitely many residues predicted the parity λ(p+2) better than chance, that would be a local parity signal. The
+  parity heuristic says that no such signal exists.
+- **Tried.** code/explore/lambda_shifted_prime_learn.py (/usr/bin/python3 -I, numpy; 27 s; .out).
+  - Data: 664,577 primes 5 ≤ p ≤ 1e7; train on p < 5e6, test on 5e6 < p ≤ 1e7.
+  - Features: 357 one-hot residues of p mod q for primes q ≤ 47, and mod 8, 9, 25.
+  - Model: L2-regularised logistic regression.
+- **Outcome: dead end.**
+  - Test accuracy 0.49931 against a majority baseline of 0.50002: a gain of −0.80 s.e.
+  - Control C1, the same model on permuted training labels: +0.99 s.e.
+  - Positive control C2, the local target "3 | p+2 or 5 | p+2": learned perfectly (accuracy 1.000, +435 s.e.).
+  - Conditional means of λ(p+2) by p mod 3, 5, 7, 8: all within 2.5 s.e. of 0. The largest is p ≡ 1 mod 8 at −2.5 s.e.,
+    one of 16 cells, so not significant after multiple testing.
+- **Why.** Consistent with the parity heuristic, and with the fact that a residue condition on p fixes only the local
+  factors of p + 2, not the parity of its large prime factors. Expected; cheap; nothing to promote.
+
 ## 2026-12-02, Session 73 -- Integer-valued Beurling generalized primes with prescribed twin counts (Beurling generalized primes)
 - **Idea.** A field not used before: Beurling systems. If a set P of integers has pi_P(x) = li(x) + O(1) and its
   multiplicative closure (counted with multiplicity) has N_P(x) = A x + O(x^{1/2}) (an RH-quality "PNT-level" package),
