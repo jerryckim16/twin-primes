@@ -1,0 +1,29 @@
+# Pilot scan: M_{50,1/49} (H_2 under GEH at k = 50) — data for the 7 Dec review
+
+Session 77 (11:34 AM CT research run, 3 Dec 2026). Restart option (D1) of notes/proposals/2026-12-02-restart-options.md,
+with the correction of notes/literature-check-h2-geh-k50.md (PM8b's remark after Thm 3.12 allows ε = 1/(k−1) = 1/49).
+**Pilot data only: the review decides whether (D1) is restarted.** Question: is M_{50,1/49} > 4? (If yes, PM8b Thm 3.12(ii)
+would give DHL[50,3] and H_2 ≤ 246 under GEH, vs. PM8b's 252 at k = 51. Small, conditional on GEH; nothing about twins.)
+
+## Data (Computed: exact Rayleigh quotients of rational vectors, `code/scan_eps.py 50 D 1/49`, existing certified pipeline
+`code/mk_general.py`, EVEN_ONLY; /usr/bin/python3 with python-flint 0.9.0; logs `runs/scan_k50_geh_D*.{jsonl,log}`)
+
+| D | basis size | certified lower bound for M_{50,1/49} | (ε = 1/50, earlier runs) |
+|---|---|---|---|
+| 20 | 707 | 3.978086626973 | 3.977610309474 |
+| 22 | 1041 | 3.985451720084 | — |
+| 24 | 1508 | 3.990157956760 | — |
+| 25 | 1780 | 3.991741896515 | — |
+| 27 | 2526 | D27_VALUE | — |
+
+All are certified lower bounds, all < 4: none proves M_{50,1/49} > 4. (No second program was run, since nothing is claimed.)
+
+## Extrapolation (Heuristic, `code/extrapolate_eps.py` models on D = 20, 22, 24)
+- Geometric (Aitken): limit 3.99849. Power law: limit 4.00180 (α = 3.90).
+- Their predictions for D = 25: 3.99183 / 3.99187; observed 3.99174 (below both). For D = 27: 3.99423 / 3.99445;
+  observed D27_VALUE.
+- Calibration: at ε = 1/25 the same models from D = 18, 20, 22 predicted 4.0119 / 4.0214; the certified D = 27 value is
+  4.00431 and still rising, and the method is known to be optimistic by up to 0.0012 at k = 50 (proposal).
+
+## Outcome
+OUTCOME_TEXT
