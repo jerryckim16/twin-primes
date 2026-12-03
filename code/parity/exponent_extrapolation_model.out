@@ -1,0 +1,18 @@
+# Lambda_1..3 to 10000003: 5.2s
+
+model level y=30: pair singular series H_y = 1.33028 (2C_2 = 1.32032)
+   x=1e+06 k=1: T_k^model (2C2-norm)=1.00431  (H_y-norm)=0.99680  twist 2D/(k 2C2 x L^(k-1))=-2.00856  D/x=-1.3260
+   x=1e+06 k=2: T_k^model (2C2-norm)=0.90207  (H_y-norm)=0.89532  twist 2D/(k 2C2 x L^(k-1))=-0.20599  D/x=-3.7574
+   x=1e+06 k=3: T_k^model (2C2-norm)=0.80737  (H_y-norm)=0.80133  twist 2D/(k 2C2 x L^(k-1))=-0.04623  D/x=-17.4745
+   x=1e+07 k=1: T_k^model (2C2-norm)=1.00710  (H_y-norm)=0.99956  twist 2D/(k 2C2 x L^(k-1))=-2.01419  D/x=-1.3297
+   x=1e+07 k=2: T_k^model (2C2-norm)=0.91728  (H_y-norm)=0.91041  twist 2D/(k 2C2 x L^(k-1))=-0.18220  D/x=-3.8775
+   x=1e+07 k=3: T_k^model (2C2-norm)=0.83472  (H_y-norm)=0.82848  twist 2D/(k 2C2 x L^(k-1))=-0.03881  D/x=-19.9677
+
+model level y=1000: pair singular series H_y = 1.32049 (2C_2 = 1.32032)
+   x=1e+06 k=1: T_k^model (2C2-norm)=0.96106  (H_y-norm)=0.96094  twist 2D/(k 2C2 x L^(k-1))=-1.92205  D/x=-1.2689
+   x=1e+06 k=2: T_k^model (2C2-norm)=0.86279  (H_y-norm)=0.86268  twist 2D/(k 2C2 x L^(k-1))=-0.19106  D/x=-3.4852
+   x=1e+06 k=3: T_k^model (2C2-norm)=0.76933  (H_y-norm)=0.76924  twist 2D/(k 2C2 x L^(k-1))=-0.04030  D/x=-15.2327
+   x=1e+07 k=1: T_k^model (2C2-norm)=0.96433  (H_y-norm)=0.96421  twist 2D/(k 2C2 x L^(k-1))=-1.92864  D/x=-1.2732
+   x=1e+07 k=2: T_k^model (2C2-norm)=0.87796  (H_y-norm)=0.87785  twist 2D/(k 2C2 x L^(k-1))=-0.17562  D/x=-3.7374
+   x=1e+07 k=3: T_k^model (2C2-norm)=0.79997  (H_y-norm)=0.79987  twist 2D/(k 2C2 x L^(k-1))=-0.03967  D/x=-20.4125
+# done 7s
