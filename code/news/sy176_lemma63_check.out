@@ -1,0 +1,19 @@
+PASS Thm 4.1: min ratio is the last row
+PASS Thm 4.1: min ratio > 1.000000059356864 (excess 1.202e-15)
+   relative margin min ratio - 1 = 5.935687e-08
+PASS Lemma 6.3 m=1: L_j <= rho(j/m) <= U_j for all j <= 3m (max width 0.062)
+PASS Lemma 6.3 m=1: cell masses inside (59) (max rel width 0.39)
+PASS Lemma 6.3 m=2: L_j <= rho(j/m) <= U_j for all j <= 3m (max width 0.00455)
+PASS Lemma 6.3 m=2: cell masses inside (59) (max rel width 0.0532)
+PASS Lemma 6.3 m=3: L_j <= rho(j/m) <= U_j for all j <= 3m (max width 0.0009)
+PASS Lemma 6.3 m=3: cell masses inside (59) (max rel width 0.0132)
+PASS Lemma 6.3 m=7: L_j <= rho(j/m) <= U_j for all j <= 3m (max width 3.04e-5)
+PASS Lemma 6.3 m=7: cell masses inside (59) (max rel width 0.000577)
+PASS Lemma 6.3 m=20: L_j <= rho(j/m) <= U_j for all j <= 3m (max width 4.56e-7)
+PASS Lemma 6.3 m=20: cell masses inside (59) (max rel width 9.79e-6)
+PASS Lemma 6.3 m=50: L_j <= rho(j/m) <= U_j for all j <= 3m (max width 1.17e-8)
+PASS Lemma 6.3 m=50: cell masses inside (59) (max rel width 2.61e-7)
+control m=2: without 1/(30m^5): 4 indices with L_j > rho; without eta: 2 indices outside
+control m=7: without 1/(30m^5): 14 indices with L_j > rho; without eta: 7 indices outside
+control m=20: without 1/(30m^5): 40 indices with L_j > rho; without eta: 20 indices outside
+ALL PASS
