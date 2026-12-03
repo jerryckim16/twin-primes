@@ -1,4 +1,4 @@
-# sieve and factorisation to 1000002: 0.7s; 78498 primes; max odd-exponent primes per m = 7
+# sieve and factorisation to 1000002: 0.6s; 78498 primes; max odd-exponent primes per m = 7
 PASS A1 core(n(n+2)) is squarefree and n(n+2)/core is a square, all n<=1e5 (failures 0)
 PASS A2 (n+1)^2 - c k^2 = 1 with c = core(n(n+2)), all n<=1e5 (failures 0)
 PASS A3 n(n+2) is never a square (so E P = 0 under Rademacher) 
@@ -14,6 +14,7 @@ PASS B3 #{c: r>=2} <= sqrt((x+2)/2)+1 and sum r(r-1) <= that * R(R-1) (684, 1900
 PASS C1 empirical mean of P over 2000 Rademacher vertices is 0 (z = 0.00)
 PASS C2 empirical E P^2 = sum_c r(c)^2 (z = -2.89)
 PASS NEG C2-neg against Var = 2x fails as expected (z = -36.6)
+PASS C3 replication, seeds 1,2,3 and pooled 8000 vertices (z = 0.17, -0.62, -0.82; pooled z = -1.99; pooled E P^4/V^2 = 2.898)
 # D: P_x(f)/x at vertices
 #   lambda             x=  10000: P=      12 P/x=+0.00120 P/sqrt(x)=   +0.12  x= 100000: P=     258 P/x=+0.00258 P/sqrt(x)=   +0.82  x=1000000: P=      68 P/x=+0.00007 P/sqrt(x)=   +0.07
 #   one                x=  10000: P=   10000 P/x=+1.00000 P/sqrt(x)= +100.00  x= 100000: P=  100000 P/x=+1.00000 P/sqrt(x)= +316.23  x=1000000: P= 1000000 P/x=+1.00000 P/sqrt(x)=+1000.00
@@ -41,5 +42,5 @@ PASS E2 A_x(t)/x = (1/x) sum t^{w_n} decreases in x for t<1 (numerics only) {0.2
 # E MC: x=1e5 t=0.5: exact E P = 63.37, MC mean = 70.44 (se 9.65); omega(n(n+2)) version = -2.59
 PASS E3 Monte Carlo mean of P over 2000 biased vertices (t=0.5) = exact formula (z = 0.73)
 PASS NEG E3-neg same test with omega(n(n+2)) in place of omega(core) fails as expected (z = 7.6)
-# runtime 16.8s
-SUMMARY 19 PASS, 0 FAIL (negative controls counted as PASS when they fail as expected)
+# runtime 40.8s
+SUMMARY 20 PASS, 0 FAIL (negative controls counted as PASS when they fail as expected)

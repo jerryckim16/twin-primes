@@ -228,6 +228,22 @@ print(f"# C: x=1e5, V = sum r^2 = {V} (diagonal {XC}, off-diagonal {V-XC}); empi
 report(abs(z_mean) < 4, "C1 empirical mean of P over 2000 Rademacher vertices is 0", f"(z = {z_mean:.2f})")
 report(abs(z_var) < 4, "C2 empirical E P^2 = sum_c r(c)^2", f"(z = {z_var:.2f})")
 neg(abs((s2 - 2 * XC) / sd_s2) >= 4, "C2-neg against Var = 2x", f"(z = {(s2-2*XC)/sd_s2:.1f})")
+# replication with three further seeds (the first seed gave z near -2.9; check that this is a fluctuation)
+zs = []
+for seed in (1, 2, 3):
+    rr = np.random.default_rng(seed)
+    Q = []
+    for _ in range(B // 100):
+        b = rr.choice(np.array([-1, 1], dtype=np.int8), size=(100, NP + 1))
+        b[:, NP] = 1
+        Q.append(P_of(f_values(b, XC + 3), XC))
+    Q = np.concatenate(Q).astype(np.float64)
+    q2, q4 = np.mean(Q ** 2), np.mean(Q ** 4)
+    zs.append((q2 - V) / math.sqrt((q4 - q2 ** 2) / B))
+    Ps = np.concatenate([Ps, Q])
+zpool = (np.mean(Ps ** 2) - V) / math.sqrt((np.mean(Ps ** 4) - np.mean(Ps ** 2) ** 2) / Ps.size)
+report(all(abs(z) < 4 for z in zs) and abs(zpool) < 4, "C3 replication, seeds 1,2,3 and pooled 8000 vertices",
+       f"(z = {', '.join(f'{z:.2f}' for z in zs)}; pooled z = {zpool:.2f}; pooled E P^4/V^2 = {np.mean(Ps**4)/V**2:.3f})")
 
 
 # ---------- D: named vertices ----------
