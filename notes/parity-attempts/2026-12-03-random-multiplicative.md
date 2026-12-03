@@ -130,7 +130,7 @@ p | d):
 - [TT] Tao–Teräväinen arXiv:2512.01739v2, Thm 3.1(ii) and Remark 3.2 (pp. 24–25): a natural-density bound
   (1/N)Σ λ(a₁n+b₁)λ(a₂n+b₂) ≪ (log N)^{−c} for N outside a set E of logarithmic density ≪ (log X)^{−c}.
 - This replaces "almost every vertex" by "almost every scale". It is again an exceptional-set statement, already used
-  in the project (2026-11-15 TT card).
+  in the project (2026-11-15-tt25-level-logc.md).
 - So the only vertex-specific input is "λ is non-pretentious", and the step to o(x) is the corrected Elliott
   conjecture at shift 2. Specialised to λ, that step is the target. The no-go criterion holds.
 
@@ -138,8 +138,9 @@ p | d):
 Let f(p) = −1 with probability (1+t)/2, independently, for 0 ≤ t ≤ 1. Then E f(p) = −t and, by P1,
 E P_x(t) = Σ_{n≤x} (−t)^{w_n} with w_n := ω(core(n(n+2))).
 
-**P7 (Proved here).** g_t(m) := (−t)^{ω(core m)} is multiplicative, with g_t(p^a) = (−t)^{a mod 2}. For odd n,
-E P-term = g_t(n)g_t(n+2), because (n, n+2) = 1. For n = 2a it equals g_t(a)g_t(a+1), because core(4a(a+1)) = core(a)core(a+1).
+**P7 (Proved here).** g_t(m) := (−t)^{ω(core m)} is multiplicative, with g_t(p^a) = (−t)^{a mod 2}. The n-th term of
+E P_x(t) is g_t(n)g_t(n+2) for odd n, because (n, n+2) = 1. For n = 2a it is g_t(a)g_t(a+1), because
+core(4a(a+1)) = core(a)core(a+1).
 So E P_x(t) is a deterministic two-point correlation of g_t, and at t = 1 it equals P_x(λ) (Computed E1: 68 = 68).
 
 **P8 (Proved here: trivial and parity-blind).** For every fixed t ∈ [0,1), Σ_{n≤x} t^{w_n} = o(x). Hence |E P_x(t)| = o(x).
@@ -176,8 +177,8 @@ x = 10⁴, 10⁵, 10⁶, and the t = 0.5 analogue drifts (0.83, 0.78, 0.75).
 - The last search returned arXiv:2412.17583 (log-averaged independence of Ω(n), Ω(n+1); abstract-level search snippet
   only, not opened beyond the version stamp v3) and [TT] above.
 - [TT] Thm 1.7 (p. 8) gives P(ω(n) = ω(n+1)) asymptotics for almost all x via Thm 3.1, the non-pretentious case for
-  e(αω) with α away from integers. This is again an exceptional-set statement, and the frequency α = 1/2 (the parity)
-  is exactly the non-pretentious λ case.
+  e(αω) with α away from integers. This is again an exceptional-set statement. (Observation, not from [TT]: at
+  α = 1/2, e(αΩ(n)) = λ(n), so the parity frequency is the non-pretentious λ case.)
 - No asymptotic for Σ_n (−t)^{w_n}, or for Σ g_t(n)g_t(n+2), at any fixed t ∈ (0,1) with parity-sensitive precision was
   found in the sources searched.
 
