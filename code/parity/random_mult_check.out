@@ -1,0 +1,45 @@
+# sieve and factorisation to 1000002: 0.7s; 78498 primes; max odd-exponent primes per m = 7
+PASS A1 core(n(n+2)) is squarefree and n(n+2)/core is a square, all n<=1e5 (failures 0)
+PASS A2 (n+1)^2 - c k^2 = 1 with c = core(n(n+2)), all n<=1e5 (failures 0)
+PASS A3 n(n+2) is never a square (so E P = 0 under Rademacher) 
+PASS NEG A-neg core(n)core(n+2) for even n fails as expected (wrong at 16668 of 50000 even n)
+# x=10000: distinct cores 9917, max r_x(c) = 7 at c = 3, #classes with r>=2: 64, sum r^2 = 10234, sum r(r-1) = 234
+# x=100000: distinct cores 99747, max r_x(c) = 9 at c = 3, #classes with r>=2: 211, sum r^2 = 100664, sum r(r-1) = 664
+# x=1000000: distinct cores 999225, max r_x(c) = 11 at c = 3, #classes with r>=2: 684, sum r^2 = 1001900, sum r(r-1) = 1900
+PASS B1 each class {n<=1e6: core(n(n+2))=c} is exactly {T_j(u1)-1 <= x}, u1 = fundamental Pell solution (classes with r>=2: 684; failures 0)
+PASS B2 r_x(c) <= floor(log(2(x+1))/log eps_c) for every c, x=1e6 (max slack 0)
+PASS NEG B2-neg same bound with eps_c^2 fails as expected 
+PASS B3 #{c: r>=2} <= sqrt((x+2)/2)+1 and sum r(r-1) <= that * R(R-1) (684, 1900 <= 77880)
+# C: x=1e5, V = sum r^2 = 100664 (diagonal 100000, off-diagonal 664); empirical mean 0.01, mean square 92150.4, fourth moment / V^2 = 2.548 (Gaussian 3)
+PASS C1 empirical mean of P over 2000 Rademacher vertices is 0 (z = 0.00)
+PASS C2 empirical E P^2 = sum_c r(c)^2 (z = -2.89)
+PASS NEG C2-neg against Var = 2x fails as expected (z = -36.6)
+# D: P_x(f)/x at vertices
+#   lambda             x=  10000: P=      12 P/x=+0.00120 P/sqrt(x)=   +0.12  x= 100000: P=     258 P/x=+0.00258 P/sqrt(x)=   +0.82  x=1000000: P=      68 P/x=+0.00007 P/sqrt(x)=   +0.07
+#   one                x=  10000: P=   10000 P/x=+1.00000 P/sqrt(x)= +100.00  x= 100000: P=  100000 P/x=+1.00000 P/sqrt(x)= +316.23  x=1000000: P= 1000000 P/x=+1.00000 P/sqrt(x)=+1000.00
+#   chi_-4 (f(2)=+1)   x=  10000: P=   -5000 P/x=-0.50000 P/sqrt(x)=  -50.00  x= 100000: P=  -50000 P/x=-0.50000 P/sqrt(x)= -158.11  x=1000000: P= -500000 P/x=-0.50000 P/sqrt(x)= -500.00
+#   chi_-3             x=  10000: P=   -3332 P/x=-0.33320 P/sqrt(x)=  -33.32  x= 100000: P=  -33332 P/x=-0.33332 P/sqrt(x)= -105.41  x=1000000: P= -333332 P/x=-0.33333 P/sqrt(x)= -333.33
+#   chi_5              x=  10000: P=   -2000 P/x=-0.20000 P/sqrt(x)=  -20.00  x= 100000: P=  -20004 P/x=-0.20004 P/sqrt(x)=  -63.26  x=1000000: P= -200000 P/x=-0.20000 P/sqrt(x)= -200.00
+#   chi_-7             x=  10000: P=   -1428 P/x=-0.14280 P/sqrt(x)=  -14.28  x= 100000: P=  -14284 P/x=-0.14284 P/sqrt(x)=  -45.17  x=1000000: P= -142858 P/x=-0.14286 P/sqrt(x)= -142.86
+#   chi_-8             x=  10000: P=       0 P/x=+0.00000 P/sqrt(x)=   +0.00  x= 100000: P=       0 P/x=+0.00000 P/sqrt(x)=   +0.00  x=1000000: P=       0 P/x=+0.00000 P/sqrt(x)=   +0.00
+#   chi_8              x=  10000: P=       4 P/x=+0.00040 P/sqrt(x)=   +0.04  x= 100000: P=       0 P/x=+0.00000 P/sqrt(x)=   +0.00  x=1000000: P=       8 P/x=+0.00001 P/sqrt(x)=   +0.01
+#   chi_12             x=  10000: P=    1678 P/x=+0.16780 P/sqrt(x)=  +16.78  x= 100000: P=   16694 P/x=+0.16694 P/sqrt(x)=  +52.79  x=1000000: P=  166706 P/x=+0.16671 P/sqrt(x)= +166.71
+#   chi_13             x=  10000: P=    -772 P/x=-0.07720 P/sqrt(x)=   -7.72  x= 100000: P=   -7694 P/x=-0.07694 P/sqrt(x)=  -24.33  x=1000000: P=  -76920 P/x=-0.07692 P/sqrt(x)=  -76.92
+#   random#0           x=  10000: P=     156 P/x=+0.01560 P/sqrt(x)=   +1.56  x= 100000: P=      80 P/x=+0.00080 P/sqrt(x)=   +0.25  x=1000000: P=   -1080 P/x=-0.00108 P/sqrt(x)=   -1.08
+#   random#1           x=  10000: P=     -46 P/x=-0.00460 P/sqrt(x)=   -0.46  x= 100000: P=    -482 P/x=-0.00482 P/sqrt(x)=   -1.52  x=1000000: P=    -872 P/x=-0.00087 P/sqrt(x)=   -0.87
+#   random#2           x=  10000: P=     102 P/x=+0.01020 P/sqrt(x)=   +1.02  x= 100000: P=    -180 P/x=-0.00180 P/sqrt(x)=   -0.57  x=1000000: P=     880 P/x=+0.00088 P/sqrt(x)=   +0.88
+PASS D1 P_x(+1) = x 
+PASS D2 chi_-4 vertex: P_x = -ceil(x/2) + S(floor(x/2)), |S|<=1, every x<=1e6 
+PASS NEG D2-neg formula -floor(x/2) without the boundary term fails as expected 
+PASS D3 |P_x(lambda)| < 0.05 x at x=1e4,1e5,1e6 (numerics only) [12, 258, 68]
+# E: exact E P_x(t) = sum_n (-t)^{w_n}, w_n = omega(core(n(n+2))); A_x(t) = sum_n t^{w_n} (trivial bound)
+#   x=  10000 mean w = 3.872  t=0.25: E/x=+8.177e-04 A/x=1.364e-02 E/(x L^(-2-2t))=+0.211 | t=0.5: E/x=+1.841e-03 A/x=9.045e-02 E/(x L^(-2-2t))=+1.439 | t=0.75: E/x=+2.133e-03 A/x=3.448e-01 E/(x L^(-2-2t))=+5.057 | t=1.0: E/x=+1.200e-03 A/x=1.000e+00 E/(x L^(-2-2t))=+8.635
+#   x= 100000 mean w = 4.336  t=0.25: E/x=+6.067e-04 A/x=8.076e-03 E/(x L^(-2-2t))=+0.273 | t=0.5: E/x=+6.337e-04 A/x=6.803e-02 E/(x L^(-2-2t))=+0.967 | t=0.75: E/x=+7.690e-04 A/x=3.039e-01 E/(x L^(-2-2t))=+3.982 | t=1.0: E/x=+2.580e-03 A/x=1.000e+00 E/(x L^(-2-2t))=+45.328
+#   x=1000000 mean w = 4.714  t=0.25: E/x=+3.996e-04 A/x=5.474e-03 E/(x L^(-2-2t))=+0.284 | t=0.5: E/x=+3.075e-04 A/x=5.448e-02 E/(x L^(-2-2t))=+0.811 | t=0.75: E/x=+1.541e-04 A/x=2.746e-01 E/(x L^(-2-2t))=+1.510 | t=1.0: E/x=+6.800e-05 A/x=1.000e+00 E/(x L^(-2-2t))=+2.477
+PASS E1 E P_x(1) = P_x(lambda) at x=1e6 (68 = 68)
+PASS E2 A_x(t)/x = (1/x) sum t^{w_n} decreases in x for t<1 (numerics only) {0.25: ['0.0136', '0.0081', '0.0055'], 0.5: ['0.0905', '0.0680', '0.0545'], 0.75: ['0.3448', '0.3039', '0.2746']}
+# E MC: x=1e5 t=0.5: exact E P = 63.37, MC mean = 70.44 (se 9.65); omega(n(n+2)) version = -2.59
+PASS E3 Monte Carlo mean of P over 2000 biased vertices (t=0.5) = exact formula (z = 0.73)
+PASS NEG E3-neg same test with omega(n(n+2)) in place of omega(core) fails as expected (z = 7.6)
+# runtime 16.8s
+SUMMARY 19 PASS, 0 FAIL (negative controls counted as PASS when they fail as expected)
