@@ -1,7 +1,7 @@
 {
  "version": "0.58",
- "updated": "2026-12-02",
- "session_count": 72,
+ "updated": "2026-12-03",
+ "session_count": 75,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
@@ -695,6 +695,21 @@
    "label": "Proved here (possibly folklore) + Computed",
    "text": "Session 72 parity card F: spectral methods for shifted convolutions need rigid additive twists; Lambda is not a finite combination of automorphic coefficients and its smooth twists are non-rigid at every fixed modulus c >= 3 (zeros of L(s,chi)), and so is Lambda - A for every fixed A in the class; located. Side result: a sign misprint (+2 gamma for -2 gamma) in Harcos's thesis Thm 1.3 (minor flag). notes/parity-attempts/2026-12-02-shifted-convolutions.md (audited); code/parity/shifted_conv_check.py, 56 PASS.",
    "where": "notes/parity-attempts/2026-12-02-shifted-convolutions.md; code/parity/shifted_conv_check.py"
+  },
+  {
+   "label": "Proved here (relative to cited inputs) + Computed",
+   "text": "Session 73 (186 check): Baker-Irving [2] Lemma 5 enters OpenAI's 186 paper [8] only through footnote 4 and is replaced there by [8]'s own inputs, so it is not a proof step of [8]; Lemma 5 re-derived relative to [2] Lemma 3 and Polymath8a Thm 2.8 (Claimed); no error or misprint. All explicit App. A inputs of [8] are now carded; the 186 share is paused (deep inputs and the restoration margin are for an expert). 186 NOT adopted.",
+   "where": "notes/oai186-baker-irving-L5-check.md; code/oai186_baker_irving_L5_check.py"
+  },
+  {
+   "label": "Proved here (possibly folklore) + Computed",
+   "text": "Session 73 parity card G (dilation invariance / strong stationarity of Furstenberg systems): the transfer step g(p)g(n) = g(pn) fails identically for Lambda and the entropy-decrement dilation identity is false for Lambda already for one factor; the Hardy-Littlewood prediction satisfies the averaged identity, which is parity-sensitive. Located; first unresolved step a twin-type prime-pair problem (Open).",
+   "where": "notes/parity-attempts/2026-12-02-strong-stationarity.md; code/parity/strong_stationarity_check.py"
+  },
+  {
+   "label": "Proved here (possibly folklore) + Computed",
+   "text": "Session 74 parity card H (divisor-sum approximants Lambda_R of growing level): any approximant of level D with qD <= X^{1-eps} has a-independent twists at a/q, so the residual's twists are as non-rigid as Lambda's; Lambda_R Lambda_R(+2) is known only for R <= X^{1/2-eps}, where HL(2) is equivalent to sum E_R E_R(+2) = o(X). Located; first unresolved: rigidity for X^{1-eps}/q < R < 2X (Open).",
+   "where": "notes/parity-attempts/2026-12-02-growing-level.md; code/parity/growing_level_check.py"
   }
  ],
  "ideas": [
@@ -1351,6 +1366,12 @@
    "origin": "own",
    "status": "ruled out",
    "note": "All located: Pellet's formula has no Z-analogue; Gaussian twins give back a Z[i] twin-type correlation; Lambda's twists are not rigid at fixed moduli."
+  },
+  {
+   "idea": "Dilation invariance of Furstenberg systems (card G), growing-level approximants Lambda_R (card H) (Sessions 73-74)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Both located: Lambda is not multiplicative, so dilation transfer fails; growing level only changes the principal-character part."
   }
  ],
  "phase": "B",
