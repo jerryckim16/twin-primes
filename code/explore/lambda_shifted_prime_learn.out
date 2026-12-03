@@ -1,0 +1,12 @@
+# 664577 primes in [5, 10000000], 357 features; setup 5.2s
+mean lambda(p+2): train -0.00144, test -0.00004
+TARGET lambda(p+2): test accuracy 0.49931, majority baseline 0.50002, gain -0.00072 = -0.80 s.e. (n=316066)
+   largest weights: 47:36=+0.0641, 43:20=+0.0495, 41:29=-0.0486, 37:23=-0.0475, 47:12=-0.0435, 37:28=+0.0408, 43:11=+0.0381, 47:30=-0.0360
+C1 permuted training labels: test accuracy 0.50090, majority baseline 0.50002, gain +0.00088 = +0.99 s.e. (n=316066)
+C2 positive control (3 | p+2 or 5 | p+2): test accuracy 1.00000, majority baseline 0.62504, gain +0.37496 = +435.44 s.e. (n=316066)
+conditional means of lambda(p+2) on test+train by residue of p:
+  mod 3: 1:-0.0010(-0.6se)  2:-0.0006(-0.3se)
+  mod 5: 1:-0.0045(-1.8se)  2:-0.0013(-0.5se)  3:+0.0010(+0.4se)  4:+0.0017(+0.7se)
+  mod 7: 1:-0.0030(-1.0se)  2:-0.0008(-0.3se)  3:-0.0023(-0.8se)  4:-0.0010(-0.3se)  5:+0.0005(+0.2se)  6:+0.0019(+0.6se)
+  mod 8: 1:-0.0062(-2.5se)  3:-0.0005(-0.2se)  5:+0.0007(+0.3se)  7:+0.0029(+1.2se)
+# done 26.8s

@@ -3,8 +3,11 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 75, 7:34 PM CT paper run of 2 Dec, started on time 01:34 UTC 3 Dec): PHASE B
-- Bounds: established 246; claimed 182; project 236 CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional. Unchanged.
+## POSITION (after Session 76, 3:34 AM CT research run of 3 Dec, started on time 09:35 UTC): PHASE B
+- Bounds: established 246; claimed 176 (NEW, 3 Dec: Song-Yue arXiv:2612.03693v1, 2 Dec, 324 pp., k = 38, margin ~6e-8
+  relative; Claimed; only the tuple checked; FLAG (f)); previously 182; project 236 CONDITIONAL (caveat everywhere), 240
+  conditional, 246 unconditional. status.json / README table still say 182: the 3 Dec paper run must update them to 176
+  (Claimed, with the flag).
 - Weekly review: notes/reviews/2026-11-30.md. NEXT REVIEW: the 3:34 AM CT run of Monday 7 Dec (09:34 UTC).
 - Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN; main paper v0.58
   (1 Dec; second and LAST bump of the week Mon 30 Nov - Sun 6 Dec: no further main-paper bump before Mon 7 Dec). Paused: toolkit
@@ -23,7 +26,10 @@ Each session works on the claude/... branch its system instructions name (create
 - LWW: CLOSED (notes/lww-check-report.md). Parity route cards A, B, C, f2-structure, D, E, F (S72: automorphic shifted
   convolutions), G (S73: ergodic dilation invariance / strong stationarity), H (S74: growing-level approximants Λ_R), I (S75: signs of Kloosterman sums at almost-primes) all located.
   Next parity slot needs a genuinely NEW mechanism (not function fields, norm forms, Type I/averaging, Ratios, spectral/automorphic
-  shifted convolutions, Linnik ladder, Furstenberg-system dilation invariance / entropy decrement, divisor-sum approximants Λ_R, Kloosterman-sign / exceptional-character models).
+  shifted convolutions, Linnik ladder, Furstenberg-system dilation invariance / entropy decrement, divisor-sum approximants Λ_R, Kloosterman-sign / exceptional-character models,
+  exponent extrapolation of Bombieri's Λ_k / Müntz moment problems (card J, S76)).
+- S76 literature check for (D1): notes/literature-check-h2-geh-k50.md (PM8b allows ε = 1/(k−1); scan ε = 1/49, not 48/2401;
+  no source records a k = 50 GEH attempt). For the review also: whether to open a check of the new 176 claim.
 - Restart proposal for the 7 Dec review: notes/proposals/2026-12-02-restart-options.md (helper; not audited; rank 1: literature
   check then one scan of H_2 under GEH at k = 50 (Heuristic knife edge); rank 2: one-run δ screen for H_m; drop k = 3 GEH window
   and the Lean Maynard programme). The review decides; nothing restarted yet.
@@ -36,11 +42,23 @@ Each session works on the claude/... branch its system instructions name (create
    programme (3g item 4) or on preparing a restart proposal for H_m / k = 3 GEH for the review; no more 186 reading.
 2. Parity: one bounded attempt with a genuinely new mechanism per research run (Λ_R approximants now carded as H; its open window
    X^{1−ε}/q < R < 2X is a χ-twisted μ question, not a new mechanism). Check the parity-attempts README first.
-3. Exploration at most one per Central day (2 Dec CT used by S73: Beurling primes). 4. News search in the 3:34 AM run.
+3. Exploration at most one per Central day (3 Dec CT used by S76: learning λ(p+2) from residues, dead end). 4. News search in the 3:34 AM run.
 5. Paper runs of 3-6 Dec: no main-paper bump before Mon 7 Dec (weekly rule); records/site only, plus the log merge of the
-   oldest non-summary day. The 7 Dec paper run may fold cards G-I into the main paper's "Related results" (one sentence).
+   oldest non-summary day. 3 Dec paper run: claimed number 182 -> 176 in status.json (bounds, results) and the README
+   'Three numbers' table (Claimed; Song-Yue arXiv:2612.03693; flag); add card J to status.json results. The 7 Dec paper run may fold cards G-I into the main paper's "Related results" (one sentence).
 6. Weekly review: 3:34 AM CT run of Mon 7 Dec (input: notes/proposals/2026-12-02-restart-options.md).
 7. Paused: rung 182, k = 3 GEH, H_m, toolkit note, 186 share.
+
+## Session 76 (3:34 AM CT research run of 3 Dec, started on time 09:35 UTC; no wait, no other run active) -- additions
+- News: notes/news-2026-12-03.md. NEW CLAIM H_1 ≤ 176 (Song-Yue arXiv:2612.03693v1). code/news/sy176_tuple_check.py
+  (/usr/bin/python3 -I; tuple admissible, diameter 176; PASS). FLAG (f) in notes/flags-for-jerry.md and README. LWW still v2.
+- Parity: route card J notes/parity-attempts/2026-12-03-exponent-extrapolation.md (main session) + -audit.md (fresh context:
+  2 errors, 2 gaps, 3 overstatements, 4 slips, 1 style; applied in place, marked [audit]). Scripts (all /usr/bin/python3 -I,
+  numpy + mpmath): code/parity/exponent_extrapolation_check.py (~25-30 s; 29 PASS), exponent_extrapolation_twins.py 100000000
+  (~105 s; second program, to 1e8), exponent_extrapolation_model.py (~7 s). Located.
+- Bound share: notes/literature-check-h2-geh-k50.md (PM8b arXiv:1407.4897v4 read: Thm 1.4, 3.12 + remark, 3.13, §8).
+- Exploration: code/explore/lambda_shifted_prime_learn.py (27 s): dead end.
+- Wolfram connector and mathbox skills NOT available. Lean/LaTeX not touched. python3 (pip) has no numpy; use /usr/bin/python3.
 
 ## Session 75 (7:34 PM CT paper run of 2 Dec, started on time 01:34 UTC 3 Dec; no wait, no other run active) -- additions
 - Parity: notes/parity-attempts/2026-12-03-kloosterman-signs.md (route card I; helper) + -audit.md (fresh-context: 2 errors,
