@@ -29,7 +29,7 @@ All are certified lower bounds, all < 4: none proves M_{50,1/49} > 4. (No second
 **No-go for (D1), by the proposal's own criterion (go only if the extrapolated limit exceeds 4.0015).** Certified values
 rise 3.97809 → 3.99402 from D = 20 to 27, and both D = 25 and D = 27 come in BELOW the predictions of both models fitted
 on D = 20-24 (D27: 3.99402 vs 3.99423 / 3.99445). So both extrapolations overestimate here; the geometric limit 3.9985 is
-already below 4, and the power-law 4.0018 is contradicted by the later points. Heuristic conclusion: M_{50,1/49} is very
+already below 4, and the power-law 4.0018 overshoots the later points (so its limit is likely too high as well). Heuristic conclusion: M_{50,1/49} is very
 likely below 4 (or within ~10^-3 of it), so k = 50 does not give H_2 ≤ 246 under GEH with PM8b's criterion. This matches
 the parity paper's "gap in the method" for k = 46-50 (rem:ceil-locates) and is a one-line negative, not a theorem
 (no upper bound for M_{50,1/49} is certified). Recommendation to the review: close (D1); do not run higher D.

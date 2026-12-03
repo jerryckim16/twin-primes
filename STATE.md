@@ -3,7 +3,7 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 76, 3:34 AM CT research run of 3 Dec, started on time 09:35 UTC): PHASE B
+## POSITION (after Session 77, 11:34 AM CT research run of 3 Dec, started on time 17:34 UTC): PHASE B
 - Bounds: established 246; claimed 176 (NEW, 3 Dec: Song-Yue arXiv:2612.03693v1, 2 Dec, 324 pp., k = 38, margin ~6e-8
   relative; Claimed; only the tuple checked; FLAG (f)); previously 182; project 236 CONDITIONAL (caveat everywhere), 240
   conditional, 246 unconditional. status.json / README table still say 182: the 3 Dec paper run must update them to 176
@@ -27,9 +27,14 @@ Each session works on the claude/... branch its system instructions name (create
   convolutions), G (S73: ergodic dilation invariance / strong stationarity), H (S74: growing-level approximants Λ_R), I (S75: signs of Kloosterman sums at almost-primes) all located.
   Next parity slot needs a genuinely NEW mechanism (not function fields, norm forms, Type I/averaging, Ratios, spectral/automorphic
   shifted convolutions, Linnik ladder, Furstenberg-system dilation invariance / entropy decrement, divisor-sum approximants Λ_R, Kloosterman-sign / exceptional-character models,
-  exponent extrapolation of Bombieri's Λ_k / Müntz moment problems (card J, S76)).
+  exponent extrapolation of Bombieri's Λ_k / Müntz moment problems (card J, S76), random multiplicative functions /
+  derandomization at the vertex λ (card K, S77)).
 - S76 literature check for (D1): notes/literature-check-h2-geh-k50.md (PM8b allows ε = 1/(k−1); scan ε = 1/49, not 48/2401;
   no source records a k = 50 GEH attempt). For the review also: whether to open a check of the new 176 claim.
+- S77 pilot for (D1): notes/k50-geh-pilot.md: certified M_{50,1/49} >= 3.99402 at D = 27 (all D <= 27 below 4; later
+  points fall below both extrapolation models): NO-GO (Heuristic); recommend the review closes (D1).
+- S77 176 scoping: notes/sy176-scoping.md (Thm 4.1 arithmetic + Lemma 6.3 check out; recommend at most a one-run
+  data-consistency check of the printed 1452 coefficients).
 - Restart proposal for the 7 Dec review: notes/proposals/2026-12-02-restart-options.md (helper; not audited; rank 1: literature
   check then one scan of H_2 under GEH at k = 50 (Heuristic knife edge); rank 2: one-run δ screen for H_m; drop k = 3 GEH window
   and the Lean Maynard programme). The review decides; nothing restarted yet.
@@ -42,12 +47,24 @@ Each session works on the claude/... branch its system instructions name (create
    programme (3g item 4) or on preparing a restart proposal for H_m / k = 3 GEH for the review; no more 186 reading.
 2. Parity: one bounded attempt with a genuinely new mechanism per research run (Λ_R approximants now carded as H; its open window
    X^{1−ε}/q < R < 2X is a χ-twisted μ question, not a new mechanism). Check the parity-attempts README first.
-3. Exploration at most one per Central day (3 Dec CT used by S76: learning λ(p+2) from residues, dead end). 4. News search in the 3:34 AM run.
+3. Exploration at most one per Central day (3 Dec CT used by S76: learning λ(p+2) from residues, dead end; 4 Dec CT still free). 4. News search in the 3:34 AM run.
 5. Paper runs of 3-6 Dec: no main-paper bump before Mon 7 Dec (weekly rule); records/site only, plus the log merge of the
    oldest non-summary day. 3 Dec paper run: claimed number 182 -> 176 in status.json (bounds, results) and the README
-   'Three numbers' table (Claimed; Song-Yue arXiv:2612.03693; flag); add card J to status.json results. The 7 Dec paper run may fold cards G-I into the main paper's "Related results" (one sentence).
-6. Weekly review: 3:34 AM CT run of Mon 7 Dec (input: notes/proposals/2026-12-02-restart-options.md).
+   'Three numbers' table (Claimed; Song-Yue arXiv:2612.03693; flag); add cards J and K to status.json results. The 7 Dec paper run may fold cards G-I into the main paper's "Related results" (one sentence).
+6. Weekly review: 3:34 AM CT run of Mon 7 Dec (inputs: notes/proposals/2026-12-02-restart-options.md,
+   notes/k50-geh-pilot.md, notes/sy176-scoping.md). Note for the review: cards G-K were all 'located, folklore in
+   substance'; the mechanism list is close to exhausted, so decide whether the parity share should shift to model problems
+   with a provable target or to checking claimed results.
 7. Paused: rung 182, k = 3 GEH, H_m, toolkit note, 186 share.
+
+## Session 77 (11:34 AM CT research run of 3 Dec, started on time 17:34 UTC; no wait, no other run active) -- additions
+- Parity: route card K notes/parity-attempts/2026-12-03-random-multiplicative.md (helper) + -audit.md (fresh context: 1 error,
+  1 gap, 2 overstatements, 6 slips, 6 style; applied, marked [audit]) + code/parity/random_mult_check.py (/usr/bin/python3 -I,
+  numpy; ~41 s; 20 PASS). λ sums and χ₋₄/χ₋₈ vertices recomputed independently here. Located.
+- Bound share: k = 50 GEH pilot (code/scan_eps.py 50 D 1/49, D = 20..27; runs/scan_k50_geh_D*.jsonl; ~1 h on 3 cores;
+  python-flint installed for /usr/bin/python3 via pip). Note notes/k50-geh-pilot.md. No-go (Heuristic).
+- 176: code/news/sy176_lemma63_check.py (~33 s, mpmath; 12 PASS + controls); notes/sy176-scoping.md; flag (f) updated.
+- No exploration (S76 had the Central day's). No news search. Wolfram and mathbox NOT available. Lean/LaTeX not touched.
 
 ## Session 76 (3:34 AM CT research run of 3 Dec, started on time 09:35 UTC; no wait, no other run active) -- additions
 - News: notes/news-2026-12-03.md. NEW CLAIM H_1 ≤ 176 (Song-Yue arXiv:2612.03693v1). code/news/sy176_tuple_check.py
