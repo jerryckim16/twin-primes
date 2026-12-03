@@ -1,5 +1,5 @@
 # exponent_extrapolation_check.py  (route card J)
-tables to 10000000: 1.6s
+tables to 10000000: 2.4s
 
 ## A  Selberg's example a = 1 + lambda
 PASS A1 identity sum lambda Lambda_z = sum lambda(m) log^z m Q(x/m), x=30000, z=0.5  direct=-21344.828063 identity=-21344.828063
@@ -57,6 +57,11 @@ PASS B1 z=1: the m <= 1e5 part (beta <= 0.72) carries the total -1 within 0.02; 
   total variation of (L/x) sum lambda(m) Q(x/m) delta_(log m/L) at x=1000000: 126.90;  /L^2 = 0.6649
   total variation of (L/x) sum lambda(m) Q(x/m) delta_(log m/L) at x=10000000: 170.62;  /L^2 = 0.6567
 PASS B2 total variation / L^2 tends to 6/pi^2 (within 0.06 at 1e7)  0.6567 vs 0.6079
+  total variation of sigma_x[1] = (L/x) sum_m |M(x/m)| delta_(log m/L) at x=10000: 9.340;  /L = 1.0141
+  total variation of sigma_x[1] = (L/x) sum_m |M(x/m)| delta_(log m/L) at x=100000: 11.662;  /L = 1.0129
+  total variation of sigma_x[1] = (L/x) sum_m |M(x/m)| delta_(log m/L) at x=1000000: 14.006;  /L = 1.0138
+  total variation of sigma_x[1] = (L/x) sum_m |M(x/m)| delta_(log m/L) at x=10000000: 16.349;  /L = 1.0143
+PASS B3 sigma_x[1] (a_n = 1) also has unbounded variation: TV/L in [0.9, 1.1] for x = 1e4..1e7
 
 ## C  Muntz-type extrapolation lemma (exact rationals)
   N= 1: sup|b - q_N| = N^N/(N+1)^(N+1) = 2.500e-01 (1/(eN) = 3.679e-01); l1 coeff = 2^N - 1 = 1
@@ -70,12 +75,12 @@ PASS C1 q_N identity, exact sup error, l1 norm 2^N - 1 (N = 1..60 sample)
 PASS C2 the q_N error respects the Markov lower bound 1/(2 n^2), n = N+1
 
 ## D  twins: a_n = Lambda(n+2), a^(+-) = Lambda(n+2)(1 +- lambda(n))
-  x=1000000  (1.0s)
+  x=1000000  (1.3s)
     z=1.0: T_z(a)=0.9917  T_z(a+)=0.0000  T_z(a-)=1.9834   sum lambda(n)Lambda_z(n)Lambda(n+2) / x = -1.3093
     z=1.5: T_z(a)=0.9453  T_z(a+)=0.6695  T_z(a-)=1.2210   sum lambda(n)Lambda_z(n)Lambda(n+2) / x = -2.0298
     z=2.0: T_z(a)=0.8965  T_z(a+)=0.7981  T_z(a-)=0.9949   sum lambda(n)Lambda_z(n)Lambda(n+2) / x = -3.5901
     z=3.0: T_z(a)=0.8040  T_z(a+)=0.7834  T_z(a-)=0.8246   sum lambda(n)Lambda_z(n)Lambda(n+2) / x = -15.5876
-  x=9999997  (12.2s)
+  x=9999997  (13.4s)
     z=1.0: T_z(a)=1.0044  T_z(a+)=0.0000  T_z(a-)=2.0087   sum lambda(n)Lambda_z(n)Lambda(n+2) / x = -1.3261
     z=1.5: T_z(a)=0.9574  T_z(a+)=0.6926  T_z(a-)=1.2222   sum lambda(n)Lambda_z(n)Lambda(n+2) / x = -2.1055
     z=2.0: T_z(a)=0.9133  T_z(a+)=0.8210  T_z(a-)=1.0056   sum lambda(n)Lambda_z(n)Lambda(n+2) / x = -3.9287
@@ -91,4 +96,4 @@ PASS E2 control: a polynomial with p'(0)=0 cannot approximate b better than 1/(2
 PASS E3 control: random signs on primes give |sum f(p) log p| / x < 0.01 (no dipole)  +0.00186
 PASS E4 control: shift 1 (H = 0): sum Lambda_2(n)Lambda(n+1) / (x L) < 0.15  0.1313
 
-SUMMARY: 28 PASS, 0 FAIL; 21.2s
+SUMMARY: 29 PASS, 0 FAIL; 30.9s

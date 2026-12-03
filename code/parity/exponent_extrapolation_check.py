@@ -213,6 +213,16 @@ for xx in (10 ** 4, 10 ** 5, 10 ** 6, 10 ** 7):
 check("B2 total variation / L^2 tends to 6/pi^2 (within 0.06 at 1e7)",
       abs(TV[10 ** 7] / math.log(1e7) ** 2 - c6) < 0.06, f"{TV[10 ** 7] / math.log(1e7) ** 2:.4f} vs {c6:.4f}")
 
+Mert = np.cumsum(mu.astype(np.int64))
+TV1 = {}
+for xx in (10 ** 4, 10 ** 5, 10 ** 6, 10 ** 7):
+    LL = math.log(xx)
+    mm = np.arange(1, xx + 1)
+    TV1[xx] = float(np.sum(np.abs(Mert[xx // mm]))) * LL / xx
+    print(f"  total variation of sigma_x[1] = (L/x) sum_m |M(x/m)| delta_(log m/L) at x={xx}: {TV1[xx]:.3f};  /L = {TV1[xx] / LL:.4f}")
+check("B3 sigma_x[1] (a_n = 1) also has unbounded variation: TV/L in [0.9, 1.1] for x = 1e4..1e7",
+      all(0.9 < TV1[xx] / math.log(xx) < 1.1 for xx in TV1))
+
 # ---------------- C ----------------
 print("\n## C  Muntz-type extrapolation lemma (exact rationals)")
 okC = True
