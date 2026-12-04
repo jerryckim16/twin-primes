@@ -2,7 +2,7 @@
 """Route card L: the Mauduit-Rivat carry-propagation mechanism and shift-2 correlations.
 
 Route card: notes/parity-attempts/2026-12-04-carry-propagation.md
-Run: /usr/bin/python3 -I code/parity/carry_propagation_check.py      (numpy only; ~30 s)
+Run: /usr/bin/python3 -I code/parity/carry_propagation_check.py      (numpy only; ~20 s)
 
 t(n) = (-1)^{s_2(n)} (Thue-Morse), rs(n) = (-1)^{#(11 blocks)} (Rudin-Shapiro), lam = Liouville.
 c(n) = number of carries when adding 2 to n = number of trailing 1s of floor(n/2); t(n+2)t(n) = -(-1)^{c(n)}.

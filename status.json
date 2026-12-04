@@ -736,6 +736,11 @@
    "label": "Computed (Heuristic conclusion)",
    "text": "k = 50 GEH pilot for H_2: certified lower bounds for M_{50,1/49} at D = 20-27 are all below 4 (3.99402 at D = 27) and fall below both extrapolation models, so k = 50 very likely does not give H_2 <= 246 under GEH. No-go (Heuristic).",
    "where": "notes/k50-geh-pilot.md; runs/scan_k50_geh_D*.jsonl; code/scan_eps.py"
+  },
+  {
+   "label": "Proved here (possibly folklore) + Computed",
+   "text": "Session 78 parity card L (Mauduit-Rivat carry propagation): Thue-Morse satisfies every Mauduit-Rivat input yet sum_{n<2^K} t(n)t(n+2) = -(2^K - 4(-1)^K)/3 (Mahler 1927 has the constant -1/3), so those inputs cannot give two-point cancellation; the carry property forces f(n+2)conj(f(n)) near a periodic function, which lambda(n)lambda(n+2) is not (Tao), so lambda fails it. Located; first unresolved: MR's Type II bound for lambda(.+2).",
+   "where": "notes/parity-attempts/2026-12-04-carry-propagation.md; code/parity/carry_propagation_check.py"
   }
  ],
  "ideas": [
@@ -1422,6 +1427,12 @@
    "origin": "own",
    "status": "ruled out",
    "note": "Certified M_{50,1/49} lower bounds stay below 4 up to D = 27 and flatten (Heuristic no-go)."
+  },
+  {
+   "idea": "Transfer Mauduit-Rivat's carry/Fourier mechanism (digital functions along primes) to the shift n -> n+2 (card L, Session 78)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Located: the shift is harmless only because t(n+2)t(n) depends on low digits; lambda fails the carry property, and the remaining input is a Type II bound for lambda(.+2)."
   }
  ],
  "phase": "B",
