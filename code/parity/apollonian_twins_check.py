@@ -3,7 +3,9 @@
 the affine sieve, and where the transfer to Z twins (p, p+2) fails.
 
 Run:  /usr/bin/python3 -I code/parity/apollonian_twins_check.py > code/parity/apollonian_twins_check.out
-Deterministic (no randomness is used; no seed needed). Runtime about 45 s.
+Deterministic (no randomness is used; no seed needed). Runtime about 45-60 s.
+[audit 2026-12-04] Two tautological controls demoted to info lines; Part C test circles now need >= 20 tangent
+circles <= XC; Part E adds Omega-parity checks on the sieve TARGETS q+a and p+2 (see card, Audit section).
 
 Labels used in the output:
   [Computed]   exact integer computation in this script
@@ -279,12 +281,16 @@ for name, root in [("Bugeye", (-1, 2, 2, 3)), ("Coins", (-11, 21, 24, 28))]:
     npairs = sum(len(v) for v in nbr.values()) // 2
     check(f"[Computed] {name}: #unordered tangent pairs (neighbour sets, curvatures <= {XC}) = 3 N_P - 6",
           npairs == 3 * len(curv) - 6, f"{npairs} vs 3*{len(curv)}-6")
-    control(f"{name}: #tangent pairs = 3 N_P + 3 with N_P counting circles (KO's 3N+3 counts group elements)",
-            npairs == 3 * len(curv) + 3)
+    # [audit] the former control "npairs == 3 N_P + 3" was implied by the line above (3N-6 != 3N+3), so it tested
+    # nothing; kept as an info line only.
+    print(f"  [Info] {name}: KO (2.4) reads N2 = 3*#{{gamma}} + 3 with #{{gamma}} = N_P - 3 (KO Lemma 2.5(2): 3N_P - 6)")
     # choose test circles: the four root circles and the first three prime circles of curvature > 20
     tests = [0, 1, 2, 3]
     for cid in range(4, len(curv)):
-        if curv[cid] > 20 and isp[curv[cid]] and len(tests) < 7:
+        # [audit] require >= 20 tangent circles <= XC; otherwise (e.g. Coins a = 28789) the test sees only the
+        # 3 circles of the birth quadruple and is near-vacuous
+        if curv[cid] > 20 and isp[curv[cid]] and len(tests) < 7 and \
+                sum(1 for j in nbr[cid] if curv[j] <= XC) >= 20:
             tests.append(cid)
     for cid in tests:
         q, ids = quad_of[cid]
@@ -451,8 +457,23 @@ print(f"  [Computed] Z analogue, p <= {XE}: #{{p : p+2 = x^2+y^2}} = {n_ss}  vs 
       f"  X/(log X)^(3/2) = {order_est:.0f}, X/(log X)^2 = {XE / math.log(XE) ** 2:.0f}")
 check("[Computed] p+2 sum of two squares is more frequent than p+2 prime at 10^6 (half- vs one-dimensional)",
       n_ss > n_tw)
-control("parity-balance of tangent curvatures holds for the subset of PRIME curvatures (it cannot: lambda = -1)",
-        abs(float(np.mean(om[primes_q] % 2 == 1)) - 0.5) < 0.05)
+# [audit] the former control "prime curvatures are parity-balanced" is tautological (Omega(q) = 1 for every prime q);
+# demoted to an info line. The sieve TARGET is m = q + a = f_a(x,y) (resp. p + 2 = x^2 + y^2 over Z), so the
+# parity-blindness claim is tested on those values instead.
+print("  [Info] Omega(q) = 1 for every prime partner q (tautological; no longer counted as a control)")
+m_targets = primes_q + a
+fo_t = float(np.mean(om[m_targets] % 2 == 1))
+print(f"  [Computed] sieve targets m = q + a = f_a(x,y) for the {len(primes_q)} prime partners q: fraction Omega(m) odd ="
+      f" {fo_t:.4f}")
+check("[Computed] sieve targets q + a (q prime partner): both Omega-parities occur, each in >= 30%",
+      0.3 <= fo_t <= 0.7, f"{fo_t:.4f}")
+pz = ps[ss[m]]
+fo_z = float(np.mean(om[np.minimum(pz + 2, XE)] % 2 == 1)) if pz.max() + 2 <= XE else float('nan')
+share_pr = float(np.mean(isp[pz + 2])) if pz.max() + 2 <= XE else float('nan')
+print(f"  [Computed] Z analogue targets p + 2 = x^2 + y^2 ({len(pz)} values): fraction Omega odd = {fo_z:.4f};"
+      f" share of primes among them = {share_pr:.4f} (heuristically -> 0 like (log X)^(-1/2), so the 0.5 limit is slow)")
+check("[Computed] Z targets p + 2 = x^2 + y^2: both Omega-parities occur, each in >= 30%", 0.3 <= fo_z <= 0.7,
+      f"{fo_z:.4f}")
 
 print("\n" + "=" * 100)
 print(f"SUMMARY: {NPASS} PASS, {NFAIL} FAIL, runtime {time.time() - T0:.1f} s")

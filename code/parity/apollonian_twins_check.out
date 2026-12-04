@@ -10,7 +10,7 @@ PASS  [Computed] Sarnak beta = c*L^2/3 agrees with printed 0.460 to 0.5% (beta p
 PASS  [Computed] Bugeye: Descartes F(v)=0 on all 27463392 quadruples  
 PASS  [Computed] Bugeye: every quadruple has exactly two odd curvatures (Sarnak letter p. 8)  
 PASS  [Computed] Bugeye: new curvature is the maximum of its quadruple (pruning valid)  
-  Bugeye root (-1, 2, 2, 3): generated up to X = 1000000 in 20.1 s
+  Bugeye root (-1, 2, 2, 3): generated up to X = 1000000 in 20.6 s
      x        N_P(x)      psi/N_P   psi2/N_P   #kissing-prime pairs
       62500       735201   0.9060    1.3064    21905
      250000      4494095   0.9123    1.3255    93557
@@ -23,7 +23,7 @@ PASS  [Control] Bugeye: psi2_P/N_P within 15% of Sarnak's beta = 0.460 read per 
 PASS  [Computed] Coins: Descartes F(v)=0 on all 1199528 quadruples  
 PASS  [Computed] Coins: every quadruple has exactly two odd curvatures (Sarnak letter p. 8)  
 PASS  [Computed] Coins: new curvature is the maximum of its quadruple (pruning valid)  
-  Coins root (-11, 21, 24, 28): generated up to X = 1000000 in 0.7 s
+  Coins root (-11, 21, 24, 28): generated up to X = 1000000 in 0.8 s
      x        N_P(x)      psi/N_P   psi2/N_P   #kissing-prime pairs
       62500        32133   0.9171    1.1121    465
      250000       196255   0.9150    1.2297    2438
@@ -36,7 +36,7 @@ PASS  [Control] Coins: psi2_P/N_P within 15% of Sarnak's beta = 0.460 read per c
 
 Part C. Circles tangent to a fixed circle C_a: curvatures = f_a(x,y) - a, (x,y) coprime mod +-
 PASS  [Computed] Bugeye: #unordered tangent pairs (neighbour sets, curvatures <= 30000) = 3 N_P - 6  845967 vs 3*281991-6
-PASS  [Control] Bugeye: #tangent pairs = 3 N_P + 3 with N_P counting circles (KO's 3N+3 counts group elements) (must fail)  
+  [Info] Bugeye: KO (2.4) reads N2 = 3*#{gamma} + 3 with #{gamma} = N_P - 3 (KO Lemma 2.5(2): 3N_P - 6)
 PASS  [Computed] Bugeye: circle a=-1 (quad (-1, 2, 2, 3)): disc f_a = -4a^2 and tangent multiset == f_a values (28652 circles <= 30000)  
 PASS  [Computed] Bugeye: circle a=2 (quad (-1, 2, 2, 3)): disc f_a = -4a^2 and tangent multiset == f_a values (14326 circles <= 30000)  
 PASS  [Computed] Bugeye: circle a=2 (quad (-1, 2, 2, 3)): disc f_a = -4a^2 and tangent multiset == f_a values (14326 circles <= 30000)  
@@ -47,16 +47,16 @@ PASS  [Computed] Bugeye: circle a=443 (quad (-1, 2, 402, 443)): disc f_a = -4a^2
 PASS  [Control] Bugeye a=443: misprinted B_0=(a+d-c)/2 of Sarnak (21) gives the tangent multiset (must fail)  disc with misprint = -783311, -4a^2 = -784996
 PASS  [Control] Bugeye a=443: (x,y) without +- identification gives the tangent multiset (must fail)  
 PASS  [Computed] Coins: #unordered tangent pairs (neighbour sets, curvatures <= 30000) = 3 N_P - 6  37029 vs 3*12345-6
-PASS  [Control] Coins: #tangent pairs = 3 N_P + 3 with N_P counting circles (KO's 3N+3 counts group elements) (must fail)  
+  [Info] Coins: KO (2.4) reads N2 = 3*#{gamma} + 3 with #{gamma} = N_P - 3 (KO Lemma 2.5(2): 3N_P - 6)
 PASS  [Computed] Coins: circle a=-11 (quad (-11, 21, 24, 28)): disc f_a = -4a^2 and tangent multiset == f_a values (2599 circles <= 30000)  
 PASS  [Computed] Coins: circle a=21 (quad (-11, 21, 24, 28)): disc f_a = -4a^2 and tangent multiset == f_a values (1367 circles <= 30000)  
 PASS  [Computed] Coins: circle a=24 (quad (-11, 21, 24, 28)): disc f_a = -4a^2 and tangent multiset == f_a values (1198 circles <= 30000)  
 PASS  [Computed] Coins: circle a=28 (quad (-11, 21, 24, 28)): disc f_a = -4a^2 and tangent multiset == f_a values (1026 circles <= 30000)  
-PASS  [Computed] Coins: circle a=28789 (quad (-11, 28789, 6940, 7476)): disc f_a = -4a^2 and tangent multiset == f_a values (3 circles <= 30000)  
-PASS  [Computed] Coins: circle a=22717 (quad (-11, 22717, 5928, 5452)): disc f_a = -4a^2 and tangent multiset == f_a values (3 circles <= 30000)  
-PASS  [Computed] Coins: circle a=19069 (quad (-11, 19069, 4996, 4560)): disc f_a = -4a^2 and tangent multiset == f_a values (3 circles <= 30000)  
-PASS  [Control] Coins a=19069: misprinted B_0=(a+d-c)/2 of Sarnak (21) gives the tangent multiset (must fail)  disc with misprint = -1454097239, -4a^2 = -1454507044
-PASS  [Control] Coins a=19069: (x,y) without +- identification gives the tangent multiset (must fail)  
+PASS  [Computed] Coins: circle a=733 (quad (733, 21, 208, 132)): disc f_a = -4a^2 and tangent multiset == f_a values (40 circles <= 30000)  
+PASS  [Computed] Coins: circle a=373 (quad (-11, 373, 76, 132)): disc f_a = -4a^2 and tangent multiset == f_a values (76 circles <= 30000)  
+PASS  [Computed] Coins: circle a=877 (quad (-11, 877, 76, 468)): disc f_a = -4a^2 and tangent multiset == f_a values (36 circles <= 30000)  
+PASS  [Control] Coins a=877: misprinted B_0=(a+d-c)/2 of Sarnak (21) gives the tangent multiset (must fail)  disc with misprint = -3048719, -4a^2 = -3076516
+PASS  [Control] Coins a=877: (x,y) without +- identification gives the tangent multiset (must fail)  
 
 Part D. Orbit of the Apollonian group mod p (p = 5, 7, 11, 13), Bugeye root
 PASS  [Computed] p=5: |O_p| = 144 equals FS (2.3) cone count 144  
@@ -95,7 +95,11 @@ PASS  [Computed] at most finitely many (here <= 12) tangent partners at distance
 PASS  [Computed] tangent-family curvatures are parity-balanced (|frac Omega odd - 1/2| < 0.05)  0.4984
   [Computed] Z analogue, p <= 1000000: #{p : p+2 = x^2+y^2} = 13507  vs  #{p : p+2 prime} = 8169;  X/(log X)^(3/2) = 19474, X/(log X)^2 = 5239
 PASS  [Computed] p+2 sum of two squares is more frequent than p+2 prime at 10^6 (half- vs one-dimensional)  
-PASS  [Control] parity-balance of tangent curvatures holds for the subset of PRIME curvatures (it cannot: lambda = -1) (must fail)  
+  [Info] Omega(q) = 1 for every prime partner q (tautological; no longer counted as a control)
+  [Computed] sieve targets m = q + a = f_a(x,y) for the 431 prime partners q: fraction Omega(m) odd = 0.4849
+PASS  [Computed] sieve targets q + a (q prime partner): both Omega-parities occur, each in >= 30%  0.4849
+  [Computed] Z analogue targets p + 2 = x^2 + y^2 (13507 values): fraction Omega odd = 0.5713; share of primes among them = 0.3052 (heuristically -> 0 like (log X)^(-1/2), so the 0.5 limit is slow)
+PASS  [Computed] Z targets p + 2 = x^2 + y^2: both Omega-parities occur, each in >= 30%  0.5713
 
 ====================================================================================================
-SUMMARY: 63 PASS, 0 FAIL, runtime 41.5 s
+SUMMARY: 62 PASS, 0 FAIL, runtime 40.9 s

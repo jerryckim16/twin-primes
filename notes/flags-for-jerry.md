@@ -1,5 +1,16 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-04 (Session 80) — (minor) Two printed slips in the Apollonian-packing literature: Sarnak's 2007 letter to Lagarias, eq. (21), and the Fuchs–Sanden constant 1.646 (should be 1.6493)
+- **What.** (i) Sarnak's letter (p. 7, eq. (21)) prints B₀ = (a+d−c)/2; his own (15) gives (a+b+d−c)/2, and the
+  parametrisation checks exactly only with the latter (rendered page inspected). (ii) The constant c in Fuchs–Sanden's
+  twin-prime conjecture for packings (arXiv:1001.1406) is printed as 1.646; it evaluates to 1.6493377 (two independent
+  evaluations: helper and fresh-context auditor). Sarnak's β ≈ 0.46 is the same constant divided by 3, so it carries
+  the same 0.2% slip.
+- **Why it matters (little).** Typo-level; nothing in the project depends on it. Not a breakthrough; twins untouched.
+- **Evidence label.** Computed (code/parity/apollonian_twins_check.py) + Literature reading (AI); card
+  notes/parity-attempts/2026-12-04-apollonian-twins-affine-sieve.md and its audit file.
+- **Needs outside expert review:** low priority.
+
 ## 2026-12-03 (Session 76) — New claimed record: Song–Yue arXiv:2612.03693v1 (2 Dec 2026) claims H_1 ≤ 176, below the 182 previously claimed
 - **What.** A 324-page preprint by Zhao Song and Song Yue (the authors of the 236 paper the project reproduced conditionally)
   claims DHL[38, 2], and hence H_1 ≤ 176, from an admissible 38-tuple of diameter 176.
