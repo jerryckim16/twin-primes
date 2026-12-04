@@ -124,3 +124,11 @@
   Claimed deep input (Deligne/Katz); Polymath8a p. 69 and Fouvry-Kowalski-Michel p. 2 cite the same theorem.
 - Tried: no URL in [8]'s bibliography; a book, not open access; no download attempted. 1 Dec 2026.
 - Status: needed (low priority)
+
+## Lean / code repositories of the Chen-weight Goldbach preprints: github.com/WestriverOfJLU/goldbach-1745928 (arXiv:2612.04863) and github.com/Nero-17/goldbach-below-two (arXiv:2612.04463)
+- Why: route card M (notes/parity-attempts/2026-12-04-chen-quadratic-weight.md) would inspect their Lean formalisation and
+  axiom list (2612.04463's explicit threshold cites an external, unverified "Lean proof of the Riemann Hypothesis").
+- Tried (4 Dec 2026, Session 79 helper): curl -> HTTP 403 "GitHub access to this repository is not enabled for this
+  session" (this session's GitHub scope is limited to the project repository). The Zenodo supplement
+  doi:10.5281/zenodo.24676274 resolves (HTTP 200) but was not downloaded.
+- Status: needed (low priority; nothing in the card depends on them).
