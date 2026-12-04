@@ -31,6 +31,9 @@ Script: `code/news/sy176_eq66_check.py` (run: `/usr/bin/python3 -I code/news/sy1
    1, 2 since c is an integer). Checked against mpmath quad on 7 cells: max rel. error 1.2e-19.
    Rounding of these positive per-cell weights only perturbs the positive measure (F² ≥ 0), so it moves the answer by
    ~1e-18 relative at most; this is the same mechanism as the paper's Lemma 6.5/6.6 reference-measure argument.
+   [audit] Correction: a per-cell relative error δ_j enters a 38-fold product, so the a priori bound is ≈ 38·max|δ_j|
+   ≈ 5e-18 relative (max δ ≈ 1.2e-19 on the checked cells), not ~1e-18; the observed agreement is better than this
+   a priori bound (errors are near-uniform and partly removed by the Z0 renormalization; see Audit section).
 2. **Products (exact, 2^-256 grid, as in the Lemma 6.10 proof).** t_j^e must be exact powers of one t_j, so we use
    t_j = S·(2j+1)/(2N) and A_{c,e}[j] = S^e · floor(w̃_j (2j+1)^e/(2N)^e · 2^256)/2^256 with one common dyadic w̃_j =
    g²R_c/Z0. Truncated products (degree < n) by flint `mul_low` + floor; prefix trie over the sorted θ, powers
@@ -51,8 +54,19 @@ Script: `code/news/sy176_eq66_check.py` (run: `/usr/bin/python3 -I code/news/sy1
   significant digits**, i.e. within our own error budget (grid floor rounding ≤ 2.6e-19, biased downward; measure
   inputs ~1e-19 per cell; λ vs. true masses ≤ 1e-18). Not exactly inside [L,U] (width 1.6e-23 relative), as expected,
   since we do not use the paper's directed atoms.
+  [audit] Error budget restated: floor rounding ≤ 2.6e-19 (rigorous, but NOT of definite sign: the weights W are signed);
+  input weights ≤ ~5e-18 a priori (38 × per-cell error); λ vs. true measure is certified by the paper only up to
+  (1+ε)^38 − 1 < 1.17e-15 (Lemma 6.6, ε = 7315561/238486908250530580736630 ≈ 3.07e-17), and "≤ 1e-18" was not
+  established. So the a priori tolerance for value vs. L is about [−5e-18, +1.2e-15]; the observed −2.1e-19 is well
+  inside it. "~18.7 digits" is the observed agreement, not a guaranteed accuracy (guaranteed: ~17 digits of our own
+  evaluation; comparison to L is meaningful to ~1e-15 a priori). An independent recomputation of reduced quantities
+  (Audit section) indicates the script's long-double inputs are low by ≈ 2e-19 relative after the Z0 correction,
+  which accounts for the −2.1e-19 heuristically.
 - value lies inside the printed (66) window [4.7986595980624831, …888]·10^-11; value·N_plain (pilot Z_plain) =
   3.7800704617437516759·10^-74, inside the printed I38 window [3.7800704617437516, …561]·10^-74.
+  [audit] These two window checks are not independent of the L comparison (the (66) lower endpoint is L truncated to
+  17 digits) and are fragile: value exceeds the (66) lower endpoint by only 1.4e-18 relative, below our a priori
+  input-error bound. The first full run (target decimals parsed at 53 bits) reported FAIL on the (66) window.
 - Cap contributions: 141720: 1.8170e-11, 177528: 1.2820e-11, 186253: 9.082e-13, 196608: 1.8976e-12, 246256: 1.4191e-11.
 - Cancellation: Σ|W||P| / value ≈ 2.5·10^3 at the level of the assembled weights W; but forming W itself cancels
   catastrophically: |f_{a,σ}| reaches ~1e14 (degree-8 signatures, after the 38^{Σσ−|σ|} factor) while F² integrates to
@@ -69,6 +83,8 @@ Script: `code/news/sy176_eq66_check.py` (run: `/usr/bin/python3 -I code/news/sy1
   2e-19 does constrain such errors more, but we did not map which digits it pins down.)
 
 ## Interpretation choices (each confirmed only by the final agreement, not independently)
+[audit] Overly modest for 2 and 5: Lemma C.14 (p. 224) defines the table index as r := Σ_i j_i (rows end at
+393177 = n − 1), and p. 225 states the column order 141720, 177528, 246256 explicitly. These are text, not fits.
 1. R_c(j) = Lemma 6.3's a_{c,j} (density ρ(x/c) of the cap-c fragment measure), used for the cumulative cap mass of
    Lemma 6.5/6.9 (pp. 52, 54, 57). In floating point R_c = M_c (we ignore the directed atoms r_b).
 2. 1_HO = the Outer rows of Lemma C.14 (p. 224: "outer shell mask is intersected with each component cap"); "root radial
@@ -81,6 +97,7 @@ Script: `code/news/sy176_eq66_check.py` (run: `/usr/bin/python3 -I code/news/sy1
    argument (r+19)h (p. 51/58).
 6. Compared with L (inner contraction interval for I_λ/(hZ0)^38) and with (66); the differences λ vs. true measure,
    Z0 vs. Z_plain and (1+ε)^38 are all ≤ 1e-15 relative and ignored at float level.
+   [audit] (1+ε)^38 − 1 < 1.17e-15 (Lemma 6.6), slightly above 1e-15; see the restated error budget above.
 
 ## Runtime
 Exact products: 1325 s wall (5 caps on 4 processes, ~1.6–2.4 GB RSS each, peak ~7 GB total); radial contraction 9 s per
@@ -98,3 +115,23 @@ timings of the first invocation (same product code).
 - Natural next step if the review wants more: the same machinery gives the erased-coordinate moments of §6.6
   (Lemma 6.11 prefix moments) and Lemma 7.2's V rows; those need the 98 outer predicates (C.11) — Heuristic estimate
   1–2 runs.
+
+## Audit (fresh context, 2026-12-04)
+Full audit: `notes/sy176-eq66-check-audit.md`. Independent code: `code/news/sy176_eq66_audit_indep.py` (`.out`).
+- **Circularity: none.** Printed L, U, (66), I38 enter only as comparison constants. Nothing is fitted. N_plain uses
+  the pilot's computed Z_plain. The first exact run already used the final reading and gave value/L − 1 = −9.8e-19.
+  Three later changes were not disclosed before this audit: the Z0 renormalization (−9.8e-19 → −2.1e-19), the parsing
+  of the printed decimals at 50 digits (the first run FAILed the (66)-window check at 53-bit parsing), and the
+  relabelling of a failed last-bit "control" as a sensitivity. All three are principled, and none is tuning.
+- **Independent recomputation (cap 141720).** This used closed-form Dickman masses (Li2), 50-digit g²/Z0, my own
+  2^-256 exact products and my own Cox–de Boor.
+  - The segment moments of A_0^38 and A_0^36 A_8^2 agree with the script's cached products to ≤ 1.03e-18.
+  - The empty-signature-only cap contribution agrees to 9.8e-19.
+  - 7.7e-19 of each difference is the script's pre-correction Z0. The consistent remainder (≈ 2e-19) heuristically
+    accounts for the −2.1e-19 gap to L.
+- **Page and formula check** (pp. 51–59, 224–225): all references and formulas match. The error budget misquoted
+  λ-vs-true. Lemma 6.6 certifies only (1+ε)^38 − 1 < 1.17e-15, not ≤ 1e-18. This is fixed above, marked [audit].
+- **Counts:** error 0, gap 3, overstatement 1, slip 2, style 1.
+- **Verdict:** "reproduced to ~18.7 digits (data consistency only)" stands. Read it as observed agreement: the
+  guaranteed accuracy of our own evaluation is about 17 digits, and the a priori comparison tolerance with L is about
+  1e-15. This says nothing about ε, §6.6–§8, the margin, or the analytic inputs. H_1 ≤ 176 remains **Claimed**.

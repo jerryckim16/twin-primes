@@ -3,7 +3,7 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 79, 3:34 AM CT research run of 4 Dec, started on time 09:34 UTC): PHASE B
+## POSITION (after Session 80, 11:34 AM CT research run of 4 Dec, started on time 17:34 UTC): PHASE B
 - Bounds: established 246; claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, margin ~6e-8 relative; Claimed; tuple,
   Thm 4.1 arithmetic and Lemma 6.3 checked; FLAG (f)); status.json and README now say 176 (done in S78); project 236
   CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional.
@@ -39,7 +39,10 @@ Each session works on the claude/... branch its system instructions name (create
   and the Lean Maynard programme). The review decides; nothing restarted yet.
 - regress_all.py: full run done 30 Nov (S68); next once in late December. Run as python3.13.
 - Flags: S72 minor (Harcos thesis +2γ misprint); S71 minor (Stadlmann Lemma 24); S69 minor (Polymath8a Cor. 4.16).
-- log/entries.json: 42 entries (next paper run merges the oldest non-summary day, Sessions 50-53 of 24 Nov).
+- log/entries.json: 43 entries (next paper run merges the oldest non-summary day, Sessions 50-53 of 24 Nov).
+- S80: 176 eq. (66) REPRODUCED from the printed coefficients (~18.7 digits; exact 2^-256 grid; audited; data consistency
+  only): notes/sy176-eq66-check.md (+ -audit.md). Parity card N (Apollonian twins / affine sieve) located. Minor flag (c)
+  (Sarnak letter (21); Fuchs-Sanden 1.646 -> 1.6493).
 - S79: parity card M (Chen quadratic weight) located; 176 data pilot notes/sy176-data-pilot.md (cheapest value check = eq. (66),
   1-2 runs, for the review); card M's open twin re-tune (needs the Zenodo supplement doi:10.5281/zenodo.24676274) for the review.
 
@@ -51,12 +54,24 @@ Each session works on the claude/... branch its system instructions name (create
 3. Exploration at most one per Central day (4 Dec CT used by S79: linear complexity, dead end; 5 Dec CT free). 4. News search in the 3:34 AM run.
 5. Paper runs of 4-6 Dec: no main-paper bump before Mon 7 Dec (weekly rule); records/site only, plus the log merge of the
    oldest non-summary day (next: Sessions 50-53 of 24 Nov). The 7 Dec paper run may fold cards G-L into the main paper's
-   "Related results" (one sentence).
+   "Related results" (one sentence). Tonight's paper run: add the S80 eq. (66) result and card N to status.json/README.
 6. Weekly review: 3:34 AM CT run of Mon 7 Dec (inputs: notes/proposals/2026-12-02-restart-options.md,
-   notes/k50-geh-pilot.md, notes/sy176-scoping.md, notes/sy176-data-pilot.md, card M's open re-tune). Note for the review: cards G-L were all 'located, folklore in
+   notes/k50-geh-pilot.md, notes/sy176-scoping.md, notes/sy176-data-pilot.md, notes/sy176-eq66-check.md, card M's open
+   re-tune). For 176: decide whether to stop at data consistency or go on to Lemma 7.2's V / Section 7 (expert-level reading risk). Note for the review: cards G-L were all 'located, folklore in
    substance'; the mechanism list is close to exhausted, so decide whether the parity share should shift to model problems
    with a provable target or to checking claimed results.
 7. Paused: rung 182, k = 3 GEH, H_m, toolkit note, 186 share.
+
+## Session 80 (11:34 AM CT research run of 4 Dec, started on time 17:34 UTC; no wait, no other run active) -- additions
+- Bound share: 176 eq. (66) check (helper): code/news/sy176_eq66_check.py (/usr/bin/python3 -I; python-flint, mpmath, numpy;
+  needs the v1 PDF at /tmp/claude-sy176/pdf/ (SHA 6a1682b7...e46b0, not in repo); --recompute: 22 min wall on 4 processes,
+  ~7 GB, caches products in /tmp/claude-sy176/run (SY176_SCRATCH); cached re-run ~2 min; --no-controls, --no-f64).
+  Value 4.79865959806248310655e-11 vs printed L: rel -2.1e-19. Audit (fresh context): notes/sy176-eq66-check-audit.md,
+  code/news/sy176_eq66_audit_indep.py (~4 min; cap 141720 ingredients agree to 1.03e-18). Both re-run here, identical.
+- Parity: route card N notes/parity-attempts/2026-12-04-apollonian-twins-affine-sieve.md (helper) + -audit.md (1 error, 4 gaps,
+  4 overstatements, 6 slips, 1 style; applied) + code/parity/apollonian_twins_check.py (/usr/bin/python3 -I; ~40 s; 62 PASS;
+  re-run here identical). Packing counts recomputed by an independent main-session program (exact match). Located.
+- No exploration (4 Dec CT used by S79; 5 Dec CT free). No news search. Wolfram and mathbox NOT available. Lean/LaTeX not touched.
 
 ## Session 79 (3:34 AM CT research run of 4 Dec, started on time 09:34 UTC; no wait, no other run active) -- additions
 - News: notes/news-2026-12-04.md (no new H_1 claim; LWW v2; SY 176 v1; Chen-type Goldbach preprints 2612.04863, 2612.04463).

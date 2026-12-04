@@ -1,0 +1,10 @@
+Z0 = sum_{j<n} g(t_j)^2 = 8173.82292606771271516302294359
+cell 200000: closed form 0.6555334134534012260293537, quad rel diff 1.82e-46
+cell 390000: closed form 0.08076724475765302349002295, quad rel diff 7.07e-45
+cell masses: 153 s
+9 exact truncated products: 9 s
+(A) segment moments, cap 141720, d in {0,6}, 27 segments: max |mine/script - 1| theta=(): 1.01e-18 ; theta=(8,8): 1.03e-18
+    (script normalizes by its long-double Z0; its own Z0 correction factor^(1/38)-1 = 2.0e-20, i.e. 7.7e-19 on a 38-fold product)
+own radial pass: 35 s
+(B) empty-signature-only, cap 141720 contribution: mine 8.82224463983073711953308e-12 ; script (uncorrected Z0) 8.822244639830737110917254e-12 ; rel diff 9.77e-19
+done (211 s)
