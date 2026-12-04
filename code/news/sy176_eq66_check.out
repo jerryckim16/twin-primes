@@ -1,0 +1,42 @@
+sy176 eq. (66) reproduction (Song-Yue arXiv:2612.03693v1, Lemma 6.9/6.10); status of H_1<=176: Claimed
+PASS no grid point (r+19)h coincides with a knot
+PASS Dickman cell masses (long double, Taylor/GL) vs mpmath quad, 7 cells, rel err < 1e-17  max 1.2e-19
+PASS 230 distinct theta tuples (Lemma 6.10)
+   info: 27 radial segments (outer-shell and knot breakpoints for spline shifts 19 and 38)
+   info: moments loaded from /tmp/claude-sy176/run/moments_P256.pkl
+   info: exact truncated products (2^-256 grid): 2290 (paper: 3390 convolution products); 0 s
+   info: radial contraction 9 s
+   info: Z0 (long double sum) / exact sum of the same cell values - 1 = 2.027e-20 ; correction factor^38 - 1 = 7.702e-19
+   info: exact sum of long-double g^2 cells = 8173.822926067712715093346 (pilot 40-digit Z_plain = 8173.822926067712715163023)
+   info: cap 141720 contribution: 1.816957589279668524135303e-11
+   info: cap 177528 contribution: 1.282019581962571861845574e-11
+   info: cap 186253 contribution: 9.081916104940065725345027e-13
+   info: cap 196608 contribution: 1.897577983173715428717821e-12
+   info: cap 246256 contribution: 1.419105467453470520447258e-11
+   info: value I_lambda/H^38 = 4.79865959806248310655336676361e-11
+   info: printed inner [L, U] = [4.798659598062483107549283221e-11, 4.798659598062483107549358475e-11]
+   info: value/L - 1 = -2.0754e-19
+   info: sum |W||P| = 1.2106e-7 ; cancellation factor sum|WP|/value = 2522.8
+   info: grid rounding bound (64 ulp per coefficient): 1.2444e-29 (relative 2.5933e-19)
+   info: agreement with printed L: 18.7 significant digits
+PASS value agrees with printed L to >= 12 significant digits
+PASS value agrees with printed L to >= 16 significant digits (|rel| < 1e-16)
+PASS value inside printed (66) window [4.7986595980624831, ...888]e-11
+   info: value * N_plain = 3.7800704617437516759e-74 (printed I38 in [3.7800704617437516, ...561]e-74)
+PASS value * N_plain inside printed I38 window
+CTRL-OK  coefficient (s=0 (empty), j=10, a=2) * (1+2^-20) -> 4.79865955630973e-11 (rel change -8.701e-9)
+   info: sensitivity (not a control): mantissa + 2 (last-bit change) of (s=15 (8), j=12, a=1) -> rel change -8.684e-18 (window rel width 1.19e-15): single last-bit transcription errors are NOT detectable by (66)
+CTRL-OK  drop the 1_HO outer-shell caps -> 4.80011426941772e-11 (rel change 0.0003031)
+CTRL-OK  spline argument (r+38)h instead of (r+19)h -> 4.79273332921335e-11 (rel change -0.001235)
+CTRL-OK  omit the factor 38^(sum sigma - |sigma|) -> 1.27339631650146e-11 (rel change -0.7346)
+CTRL-OK  swap the two smaller Outer-shell caps -> 4.7987660172121e-11 (rel change 2.218e-5)
+   info: float64 FFT pipeline: value -1.641487e-03, sum|WP| 5.886e-03, 2290 products, 55 s
+PASS float64 FFT pipeline is unusable (|value64 - exact| > 1e3 * |exact|), as the cancellation predicts
+ALL OK (116.4 s)
+--- product stage of the first invocation of this script (identical product code; moments cached to /tmp/claude-sy176/run/moments_P256.pkl and reused above):
+   info: cap 141720: 458 truncated products, 683 s
+   info: cap 177528: 458 truncated products, 686 s
+   info: cap 186253: 458 truncated products, 688 s
+   info: cap 196608: 458 truncated products, 679 s
+   info: cap 246256: 458 truncated products, 646 s
+   info: exact truncated products (2^-256 grid): 2290 (paper: 3390 convolution products); 1325 s

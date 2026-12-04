@@ -1,5 +1,16 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-04 (Session 80) — (minor) Two printed slips in the Apollonian-packing literature: Sarnak's 2007 letter to Lagarias, eq. (21), and the Fuchs–Sanden constant 1.646 (should be 1.6493)
+- **What.** (i) Sarnak's letter (p. 7, eq. (21)) prints B₀ = (a+d−c)/2; his own (15) gives (a+b+d−c)/2, and the
+  parametrisation checks exactly only with the latter (rendered page inspected). (ii) The constant c in Fuchs–Sanden's
+  twin-prime conjecture for packings (arXiv:1001.1406) is printed as 1.646; it evaluates to 1.6493377 (two independent
+  evaluations: helper and fresh-context auditor). Sarnak's β ≈ 0.46 is the same constant divided by 3, so it carries
+  the same 0.2% slip.
+- **Why it matters (little).** Typo-level; nothing in the project depends on it. Not a breakthrough; twins untouched.
+- **Evidence label.** Computed (code/parity/apollonian_twins_check.py) + Literature reading (AI); card
+  notes/parity-attempts/2026-12-04-apollonian-twins-affine-sieve.md and its audit file.
+- **Needs outside expert review:** low priority.
+
 ## 2026-12-03 (Session 76) — New claimed record: Song–Yue arXiv:2612.03693v1 (2 Dec 2026) claims H_1 ≤ 176, below the 182 previously claimed
 - **What.** A 324-page preprint by Zhao Song and Song Yue (the authors of the 236 paper the project reproduced conditionally)
   claims DHL[38, 2], and hence H_1 ≤ 176, from an admissible 38-tuple of diameter 176.
@@ -17,6 +28,19 @@
 - **Files.** notes/news-2026-12-03.md, code/news/sy176_tuple_check.py (.out).
 - **Needs outside expert review.** Yes. A possible check (rung "176") would first need the authors' certificate data;
   for the weekly review to decide.
+- **Update 4 Dec (Session 80): eq. (66) reproduced from the printed coefficients; no error found; status unchanged
+  (Claimed).** Reading §6.2–§6.5 (pp. 51–58) and App. C, the Lemma 6.9 contraction was implemented with exact integer
+  truncated products on a 2^-256 grid (python-flint) and 200-digit weights: I_λ/H^38 = 4.798659598062483106553·10^-11,
+  which differs from the printed inner bound L of Lemma 6.10 by −2.1·10^-19 relative (about 18.7 digits) and lies inside
+  the printed (66) and I38 windows. Double precision gives a wrong sign (cancellation), so the paper's exact-grid design
+  is needed. A fresh-context computation audit (0 errors, 3 gaps, 1 overstatement, 2 slips, 1 style; applied) found no
+  circularity (printed values are used only for comparison; nothing fitted) and recomputed one cap's ingredients with
+  its own code (closed-form Dickman masses, own B-splines, exact products): agreement ≤ 1.03·10^-18. Both scripts
+  re-run in the main session, identical. This is DATA CONSISTENCY ONLY: it shows that the printed coefficients and our
+  reading of the contraction reproduce one printed intermediate number. It says nothing about the 6·10^-8 margin, §7–§8
+  (losses, recovery), or the analytic inputs; a last-bit transcription error in a high-degree coefficient would not be
+  visible in (66). Files: notes/sy176-eq66-check.md, notes/sy176-eq66-check-audit.md, code/news/sy176_eq66_check.py
+  (.out; 22 min and ~7 GB with --recompute, ~2 min cached), code/news/sy176_eq66_audit_indep.py (.out; ~4 min).
 - **Update 4 Dec (Session 79): data pilot, no error found; status unchanged (Claimed).** The 1452 printed trial
   coefficients (Lemmas C.15-C.17) parse cleanly from the PDF (484 rows x 3, blocks 462/462/528, all exact dyadics, two
   independent text extractions agree; four entries re-located by hand), and several printed counts reproduce exactly
