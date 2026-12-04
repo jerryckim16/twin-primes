@@ -1,0 +1,64 @@
+PASS no unparsable data-like lines in C.15-C.17 region  []
+PASS row count 22*22 = 484  got 484
+PASS no duplicate (s,j)
+PASS (s,j) covers exactly {0..21}x{0..21}
+PASS rows in table order (s, then j)
+PASS coefficient count 1452 = 3*22*22 (Lemma 6.2)
+PASS Lemma C.15: s=0..6 give 462
+PASS Lemma C.16: s=7..13 give 462
+PASS Lemma C.17: s=14..21 give 528
+PASS s=7..13 tables lie before Lemma C.16 statement and after s<=6 tables
+PASS s=14..21 tables lie between Lemma C.16 and Lemma C.17 statements
+PASS worked example: first entry = -1206650870225987*2^-45
+PASS zeros written as (0,0)  0 zero entries
+   info: max|m| = 9000819513107183 (< 2^53: True); even nonzero mantissas: 0; exponents in [-77,-22]
+   info: every entry is m*2^e with integer m,e, hence an exact dyadic rational (by parse)
+   info: SHA-256 of canonical list 'a,s,j:m,e;...' (a=cap col 0..2) = 360e9a6fe84b0450c47907aee8665e0b2314c5b28c5bbf3c3d4e2d43d3a68e63
+   info: sum of all 1452 values = 22778747.325376425 ; sum |v| = 60216597.57549049
+CTRL-OK  drop one row -> count/coverage check fails
+CTRL-OK  duplicate one row in place of another -> duplicate check fails
+CTRL-OK  non-integer exponent -> row rejected by strict integer parse
+CTRL-OK  perturb one mantissa by 1 -> checksum differs (NB: no printed value-dependent quantity checked)
+PASS 22 signatures parsed (s=0..21)
+PASS signatures distinct partitions into parts >=2 of degree <= 8
+PASS signatures = ALL partitions of 0..8 into parts >= 2 (count 22)
+   knot parse: skipped stray integer line [224] (page number)
+   knots (value, multiplicity): [('3/20', 4), ('1/4', 1), ('7/20', 1), ('9/20', 1), ('11/20', 1), ('13/20', 1), ('3/4', 1), ('33/40', 1), ('7/8', 1), ('37/40', 1), ('324809441462533/344528493755500', 4), ('49/50', 1), ('16262888471886818524688913778251703267/16161921199408696007503616565983946000', 4), ('1379373467/1312494500', 4)]
+PASS 26 knots with multiplicity => 22 cubic B-splines
+PASS knots nondecreasing
+PASS first knot 3/20 (mult 4), last knot = S (mult 4)
+PASS knot 324809441462533/344528493755500 = a_C / rho* exactly (a_C of Lemma C.18)
+   info: knots in grid-index units x/h - 19 (spline argument (r+19)h): [56103.636, 93518.727, 130933.818, 168348.909, 205764.0, 243179.091, 280594.182, 308655.5, 327363.046, 346070.591, 352717.421, 366648.891, 376469.317, 393197.0]
+CTRL-OK  knot list missing one multiplicity -> 22-spline check fails
+PASS l38 denominator is 2^58 (dyadic)  l38 = 0.010947122972976443
+PASS Lemma 6.10: 230 distinct tuples theta  computed 230
+PASS Lemma 6.10: five caps 141720,177528,186253,196608,246256 = {min(c_a, c_out)}
+PASS Lemma 6.10: 1150 cap and partition terms = 5*230
+CTRL-OK  drop signature (2,2,2,2) -> theta count != 230
+PASS Lemma C.14 shell table: 12 rows
+PASS shell Outer: index ranges contiguous from 0
+PASS shell Base: index ranges contiguous from 0
+PASS shell Enlarged: index ranges contiguous from 0
+PASS shell Subtraction: index ranges contiguous from 0
+PASS Outer shell ends at n-1 = 393177
+PASS Outer shell rmax = min(floor(knot/h) - 38, n-1) for the 3 right mult-4 knots (shell at (r+38)h)  [352698, 376450, 393177]
+PASS ten cap indices (Lemma 6.6: 10*393178 atoms)  [140306, 141720, 141724, 177528, 177542, 179967, 186253, 186491, 196608, 246256]
+PASS Lemma 6.6: 1528139 zero atoms = sum of the 9 smallest caps (reading: (j,b) empty iff j < c_{b-1})  computed 1528139
+PASS Lemma 6.6: 2403641 + 1528139 = 10*393178
+CTRL-OK  use only 9 caps (drop 177542) -> zero-atom count != 1528139
+   Z_plain = 8173.822926067712715163023 ; h Z_plain = 0.02184632648763455724144294 ; N_plain = 7.8773465475025585832e-64
+   implied by (66) and I38 interval: N_plain in [7.8773465475025490789e-64, 7.8773465475025678135e-64]
+   computed/implied endpoints - 1: 1.2065e-15 , -1.1717e-15
+PASS Lemma 6.10: (hZ_plain)^38 lies in printed I38 / printed (I38/N_plain)
+CTRL-OK  n = N instead of N-38 -> outside interval
+CTRL-OK  left endpoints jh instead of midpoints -> outside interval
+CTRL-OK  h perturbed by 1e-15 relative -> outside interval
+   G_s: 80 bands [100318, 352664); G_h: 74 bands [93142, 371592)
+PASS G_s bands contiguous (u_i = l_{i+1}) and nonempty
+PASS G_s bands inside 0 <= r < n
+PASS G_h bands contiguous (u_i = l_{i+1}) and nonempty
+PASS G_h bands inside 0 <= r < n
+   info: shell breakpoints (rmax+1) that are G_h band endpoints: [334255, 336276, 343165, 343171, 352699, 355049, 359898]
+CTRL-OK  delete one G_h row -> contiguity fails
+   wrote code/news/sy176_coeffs.json
+ALL OK (20.7 s)
