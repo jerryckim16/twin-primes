@@ -3,6 +3,29 @@
 Each entry: date, session, idea, what was tried, outcome (dead end / inconclusive / promising), why.
 "Promising" is not a result: it goes to the ideas ledger (origin "exploration") and needs the usual checks.
 
+## 2026-12-04, Session 79 -- Linear complexity profiles over F_2 of lambda(p+2) along primes (coding theory / stream-cipher pseudorandomness)
+- **Idea.** A field not used before: linear complexity (Berlekamp-Massey) over F_2, the standard pseudorandomness test
+  for keystreams. It detects hidden F_2-linear recurrences, which neither block entropy (S43) nor the residue classifier
+  (S76) tests. If the bits b_k = (1 - lambda(p_k + 2))/2 along consecutive primes had a linear complexity profile far
+  from N/2, that would be a global (non-local) structure in the parity of p + 2.
+- **Tried.** code/explore/linear_complexity_lambda.py 30000 (/usr/bin/python3 -I, standard library; 3.7 s; .out) and
+  code/explore/linear_complexity_forced2adic.py (controls; .out). Sequences of length 30,000: lambda(p_k+2) along primes,
+  lambda(n), lambda(n)lambda(n+2), the twin indicator along primes; negative control i.i.d. bits; positive control the
+  quadratic-residue indicator mod 1009 (period 1009).
+- **Outcome: dead end (with one side observation).**
+  - lambda(p_k+2) along primes: L_N = 15001, max |L_k - k/2| = 6.5, versus 7.5 for i.i.d. bits: random-like. Same for
+    the twin indicator (7.0). Positive control detected (L_N = 504, i.e. saturates below the period).
+  - Side observation (Computed): lambda(n) and lambda(n)lambda(n+2) along n have an almost perfect profile,
+    max |L_k - k/2| = 1.0, with jumps of height <= 2 (random: up to 15). The controls show why: every sequence with
+    b_{2n} = b_n + 1 (random bits on odd n) has max deviation 1.0, and so does every random completely multiplicative
+    +-1 function with f(2) = -1; with b_{2n} = b_n instead, the deviation is 8-9 (random-like). So the effect is forced by
+    the single 2-adic identity lambda(2n) = -lambda(n) (a Wang-Massey-type characterisation; likely folklore in coding
+    theory; not proved here, source not found in a short search of Li's survey arXiv:2405.08479v4).
+  - lambda(n)lambda(n+2) in bits is b_n XOR b_{n+2}: an F_2-linear filter of b (Proved here, trivial). So every F_2-linear
+    test sees the two-point product only through one-point data: linear complexity is blind to the twin correlation.
+- **Why.** Parity-blind by construction: over F_2, products of signs become sums, so linear-complexity statistics of
+  two-point products reduce to those of lambda itself, which are fixed by local (2-adic) structure. Nothing to promote.
+
 ## 2026-12-03, Session 76 -- Can a learned classifier predict lambda(p+2) from the residues of p? (statistical learning)
 - **Idea.** A field not used before: supervised learning. A sieve sees only local data, i.e. residues of p. If any function
   of finitely many residues predicted the parity λ(p+2) better than chance, that would be a local parity signal. The
