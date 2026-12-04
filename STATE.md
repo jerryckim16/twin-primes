@@ -3,11 +3,10 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 77, 11:34 AM CT research run of 3 Dec, started on time 17:34 UTC): PHASE B
-- Bounds: established 246; claimed 176 (NEW, 3 Dec: Song-Yue arXiv:2612.03693v1, 2 Dec, 324 pp., k = 38, margin ~6e-8
-  relative; Claimed; only the tuple checked; FLAG (f)); previously 182; project 236 CONDITIONAL (caveat everywhere), 240
-  conditional, 246 unconditional. status.json / README table still say 182: the 3 Dec paper run must update them to 176
-  (Claimed, with the flag).
+## POSITION (after Session 78, 7:34 PM CT paper run of 3 Dec, started on time 01:34 UTC 4 Dec): PHASE B
+- Bounds: established 246; claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, margin ~6e-8 relative; Claimed; tuple,
+  Thm 4.1 arithmetic and Lemma 6.3 checked; FLAG (f)); status.json and README now say 176 (done in S78); project 236
+  CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional.
 - Weekly review: notes/reviews/2026-11-30.md. NEXT REVIEW: the 3:34 AM CT run of Monday 7 Dec (09:34 UTC).
 - Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN; main paper v0.58
   (1 Dec; second and LAST bump of the week Mon 30 Nov - Sun 6 Dec: no further main-paper bump before Mon 7 Dec). Paused: toolkit
@@ -28,7 +27,7 @@ Each session works on the claude/... branch its system instructions name (create
   Next parity slot needs a genuinely NEW mechanism (not function fields, norm forms, Type I/averaging, Ratios, spectral/automorphic
   shifted convolutions, Linnik ladder, Furstenberg-system dilation invariance / entropy decrement, divisor-sum approximants Λ_R, Kloosterman-sign / exceptional-character models,
   exponent extrapolation of Bombieri's Λ_k / Müntz moment problems (card J, S76), random multiplicative functions /
-  derandomization at the vertex λ (card K, S77)).
+  derandomization at the vertex λ (card K, S77), Mauduit-Rivat carry propagation / digital functions (card L, S78)).
 - S76 literature check for (D1): notes/literature-check-h2-geh-k50.md (PM8b allows ε = 1/(k−1); scan ε = 1/49, not 48/2401;
   no source records a k = 50 GEH attempt). For the review also: whether to open a check of the new 176 claim.
 - S77 pilot for (D1): notes/k50-geh-pilot.md: certified M_{50,1/49} >= 3.99402 at D = 27 (all D <= 27 below 4; later
@@ -40,7 +39,7 @@ Each session works on the claude/... branch its system instructions name (create
   and the Lean Maynard programme). The review decides; nothing restarted yet.
 - regress_all.py: full run done 30 Nov (S68); next once in late December. Run as python3.13.
 - Flags: S72 minor (Harcos thesis +2γ misprint); S71 minor (Stadlmann Lemma 24); S69 minor (Polymath8a Cor. 4.16).
-- log/entries.json: 41 entries (next paper run merges the oldest non-summary day, Sessions 46-49 of 23 Nov).
+- log/entries.json: 41 entries (next paper run merges the oldest non-summary day, Sessions 50-53 of 24 Nov).
 
 ## Next steps (in order)
 1. Bound share: the 186 share is PAUSED (S73). Until the 7 Dec review, research runs may spend the bound share on the Lean
@@ -48,14 +47,25 @@ Each session works on the claude/... branch its system instructions name (create
 2. Parity: one bounded attempt with a genuinely new mechanism per research run (Λ_R approximants now carded as H; its open window
    X^{1−ε}/q < R < 2X is a χ-twisted μ question, not a new mechanism). Check the parity-attempts README first.
 3. Exploration at most one per Central day (3 Dec CT used by S76: learning λ(p+2) from residues, dead end; 4 Dec CT still free). 4. News search in the 3:34 AM run.
-5. Paper runs of 3-6 Dec: no main-paper bump before Mon 7 Dec (weekly rule); records/site only, plus the log merge of the
-   oldest non-summary day. 3 Dec paper run: claimed number 182 -> 176 in status.json (bounds, results) and the README
-   'Three numbers' table (Claimed; Song-Yue arXiv:2612.03693; flag); add cards J and K to status.json results. The 7 Dec paper run may fold cards G-I into the main paper's "Related results" (one sentence).
+5. Paper runs of 4-6 Dec: no main-paper bump before Mon 7 Dec (weekly rule); records/site only, plus the log merge of the
+   oldest non-summary day (next: Sessions 50-53 of 24 Nov). The 7 Dec paper run may fold cards G-L into the main paper's
+   "Related results" (one sentence).
 6. Weekly review: 3:34 AM CT run of Mon 7 Dec (inputs: notes/proposals/2026-12-02-restart-options.md,
-   notes/k50-geh-pilot.md, notes/sy176-scoping.md). Note for the review: cards G-K were all 'located, folklore in
+   notes/k50-geh-pilot.md, notes/sy176-scoping.md). Note for the review: cards G-L were all 'located, folklore in
    substance'; the mechanism list is close to exhausted, so decide whether the parity share should shift to model problems
    with a provable target or to checking claimed results.
 7. Paused: rung 182, k = 3 GEH, H_m, toolkit note, 186 share.
+
+## Session 78 (7:34 PM CT paper run of 3 Dec, started on time 01:34 UTC 4 Dec; no wait, no other run active) -- additions
+- Parity: route card L notes/parity-attempts/2026-12-04-carry-propagation.md (helper) + -audit.md (fresh context: 2 errors,
+  5 gaps, 2 overstatements, 7 slips, 2 style; applied, marked [audit]) + code/parity/carry_propagation_check.py
+  (/usr/bin/python3 -I, numpy; ~20 s; 22 PASS, 8 negative controls FAIL as designed). Located. Thue-Morse sums
+  (K = 4..20) and sum_p t(p)t(p+2)/pi(1e7) = -0.33322 recomputed independently here.
+- Paper run without paper bump: status.json (claimed 176 + claimed_note; results/ideas J, K, L, k50 pilot, 176 checks;
+  session_count 78), README (Three numbers: 176 Claimed; cards J-L line), site rebuilt (400 px screenshot fine);
+  log Sessions 46-49 -> log/archive-2026-11-23.json.
+- No exploration (S76 had the 3 Dec CT exploration; 4 Dec CT still free). No news search. No new flag.
+  Wolfram and mathbox NOT available. Lean/LaTeX not touched.
 
 ## Session 77 (11:34 AM CT research run of 3 Dec, started on time 17:34 UTC; no wait, no other run active) -- additions
 - Parity: route card K notes/parity-attempts/2026-12-03-random-multiplicative.md (helper) + -audit.md (fresh context: 1 error,
