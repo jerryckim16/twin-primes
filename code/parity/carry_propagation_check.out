@@ -1,0 +1,56 @@
+== A. Thue-Morse shift-2 autocorrelation ==
+PASS A1 B(2^K) = -(2^K - 4(-1)^K)/3 by brute force, K = 1..24
+PASS A2 recursion gives the same closed form for K = 1..60 (exact integers)
+PASS A3 |B(x) + x/3| <= (4/3)log2 x + 2 for all 2 <= x <= 2^24  max dev = 16.000, max dev/log2 x = 1.333
+PASS A4 recursion B(x) equals brute force at 2000 random x <= 2^24
+FAIL A5 [neg] wrong constant -1/4: |B(2^24) + 2^24/4| <= 2*24  B(2^24)/2^24 = -0.333333
+FAIL A6 [neg] sign-flipped closed form -(2^K + 4(-1)^K)/3 for K = 1..24
+== B. Thue-Morse along primes, X = 1e7 ==
+   pi(X) = 664579; sum t(p) = -20181 (-0.03037), sum t(p+2) = -7473 (-0.01124), sum t(p)t(p+2) = -221453 (-0.33322)
+   Lambda-weighted (primes only): sum log p t(p)/X = -0.02981, sum log p t(p+2)/X = -0.01108
+   x =   100000: sum t(p)/pi = -0.06339, sum t(p+2)/pi = -0.05192, sum t(p)t(p+2)/pi = -0.33090
+   x =  1000000: sum t(p)/pi = -0.06069, sum t(p+2)/pi = -0.00234, sum t(p)t(p+2)/pi = -0.33135
+   x = 10000000: sum t(p)/pi = -0.03037, sum t(p+2)/pi = -0.01124, sum t(p)t(p+2)/pi = -0.33322
+PASS B1 |sum_{p<=X} t(p)|/pi(X) < 0.05 (record, non-discriminating; MR give o(pi), saving tiny)
+PASS B2 |sum_{p<=X} t(p+2)|/pi(X) < 0.05 (record, non-discriminating; Prop C gives o(pi))
+PASS B3 |sum_p t(p)t(p+2)/pi(X) + 1/3| < 0.005 (Prop D: limit -1/3)
+FAIL B4 [neg] sum_p t(p)t(p+2) = o(pi): |.|/pi(X) < 0.01
+PASS B5 identity t(p+2) = -(-1)^{c(p)} t(p) for all p <= X
+PASS B6 sum t(p+2) = -sum_j (-1)^j sum_{c(p)=j} t(p) (exact)
+PASS B7 #{p: c(p)=j}/pi ~ 2^{-j-1} (j=0..5, PNT in APs mod 2^{j+2}), tol 0.003  0.4998 0.2500 0.1251 0.0626 0.0312 0.0156
+FAIL B8 [neg] wrong law c(p)=j w.p. 2^{-j} (tol 0.003)
+== C. Liouville, X = 1e7 ==
+PASS C0 lam completely multiplicative spot check (lam(mn) = lam(m)lam(n), 10^4 random pairs)
+   sum_{n<=X} lam(n)lam(n+2) = 1246 (0.000125 X); sum_{p<=X} lam(p+2) = -517 (-0.00078 pi(X))
+PASS C1 |sum lam(n)lam(n+2)|/X < 0.01 (record only; two-point Chowla is OPEN)
+PASS C2 |sum_p lam(p+2)|/pi(X) < 0.05 (record only; OPEN, parity barrier)
+   r=4: max_a |log-avg (1e4<n<=1e7) class mean of lam(n)lam(n+2)| = 0.0124
+   r=8: max_a |log-avg (1e4<n<=1e7) class mean of lam(n)lam(n+2)| = 0.0733
+== D. carry defects D_r(f), N = 2^23, shift 2 ==
+   r   D_r(t)      2/(3*2^r)   D_r(lam)  D_r(RS)     D_r(random) D_r(periodic)
+    4  4.167e-02  4.167e-02  0.4994    1.250e-01  0.4995      0.0
+    5  2.083e-02  2.083e-02  0.4992    6.250e-02  0.4993      0.0
+    6  1.042e-02  1.042e-02  0.4990    3.125e-02  0.4991      0.0
+    7  5.208e-03  5.208e-03  0.4985    1.562e-02  0.4985      0.0
+    8  2.604e-03  2.604e-03  0.4979    7.812e-03  0.4980      0.0
+    9  1.302e-03  1.302e-03  0.4970    3.906e-03  0.4970      0.0
+   10  6.511e-04  6.510e-04  0.4955    1.953e-03  0.4956      0.0
+   11  3.254e-04  3.255e-04  0.4937    9.766e-04  0.4938      0.0
+   12  1.628e-04  1.628e-04  0.4910    4.883e-04  0.4913      0.0
+PASS D1 D_r(t) equals the exact finite-N formula (r = 4..12)
+PASS D2 D_r(t) -> 2/(3*2^r): relative gap < 1e-3 at N = 2^23
+PASS D3 D_r(lam) > 0.45 for r = 4..12 (Prop B: log-density defect is 1/2)  min = 0.4910
+PASS D4 D_r(RS) <= 4/2^r (RS has the carry property)
+PASS D5 periodic control: D_r = 0 for r >= 3
+FAIL D6 [neg] D_r(lam) <= 2^{2-r} (lam would then look 'digital')
+FAIL D7 [neg] wrong t constant: D_r(t) = 2^{-r} within 1e-3 relative
+PASS D8 MR Def. 1 for t (kappa=2, lambda=20): bad l <= 2^{lambda-rho}, rho = 1..10
+PASS D9 MR Def. 1 for lam: bad fraction > 0.9 for rho = 1..10 (no decay in rho)  1.000 0.992 0.988 0.986 0.985 0.985 0.984 0.984 0.984 0.983
+FAIL D10 [neg] MR Def. 1 for lam with constant 4: bad <= 4*2^{lambda-rho}
+== E. Rudin-Shapiro shift-2 autocorrelation, N = 2^23 ==
+   sum_{n<2^23} rs(n)rs(n+2) = 0 (0.000000 N)
+PASS E1 |sum rs(n)rs(n+2)|/N < 0.01 (carry property + global two-point cancellation coexist)
+PASS E2 RS class means of rs(n)rs(n+2) mod 16 are far from 0 (max |mean| > 0.9)  +1.00 -1.00 +1.00 -1.00 -1.00 +1.00 +0.00 +0.00 +1.00 -1.00 -1.00 +1.00 -1.00 +1.00 +0.00 +0.00
+FAIL E3 [neg] Thue-Morse also has global cancellation: |sum t(n)t(n+2)|/N < 0.01
+Summary: 22 PASS, 8 FAIL (expected FAIL: the 8 [neg] controls A5 A6 B4 B8 D6 D7 D10 E3)
+runtime 18.2 s
