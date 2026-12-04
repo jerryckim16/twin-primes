@@ -1,14 +1,15 @@
 {
  "version": "0.58",
- "updated": "2026-12-03",
- "session_count": 75,
+ "updated": "2026-12-04",
+ "session_count": 78,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
-  "claimed": 182,
+  "claimed": 176,
   "established": 246,
   "project": 236,
-  "project_note": "236 is conditional: rests on the equidistribution theorem of Song-Yue (IACR ePrint 2026/1893, Theorem 4.18, used through their Theorem 4.33; Kintali's route: Stadlmann's estimates as amended in Kintali's preprint), which this project has NOT verified; 240 is conditional on Stadlmann's equidistribution estimates (arXiv:2608.31126), also NOT verified; 246 is reproduced unconditionally (given Bombieri-Vinogradov). Song-Yue (Remark 4.23) point out a possible missing hypothesis in the proof of Stadlmann's Lemma 5 (the step reads as they say in arXiv v1; repair not checked). An AI audit inside this project (notes/audit-sy236-thm418/, one auditor per section, not expert review) found Song-Yue's Theorem 4.18 to follow from the cited literature after one local repair (eq. (49), inherited from Polymath8a Lemma 6.25); this does not change the conditional status of 236."
+  "project_note": "236 is conditional: rests on the equidistribution theorem of Song-Yue (IACR ePrint 2026/1893, Theorem 4.18, used through their Theorem 4.33; Kintali's route: Stadlmann's estimates as amended in Kintali's preprint), which this project has NOT verified; 240 is conditional on Stadlmann's equidistribution estimates (arXiv:2608.31126), also NOT verified; 246 is reproduced unconditionally (given Bombieri-Vinogradov). Song-Yue (Remark 4.23) point out a possible missing hypothesis in the proof of Stadlmann's Lemma 5 (the step reads as they say in arXiv v1; repair not checked). An AI audit inside this project (notes/audit-sy236-thm418/, one auditor per section, not expert review) found Song-Yue's Theorem 4.18 to follow from the cited literature after one local repair (eq. (49), inherited from Polymath8a Lemma 6.25); this does not change the conditional status of 236.",
+  "claimed_note": "176 claimed by Song-Yue, arXiv:2612.03693v1 (2 Dec 2026, k = 38, relative margin ~6e-8); Claimed, not verified by us (only the 38-tuple, the Thm 4.1 arithmetic and Lemma 6.3 spot-checked); needs outside expert review (flag of 3 Dec). Previously claimed: 182 (GPT-6 Astra / R. Sharifi), 186 (OpenAI)."
  },
  "results": [
   {
@@ -715,6 +716,26 @@
    "label": "Proved here (possibly folklore) + Computed",
    "text": "Session 75 parity card I (signs of Kloosterman sums at almost-primes): Fouvry-Michel's spectral Type I level 1/2 plus a sieve gives sign changes at omega <= 23 (now <= 6 published, <= 4 in preprints); Drappeau-Maynard reach omega = 2 only under an exceptional character (Heath-Brown's Siegel-zero mechanism, already carded). The model M = -mu(n)2^omega(n) satisfies the Type I bound at every level below 1 and attains the Weil bound yet has constant sign on primes and on each omega-layer, so Type I + Weil cannot give r = 1. Located; first unresolved: Type II / lambda-twisted bounds for Kl(1,1;ac) (Open). Audited (2 errors, 3 gaps, 3 overstatements fixed).",
    "where": "notes/parity-attempts/2026-12-03-kloosterman-signs.md; code/parity/kloosterman_signs_check.py"
+  },
+  {
+   "label": "Computed",
+   "text": "Song-Yue's claimed H_1 <= 176 (arXiv:2612.03693v1): its 38-tuple is admissible with diameter 176; its Thm 4.1 / Lemma 4.2 arithmetic is consistent in exact rationals (least ratio 1 + 5.94e-8); its Lemma 6.3 Dickman cell enclosures read line by line and checked for m = 1-50 with negative controls. A tiny part of a 324-page argument; the bound stays Claimed (flag of 3 Dec).",
+   "where": "code/news/sy176_tuple_check.py; code/news/sy176_lemma63_check.py; notes/sy176-scoping.md"
+  },
+  {
+   "label": "Proved here (possibly folklore) + Computed",
+   "text": "Session 76 parity card J (extrapolating Bombieri's Lambda_k asymptotics in the exponent): a Muntz-type lemma recovers the k = 1 difference from k >= 2 data only for bounded-variation difference measures; Selberg's 1 + lambda satisfies R(nu) for all nu < 1 but its k = 1 discrepancy is a boundary dipole at beta = 0. Located; first unresolved: S_z with error o(x) for some z > 1.",
+   "where": "notes/parity-attempts/2026-12-03-exponent-extrapolation.md; code/parity/exponent_extrapolation_check.py"
+  },
+  {
+   "label": "Proved here (possibly folklore) + Computed",
+   "text": "Session 77 parity card K (random multiplicative functions): sum f(n)f(n+2) over completely multiplicative f in {+-1}^P is a polynomial in the signs counted by truncated Pell orbits; random-Chowla theorems use only vertex-free measure data, and pretentious vertices (chi_{-4}-type, P_x = -x/2 + O(1)) show nothing transfers to lambda without non-pretentiousness, which at shift 2 is the target itself. Located.",
+   "where": "notes/parity-attempts/2026-12-03-random-multiplicative.md; code/parity/random_mult_check.py"
+  },
+  {
+   "label": "Computed (Heuristic conclusion)",
+   "text": "k = 50 GEH pilot for H_2: certified lower bounds for M_{50,1/49} at D = 20-27 are all below 4 (3.99402 at D = 27) and fall below both extrapolation models, so k = 50 very likely does not give H_2 <= 246 under GEH. No-go (Heuristic).",
+   "where": "notes/k50-geh-pilot.md; runs/scan_k50_geh_D*.jsonl; code/scan_eps.py"
   }
  ],
  "ideas": [
@@ -1383,6 +1404,24 @@
    "origin": "own",
    "status": "ruled out",
    "note": "Located: the only parity break there is the exceptional-character input, i.e. Heath-Brown's mechanism; the spectral input is level 1/2 Type I."
+  },
+  {
+   "idea": "Extrapolate Bombieri's asymptotic-sieve Lambda_k data in the exponent down to k = 1 (Muntz moment problem; card J, Session 76)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Located: the k = 1 discrepancy of Selberg's 1 + lambda is a boundary dipole invisible to all k >= 2 data."
+  },
+  {
+   "idea": "Derandomize random-multiplicative-function Chowla theorems at the vertex lambda (card K, Session 77)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Located: the theorems are measure statements over the sign cube; transferring to lambda needs non-pretentiousness at shift 2, i.e. the target."
+  },
+  {
+   "idea": "k = 50 under GEH for H_2 (pilot scan, Session 77)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Certified M_{50,1/49} lower bounds stay below 4 up to D = 27 and flatten (Heuristic no-go)."
   }
  ],
  "phase": "B",
