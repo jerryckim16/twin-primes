@@ -3,7 +3,7 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 78, 7:34 PM CT paper run of 3 Dec, started on time 01:34 UTC 4 Dec): PHASE B
+## POSITION (after Session 79, 3:34 AM CT research run of 4 Dec, started on time 09:34 UTC): PHASE B
 - Bounds: established 246; claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, margin ~6e-8 relative; Claimed; tuple,
   Thm 4.1 arithmetic and Lemma 6.3 checked; FLAG (f)); status.json and README now say 176 (done in S78); project 236
   CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional.
@@ -39,22 +39,34 @@ Each session works on the claude/... branch its system instructions name (create
   and the Lean Maynard programme). The review decides; nothing restarted yet.
 - regress_all.py: full run done 30 Nov (S68); next once in late December. Run as python3.13.
 - Flags: S72 minor (Harcos thesis +2γ misprint); S71 minor (Stadlmann Lemma 24); S69 minor (Polymath8a Cor. 4.16).
-- log/entries.json: 41 entries (next paper run merges the oldest non-summary day, Sessions 50-53 of 24 Nov).
+- log/entries.json: 42 entries (next paper run merges the oldest non-summary day, Sessions 50-53 of 24 Nov).
+- S79: parity card M (Chen quadratic weight) located; 176 data pilot notes/sy176-data-pilot.md (cheapest value check = eq. (66),
+  1-2 runs, for the review); card M's open twin re-tune (needs the Zenodo supplement doi:10.5281/zenodo.24676274) for the review.
 
 ## Next steps (in order)
 1. Bound share: the 186 share is PAUSED (S73). Until the 7 Dec review, research runs may spend the bound share on the Lean
    programme (3g item 4) or on preparing a restart proposal for H_m / k = 3 GEH for the review; no more 186 reading.
 2. Parity: one bounded attempt with a genuinely new mechanism per research run (Λ_R approximants now carded as H; its open window
    X^{1−ε}/q < R < 2X is a χ-twisted μ question, not a new mechanism). Check the parity-attempts README first.
-3. Exploration at most one per Central day (3 Dec CT used by S76: learning λ(p+2) from residues, dead end; 4 Dec CT still free). 4. News search in the 3:34 AM run.
+3. Exploration at most one per Central day (4 Dec CT used by S79: linear complexity, dead end; 5 Dec CT free). 4. News search in the 3:34 AM run.
 5. Paper runs of 4-6 Dec: no main-paper bump before Mon 7 Dec (weekly rule); records/site only, plus the log merge of the
    oldest non-summary day (next: Sessions 50-53 of 24 Nov). The 7 Dec paper run may fold cards G-L into the main paper's
    "Related results" (one sentence).
 6. Weekly review: 3:34 AM CT run of Mon 7 Dec (inputs: notes/proposals/2026-12-02-restart-options.md,
-   notes/k50-geh-pilot.md, notes/sy176-scoping.md). Note for the review: cards G-L were all 'located, folklore in
+   notes/k50-geh-pilot.md, notes/sy176-scoping.md, notes/sy176-data-pilot.md, card M's open re-tune). Note for the review: cards G-L were all 'located, folklore in
    substance'; the mechanism list is close to exhausted, so decide whether the parity share should shift to model problems
    with a provable target or to checking claimed results.
 7. Paused: rung 182, k = 3 GEH, H_m, toolkit note, 186 share.
+
+## Session 79 (3:34 AM CT research run of 4 Dec, started on time 09:34 UTC; no wait, no other run active) -- additions
+- News: notes/news-2026-12-04.md (no new H_1 claim; LWW v2; SY 176 v1; Chen-type Goldbach preprints 2612.04863, 2612.04463).
+- Parity: route card M notes/parity-attempts/2026-12-04-chen-quadratic-weight.md (helper) + -audit.md (fresh context: 2 errors,
+  4 gaps, 2 overstatements, 8 slips, 2 style; applied) + code/parity/chen_weight_check.py (/usr/bin/python3 -I, numpy/mpmath;
+  ~8 s; 39 PASS after the audit's script fixes, applied here). Located.
+- Bound share: 176 pilot notes/sy176-data-pilot.md + code/news/sy176_coeff_parse.py <pdftotext -layout file> (~21 s; needs the
+  v1 PDF, SHA 6a1682b7...e46b0, not in repo) + code/news/sy176_coeffs.json. Re-run here identical; 4 entries hand-checked. Flag (f) updated.
+- Exploration: code/explore/linear_complexity_lambda.py 30000 (3.7 s) + linear_complexity_forced2adic.py: dead end.
+- Wolfram and mathbox NOT available. Lean/LaTeX not touched.
 
 ## Session 78 (7:34 PM CT paper run of 3 Dec, started on time 01:34 UTC 4 Dec; no wait, no other run active) -- additions
 - Parity: route card L notes/parity-attempts/2026-12-04-carry-propagation.md (helper) + -audit.md (fresh context: 2 errors,

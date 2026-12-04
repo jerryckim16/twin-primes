@@ -1,0 +1,85 @@
+=== A. Printed final comparison (2612.04863 Sect. 8, (4.7), (6.3), Table 1) ===
+[PASS] b = 93241/125000 = 0.745928
+  L - K J = 1.9881992859
+[PASS] (8.2) L - KJ > 1.98819 with printed L, J, K
+[PASS] (8.3) series bound >= log(1/b) (mpmath 50 digits)  (log(1/b)=0.293126198181532, bound-log=1.6e-18)
+  L - KJ - K*logbound = 2.674341e-06  vs 1/400000 = 2.500000e-06
+[PASS] (8.4) L - KJ - K log(1/b) > 1/400000
+  zero of L-KJ-K log(1/b) with printed (rounded) L,J,K: b0 = 0.745927705891
+[PASS] b0 within 1e-8 of the printed bracket (0.745927704, 0.745927705)
+[PASS] excluded-semiprime mass = log(1/b)
+  U* <= 6.8117185419, G4 >= 0.0289859750, U*-G4 = 6.7827325669
+[PASS] (4.7) U* - G4 < K = 6.78273257
+[PASS] (6.3) J rational < 0.473563690  (J_rat=0.473563689081)
+  L from Table 1 (6-decimal, outward rounded) = 5.20025286; printed L = 5.20025515; max rounding effect 4.57e-06
+[PASS] Table 1 reproduces L: Ltab <= L <= Ltab + max rounding
+  share of the quadratic term in L: SBB/7 = 0.032580
+
+=== B. Weight (5.2) and Lemma 5.1, expansion (5.4) ===
+  occupation vectors with 1 <= Omega <= 11: 4367
+[PASS] Lemma 5.1: W - E <= 7*1_{Omega<=2} on all occupation vectors  (max(lhs-rhs)=0)
+  Omega=2 class pairs with W>0 (the P_2 allowance): EE:7, DE:5, DD:3, CE:4, CD:2, CC:1, BE:3, BD:1, AE:2
+  Omega=1: W = {'E': 7, 'D': 5, 'C': 4, 'B': 3, 'A': 2}
+[PASS] (5.4) expansion equals W(v) for every occupation vector
+[PASS] NEG-CONTROL Lemma 5.1 with base coefficient 6 -> 7: test is False as required
+[PASS] NEG-CONTROL (5.4) identity with the '-1' in r(d+s-r-1) dropped: test is False as required
+
+=== C. Linear sieve functions (normalized: sF=1 on [1,3], sf=0 on [0,2]) ===
+[PASS] grid A(4)=4F(4) agrees with mpmath closed form 1+int_3^4 log(u-2)/(u-1)  (grid 1.14722067695924 vs 1.14722067695924)
+[PASS] grid B(4)=4f(4) = log 3
+[PASS] grid A(5) agrees with mpmath (A' = log(s-2)/(s-1) on [3,5])
+  normalized F(10) = 0.28072974183423, f(10) = 0.28072974173260, limit e^-gamma/2 = 0.28072974178344
+  D(10) = F(10)-f(10) normalized = 1.016273e-10 (Richardson spread 1.0e-14); unnormalized x 2e^gamma = 3.620113e-10
+[PASS] printed D(10) <= 6.07699e-9 is a valid upper bound for the normalized D(10)  (margin 5.98e-09)
+[PASS] printed D(10) bound also valid in the unnormalized convention (2e^gamma D)  (printed value is an enclosure width from directed tables, about 60x the true normalized D(10))
+[PASS] NEG-CONTROL perturbed bound D(10) <= 1.0e-10 (below the computed value): test is False as required
+  Q_F(3.0) = 1.0  >=  1 = 1.000000
+  Q_F(3.25) = 0.6910534175  >=  23/36 = 0.638889
+  Q_F(3.5) = 0.4789591424  >=  3/10 = 0.300000
+  Q_F(3.75) = 0.3295608917  >=  2/11 = 0.181818
+  Q_F(4.0) = 0.2230244362  >=  1/15 = 0.066667
+[PASS] Sect. 7 Q_F lower bounds (right endpoints, Q_F nonincreasing)
+[PASS] NEG-CONTROL Q_F(13/4) >= 7/10 (perturbed table entry, above the true value): test is False as required
+[PASS] (4.4) initial reference term bound 4F(Th/rho)/rho <= (4/Th)(1+(Th/rho-3)^2/4)  (6.68972342 <= 6.689734313)
+
+=== D. Correction mass J (6.2), cost of the quadratic term, HL / parity-model test of L ===
+  k=3: J_k = 0.458762 +- 1.4e-04   signed W/7 mass = +0.458762   tuple mass = 1.955544
+  k=4: J_k = 0.000358 +- 2.9e-06   signed W/7 mass = -0.117484   tuple mass = 0.788510
+  k=5: J_k = 0.007185 +- 8.4e-06   signed W/7 mass = -0.040595   tuple mass = 0.162951
+  k=6: J_k = 0.005629 +- 6.8e-06   signed W/7 mass = +0.004686   tuple mass = 0.016970
+  k=7: J_k = 0.001389 +- 3.0e-07   signed W/7 mass = +0.001389   tuple mass = 0.000806
+  J (MC) = 0.473377 +- 1.4e-04   printed upper bound 0.473563690
+[PASS] printed J bound >= MC estimate - 4se (valid upper bound)
+[PASS] printed J bound is tight: within 0.5% of the MC estimate
+[PASS] NEG-CONTROL printed J bound >= J for the perturbed weight (base coefficient 6 -> 7): test is False as required  (J7 = 0.8105)
+  J without the binomial term (MC) = 0.471289 +- 1.4e-04
+  quadratic term: gain SBB/7 = 0.03258, cost K*dJ = 0.01417, net = +0.01841 H_N  (first-order; other terms held fixed)
+[PASS] the quadratic refinement is net positive at first order
+  semiprime signed mass M2 = 1.532407855;  L_HL = 5.6784, L_even(1+lambda) = 5.6787, L_odd(1-lambda) = 5.6782; printed L = 5.20025515
+[PASS] printed L <= HL-predicted value of the same signed sum
+[PASS] printed L <= parity model 1+lambda (no prime N-p)
+[PASS] printed L <= parity model 1-lambda (no semiprime N-p)
+  J_even = 0.00604, J_odd = 0.46734;  even world bound L - 2K J_even = 5.1183;  odd world bound L - 2K J_odd = -1.1394
+  |L_even - L_odd| = 4.3e-04, MC se = 6.1e-04 (parity balance of the HL main terms)
+[PASS] parity balance: |L_even - L_odd| < 3 se (MC)
+[PASS] model worlds keep the switched bound true: 4 J_even <= K J and 4 J_odd <= K J  (4Je=0.024, 4Jo=1.869, KJ=3.211)
+  HL truth of D_12-weighted sum: Omega=1 part 2.0, Omega=2 part 2*M2+ = 3.0648
+
+=== E. Level caps: Goldbach (a = N) vs twins (a = -2), Lichtman arXiv:2309.08522 ===
+  levels: twin (|a|<x^eps) 66/107 = 0.61682; Goldbach (|a|<x^(1+eps)) 153/256 = 0.59766
+[PASS] Lichtman Thm 1.7 levels 66/107 and 153/256 at theta = 7/32
+[PASS] breakpoints mu0 = 25/107 (twin), mu1 = 25/128 (Goldbach) = d0 of the preprint
+[PASS] (32-34t)/39 = twin cap (7.11) and 57/64-3t/2 = Goldbach cap at theta=7/32
+[PASS] v_twin(t) >= v_Goldbach(t) on [0,1/2] (exact grid, step 1/2000)
+[PASS] NEG-CONTROL reverse inequality v_Goldbach >= v_twin everywhere: test is False as required
+[PASS] NEG-CONTROL [audit, S79] the dropped-entry cap agrees with Lichtman (6.2) beyond t = 2/7: test is False as required
+[PASS] square-test endpoints: v_Gb(t)=2t at 57/224, v_tw(t)=2t at 2/7
+  t=0.2000: v_Gb=0.5906  v_tw=0.6000
+  t=0.2500: v_Gb=0.5156  v_tw=0.6026
+  t=0.2545: v_Gb=0.5089  v_tw=0.5987
+  t=0.2857: v_Gb=0.4621  v_tw=0.5714
+  verbatim transfer (same caps, C(N) -> C_2): pi_12(x) >= 1.98819 C2 x/log^2 x = 0.99409 Pi(x), Pi = 2 C2 x/log^2 x
+[PASS] verbatim transfer is below Wu 2004 (1.104 Pi) and R. Li v4 (1.2759 Pi)
+  Lichtman upper-bound constants in H-units: Goldbach 2*3.3907 = 6.7814 (vs K = 6.78273257), twins 2*3.2290 = 6.4580
+
+SUMMARY: 39 PASS, 0 FAIL, runtime 7.7 s

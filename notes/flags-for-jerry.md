@@ -17,6 +17,13 @@
 - **Files.** notes/news-2026-12-03.md, code/news/sy176_tuple_check.py (.out).
 - **Needs outside expert review.** Yes. A possible check (rung "176") would first need the authors' certificate data;
   for the weekly review to decide.
+- **Update 4 Dec (Session 79): data pilot, no error found; status unchanged (Claimed).** The 1452 printed trial
+  coefficients (Lemmas C.15-C.17) parse cleanly from the PDF (484 rows x 3, blocks 462/462/528, all exact dyadics, two
+  independent text extractions agree; four entries re-located by hand), and several printed counts reproduce exactly
+  (Lemma 6.10: 230 tuples, 1150 terms; Lemma 6.6: 1528139 zero atoms, under our reading) together with the N_plain
+  window of Lemma 6.10 (uses g, h, n only). No printed quantity depending on the coefficient VALUES was recomputed: the
+  cheapest, eq. (66) I38/N_plain ~ 4.79866e-11, needs a new Lemma 6.9 contraction code (about 1-2 runs; for the 7 Dec
+  review). Files: notes/sy176-data-pilot.md, code/news/sy176_coeff_parse.py (.out), code/news/sy176_coeffs.json.
 - **Update 3 Dec (Session 77): two more spot checks, no error found; status unchanged (Claimed).** (i) The Thm 4.1 /
   Lemma 4.2 arithmetic (five printed ratios; least = 1 + 5.94·10^-8 > 1.000000059356864) is consistent in exact rational
   arithmetic. (ii) Lemma 6.3 (directed Dickman cell enclosures) was read line by line and the printed recurrence verified

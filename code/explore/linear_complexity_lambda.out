@@ -1,0 +1,12 @@
+lambda(p_k+2) along primes p_k             N=30000 L_N=15001 L_N-N/2=+1.0 max|L_k-k/2|=6.5 #jumps=7477 max jump=13
+lambda(n) n=1..N                           N=30000 L_N=15000 L_N-N/2=+0.0 max|L_k-k/2|=1.0 #jumps=9981 max jump=2
+lambda(n)lambda(n+2) n=1..N                N=30000 L_N=15000 L_N-N/2=+0.0 max|L_k-k/2|=1.0 #jumps=10034 max jump=2
+twin indicator 1[p_k+2 prime]              N=30000 L_N=15000 L_N-N/2=+0.0 max|L_k-k/2|=7.0 #jumps=7463 max jump=14
+NEG control: iid random bits               N=30000 L_N=15000 L_N-N/2=+0.0 max|L_k-k/2|=7.5 #jumps=7507 max jump=15
+POS control: QR indicator mod 1009         N=30000 L_N=504 L_N-N/2=-14496.0 max|L_k-k/2|=14496.0 #jumps=183 max jump=13
+positive control detected (max dev > 100): PASS
+lambda(p_k+2) along primes p_k: max dev 6.5 vs random 7.5 -> random-like
+lambda(n) n=1..N: max dev 1.0 vs random 7.5 -> random-like
+lambda(n)lambda(n+2) n=1..N: max dev 1.0 vs random 7.5 -> random-like
+note: twin indicator is biased (density ~0.114); biased iid bits also have L_N ~ N/2
+runtime 3.7 s
