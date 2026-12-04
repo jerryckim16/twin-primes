@@ -24,4 +24,77 @@ Script: `code/news/sy176_eq66_check.py` (run: `/usr/bin/python3 -I code/news/sy1
   largest-fragment relaxation of the outer domain O).
 
 ## What was implemented (Computed)
-RESULT_PLACEHOLDER
+(`code/news/sy176_eq66_check.py`, /usr/bin/python3 -I; numpy, scipy, mpmath, python-flint.)
+1. **Measure inputs (long double, ~1e-19 relative).** t_j = (j+1/2)h; g(t_j)²; Z0 = Σ_{j<n} g(t_j)² (then corrected to the
+   exact sum of the same cell values); R_c(j) = c∫_{j/c}^{(j+1)/c} ρ(u)du (=1 for j < c), ρ on [1,2] = 1 − log u, on [2,3]
+   by a 70-term Taylor series at 2.5 (from ρ' = −(1−log(u−1))/u), 6-point Gauss–Legendre per cell (cells never cross
+   1, 2 since c is an integer). Checked against mpmath quad on 7 cells: max rel. error 1.2e-19.
+   Rounding of these positive per-cell weights only perturbs the positive measure (F² ≥ 0), so it moves the answer by
+   ~1e-18 relative at most; this is the same mechanism as the paper's Lemma 6.5/6.6 reference-measure argument.
+2. **Products (exact, 2^-256 grid, as in the Lemma 6.10 proof).** t_j^e must be exact powers of one t_j, so we use
+   t_j = S·(2j+1)/(2N) and A_{c,e}[j] = S^e · floor(w̃_j (2j+1)^e/(2N)^e · 2^256)/2^256 with one common dyadic w̃_j =
+   g²R_c/Z0. Truncated products (degree < n) by flint `mul_low` + floor; prefix trie over the sorted θ, powers
+   A_{c,0}^{30..38} by squaring; 458 products per cap, 2290 in total (paper: "3390 convolution products"; the count
+   depends on the multiplication schedule, Lemma 6.9(c) makes the result order-independent). Floor rounding error:
+   ≤ 64 ulp per coefficient, giving a bound 2.6e-19 relative on the final value.
+3. **Radial weights (exact / 200 digits).** On each of 27 segments between shell breakpoints and knot breakpoints
+   (r = ⌈knot/h − 19⌉; also the r+38 positions, for a control) the B-splines are exact cubic polynomials (Cox–de Boor on
+   Fractions, knots of Lemma C.14 with multiplicities), so f_{a,σ} is cubic and W_{c,θ} is degree ≤ 6 in y = r − L_J
+   (the paper says the same, p. 58). Σ_r W P = Σ_d w_d Σ_y y^d P(L_J+y): the 7 moments per (c,θ,J) are exact integers
+   (falling-factorial moments via flint derivatives, converted with Stirling numbers).
+4. m(μ,θ) by enumerating set partitions of labeled positions (Bell(8) = 4140 max); (38)_{|θ|}; ordered pairs
+   ((a,σ),(b,τ)); cap c = min(c_a, c_b, c_out(r)) with the Outer rows of Lemma C.14. Gives exactly 5 caps and 230 θ.
+
+## Result (Computed)
+- **value := I_λ/H^38 (our evaluation of (65)) = 4.79865959806248310655…·10^-11.** Printed (p. 58):
+  L = 4.798659598062483107549283221·10^-11, U = …358475·10^-11. value/L − 1 = −2.1·10^-19: **agreement to ~18.7
+  significant digits**, i.e. within our own error budget (grid floor rounding ≤ 2.6e-19, biased downward; measure
+  inputs ~1e-19 per cell; λ vs. true masses ≤ 1e-18). Not exactly inside [L,U] (width 1.6e-23 relative), as expected,
+  since we do not use the paper's directed atoms.
+- value lies inside the printed (66) window [4.7986595980624831, …888]·10^-11; value·N_plain (pilot Z_plain) =
+  3.7800704617437516759·10^-74, inside the printed I38 window [3.7800704617437516, …561]·10^-74.
+- Cap contributions: 141720: 1.8170e-11, 177528: 1.2820e-11, 186253: 9.082e-13, 196608: 1.8976e-12, 246256: 1.4191e-11.
+- Cancellation: Σ|W||P| / value ≈ 2.5·10^3 at the level of the assembled weights W; but forming W itself cancels
+  catastrophically: |f_{a,σ}| reaches ~1e14 (degree-8 signatures, after the 38^{Σσ−|σ|} factor) while F² integrates to
+  5e-11. **Float64 is unusable**: the same reading in float64 (FFT products + float64 spline weights) gives
+  −1.64·10^-3 (wrong sign). Diagnosis: float64 FFT products alone agree with the exact ones to ~1e-12 relative on the
+  bulk segments (long double FFT: ~1e-16; smoke test, cap 141720, θ = ()), so the failure is the float64 radial
+  weights. In float64 only the caps 186253/196608 (a = b = 2, r ≥ 352699) come out right (6–7 digits).
+- **Negative controls** (each moves the value by ≥ 8.7e-9 relative, i.e. > 7·10^6 window widths):
+  one coefficient ×(1+2^-20): −8.7e-9 rel.; drop 1_HO: +3.0e-4; spline argument (r+38)h: −1.2e-3; omit
+  38^{Σσ−|σ|}: −73%; swap the two smaller Outer caps: +2.2e-5. A first empty-signature-only smoke test gave 1.46e-11.
+- **Sensitivity caveat:** changing one degree-8 mantissa by 2 in its last bit moves the value by 8.7e-18 relative, far
+  below the (66) window (1.2e-15). So (66) confirms the coefficient table as a whole and the reading of (58)/(65), but it
+  **cannot** detect isolated last-digit transcription errors in high-degree coefficients. (Our value matching L to
+  2e-19 does constrain such errors more, but we did not map which digits it pins down.)
+
+## Interpretation choices (each confirmed only by the final agreement, not independently)
+1. R_c(j) = Lemma 6.3's a_{c,j} (density ρ(x/c) of the cap-c fragment measure), used for the cumulative cap mass of
+   Lemma 6.5/6.9 (pp. 52, 54, 57). In floating point R_c = M_c (we ignore the directed atoms r_b).
+2. 1_HO = the Outer rows of Lemma C.14 (p. 224: "outer shell mask is intersected with each component cap"); "root radial
+   index ranges" (p. 57, line "Set these functions to zero…") read as the Outer rows 0…393177 = all r < n. The rows are
+   already in the r index, so "(r+38)h decides support" (p. 58) is taken as encoded in the table (pilot check).
+3. Cap indicator 1{max fragment ≤ c} applies jointly to the fragments of all 38 coordinates (p. 51, (58)), giving the
+   product measure ν_c^38 per cap (Lemma 6.5 "intersections of cap events use their minimum").
+4. Angular factor Π_{e∈σ} Σ_{i=1}^{38} t_i^e with midpoints t_i (p. 51); coefficient factor 38^{Σσ−|σ|} (p. 57).
+5. Signature order and column a ↔ caps as in the pilot (Lemma C.15, p. 225); knots in normalized units, spline
+   argument (r+19)h (p. 51/58).
+6. Compared with L (inner contraction interval for I_λ/(hZ0)^38) and with (66); the differences λ vs. true measure,
+   Z0 vs. Z_plain and (1+ε)^38 are all ≤ 1e-15 relative and ignored at float level.
+
+## Runtime
+Exact products: 1325 s wall (5 caps on 4 processes, ~1.6–2.4 GB RSS each, peak ~7 GB total); radial contraction 9 s per
+evaluation; float64 comparison 55 s; total first run ~24 min. Re-run with cached products: ~2 min.
+Command: `/usr/bin/python3 -I code/news/sy176_eq66_check.py` (add `--recompute` to redo the products; cache in
+/tmp/claude-sy176/run, set `SY176_SCRATCH` to move it). The .out reports the cached re-run plus the product-stage
+timings of the first invocation (same product code).
+
+## What remains (Open)
+- This is data consistency only. It does not touch ε/Lemma 6.6, the erasure forms (§6.6–6.9), Lemma 7.2's V, the
+  §7 losses, §8, or the analytic inputs; the claim stays **Claimed**.
+- Not done: directed (interval) evaluation with the paper's atoms r_b(j) on the 2^-96 Dickman grid (would aim at
+  landing inside [L,U]); Dickman-cap control (recompute one cap with a shifted cap index, ~12 min); a map of which
+  coefficient digits (66)/L actually constrain.
+- Natural next step if the review wants more: the same machinery gives the erased-coordinate moments of §6.6
+  (Lemma 6.11 prefix moments) and Lemma 7.2's V rows; those need the 98 outer predicates (C.11) — Heuristic estimate
+  1–2 runs.
