@@ -132,3 +132,18 @@
   session" (this session's GitHub scope is limited to the project repository). The Zenodo supplement
   doi:10.5281/zenodo.24676274 resolves (HTTP 200) but was not downloaded.
 - Status: needed (low priority; nothing in the card depends on them).
+
+## Bourgain, Gamburd, Sarnak: "Affine linear sieve, expanders, and sum-product", Invent. Math. 179 (2010), 559-644
+- Why: route card N (notes/parity-attempts/2026-12-04-apollonian-twins-affine-sieve.md) describes what the affine sieve
+  inputs are (level of distribution from expansion); the card uses Kontorovich's survey arXiv:1406.1375 and Kontorovich-Oh
+  instead.
+- Tried (4 Dec 2026, Session 80 helper): arXiv API search by author/title found no arXiv version; Sarnak's Princeton page
+  (web.math.princeton.edu/sarnak/) has no link; publications.ias.edu/sarnak and math.ias.edu/~sarnak -> HTTP 403.
+- Status: needed (low priority; secondary accounts suffice for the card).
+
+## Iwaniec: "Primes of the type φ(x, y) + A where φ is a quadratic form", Acta Arith. 21 (1972), 203-234 (and Acta Arith. 24 (1974), 435-459)
+- Why: route card N; the second prime in Sarnak's tangent prime pairs comes from this theorem (read secondhand in
+  Fuchs et al. arXiv:2504.20289, pp. 10-13).
+- Tried (4 Dec 2026, Session 80 helper): pldml.icm.edu.pl search page returned HTML without article links.
+  Sarnak's "Primes_and_Orbits.pdf" and "Affine sieve summer 2010.pdf" downloaded (HTTP 200) but are scans with no text layer (not read).
+- Status: needed (low priority).
