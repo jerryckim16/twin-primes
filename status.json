@@ -756,6 +756,11 @@
    "label": "Literature (read) + Computed",
    "text": "Session 80 parity card N (Apollonian twin primes and the affine sieve): the proved Apollonian 'twin prime' theorem fixes one prime circle and gets the partner from Iwaniec's primes represented by a shifted binary form, without expansion; its Z-analogue is 'p prime and p+2 = x^2+y^2', not twins; expansion gives only Type I level for orbit congruence counts in the sources read. Located; first unresolved: tangent prime pairs with both circles varying at the conjectured order (Open). Minor flag: two printed slips (Sarnak letter eq. (21); Fuchs-Sanden constant 1.6493, printed 1.646).",
    "where": "notes/parity-attempts/2026-12-04-apollonian-twins-affine-sieve.md; code/parity/apollonian_twins_check.py"
+  },
+  {
+   "label": "Proved here (folklore) + Computed + Literature (read)",
+   "text": "Session 81 parity card O (class groups of Richaud-Degert fields Q(sqrt(n^2-1))): for even n, narrow 2-rank = omega(d0) and wide 2-rank = omega(d0)-1 (d0 = squarefree part of n^2-1; PARI/GP cross-check for even n <= 400), so twins are exactly n with n^2-1 squarefree and wide 2-rank 1, and (-1)^{omega(d0)} = lambda(n-1)lambda(n+1). Known class-group theorems are averages over all discriminants or finiteness/size results through L(1,chi) (parity-blind on the sieved family, Heuristic); Kopp-Lagarias' finiteness is for orders, not fields. Located; the first unresolved implication is the twin prime conjecture itself (circular).",
+   "where": "notes/parity-attempts/2026-12-05-class-groups-richaud-degert.md (+ -audit.md); code/parity/class_group_twins_check.py; code/parity/class_group_twins_pari_check.py"
   }
  ],
  "ideas": [
@@ -1466,6 +1471,12 @@
    "origin": "own",
    "status": "ruled out",
    "note": "Located: the proved Apollonian twins fix one circle (Iwaniec's half-dimensional sieve); expansion gives only Type I level in the sources read."
+  },
+  {
+   "idea": "Class groups / genus theory of Q(sqrt(n^2-1)) as a parity-sensitive handle on omega(n^2-1) (card O, Session 81; extends the Session 64 exploration)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Genus theory makes the 2-rank a restatement of omega; available class-group theorems are averages over all discriminants or go through L(1,chi); circular."
   }
  ],
  "phase": "B",

@@ -105,6 +105,7 @@ Each entry: date, session, idea, what was tried, outcome (dead end / inconclusiv
   question for twins, as hard as twins. Possibly folklore.
 
 ## 2026-11-29, Session 64 -- Genus theory and Redei 4-ranks of Q(sqrt(n^2-1)) as a parity detector (algebraic number theory)
+- [Update 5 Dec, Session 81] Followed up as parity route card O (notes/parity-attempts/2026-12-05-class-groups-richaud-degert.md, audited): the identity "2-rank = omega(D) - 1" holds for the wide class group; the narrow 2-rank is omega(d0). Classification unchanged (no route).
 - Idea: a field not tried before. Twin primes p, p+2 are the n = p+1 for which the discriminant-type number
   D = n^2 - 1 = (n-1)(n+1) has exactly two prime factors. Genus theory ties omega(D) to the 2-rank of the narrow class
   group of Q(sqrt D), and Fouvry-Kluners-type methods control 4-ranks (Redei symbols) through bilinear sums of
