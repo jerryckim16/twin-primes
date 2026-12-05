@@ -1,0 +1,46 @@
+== E1 identity sum_{(d,e)|h} 1/(d e [d,e]) = (5/2) sigma_{-3}(h) ==
+h= 1: truncated sum 2.499088, (5/2)sigma_-3(h) = 2.500000, diff -9.12e-04 (tail <= 1.1e-03)
+h= 2: truncated sum 2.811360, (5/2)sigma_-3(h) = 2.812500, diff -1.14e-03 (tail <= 2.2e-03)
+h= 3: truncated sum 2.591579, (5/2)sigma_-3(h) = 2.592593, diff -1.01e-03 (tail <= 3.3e-03)
+h= 4: truncated sum 2.850365, (5/2)sigma_-3(h) = 2.851562, diff -1.20e-03 (tail <= 4.4e-03)
+h= 5: truncated sum 2.519051, (5/2)sigma_-3(h) = 2.520000, diff -9.49e-04 (tail <= 5.5e-03)
+h= 6: truncated sum 2.915400, (5/2)sigma_-3(h) = 2.916667, diff -1.27e-03 (tail <= 6.6e-03)
+h= 7: truncated sum 2.506358, (5/2)sigma_-3(h) = 2.507289, diff -9.31e-04 (tail <= 7.7e-03)
+h= 8: truncated sum 2.855234, (5/2)sigma_-3(h) = 2.856445, diff -1.21e-03 (tail <= 8.8e-03)
+h= 9: truncated sum 2.594997, (5/2)sigma_-3(h) = 2.596022, diff -1.02e-03 (tail <= 9.9e-03)
+h=10: truncated sum 2.833814, (5/2)sigma_-3(h) = 2.835000, diff -1.19e-03 (tail <= 1.1e-02)
+h=11: truncated sum 2.500959, (5/2)sigma_-3(h) = 2.501878, diff -9.20e-04 (tail <= 1.2e-02)
+h=12: truncated sum 2.955846, (5/2)sigma_-3(h) = 2.957176, diff -1.33e-03 (tail <= 1.3e-02)
+
+== E2 sum sigma(n)sigma(n+h) / x^3 vs (5/6) sigma_{-3}(h) ==
+h= 1: S/x^3 = 0.833345, (5/6)sigma_-3(h) = 0.833333, (S - c x^3)/(x^2 log^2 x) = +0.0158
+h= 2: S/x^3 = 0.937521, (5/6)sigma_-3(h) = 0.937500, (S - c x^3)/(x^2 log^2 x) = +0.0278
+h= 3: S/x^3 = 0.864216, (5/6)sigma_-3(h) = 0.864198, (S - c x^3)/(x^2 log^2 x) = +0.0247
+h= 4: S/x^3 = 0.950561, (5/6)sigma_-3(h) = 0.950521, (S - c x^3)/(x^2 log^2 x) = +0.0537
+h= 6: S/x^3 = 0.972269, (5/6)sigma_-3(h) = 0.972222, (S - c x^3)/(x^2 log^2 x) = +0.0634
+h=30: S/x^3 = 0.980225, (5/6)sigma_-3(h) = 0.980000, (S - c x^3)/(x^2 log^2 x) = +0.3022
+
+== E3 cluster centres (P4 b) ==
+left/right centre formulas of the card exact for j=2..5, i=1..4, q,r in {5,7,11,13}: True
+example: left centre j=2,q=5: u = 1.100 (> 1, so nodes lie outside [0,1]^4; harmless, K only needs the twin points)
+
+== E4 P5 swap bound ==
+n in [3,1e5) (all n, not only primes) with (p+1)sqrt(p+2) < sqrt(p)(p+3): 99997 (first [3, 4, 5]); i.e. making n+2 = p+2 composite can change sigma(n)sigma(n+2) by less than the card's sqrt(p)(p+3)
+
+== E5 first violations of 1 - K G(n)/n <= T ==
+K=10: first violation n=167, n prime: True, sqrt(n+2)=13.00; K^2=100, (2K)^2=400
+K=30: first violation n=1367, n prime: True, sqrt(n+2)=37.00; K^2=900, (2K)^2=3600
+K=100: first violation n=10607, n prime: True, sqrt(n+2)=103.00; K^2=10000, (2K)^2=40000
+K=300: first violation n=97967, n prime: True, sqrt(n+2)=313.00; K^2=90000, (2K)^2=360000
+97967 prime: True; 313^2 = 97969; 103^2 = 10609; 10607 prime: True
+
+== E6 deviation of 97-rough non-twins from (1,1,1,1) ==
+#97-rough non-twins n <= 200000: 1648; max deviation 0.0188 at n=11411 (card: 'within 0.0098')
+
+== E7 prime-slice cluster vs twins (illustration) ==
+card's modulus 2*15: #{p<=200000 prime: 2*15 | p+2} = 0 (empty, as p+2 is odd)
+B=15: #{p<=200000: (p+2)/B squarefree 23-rough with exactly 2 prime factors} = 179; twins <= 200000: 2160
+card's modulus 2*21: #{p<=200000 prime: 2*21 | p+2} = 0 (empty, as p+2 is odd)
+B=21: #{p<=200000: (p+2)/B squarefree 23-rough with exactly 2 prime factors} = 117; twins <= 200000: 2160
+
+TOTAL time 22.8s

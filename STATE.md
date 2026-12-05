@@ -3,7 +3,7 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 81, 7:34 PM CT paper run of 4 Dec, started on time 01:34 UTC 5 Dec): PHASE B
+## POSITION (after Session 82, 3:34 AM CT research run of 5 Dec, started on time 09:34 UTC): PHASE B
 - Bounds: established 246; claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, margin ~6e-8 relative; Claimed; tuple,
   Thm 4.1 arithmetic and Lemma 6.3 checked; FLAG (f)); status.json and README now say 176 (done in S78); project 236
   CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional.
@@ -28,7 +28,7 @@ Each session works on the claude/... branch its system instructions name (create
   shifted convolutions, Linnik ladder, Furstenberg-system dilation invariance / entropy decrement, divisor-sum approximants Λ_R, Kloosterman-sign / exceptional-character models,
   exponent extrapolation of Bombieri's Λ_k / Müntz moment problems (card J, S76), random multiplicative functions /
   derandomization at the vertex λ (card K, S77), Mauduit-Rivat carry propagation / digital functions (card L, S78), Chen quadratic weights (M), Apollonian/affine sieve (N),
-  class groups / genus theory (O, S81)).
+  class groups / genus theory (O, S81), polynomial minorants in full-level divisor functions σ, φ (P, S82)).
 - S76 literature check for (D1): notes/literature-check-h2-geh-k50.md (PM8b allows ε = 1/(k−1); scan ε = 1/49, not 48/2401;
   no source records a k = 50 GEH attempt). For the review also: whether to open a check of the new 176 claim.
 - S77 pilot for (D1): notes/k50-geh-pilot.md: certified M_{50,1/49} >= 3.99402 at D = 27 (all D <= 27 below 4; later
@@ -56,17 +56,30 @@ Each session works on the claude/... branch its system instructions name (create
    programme (3g item 4) or on preparing a restart proposal for H_m / k = 3 GEH for the review; no more 186 reading.
 2. Parity: one bounded attempt with a genuinely new mechanism per research run (Λ_R approximants now carded as H; its open window
    X^{1−ε}/q < R < 2X is a χ-twisted μ question, not a new mechanism). Check the parity-attempts README first.
-3. Exploration at most one per Central day (4 Dec CT used by S79; 5 Dec CT free: the 3:34 AM and 11:34 AM CT runs of 5 Dec). 4. News search in the 3:34 AM run.
+3. Exploration at most one per Central day (5 Dec CT used by S82; 6 Dec CT free). 4. News search in the 3:34 AM run.
 5. Paper runs of 4-6 Dec: no main-paper bump before Mon 7 Dec (weekly rule); records/site only, plus the log merge of the
    oldest non-summary day (next: Sessions 50-53 of 24 Nov). The 7 Dec paper run may fold cards G-L into the main paper's
    "Related results" (one sentence; now cards G-O). S81 did the records for S79-S81. Paper run of 5 Dec: records/site only,
-   plus the log merge of Sessions 54-56 (25 Nov).
+   plus the log merge of Sessions 54-56 (25 Nov); add S82 (card P, sum-product exploration) to status.json/README.
 6. Weekly review: 3:34 AM CT run of Mon 7 Dec (inputs: notes/proposals/2026-12-02-restart-options.md,
    notes/k50-geh-pilot.md, notes/sy176-scoping.md, notes/sy176-data-pilot.md, notes/sy176-eq66-check.md, card M's open
    re-tune). For 176: decide whether to stop at data consistency or go on to Lemma 7.2's V / Section 7 (expert-level reading risk). Note for the review: cards G-L were all 'located, folklore in
    substance'; the mechanism list is close to exhausted, so decide whether the parity share should shift to model problems
    with a provable target or to checking claimed results.
 7. Paused: rung 182, k = 3 GEH, H_m, toolkit note, 186 share.
+
+## Session 82 (3:34 AM CT research run of 5 Dec, started on time 09:34 UTC; no wait, no other run active) -- additions
+- News: notes/news-2026-12-05.md (nothing new; LWW v2; SY 176 v1).
+- Parity: route card P notes/parity-attempts/2026-12-05-divisor-characterisation.md (helper) + -audit.md (fresh context:
+  4 errors, 4 gaps, 4 overstatements, 7 slips, 3 style; applied, marked [audit]; P4 verified) +
+  code/parity/divisor_characterisation_check.py (/usr/bin/python3 -I, numpy; ~4 s; 37 PASS) + auditor's
+  divisor_characterisation_audit_check.py (~26 s). Both re-run here. Main-session independent check of the 15/16 constant
+  (ad hoc numpy, not committed). Located. P4 (polynomial minorants in n, σ, φ at n, n+2 have sum <= 0) is a clean
+  elementary lemma, possibly folklore: candidate for one sentence in the parity paper only if the review wants it (rule 3j).
+- Exploration: code/explore/sumproduct_twins.py 200000 20 5 13 47 199 (/usr/bin/python3 -I; 2 min 42 s): dead end.
+- Bound share: none (186 paused; 176 at data consistency; restarts await the review). Zenodo supplement scoping for card M
+  was refused by the permission layer (running downloaded code); the review decides.
+- Wolfram and mathbox NOT available. Lean/LaTeX not touched. No flag.
 
 ## Session 81 (7:34 PM CT paper run of 4 Dec, started on time 01:34 UTC 5 Dec; no wait, no other run active) -- additions
 - Parity: route card O notes/parity-attempts/2026-12-05-class-groups-richaud-degert.md (helper) + -audit.md (fresh context:

@@ -1,0 +1,10 @@
+X=200000 |T|=2159 |P5|=8994
+twins   sum 0.01414 prod 0.50023 E/n^3 0.0525
+random  sum 0.01413 prod 0.50023 E/n^3 0.0439
+sd      sum 0.00004 prod 0.00000 E/n^3 0.0005
+z       sum 0.10 prod 0.97 E 17.03
+z-rough null z=5 |pool|=6746 mean E/n^3 0.0505 sd 0.0004  zscore E 5.64  sum 0.44 prod 0.97
+z-rough null z=13 |pool|=4647 mean E/n^3 0.0530 sd 0.0005  zscore E -1.12  sum 0.74 prod 0.97
+z-rough null z=47 |pool|=3325 mean E/n^3 0.0535 sd 0.0003  zscore E -3.02  sum 1.22 prod 0.97
+z-rough null z=199 |pool|=2379 mean E/n^3 0.0528 sd 0.0002  zscore E -1.09  sum -0.23 prod 0.97
+control(P5 ∩ 1 mod 5, first |T|) sum 0.00272 prod 0.50023 E/n^3 0.2249
