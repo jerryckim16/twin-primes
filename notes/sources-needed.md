@@ -147,3 +147,18 @@
 - Tried (4 Dec 2026, Session 80 helper): pldml.icm.edu.pl search page returned HTML without article links.
   Sarnak's "Primes_and_Orbits.pdf" and "Affine sieve summer 2010.pdf" downloaded (HTTP 200) but are scans with no text layer (not read).
 - Status: needed (low priority).
+
+## Biró: "Yokoi's conjecture", Acta Arith. 106 (2003), 85-104, and "Chowla's conjecture", Acta Arith. 107 (2003), 179-194
+- Why: route card O (notes/parity-attempts/2026-12-05-class-groups-richaud-degert.md): class-number-one results for
+  Richaud-Degert families; used there only secondhand (through Biró-Lapkova arXiv:1508.05644 and Kopp-Lagarias
+  arXiv:2512.11311v3). Not needed for the card's classification.
+- Tried: arXiv full-text searches (no version); guessed matwbn.icm.edu.pl/ksiazki/aa/aa106/aa10616.pdf: HTTP 404;
+  a guessed impan.pl article URL returned HTTP 200 but an unrelated article. 5 Dec 2026, Session 81 (helper).
+- Status: needed (low priority)
+
+## Fouvry, Klüners: "On the 4-rank of class groups of quadratic number fields", Invent. Math. 167 (2007)
+- Why: route card O, the 4-rank distribution averaged over all discriminants (used secondhand via Smith
+  arXiv:1702.02325v2 and Koymans-Pagano arXiv:1909.13871v2). Not needed for the card's classification.
+- Tried: arXiv title search (only Pagano-Sofos arXiv:1710.07587 found); guessed Springer link: HTTP 404; guessed DOI:
+  "DOI Not Found"; Klüners' homepage: proxy "CONNECT tunnel failed, response 502". 5 Dec 2026, Session 81 (helper).
+- Status: needed (low priority)
