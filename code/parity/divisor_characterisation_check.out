@@ -1,4 +1,4 @@
-[Info] sieves to N = 1000010 done in 2.0s
+[Info] sieves to N = 1000010 done in 2.5s
 
 == A  elementary characterisations (P1) ==
 PASS  A1 sigma(n) >= n+1 for 2 <= n <= N, equality iff n prime  
@@ -9,40 +9,40 @@ PASS  [Control] A5 the variant 'n-1-phi(n) >= sqrt(n) for all composite n' (as p
 PASS  [Control] A6 the variant 'sigma(n)-n-1 >= 2 sqrt(n) for all composite n' (must fail)  
 PASS  A7 tau(n) = 2 iff n prime (2 <= n <= N)  
 PASS  A8 for 3 <= n <= 10^6: G(n) = Dsig(n)+Dsig(n+2) = 0 iff (n, n+2) twin; else G(n) >= sqrt(n)  (twins n <= 10^6: 8169)
-A time 2.1s
+A time 2.6s
 
 == B  the sigma-sigma correlation and the size of the twin part (P5) ==
 PASS  B1 x=1e+04: |sum sigma(n)sigma(n+2) - (15/16)x^3| <= x^2 log^2 x  err/(x^2 log^2 x) = +0.0573; err/x^2 = +4.861
-[Info] B2 x=1e+04: twin part/total = 0.00578; twin part/(x^2 log^2 x) = 0.64; minimal change if every twin pair were replaced by a non-twin at the same n, sum sqrt(p)(p+3), /(x^2 log^2 x) = 0.0079
+[Info] B2 x=1e+04: twin part/total = 0.00578; twin part/(x^2 log^2 x) = 0.64; minimal change if every twin pair were replaced by a non-twin at the same n, sum (p+1)sqrt(p+2) [audit], /(x^2 log^2 x) = 0.0079
 PASS  [Control] B3 x=1e+04: same error bound with main constant 1 in place of 15/16 (must fail)  (S-x^3)/(x^2 log^2 x) = -7.31
 PASS  B4 x=1e+04: normalised sum sigma(n)sigma(n+2)/(n(n+2)) = (45/16)x + O(log^2 x) (|err| <= log^2 x)  err = -12.837, log^2 x = 84.8
 PASS  B1 x=1e+05: |sum sigma(n)sigma(n+2) - (15/16)x^3| <= x^2 log^2 x  err/(x^2 log^2 x) = +0.0378; err/x^2 = +5.010
-[Info] B2 x=1e+05: twin part/total = 0.00379; twin part/(x^2 log^2 x) = 2.68; minimal change if every twin pair were replaced by a non-twin at the same n, sum sqrt(p)(p+3), /(x^2 log^2 x) = 0.0103
+[Info] B2 x=1e+05: twin part/total = 0.00379; twin part/(x^2 log^2 x) = 2.68; minimal change if every twin pair were replaced by a non-twin at the same n, sum (p+1)sqrt(p+2) [audit], /(x^2 log^2 x) = 0.0103
 PASS  [Control] B3 x=1e+05: same error bound with main constant 1 in place of 15/16 (must fail)  (S-x^3)/(x^2 log^2 x) = -47.12
 PASS  B4 x=1e+05: normalised sum sigma(n)sigma(n+2)/(n(n+2)) = (45/16)x + O(log^2 x) (|err| <= log^2 x)  err = -16.141, log^2 x = 132.5
 PASS  B1 x=1e+06: |sum sigma(n)sigma(n+2) - (15/16)x^3| <= x^2 log^2 x  err/(x^2 log^2 x) = +0.0268; err/x^2 = +5.112
-[Info] B2 x=1e+06: twin part/total = 0.00257; twin part/(x^2 log^2 x) = 12.62; minimal change if every twin pair were replaced by a non-twin at the same n, sum sqrt(p)(p+3), /(x^2 log^2 x) = 0.0153
+[Info] B2 x=1e+06: twin part/total = 0.00257; twin part/(x^2 log^2 x) = 12.62; minimal change if every twin pair were replaced by a non-twin at the same n, sum (p+1)sqrt(p+2) [audit], /(x^2 log^2 x) = 0.0153
 PASS  B2 x=1e6: twin part of the sum exceeds the elementary error scale x^2 log^2 x by a factor > 5  factor 12.6
-PASS  B2' x=1e6: the minimal swap change (order x^{5/2}/log^2 x) is still BELOW x^2 log^2 x at this height (it overtakes only near x^{1/2} ~ log^4 x)  ratio 0.0153
+PASS  B2' x=1e6: the minimal swap change sum (p+1)sqrt(p+2) (<< x^{5/2}/log^2 x; order x^{5/2}/log^2 x only under HL) is still BELOW x^2 log^2 x at this height (it overtakes only near x^{1/2} ~ log^4 x)  ratio 0.0153
 PASS  [Control] B3 x=1e+06: same error bound with main constant 1 in place of 15/16 (must fail)  (S-x^3)/(x^2 log^2 x) = -327.42
 PASS  B4 x=1e+06: normalised sum sigma(n)sigma(n+2)/(n(n+2)) = (45/16)x + O(log^2 x) (|err| <= log^2 x)  err = -19.493, log^2 x = 190.9
-B time 2.1s
+B time 2.7s
 
 == C  bounded-coefficient normalised detectors are not minorants (P3 mechanism) ==
-PASS  C1 K=10: M_K(n) = 1 - K G(n)/n violates M_K <= T at some non-twin n <= 10^6  #violations 46480; first n = 167: primes dividing n: [167], n+2: [13]; (2K)^2 = 400
-PASS  C1 K=30: M_K(n) = 1 - K G(n)/n violates M_K <= T at some non-twin n <= 10^6  #violations 20971; first n = 1367: primes dividing n: [1367], n+2: [37]; (2K)^2 = 3600
-PASS  C1 K=100: M_K(n) = 1 - K G(n)/n violates M_K <= T at some non-twin n <= 10^6  #violations 9279; first n = 10607: primes dividing n: [10607], n+2: [103]; (2K)^2 = 40000
-PASS  C1 K=300: M_K(n) = 1 - K G(n)/n violates M_K <= T at some non-twin n <= 10^6  #violations 2158; first n = 97967: primes dividing n: [], n+2: [313]; (2K)^2 = 360000
-PASS  C2 comparator exists: non-twin n with n, n+2 free of primes <= 97; its normalised vector is within 3/D of (1,1,1,1)  n = 10607 = []..., n+2 factors [103]; max deviation 0.0098; #such n <= 10^6: 11135
+PASS  C1 K=10: [illustration, not in P3's class; audit] M_K(n) = 1 - K G(n)/n violates M_K <= T at some non-twin n <= 10^6  #violations 46480; first n = 167: primes dividing n: [167], n+2: [13]; K^2 = 100 [audit: was (2K)^2]
+PASS  C1 K=30: [illustration, not in P3's class; audit] M_K(n) = 1 - K G(n)/n violates M_K <= T at some non-twin n <= 10^6  #violations 20971; first n = 1367: primes dividing n: [1367], n+2: [37]; K^2 = 900 [audit: was (2K)^2]
+PASS  C1 K=100: [illustration, not in P3's class; audit] M_K(n) = 1 - K G(n)/n violates M_K <= T at some non-twin n <= 10^6  #violations 9279; first n = 10607: primes dividing n: [10607], n+2: [103]; K^2 = 10000 [audit: was (2K)^2]
+PASS  C1 K=300: [illustration, not in P3's class; audit] M_K(n) = 1 - K G(n)/n violates M_K <= T at some non-twin n <= 10^6  #violations 2158; first n = 97967: primes dividing n: [], n+2: [313]; K^2 = 90000 [audit: was (2K)^2]
+PASS  C2 comparator exists: non-twin n with n, n+2 free of primes <= 97; the FIRST such n has normalised vector within 3/D of (1,1,1,1) [audit]  n = 10607 = []..., n+2 factors [103]; max deviation 0.0098; #such n <= 10^6: 11135
 PASS  [Control] C3 'normalised vectors of non-twins stay >= 3/D away from (1,1,1,1)' (it would rescue bounded-coefficient detectors) (must fail)  deviation at n=10607: 0.0098
-C time 2.5s
+C time 3.1s
 
 == D  P4 mechanism: fibred node set, clusters, valid minorants ==
 PASS  D1 k=1: fibred node set (n = 2^j q m, n+2 = 2*3^i r m') is unisolvent for degree <= k in each of (u1,v1,u2,v2) (exact rationals)  rank 16/16; Lagrange constant at u = 0: sum|l| = 1.976e+06
 PASS  [Control] D2 k=1: degenerate node set (one q, one r: phi-coordinates constant) unisolvent (must fail)  rank 4/16
 PASS  D1 k=2: fibred node set (n = 2^j q m, n+2 = 2*3^i r m') is unisolvent for degree <= k in each of (u1,v1,u2,v2) (exact rationals)  rank 81/81; Lagrange constant at u = 0: sum|l| = 4.678e+12
 PASS  [Control] D2 k=2: degenerate node set (one q, one r: phi-coordinates constant) unisolvent (must fail)  rank 9/81
-PASS  D3 all 16 clusters (k=1, D=23, eta=0.1) in (x/2, x], x=10^6, are non-empty and >= 25% of each pattern lies within eta of its centre  pattern sizes [85, 67, 28, 18, 49, 43, 19, 13, 40, 32, 14, 14, 28, 22, 6, 8]; within eta [84, 67, 27, 16, 49, 43, 18, 13, 40, 32, 14, 14, 28, 22, 6, 6]; twins in block 3604
+PASS  D3 all 16 u-patterns (k=1, no t-subdivision; P4 uses (5k+1)(k+1)^4 = 96 clusters) [audit] D=23, eta=0.1) in (x/2, x], x=10^6, are non-empty and >= 25% of each pattern lies within eta of its centre  pattern sizes [67, 54, 18, 14, 43, 34, 13, 10, 32, 27, 14, 9, 22, 16, 8, 6]; within eta [67, 52, 16, 13, 43, 34, 13, 8, 32, 27, 14, 8, 22, 16, 6, 6]; twins in block 3604
 [Info] D3: P4 needs (min cluster size) > (Lagrange constant) x (twins in block); at x = 10^6 with k = 1 this fails by a wide margin, which is why P4 is asymptotic (X_0(k) large); the proof uses only that clusters have positive density and twins density 0.
 PASS  D4 M = 1 - G/2: valid minorant on [3, 10^6] and sum M < 0  positive mass 8169 (all on twins: True), negative mass 3.225e+11
 PASS  D4 M = (1 - G/2)^3: valid minorant on [3, 10^6] and sum M < 0  positive mass 8169 (all on twins: True), negative mass 1.708e+23
@@ -52,4 +52,4 @@ PASS  D4 M = (1 - G/2)(1 + G^2): valid minorant on [3, 10^6] and sum M < 0  posi
 PASS  D4 M = 5 - tau(n) - tau(n+2) [tau-extended class]: valid minorant on [3, 10^6] and sum M < 0  positive mass 8169 (all on twins: True), negative mass 2.295e+07
 PASS  [Control] D5 non-polynomial feature 1_{G(n)=0} (= T): 'sum M <= 0' (must fail)  sum = 8169 = pi_2(10^6)
 
-TOTAL: 37 PASS, 0 FAIL, 3.4s
+TOTAL: 37 PASS, 0 FAIL, 4.0s

@@ -102,14 +102,14 @@ for x in (10 ** 4, 10 ** 5, 10 ** 6):
     scale = x ** 2 * math.log(x) ** 2
     tw = m[twin[m]]
     Tw = float(np.sum(sig[tw].astype(float) * sig[tw + 2]))
-    swap = float(np.sum(np.sqrt(tw.astype(float)) * (tw + 3)))
+    swap = float(np.sum((tw + 1) * np.sqrt(tw.astype(float) + 2)))  # [audit] (p+1)sqrt(p+2): n+2 made composite, n prime
     check(f"B1 x={x:.0e}: |sum sigma(n)sigma(n+2) - (15/16)x^3| <= x^2 log^2 x", abs(err) <= scale and abs(S - Sf) < 1e-9 * Sf,
           f"err/(x^2 log^2 x) = {err/scale:+.4f}; err/x^2 = {err/x**2:+.3f}")
     print(f"[Info] B2 x={x:.0e}: twin part/total = {Tw/S:.5f}; twin part/(x^2 log^2 x) = {Tw/scale:.2f}; "
-          f"minimal change if every twin pair were replaced by a non-twin at the same n, sum sqrt(p)(p+3), /(x^2 log^2 x) = {swap/scale:.4f}")
+          f"minimal change if every twin pair were replaced by a non-twin at the same n, sum (p+1)sqrt(p+2) [audit], /(x^2 log^2 x) = {swap/scale:.4f}")
     if x == 10 ** 6:
         check("B2 x=1e6: twin part of the sum exceeds the elementary error scale x^2 log^2 x by a factor > 5", Tw > 5 * scale, f"factor {Tw/scale:.1f}")
-        check("B2' x=1e6: the minimal swap change (order x^{5/2}/log^2 x) is still BELOW x^2 log^2 x at this height (it overtakes only near x^{1/2} ~ log^4 x)",
+        check("B2' x=1e6: the minimal swap change sum (p+1)sqrt(p+2) (<< x^{5/2}/log^2 x; order x^{5/2}/log^2 x only under HL) is still BELOW x^2 log^2 x at this height (it overtakes only near x^{1/2} ~ log^4 x)",
               swap < scale, f"ratio {swap/scale:.4f}")
     control(f"B3 x={x:.0e}: same error bound with main constant 1 in place of 15/16", abs(S - x ** 3) <= scale, f"(S-x^3)/(x^2 log^2 x) = {(S-x**3)/scale:+.2f}")
     mm = m.astype(float)
@@ -125,8 +125,8 @@ for K in (10, 30, 100, 300):
     viol = ns[(MK > twin[ns].astype(float) + 1e-12)]
     first = int(viol[0]) if len(viol) else -1
     fac = lambda m: [int(p) for p in primes[:2000] if m % p == 0]
-    check(f"C1 K={K}: M_K(n) = 1 - K G(n)/n violates M_K <= T at some non-twin n <= 10^6", len(viol) > 0,
-          f"#violations {len(viol)}; first n = {first}: primes dividing n: {fac(first)}, n+2: {fac(first + 2)}; (2K)^2 = {(2*K)**2}")
+    check(f"C1 K={K}: [illustration, not in P3's class; audit] M_K(n) = 1 - K G(n)/n violates M_K <= T at some non-twin n <= 10^6", len(viol) > 0,
+          f"#violations {len(viol)}; first n = {first}: primes dividing n: {fac(first)}, n+2: {fac(first + 2)}; K^2 = {K**2} [audit: was (2K)^2]")
 # comparator: composite n with n, n+2 both free of primes <= D; normalised vector close to (1,1,1,1)
 D = 97
 P = [int(p) for p in primes[primes <= D]]
@@ -137,7 +137,7 @@ for p in P:
 cand = np.nonzero(mask & ~twin[:X + 1] & (np.arange(X + 1) > D))[0]
 nb = int(cand[0])
 dev = max(sig[nb] / nb - 1, 1 - phi[nb] / nb, sig[nb + 2] / (nb + 2) - 1, 1 - phi[nb + 2] / (nb + 2))
-check(f"C2 comparator exists: non-twin n with n, n+2 free of primes <= {D}; its normalised vector is within 3/D of (1,1,1,1)",
+check(f"C2 comparator exists: non-twin n with n, n+2 free of primes <= {D}; the FIRST such n has normalised vector within 3/D of (1,1,1,1) [audit]",
       dev <= 3 / D, f"n = {nb} = {[int(p) for p in primes[:400] if nb % p == 0]}..., n+2 factors {[int(p) for p in primes[:400] if (nb+2) % p == 0]}; max deviation {dev:.4f}; #such n <= 10^6: {len(cand)}")
 control("C3 'normalised vectors of non-twins stay >= 3/D away from (1,1,1,1)' (it would rescue bounded-coefficient detectors)",
         dev >= 3 / D, f"deviation at n={nb}: {dev:.4f}")
@@ -221,7 +221,7 @@ primorial = 1
 for p in primes[primes <= Dc]:
     primorial *= int(p)
 blk = np.arange(X // 2 + 1, X + 1, dtype=np.int64)
-left, right = centers(k, [5, 7], [11, 13])
+left, right = centers(k, [5, 7], [13, 17])  # [audit] same q, r sets as D1
 u1 = sig[blk] / blk - 1
 v1 = 1 - phi[blk] / blk
 u2 = sig[blk + 2] / (blk + 2) - 1
@@ -241,7 +241,7 @@ for (cu1, cv1, j, q) in left:
         near = pat & (np.abs(u1 - cu1) <= eta) & (np.abs(v1 - cv1) <= eta) & (np.abs(u2 - cu2) <= eta) & (np.abs(v2 - cv2) <= eta)
         counts.append((int(pat.sum()), int(near.sum())))
 tb = int(twin[blk].sum())
-check(f"D3 all {len(counts)} clusters (k=1, D={Dc}, eta={eta}) in (x/2, x], x=10^6, are non-empty and >= 25% of each pattern lies within eta of its centre",
+check(f"D3 all {len(counts)} u-patterns (k=1, no t-subdivision; P4 uses (5k+1)(k+1)^4 = 96 clusters) [audit] D={Dc}, eta={eta}) in (x/2, x], x=10^6, are non-empty and >= 25% of each pattern lies within eta of its centre",
       all(nr > 0 and nr >= 0.25 * pt for pt, nr in counts),
       f"pattern sizes {[pt for pt, _ in counts]}; within eta {[nr for _, nr in counts]}; twins in block {tb}")
 print("[Info] D3: P4 needs (min cluster size) > (Lagrange constant) x (twins in block); at x = 10^6 with k = 1 this fails by a wide margin,"
