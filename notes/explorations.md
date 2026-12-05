@@ -3,6 +3,24 @@
 Each entry: date, session, idea, what was tried, outcome (dead end / inconclusive / promising), why.
 "Promising" is not a result: it goes to the ideas ledger (origin "exploration") and needs the usual checks.
 
+## 2026-12-05, Session 82 -- Sum-product statistics (|T+T|, |T*T|, additive energy) of the twin-prime set (additive combinatorics)
+
+- **Idea.** Sum-product phenomena say a set cannot be both additively and multiplicatively structured. Is the set T of
+  lesser twin primes visibly more (or less) structured than random subsets of the primes of the same size? If T carried
+  additive structure beyond its local (small-prime) constraints, that would be a handle no sieve sees.
+- **Tried.** code/explore/sumproduct_twins.py 200000 20 5 13 47 199 (/usr/bin/python3 -I, numpy; 2 min 42 s; .out).
+  T = lesser twins in (3, 2e5], |T| = 2159. Nulls: 20 random subsets of {p ≡ 5 mod 6} of size |T|, weighted 1/log p;
+  then the same from the pools {p ≡ 5 mod 6 : p+2 has no prime factor <= z}, z = 5, 13, 47, 199 (local structure matched).
+- **Outcome: dead end.** Additive energy E(T)/|T|^3 = 0.0525 vs 0.0439 ± 0.0005 for the plain null (z-score 17), but the
+  excess is local: against the z-rough nulls the z-scores are 5.6 (z = 5), −1.1 (13), −3.0 (47), −1.1 (199). The plain null
+  misses the mod-5 (and higher) restriction p ≢ 0, 3 (mod 5); once p+2 is sieved by primes up to 13 the excess is gone.
+  |T+T|/|T|^2 agrees with every null (|z| <= 1.2). The product statistic carries no information: products of two primes
+  are distinct by unique factorisation, so |T*T| = |T|(|T|+1)/2 for every set of primes (its printed "z" is meaningless; the
+  script divides by sd = 0 → 1). Control (P5 ∩ 1 mod 5, first |T| elements): energy 0.2249, as an AP-like set should.
+- **Why.** Additive statistics of T at this scale are determined by its local densities (singular series), the same
+  information the sieve already uses; the multiplicative side is trivial for subsets of primes. Caveats: one X, 20 trials;
+  the z = 199 pool (2379) is barely larger than |T|, so its null has little variance. Heuristic / exploratory.
+
 ## 2026-12-04, Session 79 -- Linear complexity profiles over F_2 of lambda(p+2) along primes (coding theory / stream-cipher pseudorandomness)
 - **Idea.** A field not used before: linear complexity (Berlekamp-Massey) over F_2, the standard pseudorandomness test
   for keystreams. It detects hidden F_2-linear recurrences, which neither block entropy (S43) nor the residue classifier
