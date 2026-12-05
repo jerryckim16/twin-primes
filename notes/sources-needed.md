@@ -162,3 +162,13 @@
 - Tried: arXiv title search (only Pagano-Sofos arXiv:1710.07587 found); guessed Springer link: HTTP 404; guessed DOI:
   "DOI Not Found"; Klüners' homepage: proxy "CONNECT tunnel failed, response 502". 5 Dec 2026, Session 81 (helper).
 - Status: needed (low priority)
+
+## Hawkins random sieve sources (route card Q, Session 83): Heyde, Proc. AMS 56 (1976); Heyde, Ann. Probab. 6 (1978); Hawkins, Math. Mag. 31 (1957/58) and "Random sieves II", J. Number Theory 6 (1974); Lorch-Ökten (2007); Lorch, "Generalized Hawkins sieve and prime k-tuplets", Rocky Mountain J. Math. 37(2) (2007); Neudecker, Math. Proc. Camb. Phil. Soc. 77(2), doi:10.1017/S0305004100051185
+- Why: route card Q (notes/parity-attempts/2026-12-05-hawkins-random-sieve.md); background and priority of the a.s. results.
+  The card's classification rests on Bui-Keating arXiv:math/0607196v2 and Wunderlich, Acta Arith. 26 (1974), which were
+  read. Lorch 2007 is the most relevant (it may build the singular series into the random model).
+- Tried (5 Dec 2026, Session 83, helper): Heyde 1976 https://www.ams.org/journals/proc/1976-056-01/S0002-9939-1976-0404177-X/S0002-9939-1976-0404177-X.pdf
+  HTTP 403; Heyde 1978 Project Euclid aop/1176995435 bot-protection page; Hawkins 1958 https://www.jstor.org/stable/3029322
+  landing page only; Lorch-Ökten https://sugaku.net/oa/W2054517364 HTTP 403; Lorch 2007 Project Euclid bot-protection page;
+  Neudecker: abstract only (paywall); Hawkins 1974: no open URL found.
+- Status: needed (low priority)
