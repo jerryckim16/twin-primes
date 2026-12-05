@@ -1,0 +1,64 @@
+== H: Hawkins random sieve
+[Info] seed 1: #Hawkins primes <= N = 74726 (N/log N = 72382), y_N log N = 0.956, Pi_2 = 5641, sum q = 5643.8, sum y^2 = 5645.0, consecutive = 5563, sum q1 = 5644.0
+PASS  H1 seed 1: |Pi_2/sum q - 1| <= 0.05  ratio 0.9995
+PASS  H2 seed 1: |Pi_2 log^2 N/N - 1| <= 0.35  ratio 1.0767
+PASS  H3 seed 1: |cons/sum q1 - 1| <= 0.05  ratio 0.9857
+PASS  [Control] H seed 1: Hawkins twins carry 2C_2, |Pi_2/(2C_2 sum q) - 1| <= 0.05 (must fail)  ratio 0.7570
+[Info] seed 2: #Hawkins primes <= N = 69608 (N/log N = 72382), y_N log N = 0.898, Pi_2 = 4881, sum q = 4920.2, sum y^2 = 4921.2, consecutive = 4920, sum q1 = 4920.3
+PASS  H1 seed 2: |Pi_2/sum q - 1| <= 0.05  ratio 0.9920
+PASS  H2 seed 2: |Pi_2 log^2 N/N - 1| <= 0.35  ratio 0.9316
+PASS  H3 seed 2: |cons/sum q1 - 1| <= 0.05  ratio 0.9999
+PASS  [Control] H seed 2: Hawkins twins carry 2C_2, |Pi_2/(2C_2 sum q) - 1| <= 0.05 (must fail)  ratio 0.7514
+[Info] seed 3: #Hawkins primes <= N = 72879 (N/log N = 72382), y_N log N = 0.937, Pi_2 = 5384, sum q = 5403.4, sum y^2 = 5404.6, consecutive = 5437, sum q1 = 5403.5
+PASS  H1 seed 3: |Pi_2/sum q - 1| <= 0.05  ratio 0.9964
+PASS  H2 seed 3: |Pi_2 log^2 N/N - 1| <= 0.35  ratio 1.0276
+PASS  H3 seed 3: |cons/sum q1 - 1| <= 0.05  ratio 1.0062
+PASS  [Control] H seed 3: Hawkins twins carry 2C_2, |Pi_2/(2C_2 sum q) - 1| <= 0.05 (must fail)  ratio 0.7547
+[Info] N = 20000: twin counts, stage process [143, 228, 162, 213, 227, 134], sequential form [191, 117, 133, 174, 255, 247]
+PASS  H4 stage process vs sequential form, mean twin counts within 15%  ratio 0.9910
+[Info] part H done at 1.0s
+== E: sieve of Eratosthenes, pairs (n, n+2)
+[Info] lpf sieve to 10000003 done at 1.5s
+PASS  E1 CRT: #{n mod 30030: (n(n+2),30030)=1} = prod (p - nu(p)) = 1485  count 1485
+PASS  [Control] E1 Hawkins stage law (1-1/p)^2 per stage within 5% (must fail)  count/Hawkins = 1.3441 (= prod (1-nu(p)/p)/(1-1/p)^2)
+PASS  E1 p = 3: P(p|n and p|n+2) = 0 (Hawkins: 1/p^2)  
+PASS  E1 p = 5: P(p|n and p|n+2) = 0 (Hawkins: 1/p^2)  
+PASS  E1 p = 7: P(p|n and p|n+2) = 0 (Hawkins: 1/p^2)  
+PASS  E2 z = 5: |S(x,z)/(x V(z)) - 1| <= 0.02, x = 10^7  ratio 1.00000
+PASS  E2 z = 11: |S(x,z)/(x V(z)) - 1| <= 0.02, x = 10^7  ratio 1.00000
+PASS  E2 z = 31: |S(x,z)/(x V(z)) - 1| <= 0.02, x = 10^7  ratio 0.99999
+[Info] z = 100: S(x,z)/(x V(z)) = 1.00093
+[Info] z = 316: S(x,z)/(x V(z)) = 1.00661
+FAIL  E3 x = 100000: S(x,sqrt(x+2))/(xV) within 3% of HL value  S = 1204, ratio 0.9784, HL value 1.0147
+PASS  E3 x = 1000000: S(x,sqrt(x+2))/(xV) within 3% of HL value  S = 8134, ratio 0.9397, HL value 0.9528
+PASS  E3 x = 10000000: S(x,sqrt(x+2))/(xV) within 3% of HL value  S = 58897, ratio 0.9208, HL value 0.9186
+PASS  E3 ratio decreasing in x and inside (e^{2g}/4, 1)  ratios [0.9784, 0.9397, 0.9208], e^(2 gamma)/4 = 0.7931
+PASS  [Control] E3 stage independence up to sqrt x, |S/(xV) - 1| <= 0.02 at x = 10^7 (must fail)  ratio 0.9208
+PASS  E4 no composite m <= x+2 has least prime factor > sqrt(x+2) (late stages delete nothing)  count 0
+PASS  E5 pi(x)/(x prod_{p<=sqrt x}(1-1/p)) within 1% of li(x)/(x prod)  pi = 664579, ratio 0.9548, li value 0.9553, limit e^gamma/2 = 0.8905
+PASS  E6 pi_2(x)/sum (1-1/m)(y^E_m)^2 in [3, 6]  pi_2(10^7) = 58980, ratio 4.205, limit 2C_2 e^(2 gamma) = 4.188
+PASS  [Control] E6 Hawkins compensator predicts true twins within 10% (must fail)  ratio 4.205
+[Info] part E done at 2.6s
+== P: parity test (Liouville), x = 10^6
+[Info] Liouville to 1000003 at 2.7s; sum_{n<=x} lambda(n) = -530
+PASS  P0 Type I data: max_{d<=1000} |sum_{n<=x, d|n} lambda(n)|/(x/d) <= 0.05  max 0.0371
+[Info] single-prime sifted counts: z, S_{A+}(x,z), S_{A-}(x,z), ratio
+[Info]   z = x^1/8 = 5.6: S+ = 132056, S- = 134610, S+/S- = 0.9810
+PASS  P1 z = x^1/8: |S_{A+}/S_{A-} - 1| <= 0.05 (small stages parity-blind)  ratio 0.9810
+[Info]   z = x^1/6 = 10.0: S+ = 112495, S- = 116076, S+/S- = 0.9691
+PASS  P1 z = x^1/6: |S_{A+}/S_{A-} - 1| <= 0.05 (small stages parity-blind)  ratio 0.9691
+[Info]   z = x^1/5 = 15.8: S+ = 92924, S- = 98884, S+/S- = 0.9397
+FAIL  P1 z = x^1/5: |S_{A+}/S_{A-} - 1| <= 0.05 (small stages parity-blind)  ratio 0.9397
+[Info]   z = x^1/4 = 31.6: S+ = 69301, S- = 83539, S+/S- = 0.8296
+[Info]   z = x^1/3 = 100.0: S+ = 42287, S- = 78473, S+/S- = 0.5389
+[Info]   z = x^0.4 = 251.2: S+ = 19972, S- = 78444, S+/S- = 0.2546
+[Info]   z = x^0.45 = 501.2: S+ = 6661, S- = 78403, S+/S- = 0.0850
+[Info]   z = x^1/2 = 1000.0: S+ = 1, S- = 78330, S+/S- = 0.0000
+PASS  P2 z = sqrt x: S_{A+} <= 1 and S_{A-} = pi(x) - pi(sqrt x)  S+ = 1, S- = 78330, pi(x)-pi(sqrt x) = 78330
+PASS  [Control] P2 top stage parity-blind, |S+/S- - 1| <= 0.05 (must fail)  ratio 0.000013
+[Info] twin classes at z = x^1/8 (5.6): total 99999; (+,+): 24496, (+,-): 25083, (-,+): 25048, (-,-): 25372; sum omega = 100262
+PASS  P3 z = x^{1/8}: each sign class share in [0.20, 0.30]  shares [0.245, 0.2508, 0.2505, 0.2537]
+[Info] twin classes at z = x^1/2 (1000.0): total 8134; (+,+): 0, (+,-): 0, (-,+): 0, (-,-): 8134; sum omega = 0
+PASS  P3 z = sqrt(x+2): all mass in (-,-) and sum omega = 0  (-,-) = 8134 of 8134
+
+TOTAL: 36 PASS, 2 FAIL, 2.8s
