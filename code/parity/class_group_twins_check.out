@@ -1,0 +1,42 @@
+====================================================================================================
+Part A. Narrow class groups of Q(sqrt d0), d0 = squarefree part of n^2 - 1, 3 <= n <= 400
+====================================================================================================
+  [Info] 399 values of n (2 <= n <= 400), 382 distinct fields, max narrow class number 192, 200 even n of which 72 have n^2-1 not squarefree
+PASS  [Computed] A1 h+ (rho-cycles) = class number formula (h wide, h+ = 2h iff N(eps)=+1), all n  
+PASS  [Computed] A2 N(eps) = -1 iff (-1,b0,.) ~ principal form, all n  
+PASS  [Computed] A3 #Cl+[2] from the squaring map = 2^(omega(Delta)-1) (Gauss genus theory), all n  
+PASS  [Computed] A3b #Cl+[2] = number of self-inverse rho-cycles, all n  
+PASS  [Computed] A4 wide 2-rank = omega(Delta)-2 if a prime = 3 mod 4 divides d0 else omega(Delta)-1, all n  
+PASS  [Computed] A5 n even: Delta = 4 d0, N(eps) = +1, rank_2 Cl+ = omega(d0), rank_2 Cl = omega(d0) - 1  (200 even n)
+PASS  [Control] A5 with omega(n^2-1) in place of omega(d0) holds for all even n (must fail)  fails for 56 even n (the non-squarefree ones matter)
+  [Info] [audit] narrow rank_2 Cl+ = omega(d0) - 1 fails for 200 even n (implied by A5; no longer counted as a control)
+PASS  [Control] [audit] A5 narrow rank_2 Cl+ = omega(n^2-1) (full, not squarefree part) holds for all even n (must fail)  fails for 56 even n
+PASS  [Computed] A7 [audit] (-1)^omega(d0) = lambda(n^2-1) = lambda(n-1)lambda(n+1), all even n  
+PASS  [Computed] A6 narrow 4-rank (squaring map) = Redei-matrix formula, all n  
+PASS  [Computed] Richaud-Degert unit: n even, n^2-1 squarefree => eps = n + sqrt(n^2-1), N(eps) = +1  
+  [Info] Part A time 2.7 s
+====================================================================================================
+Part B. Twin fields d0 = p(p+2): class groups, the Kopp-Lagarias Table 3 cross-check, Redei 4-ranks
+====================================================================================================
+  [Info] twin p, Delta = 4p(p+2), h+, h: 3:60:4:2 5:140:4:2 11:572:4:2 17:1292:8:4 29:3596:12:6 41:7052:8:4 59:14396:20:10 71:20732:16:8 101:41612:28:14 107:46652:36:18 137:76172:24:12 149:89996:68:34 179:129596:60:30 191:147452:40:20 ...
+PASS  [Computed] B1 twins p <= 399 with Cl(K) = Z/2 (h = 2): exactly p in {3, 5, 11} (KL Table 3: Delta = 60, 140, 572)  [3, 5, 11]
+PASS  [Computed] B2 [audit] every twin field has narrow 2-rank 2 and wide 2-rank 1 (ranks from the squaring map)  21 twin pairs
+  [Info] 8168 twin pairs 5 <= p < 10^6; narrow 4-rank values by p mod 8: 1: [1], 3: [0], 5: [0], 7: [1]
+PASS  [Computed] B3 narrow 4-rank of Q(sqrt(p(p+2))) is a function of p mod 8 (Redei, twins p < 10^6)  
+PASS  [Control] B3 for omega(n^2-1) = 3 the narrow 4-rank is a function of n mod 8 (must fail)  0: [0, 1, 2], 2: [0, 1, 2], 4: [0, 1], 6: [0, 1]
+  [Info] elapsed 2.9 s
+====================================================================================================
+Part C. [Heuristic] L(1, chi) along d = n^2 - 1 does not see omega-parity (truncated Euler products)
+====================================================================================================
+  [Heuristic] omega(n^2-1) = 2 (lambda = +1), n <= 4000000, n +- 1 free of primes <= 30: count 26855, mean log L_P -0.3730, sd 0.2935
+  [Heuristic] omega(n^2-1) = 3 (lambda = -1), n <= 4000000, n +- 1 free of primes <= 30: count 56685, mean log L_P -0.3722, sd 0.2955
+  [Heuristic] omega(n^2-1) = 4 (lambda = +1), n <= 4000000, n +- 1 free of primes <= 30: count 38268, mean log L_P -0.3738, sd 0.2944
+  [Heuristic] unsieved control (even n, n^2-1 squarefree, every 8th): count 161315, mean log L_P -0.1851, sd 0.2944
+  [Heuristic] KS(omega=2, omega=3) = 0.0045  KS(omega=2, omega=4) = 0.0041  (1% critical values 0.0121, 0.0130);  KS(omega=2, unsieved) = 0.2549
+PASS  [Heuristic] C1 log L_P(1,chi) for twins (omega=2) vs omega=3 (opposite lambda): KS below 1% critical value  0.0045 < 0.0121
+PASS  [Heuristic] C2 twins vs omega=4 (same lambda, different omega): KS below 1% critical value  0.0041 < 0.0130
+PASS  [Control] C3 twins vs unsieved family indistinguishable (KS below the twin/omega=3 critical value) (must fail)  KS = 0.2549: L(1,chi) sees the local (Type I) sieve condition
+  [Info] mean log L_P difference (omega=2) - (omega=3) = -0.0008; (omega=2) - unsieved = -0.1879
+
+====================================================================================================
+SUMMARY: 18 PASS, 0 FAIL, runtime 4.7 s

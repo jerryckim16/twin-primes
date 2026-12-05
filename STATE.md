@@ -3,7 +3,7 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 80, 11:34 AM CT research run of 4 Dec, started on time 17:34 UTC): PHASE B
+## POSITION (after Session 81, 7:34 PM CT paper run of 4 Dec, started on time 01:34 UTC 5 Dec): PHASE B
 - Bounds: established 246; claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, margin ~6e-8 relative; Claimed; tuple,
   Thm 4.1 arithmetic and Lemma 6.3 checked; FLAG (f)); status.json and README now say 176 (done in S78); project 236
   CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional.
@@ -23,11 +23,12 @@ Each session works on the claude/... branch its system instructions name (create
   the 186 bound share is PAUSED (remaining items are deep inputs, e.g. [15] Cor 4.16 / Prop 4.12, Deligne/Katz, and the
   restoration margin, for an expert).
 - LWW: CLOSED (notes/lww-check-report.md). Parity route cards A, B, C, f2-structure, D, E, F (S72: automorphic shifted
-  convolutions), G (S73: ergodic dilation invariance / strong stationarity), H (S74: growing-level approximants Λ_R), I (S75: signs of Kloosterman sums at almost-primes) all located.
+  convolutions), G (S73: ergodic dilation invariance / strong stationarity), H (S74: growing-level approximants Λ_R), I (S75: signs of Kloosterman sums at almost-primes), J-N (S76-S80), O (S81: class groups / genus theory of Q(sqrt(n^2-1))) all located.
   Next parity slot needs a genuinely NEW mechanism (not function fields, norm forms, Type I/averaging, Ratios, spectral/automorphic
   shifted convolutions, Linnik ladder, Furstenberg-system dilation invariance / entropy decrement, divisor-sum approximants Λ_R, Kloosterman-sign / exceptional-character models,
   exponent extrapolation of Bombieri's Λ_k / Müntz moment problems (card J, S76), random multiplicative functions /
-  derandomization at the vertex λ (card K, S77), Mauduit-Rivat carry propagation / digital functions (card L, S78)).
+  derandomization at the vertex λ (card K, S77), Mauduit-Rivat carry propagation / digital functions (card L, S78), Chen quadratic weights (M), Apollonian/affine sieve (N),
+  class groups / genus theory (O, S81)).
 - S76 literature check for (D1): notes/literature-check-h2-geh-k50.md (PM8b allows ε = 1/(k−1); scan ε = 1/49, not 48/2401;
   no source records a k = 50 GEH attempt). For the review also: whether to open a check of the new 176 claim.
 - S77 pilot for (D1): notes/k50-geh-pilot.md: certified M_{50,1/49} >= 3.99402 at D = 27 (all D <= 27 below 4; later
@@ -39,7 +40,11 @@ Each session works on the claude/... branch its system instructions name (create
   and the Lean Maynard programme). The review decides; nothing restarted yet.
 - regress_all.py: full run done 30 Nov (S68); next once in late December. Run as python3.13.
 - Flags: S72 minor (Harcos thesis +2γ misprint); S71 minor (Stadlmann Lemma 24); S69 minor (Polymath8a Cor. 4.16).
-- log/entries.json: 43 entries (next paper run merges the oldest non-summary day, Sessions 50-53 of 24 Nov).
+- log/entries.json: 41 entries (S81 merged Sessions 50-53 into log/archive-2026-11-24.json; next paper run merges
+  the oldest non-summary day, Sessions 54-56 of 25 Nov).
+- S81 (paper run): parity card O (class groups of Q(sqrt(n^2-1)); genus identity; circular) located and audited; PARI/GP
+  cross-check (code/parity/class_group_twins_pari_check.py, needs `pip install cypari2 sympy` for python3.13);
+  status.json/README now carry S79-S81 (cards M, N, O; 176 eq. (66)); site rebuilt.
 - S80: 176 eq. (66) REPRODUCED from the printed coefficients (~18.7 digits; exact 2^-256 grid; audited; data consistency
   only): notes/sy176-eq66-check.md (+ -audit.md). Parity card N (Apollonian twins / affine sieve) located. Minor flag (c)
   (Sarnak letter (21); Fuchs-Sanden 1.646 -> 1.6493).
@@ -51,16 +56,27 @@ Each session works on the claude/... branch its system instructions name (create
    programme (3g item 4) or on preparing a restart proposal for H_m / k = 3 GEH for the review; no more 186 reading.
 2. Parity: one bounded attempt with a genuinely new mechanism per research run (Λ_R approximants now carded as H; its open window
    X^{1−ε}/q < R < 2X is a χ-twisted μ question, not a new mechanism). Check the parity-attempts README first.
-3. Exploration at most one per Central day (4 Dec CT used by S79: linear complexity, dead end; 5 Dec CT free). 4. News search in the 3:34 AM run.
+3. Exploration at most one per Central day (4 Dec CT used by S79; 5 Dec CT free: the 3:34 AM and 11:34 AM CT runs of 5 Dec). 4. News search in the 3:34 AM run.
 5. Paper runs of 4-6 Dec: no main-paper bump before Mon 7 Dec (weekly rule); records/site only, plus the log merge of the
    oldest non-summary day (next: Sessions 50-53 of 24 Nov). The 7 Dec paper run may fold cards G-L into the main paper's
-   "Related results" (one sentence). Tonight's paper run: add the S80 eq. (66) result and card N to status.json/README.
+   "Related results" (one sentence; now cards G-O). S81 did the records for S79-S81. Paper run of 5 Dec: records/site only,
+   plus the log merge of Sessions 54-56 (25 Nov).
 6. Weekly review: 3:34 AM CT run of Mon 7 Dec (inputs: notes/proposals/2026-12-02-restart-options.md,
    notes/k50-geh-pilot.md, notes/sy176-scoping.md, notes/sy176-data-pilot.md, notes/sy176-eq66-check.md, card M's open
    re-tune). For 176: decide whether to stop at data consistency or go on to Lemma 7.2's V / Section 7 (expert-level reading risk). Note for the review: cards G-L were all 'located, folklore in
    substance'; the mechanism list is close to exhausted, so decide whether the parity share should shift to model problems
    with a provable target or to checking claimed results.
 7. Paused: rung 182, k = 3 GEH, H_m, toolkit note, 186 share.
+
+## Session 81 (7:34 PM CT paper run of 4 Dec, started on time 01:34 UTC 5 Dec; no wait, no other run active) -- additions
+- Parity: route card O notes/parity-attempts/2026-12-05-class-groups-richaud-degert.md (helper) + -audit.md (fresh context:
+  3 errors, 4 gaps, 3 overstatements, 4 slips, 3 style; applied, marked [audit]) + code/parity/class_group_twins_check.py
+  (/usr/bin/python3 -I, numpy; ~5 s; 18 PASS; re-run here identical). Independent main-session check with PARI/GP:
+  code/parity/class_group_twins_pari_check.py (python3.13 with cypari2 + sympy; ~3 s; 0 mismatches). Located, circular.
+- Paper run without paper bump: status.json (S79-S81 results/ideas; session_count 81), README (claimed-176 cell with eq. (66);
+  cards M, N, O), log merge Sessions 50-53 -> log/archive-2026-11-24.json, site rebuilt.
+- Sources needed (low priority): Biro 2003 (two Acta Arith. papers), Fouvry-Kluners 2007.
+- No exploration (4 Dec CT used by S79). No news search. No new flag. Wolfram and mathbox NOT available. Lean/LaTeX not touched.
 
 ## Session 80 (11:34 AM CT research run of 4 Dec, started on time 17:34 UTC; no wait, no other run active) -- additions
 - Bound share: 176 eq. (66) check (helper): code/news/sy176_eq66_check.py (/usr/bin/python3 -I; python-flint, mpmath, numpy;

@@ -1,7 +1,7 @@
 {
  "version": "0.58",
- "updated": "2026-12-04",
- "session_count": 78,
+ "updated": "2026-12-05",
+ "session_count": 81,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
@@ -9,7 +9,7 @@
   "established": 246,
   "project": 236,
   "project_note": "236 is conditional: rests on the equidistribution theorem of Song-Yue (IACR ePrint 2026/1893, Theorem 4.18, used through their Theorem 4.33; Kintali's route: Stadlmann's estimates as amended in Kintali's preprint), which this project has NOT verified; 240 is conditional on Stadlmann's equidistribution estimates (arXiv:2608.31126), also NOT verified; 246 is reproduced unconditionally (given Bombieri-Vinogradov). Song-Yue (Remark 4.23) point out a possible missing hypothesis in the proof of Stadlmann's Lemma 5 (the step reads as they say in arXiv v1; repair not checked). An AI audit inside this project (notes/audit-sy236-thm418/, one auditor per section, not expert review) found Song-Yue's Theorem 4.18 to follow from the cited literature after one local repair (eq. (49), inherited from Polymath8a Lemma 6.25); this does not change the conditional status of 236.",
-  "claimed_note": "176 claimed by Song-Yue, arXiv:2612.03693v1 (2 Dec 2026, k = 38, relative margin ~6e-8); Claimed, not verified by us (only the 38-tuple, the Thm 4.1 arithmetic and Lemma 6.3 spot-checked); needs outside expert review (flag of 3 Dec). Previously claimed: 182 (GPT-6 Astra / R. Sharifi), 186 (OpenAI)."
+  "claimed_note": "176 claimed by Song-Yue, arXiv:2612.03693v1 (2 Dec 2026, k = 38, relative margin ~6e-8); Claimed, not verified by us (only the 38-tuple, the Thm 4.1 arithmetic and Lemma 6.3 spot-checked, the printed coefficients parsed, and eq. (66) reproduced from them to about 18.7 digits: data consistency only); needs outside expert review (flag of 3 Dec). Previously claimed: 182 (GPT-6 Astra / R. Sharifi), 186 (OpenAI)."
  },
  "results": [
   {
@@ -741,6 +741,26 @@
    "label": "Proved here (possibly folklore) + Computed",
    "text": "Session 78 parity card L (Mauduit-Rivat carry propagation): Thue-Morse satisfies every Mauduit-Rivat input yet sum_{n<2^K} t(n)t(n+2) = -(2^K - 4(-1)^K)/3 (Mahler 1927 has the constant -1/3), so those inputs cannot give two-point cancellation; the carry property forces f(n+2)conj(f(n)) near a periodic function, which lambda(n)lambda(n+2) is not (Tao), so lambda fails it. Located; first unresolved: MR's Type II bound for lambda(.+2).",
    "where": "notes/parity-attempts/2026-12-04-carry-propagation.md; code/parity/carry_propagation_check.py"
+  },
+  {
+   "label": "Literature (read) + Computed (Heuristic conclusion)",
+   "text": "Session 79 parity card M (Chen's weight with a quadratic refinement; Goldbach preprints arXiv:2612.04863, 2612.04463): the only Goldbach-specific input read is the |a|^theta level penalty, which favours twins; verbatim transfer gives 0.994 Pi(x) (1.030 for GLLSY), below Wu's refereed 1.104 Pi(x), so nothing new; the weight is parity-blind in Hardy-Littlewood model worlds. Located; a twin re-tune with twin levels is Open (needs the authors' supplement).",
+   "where": "notes/parity-attempts/2026-12-04-chen-quadratic-weight.md; code/parity/chen_weight_check.py"
+  },
+  {
+   "label": "Computed (data consistency only)",
+   "text": "Song-Yue 176 (arXiv:2612.03693v1): the 1452 printed trial coefficients parse cleanly (Session 79), and eq. (66), I38/N_plain = 4.798659598062483107e-11, is reproduced from them by an exact-grid recomputation of the Lemma 6.9 contraction to within 2.1e-19 relative (about 18.7 digits), with an audited independent partial recomputation (Session 80). Says nothing about the 6e-8 margin, Sections 7-8 or the analytic inputs; 176 stays Claimed.",
+   "where": "notes/sy176-data-pilot.md; notes/sy176-eq66-check.md (+ -audit.md); code/news/sy176_eq66_check.py; code/news/sy176_eq66_audit_indep.py"
+  },
+  {
+   "label": "Literature (read) + Computed",
+   "text": "Session 80 parity card N (Apollonian twin primes and the affine sieve): the proved Apollonian 'twin prime' theorem fixes one prime circle and gets the partner from Iwaniec's primes represented by a shifted binary form, without expansion; its Z-analogue is 'p prime and p+2 = x^2+y^2', not twins; expansion gives only Type I level for orbit congruence counts in the sources read. Located; first unresolved: tangent prime pairs with both circles varying at the conjectured order (Open). Minor flag: two printed slips (Sarnak letter eq. (21); Fuchs-Sanden constant 1.6493, printed 1.646).",
+   "where": "notes/parity-attempts/2026-12-04-apollonian-twins-affine-sieve.md; code/parity/apollonian_twins_check.py"
+  },
+  {
+   "label": "Proved here (folklore) + Computed + Literature (read)",
+   "text": "Session 81 parity card O (class groups of Richaud-Degert fields Q(sqrt(n^2-1))): for even n, narrow 2-rank = omega(d0) and wide 2-rank = omega(d0)-1 (d0 = squarefree part of n^2-1; PARI/GP cross-check for even n <= 400), so twins are exactly n with n^2-1 squarefree and wide 2-rank 1, and (-1)^{omega(d0)} = lambda(n-1)lambda(n+1). Known class-group theorems are averages over all discriminants or finiteness/size results through L(1,chi) (parity-blind on the sieved family, Heuristic); Kopp-Lagarias' finiteness is for orders, not fields. Located; the first unresolved implication is the twin prime conjecture itself (circular).",
+   "where": "notes/parity-attempts/2026-12-05-class-groups-richaud-degert.md (+ -audit.md); code/parity/class_group_twins_check.py; code/parity/class_group_twins_pari_check.py"
   }
  ],
  "ideas": [
@@ -1433,6 +1453,30 @@
    "origin": "own",
    "status": "ruled out",
    "note": "Located: the shift is harmless only because t(n+2)t(n) depends on low digits; lambda fails the carry property, and the remaining input is a Type II bound for lambda(.+2)."
+  },
+  {
+   "idea": "Transfer the Chen-type quadratic weight of the 2026 Goldbach preprints to the twin Chen problem (card M, Session 79)",
+   "origin": "own",
+   "status": "partial",
+   "note": "Verbatim transfer gives nothing new (0.994 Pi(x) < Wu's 1.104); a re-tune with twin levels is open and needs the authors' supplement."
+  },
+  {
+   "idea": "Linear complexity over F_2 of lambda(p+2) along primes (exploration, Session 79)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Indistinguishable from random bits; lambda(n)lambda(n+2) is an F_2-linear filter of lambda, so linear complexity is blind to the twin correlation."
+  },
+  {
+   "idea": "Expansion / affine sieve in Apollonian packings as a source of bilinear prime information for pairs (card N, Session 80)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Located: the proved Apollonian twins fix one circle (Iwaniec's half-dimensional sieve); expansion gives only Type I level in the sources read."
+  },
+  {
+   "idea": "Class groups / genus theory of Q(sqrt(n^2-1)) as a parity-sensitive handle on omega(n^2-1) (card O, Session 81; extends the Session 64 exploration)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Genus theory makes the 2-rank a restatement of omega; available class-group theorems are averages over all discriminants or go through L(1,chi); circular."
   }
  ],
  "phase": "B",
