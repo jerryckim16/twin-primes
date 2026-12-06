@@ -172,3 +172,13 @@
   landing page only; Lorch-Ökten https://sugaku.net/oa/W2054517364 HTTP 403; Lorch 2007 Project Euclid bot-protection page;
   Neudecker: abstract only (paywall); Hawkins 1974: no open URL found.
 - Status: needed (low priority)
+## Iwaniec: "Almost-primes represented by quadratic polynomials", Invent. Math. 47 (1978), 171-188, doi:10.1007/BF01578070
+- Date: 2026-12-06 (Session 84, route card R). Why: the original level-beyond-x argument for n^2+1 = P_2; used only as quoted in Lemke Oliver. Tried: Springer link returned HTTP 200 HTML redirecting to the landing page with error=cookies_not_supported; the geodesic.mathdoc mirror has metadata only.
+- Status: needed (low priority; not needed for the card's classification).
+## Duke, Friedlander, Iwaniec: "Equidistribution of roots of a quadratic congruence to prime moduli", Ann. of Math. 141 (1995), 423-441
+- Date: 2026-12-06 (Session 84, route card R). Why: background for root equidistribution at prime moduli. Tried: JSTOR returned a "Client Challenge" page.
+- Status: needed (low priority; no claim in the card rests on it).
+## Diamond, Halberstam, Richert: "Combinatorial sieves of dimension exceeding one", J. Number Theory 28 (1988), 306-346 (and the Diamond-Halberstam sieve monograph)
+- Date: 2026-12-06 (Session 84, route card R). Why: primary source for the sifting limit beta_2 = 4.2664 (used as quoted in Kao arXiv:1606.03505 and Franze-Kao arXiv:1812.11280, and recomputed by the card's script). Tried: two web searches, no open copy found.
+- Status: needed (low priority).
+
