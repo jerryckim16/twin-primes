@@ -25,9 +25,42 @@ fixed and is disclosed in the code. No tolerance was changed.
 - Parity is not the obstruction for c < 1/2. In the Liouville-pattern class the target is blocked only at c = 1/2 (R6).
 
 **First unresolved implication:** a lower-bound sieve for the pair (n, n+2) whose weights λ(d1, d2) are separable and
-supported in R, and which proves that n(n+2) is n^c-rough for some c > 7/24 (or, unconditionally on Lichtman, > 3/11),
+supported in R, and which proves that n(n+2) is n^c-rough for some c > 7/24 (or, unconditionally on Lichtman, > 2/7 [audit E1]),
 for infinitely many n. No such sieve is known. Its existence is a sieve-optimisation question (Open). Nothing in it
 touches parity below c = 1/2.
+
+**[audit] Corrections after the fresh-context audit (6 Dec, `2026-12-06-rough-twins-kloosterman-level-audit.md`: 2 errors,
+6 gaps, 6 overstatements, 7 slips, 4 style). They override the text below where it differs.**
+- [audit E1] **Benchmark.** Bombieri–Friedlander–Iwaniec 1986 give level 4/7 for well-factorable weights at a fixed
+  residue (as stated in Lichtman arXiv:2309.08522v1 p. 3, which this card read). The prime route (n = p, linear sieve on
+  p+2) therefore gives c ≥ 2/7 − ε = 0.2857 by the same argument used below for 7/24. The unconditional threshold in the
+  first unresolved implication is **> 2/7**, not > 3/11. Since 6/(5β₂) = 0.2813 < 2/7, the no-go no longer depends on the
+  7/12 quotation.
+- [audit E2] **Endpoint.** With the threshold n^c, the pairs (p, q²) with p prime and p+2 = q² pass the strict n^{1/2} cut
+  for every n, since q = √(n+2) > √n; they have λ(n)λ(n+2) = −1 and are not killed by 1 − λλ. So the c = 1/2 target is
+  "twin primes plus a set of size O(√x)". Use (n+2)^c to make it exactly twins. The script's one FAIL detects exactly
+  this: it is informative, not a badly designed control.
+- [audit G1] **Novelty.** Bettin–Chandee (p. 4, Corollary 1: the determinant equation m₁n₂ − m₂n₁ = Δ with arbitrary
+  α, β) is essentially R3 with Δ = 2 and smooth n-weights. R3 is therefore a reformulation of that corollary, not a
+  new statement; the "found no source" remarks below are withdrawn.
+- [audit G2] The λ⁻ level 7/12 behind 7/24 rests on one informal sentence in Lichtman. Maynard's Theorem 1.2
+  (arXiv:2006.07088, p. 3, opened by the auditor) covers only the upper-bound weights λ⁺. The level-ladder card had
+  already recorded this.
+- [audit] **Overstatements, now qualified.**
+  - "d-indexed weights cannot use R" holds under the standard multiplicative main term ρ(d)x/d.
+  - "Best product sieve" means the single-box linear × linear vector sieve. The auditor recomputes 0.2017 on a coarser
+    grid; the plain triangle gives 0.1888.
+  - "A level x^{6/5} would not suffice" is shown for the DHR sieve (β₂) only; the optimal dimension-2 sifting limit is
+    unknown.
+  - The 2026-12-05 Hawkins card already states the 1/β₂ rough-pair exponent (θ₀ ≈ 0.23).
+- [audit] **Script.**
+  - There are 5 negative controls, not 6: the sign-flip control can never match, so it tests nothing.
+  - The part C exactness test and the part B region checks only test the script's own encoding.
+  - The fixed-z PASS lines at c = 0.3 and 0.4 are vacuous.
+  - The main session checked R1 and R2 independently with its own ad hoc program: 0 mismatches in the exact root
+    identity over random coprime (d₁, d₂), and count 0 for all tested prime d in (x+2, x+3000) at x = 10⁵.
+- **Classification unchanged: located (no-go met), strengthened by E1.** Nothing here touches parity below c = 1/2 or
+  brings twin primes closer.
 
 ## Criteria (fixed before the work)
 - **Success:** an explicit c larger than the literature's best for integer n, proved here relative to cited and read
