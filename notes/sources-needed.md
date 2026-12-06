@@ -182,3 +182,17 @@
 - Date: 2026-12-06 (Session 84, route card R). Why: primary source for the sifting limit beta_2 = 4.2664 (used as quoted in Kao arXiv:1606.03505 and Franze-Kao arXiv:1812.11280, and recomputed by the card's script). Tried: two web searches, no open copy found.
 - Status: needed (low priority).
 
+
+## R. M. Robinson: "Undecidable rings", Trans. Amer. Math. Soc. 70 (1951), 137-159
+- Why: route card S (notes/parity-attempts/2026-12-06-logic-transfer.md), S6: the standard citation for F_q[T]
+  interpreting arithmetic. Used only conditionally; the card's classification does not rest on it.
+- Tried: https://www.ams.org/journals/tran/1951-070-01/S0002-9947-1951-0041081-9/S0002-9947-1951-0041081-9.pdf returned
+  HTTP 403 (28560-byte HTML page). 6 Dec 2026, Session 85.
+- Status: needed (low priority)
+
+## J. Ax: "The elementary theory of finite fields", Ann. of Math. 88 (1968), 239-271; J. Ax, S. Kochen: "Diophantine problems over local fields I", Amer. J. Math. 87 (1965)
+- Why: route card S, S1(c) and S5 (pseudofinite fields; Ax-Kochen transfer). Currently used only through
+  Hrushovski arXiv:1911.01096v3 and Denef arXiv:1601.03607v1 (both opened).
+- Tried: doi:10.2307/1970573 and doi:10.2307/2373060 resolve to JSTOR landing pages (HTTP 200, full text paywalled).
+  6 Dec 2026, Session 85.
+- Status: needed (low priority)

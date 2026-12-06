@@ -8,17 +8,19 @@ Script: `code/parity/logic_transfer_check.py` (`/usr/bin/python3 -I`), output `c
 **19 PASS, 1 FAIL, about 7 s**; 5 lines are labelled negative controls (A4, B2, C4, C6, D3); B4 and the q = 2 rows of C1 also act as controls. The FAIL (C3) is a
 wrong expectation of mine, explained in §Computed. Line A6 was added after the first run. No tolerance was changed.
 
-**Classification: located (no-go met).** Logic carries sentences between the rings F_q[T] and their ultraproducts.
+**Classification: located (no-go met for the prenex classes Σ₁/Π₁ and for the twin-shape family; not for arbitrary fragments) [audit O2].** Logic carries sentences between the rings F_q[T] and their ultraproducts.
 It does not carry them to Z. Every non-principal ultraproduct of the F_q[T] satisfies an *existential* sentence that
 is false in Z (S1). The only fragment shown to transfer is the universal (Π₁) one, and only when the
 characteristic → ∞ (S2). The twin statement is a single uniform ring sentence Φ₂ (S3). Inside the "twin-shape" family
 Φ_c, Ψ₃ the rings F_q[T] (q ≥ 3) and Z already disagree for elementary local reasons at the prime 2 (S3, S4).
-Local transfer (Ax–Kochen–Eršov) is vacuous here: Φ₂ is false in every Z_ℓ and every F_q[[t]] (S5).
+Local transfer (Ax–Kochen–Eršov) is vacuous here: Φ₂ is false in every Z_ℓ and every F_q[[t]] (S5). The first unresolved
+implication below is equivalent to TPC itself, not an intermediate step [audit].
 
 **First unresolved implication:** "Φ₂ ∈ Th(F_q[T]) for D-almost all q ⟹ Z ⊨ Φ₂". Here Φ₂ is Π₂ in arithmetic, and
 Π₄ in prenex form in the ring language. Every bridge has to pass through a fragment that contains Φ₂ and excludes
 τ₂, Φ₁ and Ψ₃. No such fragment is known beyond the trivial {Φ₂}, and transfer of {Φ₂} is TPC itself (Open). Whether TPC is
-PA-provably equivalent to a Π₁ sentence (the only class that transfers, S2) is not known to me (Heuristic/Open).
+PA-provably equivalent to a Π₁ sentence … is not known to me (Heuristic/Open). [audit G1: this is the wrong question; the
+real requirement is a Π₁ *ring* sentence σ that is Z-equivalent to Φ₂ and true in D-almost all F_q[T]. Open.]
 
 ## Criteria (fixed before the work)
 - **Success:** a first-order fragment F of the ring language that (i) contains a sentence equivalent in Z to TPC, and
@@ -96,14 +98,15 @@ and this is the same as "the set is infinite".
 
 **S1 (Proved here; folklore). No ultraproduct of the F_q[T] is elementarily equivalent to Z, already at Σ₁.**
 - (a) τ_ℓ is existential. It holds in every F_q[T]: ℓ·1 is 0 or a nonzero constant, hence a unit. It fails in Z
-  (2y = 1 has no integer solution). By Łoś, U_D ⊨ τ_ℓ for every D and every ℓ. So U_D ≢ Z, and Z is not a model of
+  (2y = 1 has no integer solution). By Łoś, U_D ⊨ τ_ℓ for every D and every ℓ. [audit L5: ultrapowers of a single F_q[T] are not U_D as defined in Notation
+  (each q occurs once); the conclusion for them follows directly since they are ≡ F_q[T].] So U_D ≢ Z, and Z is not a model of
   T_∃ := {existential sentences true in all F_q[T]}. If D contains {q : p | q}, the quantifier-free sentence p·1 = 0
   separates as well. This also covers ultrapowers of a single F_q[T], the fixed-q (SS) regime, since they are ≡ F_q[T].
 - (b) σ_cl (Π₂ in prenex form) holds in K[T] for every field K, because Const = K. It is false in every Z_S, S a finite
   set of primes. Let P = ∏S (P = 1 if S = ∅) and u = P^k. Then u is a unit, and u + 1 > 1 is prime to S, so it is not a unit.
   Hence U_D ≢ ∏Z_{S_s}/E for any ultrafilter E and any finite S_s. Inverting finitely many primes does not close the gap.
 - (c) The constants of U_D form a definable field K_D = ∏F_q/D. It is pseudofinite: infinite, and it satisfies every
-  sentence true in all finite fields (Łoś; this is the definition used in Hr). K_D has characteristic 0 if char → ∞
+  sentence true in all finite fields (Łoś; the definition is Ax 1968 (not accessed); Hr does not define it [audit E2]). K_D has characteristic 0 if char → ∞
   along D (as in Ng Rem. 1.2). Even then U_D ≢ K[T] for every infinite field K. The sentence
   ∃t∃x (¬Const(t) ∧ x ≠ 0 ∧ ∀c (Const(c) → ∃y x = (t − c)y)) holds in every F_q[T] (t = T, x = T^q − T), hence in U_D.
   It fails in K[T]: the t − c (c ∈ K) are infinitely many pairwise coprime non-units, and x ≠ 0 has finitely many
@@ -151,21 +154,24 @@ and this is the same as "the set is infinite".
 **S5 (Proved here + Literature). Local transfer is vacuous.**
 - In a DVR, Irr(f) ⟺ v(f) = 1. If v(2) = 0 (Z_ℓ with ℓ odd; F_q[[t]] with q odd), then v(f) = 1 forces v(f+2) = 0.
   In Z₂, v(f) = 1 gives f + 2 = 2(u+1) with u odd, so v(f+2) ≥ 2.
-- So Z_ℓ and F_q[[t]] have **no** f with Irr(f) ∧ Irr(f+2). Both satisfy ¬Φ₂ (Computed D1, D2; NEG D3).
+- So Z_ℓ and F_q[[t]] **with q odd** have no f with Irr(f) ∧ Irr(f+2) (Computed D1, D2; NEG D3). [audit E1: for even q,
+  2 = 0 and f = t is a witness.] In every DVR Φ_c is false for every c and every q anyway, for a simpler reason: a DVR has
+  one prime up to associates, so take g = the uniformiser in Φ_c.
 - AKE (De Thm 1.3, p. 2) transfers L-sentences between Z_p and F_p[[t]] for large p. For Φ₂ it equates two false
   statements. The reason it works locally: Z_p and F_p[[t]] are henselian with the *same* residue field F_p and value
   group Z, and their ultraproducts over p share a char-0 residue field. De pp. 1–2 give only the statement; this explanation of
   the mechanism is the standard one and is Heuristic here.
 - The global objects Z and F_p[T] share no such invariants. S1(a) with ℓ < p separates them for every p.
 - Twin primes is a global statement. The local data it does involve (admissibility: for each ℓ some n with
-  ℓ ∤ n(n+2)) are Σ₁/Δ₀ facts, true and trivially transferable. The step from these local densities (the singular series)
+  ℓ ∤ n(n+2)) are true elementary facts [audit O4: in ring form they are Σ₂ sentences, and S1 shows Σ₁ does not transfer in general;
+  the earlier wording "trivially transferable" is withdrawn]. The step from these local densities (the singular series)
   to the global count is exactly the Hardy–Littlewood conjecture (Open).
 
 **S6 (Proved here + Literature). Logical form of what is proved over F_q[T].**
 - SS19 Thm 1.1 / 6.3, for each fixed q ∈ Q_SS: ∃λ>0 ∃C ∀d ∀a (deg a < d): |Σ_{M_d} ΛΛ − S_q(a)q^d| ≤ Cq^{(1−λ)d}.
   Since F_q[T] is computable, this is Σ₂ in arithmetic for each q, and it implies the single ring sentence Φ_c in F_q[T].
   The regime is q fixed and degree → ∞ (SS19 Remark 1.6, p. 5).
-- BS Thm 1.1 (large q): ∀n ∀a ∃C ∀q odd: |π(q,n;a) − q^n/n^r| ≤ Cq^{n−1/2}. With a constant symbol for T, "some monic
+- BS Thm 1.1 (large q) [audit E3: corrected quantifier order; the source has O_{n,r}]: ∀n ∀r ∃C ∀q odd ∀a: |π(q,n;a) − q^n/n^r| ≤ Cq^{n−1/2}. With a constant symbol for T, "some monic
   f of degree n has f, f+2 irreducible" is a first-order sentence ψ_n (∃ constants a₀,…,a_{n−1}, then Irr ∧ Irr). For
   each n it holds for q ≥ q₀(n), so U_D ⊨ ψ_n for all standard n.
 - These witnesses have standard degree, so the ψ_n say nothing about Φ₂ in U_D. By Łoś, Φ₂ in U_D is decided by
@@ -187,12 +193,41 @@ and this is the same as "the set is infinite".
   (q, n) = (3,5), (5,4), (7,3), (7,4). The counts were 0, 0, 0, 14.
   - (3,5) is a genuine local obstruction, exactly like Z mod 3. In F₃ the shifts {0, 2, 4} = {0, 2, 1} cover F₃, so
     some T − a divides one of the three (Proved here).
-  - (5,4) and (7,3) are small-sample effects. An ad hoc run (not in the script) gave positive counts 12, 56, 20, 22,
+  - [audit E4] (7,3) is NOT a small-sample effect: an exhaustive count (auditor, and independently the main session)
+    finds no monic cubic over F₇ (nor F₅, F₃) with f, f+2, f+4 all root-free; it is a fixed low-degree obstruction
+    (singular-series prediction about 6.7). (5,4) is plausibly small-sample (prediction about 2.9).
+  - Original text, kept for the record: (5,4) and (7,3) are small-sample effects. An ad hoc run (not in the script) gave positive counts 12, 56, 20, 22,
     198, 26 at (5,5), (7,5), (5,6), (11,3), (11,4), (13,3). The singular-series predictions were 7.8, 77.2, 22.7, 24.9,
-    115.6, 40.3.
+    115.6, 40.3 [audit L6: not reproducible; the standard formula gives 7.3, 71.4, 21.2, 24.8, 115.2, 40.2].
   - BS Thm 1.1 says nothing at fixed small q. No claim of the card used C3.
 
 ## What would change the verdict
 - A fragment F ∋ Φ₂ that excludes τ₂, Φ₁ and Ψ₃ and still has a transfer theorem. It would have to encode Z's local
   data at every prime ℓ. No candidate is known (Open).
 - A "global AKE" in which Z is a limit of rings with growing constant fields. S1(b) rules out the S-integer rings Z_S.
+
+## [audit] Corrections from the fresh-context audit (notes/parity-attempts/2026-12-06-logic-transfer-audit.md)
+Counts: 4 errors, 3 gaps, 5 overstatements, 7 slips, 5 style. Applied inline where marked [audit]; the rest here.
+- E1 (S5, even q), E2 (pseudofinite definition), E3 (BS quantifiers), E4 (C3 at (7,3)): fixed inline. E4 re-checked by
+  the main session with its own exhaustive count (0 for q = 3, 5, 7; 22 for q = 11).
+- G1 (Π₁ heuristic): replaced by the correct requirement (inline). G2: S0's equivalence "Φ_c ⟺ infinitely many" holds in
+  Z and each F_q[T] but FAILS in U_D, where T^q − T has infinitely many divisors (T − c, c in the infinite constant field);
+  statements about Φ_c in U_D are made only through Łoś. G3 (script): only B2, C6 and D3 are genuine negative controls
+  (A4 tests another code path; C4 controls nothing); D2 has no control and no even q; A1-A3 and B5 are near-tautological;
+  C2's tolerance accepts [0.28, 1.72]. The script is illustrative and no classification rests on it.
+- O1: S2's "whole positive content … tight" means: Π₁ is the largest class preserved under all substructures
+  (Łoś–Tarski); more could transfer along this particular embedding. O2: classification narrowed (inline). O3: Φ₁ separates
+  only for q ∈ Q_SS (S3(ii)); Ψ₃ separates for all q ≥ 3. O4: fixed inline. O5: the S3 sentence on "2-adic data" and the
+  "Every bridge…" sentence are Heuristic, and the latter concerns first-order bridges only. The criterion sentence "leaves
+  only fragments too weak to express infinitely many" is withdrawn (the leftover fragment {Φ₂} contradicts it).
+- Slips: L1 BS quote word order; L2 in S5 use ℓ ≠ p (ℓ < p fails for p = 2); L3 SS19 Thm 6.3 is for monic a, so among
+  constant shifts it covers only c = 1 (pp. 29-30, (6.10), also read by the auditor); L4 Nguyen also used in S6; L5 inline;
+  L6 inline; L7 the source has log_q², not log².
+- Style: Z_S should read Z[1/S]; use versioned arXiv URLs (1206.3930v3, 1601.03607v1, 1911.01096v3, 2309.02738v2); A5
+  shows the reverse direction, not tightness; "share no such invariants" softened to "do not share these invariants";
+  cite SS19 Thm 1.1 (not Remark 1.6) for the fixed-q regime.
+- Re-run by the auditor: 19 PASS, 1 FAIL (C3), 7.9 s; output identical to the committed .out except timing. All five
+  arXiv SHA-256 prefixes re-verified; Robinson 1951 (HTTP 403) and Ax (JSTOR paywall) failures reproduced.
+- Main session: twin-irreducible counts (f, f+1) re-computed with an independent multiplicative-sieve program (not
+  committed): exact agreement on all 12 prime-q, h = 1 rows of C1 and on the 10 prime-q BS-regime counts of C2 (q = 25, 27 not re-checked).
+- Verdict after audit: located (narrowed as above). Nothing here bears on TPC, which remains open.
