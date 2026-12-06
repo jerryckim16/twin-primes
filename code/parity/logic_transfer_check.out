@@ -1,0 +1,75 @@
+== Part A: units and the sentences tau_l (S1)
+PASS  A1 for all 18 prime powers q <= 32: units(F_q[T]) among deg <= 1 (deg <= 2 for q <= 5) = nonzero constants; units+{0} closed under +; tau_l true for all primes l <= 31
+PASS  A2 Z: units in [-1000,1000] are exactly {-1, +1}
+PASS  A3 Z: tau_2 ('2 = 0 or 2 is a unit') is false (2*y = 1 has no solution, 2 != 0)
+PASS  A4 NEG: the 'units+{0} closed under +' test applied to Z detects failure (1+1 = 2)
+PASS  A5 the universal sentence 'x^2+y^2=0 -> x=0' (true in Z) fails in F_5[T] (e.g. (1, 2)) and holds on constants of F_7: Pi_1 transfer is one-way (S2)
+PASS  A6 Z_S (S = {}, {2}, {2,3}, {2,3,5}, primes <= 13): u = (prod S)^k, k <= 8, u + 1 is never an S-unit (sigma_closed false)
+== Part B: twin-shape sentences on the Z side and in F_2[T] (S3, S4)
+   c=1: {f : |f| < 1e6, f and f+c both +-prime} = [-3, 2]
+   c=3: {f : |f| < 1e6, f and f+c both +-prime} = [-5, 2]
+   c=5: {f : |f| < 1e6, f and f+c both +-prime} = [-7, -3, -2, 2]
+   c=7: {f : |f| < 1e6, f and f+c both +-prime} = [-5, -2]
+   c=9: {f : |f| < 1e6, f and f+c both +-prime} = [-11, -7, -2, 2]
+PASS  B1 Z: for odd c in {1,3,5,7,9}, every f with f, f+c both irreducible lies in {+-2, +-2-c} (S3), |f| < 1e6
+PASS  B2 NEG: the same test with even c = 2 is NOT finite-looking: 8169 f in [0,1e6) (twins; no claim beyond 1e6)
+PASS  B3 Z: f with f, f+1 both +-prime, |f| < 1e6: [-3, 2]; 2 and -3 are non-associate, so Psi_3 fails (proof in S4 covers all f)
+PASS  B4 F_2[T]: monic f of degree 1..14 with f, f+1 irreducible: [(0, 1), (1, 1)] (= T, T+1 only; Psi_3 and Phi_1 fail in F_2[T], like Z)
+PASS  B5 for every prime power 3 <= q <= 32, all q monic degree-1 f have f, f+1 irreducible (Psi_3 true, S4)
+== Part C: twin irreducible counts over F_q vs predictions (illustrative; no theorem covers these q)
+   q  n   h  count   S_q(h) q^n/n^2   ratio   q^n/n^2 ratio
+   3  6  1       6           8.0    0.748    0.296
+   3  6  2       6           8.0    0.748    0.296
+   3  8  1      36          40.6    0.887    0.351
+   3  8  2      36          40.6    0.887    0.351
+   3  9  1     105          96.3    1.091    0.432
+   3  9  2     105          96.3    1.091    0.432
+   4  5  1      24          24.7    0.970    0.586
+   4  6  1     116          68.7    1.688    1.020
+   5  5  1      98          88.7    1.105    0.784
+   5  5  2      98          88.7    1.105    0.784
+   5  6  1     280         308.0    0.909    0.645
+   5  6  2     240         308.0    0.779    0.553
+   7  4  1     112         122.0    0.918    0.746
+   7  4  2     112         122.0    0.918    0.746
+   7  5  1     560         546.4    1.025    0.833
+   7  5  2     560         546.4    1.025    0.833
+   9  4  1     198         353.7    0.560    0.483
+   9  4  2     198         353.7    0.560    0.483
+  11  3  1     132         131.9    1.001    0.893
+  11  3  2     132         131.9    1.001    0.893
+  11  4  1     792         815.9    0.971    0.866
+  11  4  2     792         815.9    0.971    0.866
+  13  3  1     221         222.3    0.994    0.905
+  13  3  2     247         222.3    1.111    1.012
+  16  3  1     480         423.0    1.135    1.055
+   2 12  1       0           0.0      nan    0.000
+   2 14  1       0           0.0      nan    0.000
+PASS  C1 q >= 3, q^n >= 2000: 0.5 <= count / (S_q(1) q^n/n^2) <= 2 (tolerance fixed in advance; illustrative); q = 2: count 0
+   BS regime q=17 n=2: count 68, ratio to q^n/n^2 = 0.9412
+   BS regime q=17 n=3: count 510, ratio to q^n/n^2 = 0.9343
+   BS regime q=19 n=2: count 76, ratio to q^n/n^2 = 0.8421
+   BS regime q=19 n=3: count 741, ratio to q^n/n^2 = 0.9723
+   BS regime q=23 n=2: count 115, ratio to q^n/n^2 = 0.8696
+   BS regime q=23 n=3: count 1288, ratio to q^n/n^2 = 0.9527
+   BS regime q=25 n=2: count 150, ratio to q^n/n^2 = 0.9600
+   BS regime q=25 n=3: count 1800, ratio to q^n/n^2 = 1.0368
+   BS regime q=27 n=2: count 162, ratio to q^n/n^2 = 0.8889
+   BS regime q=27 n=3: count 2097, ratio to q^n/n^2 = 0.9588
+   BS regime q=29 n=2: count 203, ratio to q^n/n^2 = 0.9655
+   BS regime q=29 n=3: count 2610, ratio to q^n/n^2 = 0.9631
+   BS regime q=31 n=2: count 217, ratio to q^n/n^2 = 0.9032
+   BS regime q=31 n=3: count 3038, ratio to q^n/n^2 = 0.9178
+PASS  C2 Bary-Soroker regime (n = 2, 3; odd q in 17..31): |count/(q^n/n^2) - 1| <= 4/sqrt(q)
+   triples f, f+2, f+4 irreducible (monic deg n): {(3, 5): 0, (5, 4): 0, (7, 3): 0, (7, 4): 14}
+FAIL  C3 F_q[T] (q = 3, 5, 7): monic f with f, f+2, f+4 all irreducible exist (no mod-3 obstruction)
+PASS  C4 NEG: Z positive triples (p, p+2, p+4) below 1e6: [3] (mod-3 obstruction)
+   Z: pi_2(1e7) = 58980, 2 C_2 Li_2 = 58757.7, ratio 1.0038; C_2 = 0.660162
+PASS  C5 Z: pi_2(1e7) / (2 C_2 int dt/log^2 t) within 5% (illustration of the integer analogue only)
+PASS  C6 NEG: Z shift 1, #{n <= 1e7 : n, n+1 prime} = 1 (S(1) = 0); F_q[T] analogue for q >= 3 is large (C1)
+== Part D: local rings (S5)
+PASS  D1 Z/l^4 (l = 2,3,5,7): no x with v(x) = v(x+2) = 1 (Phi_2-witnesses do not exist in Z_l)
+PASS  D2 F_q[[t]]/t^4 (q = 3, 5, 9): no f with v(f) = v(f+2) = 1
+PASS  D3 NEG: with shift 3 in Z/3^4 (shift of valuation 1) the test does find v(x) = v(x+3) = 1
+
+SUMMARY: 19 PASS, 1 FAIL; run time 6.4 s
