@@ -3,6 +3,28 @@
 Each entry: date, session, idea, what was tried, outcome (dead end / inconclusive / promising), why.
 "Promising" is not a result: it goes to the ideas ledger (origin "exploration") and needs the usual checks.
 
+## 2026-12-06, Session 84 -- Chebyshev-type races of twin primes in residue classes, and whether prime-power pairs explain them (analytic number theory / prime races)
+- Idea (risky, cheap): for primes, Chebyshev's bias comes from prime squares (the passage from psi to pi). The twin
+  analogue: if the Lambda-weighted sums sum_{n <= x, n = a (q)} Lambda(n)Lambda(n+2) were unbiased across the admissible
+  classes a, the prime-only twin counts would carry a bias of size about sqrt(x) from the pairs (p^k, p^k +- 2) with one
+  entry a proper prime power, landing in fixed classes (squares mod q). Test whether the observed class deviations are
+  explained by these pairs. Not tried before (grep: no "Chebyshev bias"/"prime race" in notes/explorations.md or the cards).
+- Tried: code/explore/twin_race.c (segmented sieve, gcc -O2; 10^11 in about 8 min single-threaded; output
+  runs/explore/twin_race_1e11.tsv, 300 log-spaced checkpoints, moduli 4, 5, 7, 8, 11, 12, 13) and
+  code/explore/twin_race_analyse.py (/usr/bin/python3 -I, sympy/numpy; 35 s; adds the 4235 prime-power pairs n <= 10^11;
+  output runs/explore/twin_race_1e11_analysis.out, which also holds an ad hoc null comparison). Check: total twin count
+  224 376 047 pairs with p >= 5, plus (3, 5), = 224 376 048 = the known pi_2(10^11) (exact match).
+- Outcome: DEAD END for the hypothesis (Computed, exploratory). On the log scale 10^6..10^11 the mean class deviations
+  of sum log p log(p+2), in units of sqrt(x), are a few units (e.g. q = 13: class 10 at +5.2 and in the lead at 99% of
+  checkpoints, class 2 at -3.4; q = 4: p = 1 (4) ahead at 75%), while the prime-power prediction is only about 0.2-1.7
+  units and the Lambda-full sums deviate just as much as the prime-only ones. So no bias is visible beyond the
+  fluctuations, and the prime-power mechanism, though present, is about 3 to 15 times smaller than the observed deviations at
+  10^11. Side observation (Heuristic, not promising): the rms spread of the counts over classes is about 0.34-0.63 of
+  the random-label null sqrt(pi_2/k) (medians over x >= 10^8), i.e. twins split over classes more evenly than random
+  labels, as primes do (where the ratio is about 1/sqrt(log x)). Long leads (99%) are expected from the strong
+  correlation of the counts across scales; no significance test was made. Nothing here bears on parity or on twin
+  primes beyond Hardy-Littlewood equidistribution, which all admissible classes share.
+
 ## 2026-12-05, Session 82 -- Sum-product statistics (|T+T|, |T*T|, additive energy) of the twin-prime set (additive combinatorics)
 
 - **Idea.** Sum-product phenomena say a set cannot be both additively and multiplicatively structured. Is the set T of
