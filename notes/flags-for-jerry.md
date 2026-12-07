@@ -70,6 +70,14 @@
   data-consistency check is possible in principle; a full reproduction would need a new 38-dimensional cell-step
   integrator. Scoping for the review: notes/sy176-scoping.md. This is a tiny part of the 324-page argument.
 
+- **Update 7 Dec (Session 88): radial ceiling and piece masses; the project's 176 check stops here; status unchanged (Claimed).**
+  The Lemma 7.4 ceiling ∫1{r ≥ 352699}F²/I (not printed in the paper) was computed exactly with the audited S80 contraction
+  restricted to radial ranges (code/news/sy176_radial_ceiling.py, 12 PASS; notes/sy176-radial-ceiling.md): 0.10647, i.e.
+  6556 × the printed V = 1.62e-5. Piece masses (Lemma 7.3): G1 0.0800, G2 0.0265; the printed rows are 5.9e-6 and 6.0e-4 of
+  them, consistent. So V, and hence the margin, rests entirely on the Lemma 7.2 offender cover (K1/K2 marked-kernel
+  integrals), which we did not recompute (beyond the review's budget). One program only for the restricted masses
+  (ingredients independently audited in S80). Needs outside expert review: yes; the open items are listed in
+  notes/sy176-margin-map.md (J5, H5, fn, V/G2 rank) and in the review's section 7.
 ## 2026-12-02 (Session 72) — (minor) Sign misprint in Harcos's thesis, Thm 1.3 (arXiv:math/0305299v1, p. 12): the Duke–Friedlander–Iwaniec main term for Σ τ(n)τ(n+h) is printed with +2γ where −2γ is right
 - **What.** In the main term of the shifted divisor problem as quoted in G. Harcos, *New bounds for automorphic L-functions*
   (Princeton thesis), Thm 1.3, the constant λ_aq = 2γ + log(aq²/(a,q)²) should read −2γ + log(aq²/(a,q)²). Its q = 1 term

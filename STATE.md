@@ -3,7 +3,7 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 87, 3:34 AM CT research run of 7 Dec, started on time 09:34 UTC): PHASE B
+## POSITION (after Session 88, 11:34 AM CT research run of 7 Dec, started on time 17:34 UTC): PHASE B
 - Bounds: established 246; claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, margin ~6e-8 relative; Claimed; tuple,
   Thm 4.1 arithmetic and Lemma 6.3 checked; FLAG (f)); status.json and README now say 176 (done in S78); project 236
   CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional.
@@ -55,15 +55,13 @@ Each session works on the claude/... branch its system instructions name (create
 - S79: parity card M (Chen quadratic weight) located; 176 data pilot notes/sy176-data-pilot.md (cheapest value check = eq. (66),
   1-2 runs, for the review); card M's open twin re-tune (needs the Zenodo supplement doi:10.5281/zenodo.24676274) for the review.
 
-## Next steps (in order; set by the 7 Dec review, section 8)
-1. 176 (priority 1, at most ONE more run, then stop and hand to an expert): part (a), recompute one Lemma 7.2 V row. Every V
-   row integrates a marked event, so the S80 contraction code (code/news/sy176_eq66_check.py) needs a marked-kernel
-   extension (K1/K2 insertion, the y^3 coefficient); cheapest rows per notes/sy176-margin-map.md (iii): the Lemma 7.4 radial
-   ceiling (mask r >= 352699) and the three per-piece masses need no new data; G2 rank (88% of V) needs the extension.
-   PDF: curl -sL -o /tmp/claude-sy176/pdf/sy176v1.pdf https://arxiv.org/pdf/2612.03693v1 (SHA 6a1682b7...e46b0; not in repo).
-   Part (b), the §7 margin map, is DONE (S87). Then update flag (f) and stop.
+## Next steps (in order; set by the 7 Dec review, section 8; updated S88)
+1. 176: DONE for this project (S87 margin map, S88 radial ceiling notes/sy176-radial-ceiling.md). STOPPED; handed to an
+   expert via flag (f). Do not reopen unless the authors release data/code or a new version appears (news search).
 2. Parity: FIXED QUEUE (no more "new mechanism per run"): item 1 = card M twin re-tune with OUR OWN code (Zenodo
-   supplement not downloaded/run unless Jerry clears it), time box 2 runs, success = certified (two programs) lower bound
+   supplement not downloaded/run unless Jerry clears it), time box 2 runs (RUN 1 DONE S88: inconclusive; run 2 = resume steps
+   in notes/parity-attempts/2026-12-07-chen-twin-retune.md: choose inputs (refereed BV+BFI, or preprint levels as a
+   conditional result), open Cai 2008 (JNT 128; Chinese Ann. Math. B 29; probable refereed record 1.13), redesign WZS classes), success = certified (two programs) lower bound
    beating Wu 2004's 1.104 Π(x) for p+2 = P_2 with standard inputs; item 2 (P4 at τ) DONE S87: proved. Stop rule: two
    consecutive queue items ending "located" pause the parity share until the 14 Dec review. If the queue empties, the next
    candidate is the decoupling inequality (D) of the P4-at-τ card (Open; 1 run).
@@ -78,6 +76,14 @@ Each session works on the claude/... branch its system instructions name (create
 6. regress_all.py: one full run in the week of 21-28 Dec (python3.13).
 7. Closed: (D1) k = 50 GEH, (A) H_m (restart only if a source gives explicit δ >= 0.0136). Dropped: k = 3 GEH window, Lean
    Maynard programme, mechanism surveys. Paused: (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
+
+## Session 88 (11:34 AM CT research run of 7 Dec, started on time 17:34 UTC; no wait, no other run active) -- additions
+- 176 part (a): notes/sy176-radial-ceiling.md + code/news/sy176_radial_ceiling.py (/usr/bin/python3 -I; needs `pip install
+  --break-system-packages python-flint mpmath numpy scipy`; ~30 min products, ~7 GB, cache /tmp/claude-sy176/run/moments_ext_P256.pkl;
+  12 PASS). Ceiling 0.10647 = 6556 x V. 176 line stopped. Flag (f) updated.
+- Parity queue item 1 run 1: notes/parity-attempts/2026-12-07-chen-twin-retune.md + code/parity/chen_twin_retune.py
+  (/usr/bin/python3 -I; ~2 min; 34 PASS). Inconclusive. Own idea status: open.
+- No exploration. No news search. Wolfram and mathbox NOT available. Lean/LaTeX not touched.
 
 ## Session 87 (3:34 AM CT research run of 7 Dec, started on time 09:34 UTC; no wait, no other run active) -- additions
 - Weekly review notes/reviews/2026-12-07.md (fresh-context helper; coordinator decisions in section 8).
