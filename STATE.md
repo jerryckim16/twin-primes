@@ -3,7 +3,7 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 85, 11:34 AM CT research run of 6 Dec, started on time 17:34 UTC): PHASE B
+## POSITION (after Session 86, 7:34 PM CT paper run of 6 Dec, started on time 01:34 UTC 7 Dec): PHASE B
 - Bounds: established 246; claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, margin ~6e-8 relative; Claimed; tuple,
   Thm 4.1 arithmetic and Lemma 6.3 checked; FLAG (f)); status.json and README now say 176 (done in S78); project 236
   CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional.
@@ -44,8 +44,7 @@ Each session works on the claude/... branch its system instructions name (create
   and the Lean Maynard programme). The review decides; nothing restarted yet.
 - regress_all.py: full run done 30 Nov (S68); next once in late December. Run as python3.13.
 - Flags: S72 minor (Harcos thesis +2γ misprint); S71 minor (Stadlmann Lemma 24); S69 minor (Polymath8a Cor. 4.16).
-- log/entries.json: 41 entries (S81 merged Sessions 50-53 into log/archive-2026-11-24.json; next paper run merges
-  the oldest non-summary day, Sessions 54-56 of 25 Nov).
+- log/entries.json: 42 entries (S86 merged Sessions 54-59; next paper run merges Sessions 60-62 of 27 Nov).
 - S81 (paper run): parity card O (class groups of Q(sqrt(n^2-1)); genus identity; circular) located and audited; PARI/GP
   cross-check (code/parity/class_group_twins_pari_check.py, needs `pip install cypari2 sympy` for python3.13);
   status.json/README now carry S79-S81 (cards M, N, O; 176 eq. (66)); site rebuilt.
@@ -61,18 +60,26 @@ Each session works on the claude/... branch its system instructions name (create
 2. Parity: one bounded attempt with a genuinely new mechanism per research run (Λ_R approximants now carded as H; its open window
    X^{1−ε}/q < R < 2X is a χ-twisted μ question, not a new mechanism). Check the parity-attempts README first.
 3. Exploration at most one per Central day (6 Dec CT used by S84; 7 Dec CT free). 4. News search in the 3:34 AM run.
-5. PAPER RUN OF 6 DEC (7:34 PM CT): the 5 Dec paper run died, so do its job now: status.json/README for S82-S85 (cards P, Q, R, S;
-   H_m δ screen no gain; ideas ledger), log merge of Sessions 54-56, site rebuild. Paper runs of 4-6 Dec: no main-paper bump before Mon 7 Dec (weekly rule); records/site only, plus the log merge of the
-   oldest non-summary day (next: Sessions 50-53 of 24 Nov). The 7 Dec paper run may fold cards G-L into the main paper's
-   "Related results" (one sentence; now cards G-O). S81 did the records for S79-S81. Paper run of 5 Dec: records/site only,
-   plus the log merge of Sessions 54-56 (25 Nov); add S82 (card P, sum-product exploration) and S83 (card Q, H_m δ screen: no gain)
-   to status.json/README (ideas ledger: card Q, origin own, ruled out/located).
-6. Weekly review: 3:34 AM CT run of Mon 7 Dec (inputs also: card S (logic transfer; located), card R (rough twins; 2/7 benchmark) and the died 5 Dec paper run; notes/proposals/2026-12-02-restart-options.md, notes/hm-delta-screen.md (A: no gain),
+5. PAPER RUN OF 7 DEC (7:34 PM CT): main-paper bump allowed again (new week); fold cards G-T into the main paper's
+   "Related results" (one sentence, pointing to notes/parity-attempts/README.md); records/site; log merge of the oldest
+   non-summary day (next: Sessions 60-62 of 27 Nov). S86 did the records for S82-S86 and merged Sessions 54-59.
+6. Weekly review: 3:34 AM CT run of Mon 7 Dec (inputs also: card T (signs of λ(p+2); located, conditional density 0.374 via LWW), card S (logic transfer; located), card R (rough twins; 2/7 benchmark) and the died 5 Dec paper run; notes/proposals/2026-12-02-restart-options.md, notes/hm-delta-screen.md (A: no gain),
    notes/k50-geh-pilot.md, notes/sy176-scoping.md, notes/sy176-data-pilot.md, notes/sy176-eq66-check.md, card M's open
    re-tune). For 176: decide whether to stop at data consistency or go on to Lemma 7.2's V / Section 7 (expert-level reading risk). Note for the review: cards G-L were all 'located, folklore in
    substance'; the mechanism list is close to exhausted, so decide whether the parity share should shift to model problems
    with a provable target or to checking claimed results.
 7. Paused: rung 182, k = 3 GEH, H_m, toolkit note, 186 share.
+
+## Session 86 (7:34 PM CT paper run of 6 Dec, started on time 01:34 UTC 7 Dec; no wait, no other run active) -- additions
+- Parity: route card T notes/parity-attempts/2026-12-07-liouville-shifted-primes.md (helper) + -audit.md (fresh context:
+  2 errors (side lemma T5), 4 gaps, 5 overstatements, 7 slips, 4 style; applied, marked [audit]) +
+  code/parity/liouville_shifted_primes_check.py (/usr/bin/python3 -I, numpy; ~12 s; 33 PASS; re-run here identical).
+  Main-session independent sign counts (ad hoc numpy, not committed): exact agreement at 1e6, 1e7, 1e8. Located; conditional
+  liminf δ_± >= A₂/2 = 0.37396 if LWW Thm 1 holds (no new flag: a one-line corollary of the flagged LWW result).
+- Records: status.json (S82-S86 results/ideas; session_count 86; no version bump), README (cards P-T), log merge Sessions
+  54-59 -> log/archive-2026-11-25.json, log/archive-2026-11-26.json; site rebuilt.
+- Sources needed (low priority): AIM Sarnak Problem 5.2; Hildebrand 1989.
+- No exploration. No news search. No flag. Wolfram and mathbox NOT available. Lean/LaTeX not touched.
 
 ## Session 85 (11:34 AM CT research run of 6 Dec, started on time 17:34 UTC; no wait, no other run active) -- additions
 - Parity: route card S notes/parity-attempts/2026-12-06-logic-transfer.md (helper) + -audit.md (fresh context: 4 errors,

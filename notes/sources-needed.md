@@ -196,3 +196,15 @@
 - Tried: doi:10.2307/1970573 and doi:10.2307/2373060 resolve to JSTOR landing pages (HTTP 200, full text paywalled).
   6 Dec 2026, Session 85.
 - Status: needed (low priority)
+
+## AIM Problem List "Sarnak's conjecture", Problem 5.2 (https://aimpl.org/sarnakconjecture/5/)
+- Why: route card T (notes/parity-attempts/2026-12-07-liouville-shifted-primes.md): Lü–Wang–Wu attribute the open bound
+  Σ_{p≤x} λ(p+h) ≤ (1−ε)π(x) to this problem; used only as LWW quote it.
+- Tried (7 Dec 2026, Session 86 helper): WebFetch HTTP 503 twice; curl "SSL certificate problem: certificate has expired".
+- Status: needed (low priority; the card's classification does not rest on it)
+
+## Hildebrand: "On consecutive values of the Liouville function", Enseign. Math. 32 (1986) / Proc. LMS (3) 59 (1989), doi:10.1112/plms/s3-59.2.209
+- Why: route card T, the pairing λ(qn) = −λ(n) behind sign-pattern results; used only as quoted in
+  Matomäki–Radziwiłł–Tao arXiv:1509.01545v2 Thm 1.4.
+- Tried (7 Dec 2026, Session 86 helper): doi.wiley.com returned HTTP 403.
+- Status: needed (low priority)
