@@ -1,7 +1,7 @@
 {
  "version": "0.58",
- "updated": "2026-12-05",
- "session_count": 81,
+ "updated": "2026-12-07",
+ "session_count": 86,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
@@ -299,12 +299,12 @@
   },
   {
    "label": "Computed",
-   "text": "Kintali's support for 236 (k = 48, L = 1.042, tau = 0.982, g = 91/1250, one cap 1899/2500): our own cap-free optimiser of degree 22 (1041 coefficients; certified M_{48,15/506} \u2265 3.9589046, i.e. 4.0064115 without caps) truncated to the support gives 48 J_T/I_T = 4.0060814 > 4 (capped_check.py, exact). The caps cost only 0.00033. Confirmed by the second program in Session 13 (see the entry above). The analytic input (Stadlmann's estimates with Kintali's corrections) is Claimed; the project bound is 236 only conditionally, through Song-Yue's route (see bounds.project_note).",
+   "text": "Kintali's support for 236 (k = 48, L = 1.042, tau = 0.982, g = 91/1250, one cap 1899/2500): our own cap-free optimiser of degree 22 (1041 coefficients; certified M_{48,15/506} ≥ 3.9589046, i.e. 4.0064115 without caps) truncated to the support gives 48 J_T/I_T = 4.0060814 > 4 (capped_check.py, exact). The caps cost only 0.00033. Confirmed by the second program in Session 13 (see the entry above). The analytic input (Stadlmann's estimates with Kintali's corrections) is Claimed; the project bound is 236 only conditionally, through Song-Yue's route (see bounds.project_note).",
    "where": "paper, Proposition kin-capped; code/cap6/P_kin48_D22r_u.json, code/cap6/check_kin48_D22r.json, code/cap6/compare_kin48_D22r.json, code/cert_kin48_capfree_D22e.json"
   },
   {
    "label": "Computed",
-   "text": "Ceiling for Charton et al.'s Lemma 9.1 caps (k = 45, C1 = C2 = 31/50, Cm = 17/25): 3.99 G_I - 45 G_J is positive definite on our whole 846-dimensional degree-21 space, so no P there gives 45 J_T/I_T \u2265 3.99 (ball arithmetic; sigma = 4 certified at 5000 and 6500 bits with two block splits, sigma = 3.99 at 6500 bits). The Gram weights reproduce capped_check.py exactly at a random integer vector (Schwartz-Zippel: failure probability < 2^-31). The best P in the space gives 3.98555 (Gram, floating point). So the draft's claimed 4.00438 (also 846 coefficients) must belong to its Table 3 caps, where our truncated vector already gives 4.0027. A located discrepancy, not a refutation. Session 24: the Gram weights' Schwartz-Zippel test point is now evaluated by BOTH exact programs (capped_check.py and capped_exact.py, I_T and J_T equal exactly; code/cap6/res_rand45_lemma91.json, compare_rand45_lemma91.out).",
+   "text": "Ceiling for Charton et al.'s Lemma 9.1 caps (k = 45, C1 = C2 = 31/50, Cm = 17/25): 3.99 G_I - 45 G_J is positive definite on our whole 846-dimensional degree-21 space, so no P there gives 45 J_T/I_T ≥ 3.99 (ball arithmetic; sigma = 4 certified at 5000 and 6500 bits with two block splits, sigma = 3.99 at 6500 bits). The Gram weights reproduce capped_check.py exactly at a random integer vector (Schwartz-Zippel: failure probability < 2^-31). The best P in the space gives 3.98555 (Gram, floating point). So the draft's claimed 4.00438 (also 846 coefficients) must belong to its Table 3 caps, where our truncated vector already gives 4.0027. A located discrepancy, not a refutation. Session 24: the Gram weights' Schwartz-Zippel test point is now evaluated by BOTH exact programs (capped_check.py and capped_exact.py, I_T and J_T equal exactly; code/cap6/res_rand45_lemma91.json, compare_rand45_lemma91.out).",
    "where": "paper, Proposition 33 and Remark 34; code/capped_gram.py; runs/gram45_lemma91_recheck.log, runs/gram45_rand_selftest.log, code/cap6/check_rand45_lemma91.json"
   },
   {
@@ -324,32 +324,32 @@
   },
   {
    "label": "Proved here",
-   "text": "Theorem 25 (floor for one-band hybrid supports): a one-band Stadlmann support with A1 \u2264 1/4 + omega, any delta, any caps and any minorant can give DHL[k,2] only if M_k(4(A1+eps), 4(A1-eps)) > 4. Certified false for every eps: k \u2264 29 (omega = 0), k \u2264 28 (omega = 0.003 and 1/300, Stadlmann's level), k \u2264 26 (omega = 0.007, the level of Charton et al.), k \u2264 22 (omega \u2264 1/68). Reduction proved; table Computed in interval arithmetic and re-checked with a second library. Far from 49 and 45; it ignores the caps.",
+   "text": "Theorem 25 (floor for one-band hybrid supports): a one-band Stadlmann support with A1 ≤ 1/4 + omega, any delta, any caps and any minorant can give DHL[k,2] only if M_k(4(A1+eps), 4(A1-eps)) > 4. Certified false for every eps: k ≤ 29 (omega = 0), k ≤ 28 (omega = 0.003 and 1/300, Stadlmann's level), k ≤ 26 (omega = 0.007, the level of Charton et al.), k ≤ 22 (omega ≤ 1/68). Reduction proved; table Computed in interval arithmetic and re-checked with a second library. Far from 49 and 45; it ignores the caps.",
    "where": "paper, Theorem 25; code/floor_hybrid.py, code/cert_floor_hybrid_*.json"
   },
   {
    "label": "Computed",
-   "text": "SUPERSEDED (session 6): with a Cauchy-Schwarz bound on the capped marginals the ratio was only certified \u2265 3.95972 for Stadlmann's support (degree 20); computing J_T exactly gives 4.0120 (truncated cap-free optimiser) and 4.0124 (optimised on the support), see below. The loss came from Proposition 23, not from the caps.",
+   "text": "SUPERSEDED (session 6): with a Cauchy-Schwarz bound on the capped marginals the ratio was only certified ≥ 3.95972 for Stadlmann's support (degree 20); computing J_T exactly gives 4.0120 (truncated cap-free optimiser) and 4.0124 (optimised on the support), see below. The loss came from Proposition 23, not from the caps.",
    "where": "paper, Proposition 24; code/stadlmann_caps_opt.py, code/cert_stad49_caps_D20e.json, runs/stad49_capsopt_D20.log"
   },
   {
    "label": "Proved here",
-   "text": "Proposition 23: for F = P 1_T, I_T \u2264 I(P) and J_T \u2265 J(P) \u2212 2 sqrt(J(P) L E(P)), where E(P) is an exact union bound for the integral of P^2 over the cap-violation set; the pieces {m coordinates above delta, their sum above the cap} are integrated exactly with shifted power sums (checked against Lemma 3 and against sympy for k = 3).",
+   "text": "Proposition 23: for F = P 1_T, I_T ≤ I(P) and J_T ≥ J(P) − 2 sqrt(J(P) L E(P)), where E(P) is an exact union bound for the integral of P^2 over the cap-violation set; the pieces {m coordinates above delta, their sum above the cap} are integrated exactly with shifted power sums (checked against Lemma 3 and against sympy for k = 3).",
    "where": "paper, Proposition 23; code/caps_exact.py"
   },
   {
    "label": "Computed",
-   "text": "Cap-free parts of the 2026 supports: M_{49,15/506} \u2265 3.9685535 (degree 20) and M_{45,8/257} \u2265 3.9029887 (degree 21, dimension 846, equal to the dimension stated by Charton et al.), so by dilation the cap-free ratios are \u2265 4.016176 (Stadlmann's (L, tau) = (1.042, 0.982)) and \u2265 4.012272 (Charton et al.'s (1.06, 0.996)). Compared with their claimed capped value 4.00438, the caps seem to cost about 0.008 at k = 45 (a comparison, not a verification).",
+   "text": "Cap-free parts of the 2026 supports: M_{49,15/506} ≥ 3.9685535 (degree 20) and M_{45,8/257} ≥ 3.9029887 (degree 21, dimension 846, equal to the dimension stated by Charton et al.), so by dilation the cap-free ratios are ≥ 4.016176 (Stadlmann's (L, tau) = (1.042, 0.982)) and ≥ 4.012272 (Charton et al.'s (1.06, 0.996)). Compared with their claimed capped value 4.00438, the caps seem to cost about 0.008 at k = 45 (a comparison, not a verification).",
    "where": "paper, Proposition 22; code/cert_stad49_capfree_D20e.json, code/cert_ax45_capfree_D21e.json; re-check with code/verify_cert.py"
   },
   {
    "label": "Lean-checked",
-   "text": "Counting large coordinates: if every entry of a list exceeds g then length \u00d7 g \u2264 sum; so (in units of 1/1000) at most 9 coordinates of a point of Stadlmann's support exceed 4 delta = 112, and 7 such coordinates always exceed every cap (680).",
+   "text": "Counting large coordinates: if every entry of a list exceeds g then length × g ≤ sum; so (in units of 1/1000) at most 9 coordinates of a point of Stadlmann's support exceed 4 delta = 112, and 7 such coordinates always exceed every cap (680).",
    "where": "lean/TwinPrimes/Caps.lean"
   },
   {
    "label": "Computed",
-   "text": "M_{50,1/25} \u2265 4.0012466 (degree 25, 1780 coefficients) and \u2265 4.0043063 (degree 27, 2526 coefficients) on Polymath8b's epsilon-enlarged simplex, even power sums. With the Lean tuple (50, 246), Bombieri-Vinogradov and Polymath8b Thm 3.12(i) this gives H1 \u2264 246 end to end, the established bound. Agrees with Polymath8b's 4.00124 (d=25) and 4.0043 (d=27) to every printed digit; Gram formulas checked against direct sympy integration. Reproduction, not new.",
+   "text": "M_{50,1/25} ≥ 4.0012466 (degree 25, 1780 coefficients) and ≥ 4.0043063 (degree 27, 2526 coefficients) on Polymath8b's epsilon-enlarged simplex, even power sums. With the Lean tuple (50, 246), Bombieri-Vinogradov and Polymath8b Thm 3.12(i) this gives H1 ≤ 246 end to end, the established bound. Agrees with Polymath8b's 4.00124 (d=25) and 4.0043 (d=27) to every printed digit; Gram formulas checked against direct sympy integration. Reproduction, not new.",
    "where": "code/cert_M50e25_D25e.json, code/cert_M50e25_D27e.json; re-check with code/verify_cert.py; code/check_eps_sympy.py"
   },
   {
@@ -359,12 +359,12 @@
   },
   {
    "label": "Computed",
-   "text": "Proposition 19 (floating point, discretised, not rigorous): the best dual weight depending only on (t_m, S), found as a convex program, is the classical k/(k-1) log k at eps = 0 and about 4.14 at (k, eps) = (50, 1/25), far above M_{50,1/25} \u2265 4.0012. Sharper floors need weights that see more of t.",
+   "text": "Proposition 19 (floating point, discretised, not rigorous): the best dual weight depending only on (t_m, S), found as a convex program, is the classical k/(k-1) log k at eps = 0 and about 4.14 at (k, eps) = (50, 1/25), far above M_{50,1/25} ≥ 4.0012. Sharper floors need weights that see more of t.",
    "where": "code/dual_lp.py; runs/dual_lp_conv.log, runs/dual_lp_floor.log"
   },
   {
    "label": "Computed",
-   "text": "Certified M_{k,eps} values for k = 49, 50, degrees 10-24, eps in {0, 1/50, 1/40, 1/30, 1/25, 1/20}; heuristic geometric extrapolation in the degree (checked against the known degree 22/25/27 values at k = 50) suggests sup_eps M_{49,eps} \u2248 3.991-3.994 < 4 (Remark 20, Open); a prediction registered before the degree-24 run (3.98230) came out 3.98218.",
+   "text": "Certified M_{k,eps} values for k = 49, 50, degrees 10-24, eps in {0, 1/50, 1/40, 1/30, 1/25, 1/20}; heuristic geometric extrapolation in the degree (checked against the known degree 22/25/27 values at k = 50) suggests sup_eps M_{49,eps} ≈ 3.991-3.994 < 4 (Remark 20, Open); a prediction registered before the degree-24 run (3.98230) came out 3.98218.",
    "where": "runs/scan_k49.jsonl, runs/scan_k50.jsonl; code/scan_eps.py, code/extrapolate_eps.py"
   },
   {
@@ -374,27 +374,27 @@
   },
   {
    "label": "Computed",
-   "text": "M_54 \u2265 4.0023860 with even power sums of degree 23 (1236 coefficients). With the Lean tuple (54, 270), Bombieri-Vinogradov and Maynard's Prop. 4.2 this gives H1 \u2264 270 end to end. Agrees with Polymath8b's 4.00238 to every printed digit; a second run (the 3:34 AM session's certificate, recovered from a bundle) gives the same value. Reproduction, not new.",
+   "text": "M_54 ≥ 4.0023860 with even power sums of degree 23 (1236 coefficients). With the Lean tuple (54, 270), Bombieri-Vinogradov and Maynard's Prop. 4.2 this gives H1 ≤ 270 end to end. Agrees with Polymath8b's 4.00238 to every printed digit; a second run (the 3:34 AM session's certificate, recovered from a bundle) gives the same value. Reproduction, not new.",
    "where": "code/cert_M54_D23e.json; re-check with code/verify_cert.py"
   },
   {
    "label": "Lean-checked",
-   "text": "DHL.mono: DHL[k,2] implies DHL[k',2] for every k' \u2265 k (delete shifts), with Admissible.sublist.",
+   "text": "DHL.mono: DHL[k,2] implies DHL[k',2] for every k' ≥ k (delete shifts), with Admissible.sublist.",
    "where": "lean/TwinPrimes/Basic.lean"
   },
   {
    "label": "Proved here",
-   "text": "Proposition 14: M_{k,eps} \u2264 (1+eps) M_k, and M_{k,eps} \u2265 (1+eps) M_k \u2212 64k\u00b2eps\u00b2/M_k for small eps, so the enlargement gains exactly (1+eps) to first order. Possibly folklore.",
+   "text": "Proposition 14: M_{k,eps} ≤ (1+eps) M_k, and M_{k,eps} ≥ (1+eps) M_k − 64k²eps²/M_k for small eps, so the enlargement gains exactly (1+eps) to first order. Possibly folklore.",
    "where": "paper, Proposition 14"
   },
   {
    "label": "Proved here",
-   "text": "Theorem 15 (floor of the epsilon-enlarged simplex): M_{k,eps} < 3.99 for every k \u2264 29 and every 0 \u2264 eps < 1, so the enlarged simplex alone cannot give DHL[k,2] for k \u2264 29 from Bombieri-Vinogradov or any level \u03b8 \u2264 0.501. Inequality proved; numerical part Computed in interval arithmetic and re-checked with a second library.",
+   "text": "Theorem 15 (floor of the epsilon-enlarged simplex): M_{k,eps} < 3.99 for every k ≤ 29 and every 0 ≤ eps < 1, so the enlarged simplex alone cannot give DHL[k,2] for k ≤ 29 from Bombieri-Vinogradov or any level θ ≤ 0.501. Inequality proved; numerical part Computed in interval arithmetic and re-checked with a second library.",
    "where": "paper, Theorem 15; code/cert_floor_k29.json, dual_eps_cert.py, check_floor_cert.py"
   },
   {
    "label": "Computed",
-   "text": "M_55 \u2265 4.00516 with even power sums of degree 20 (707 coefficients). With the Lean tuple (55, 272), Bombieri-Vinogradov and Maynard's Prop. 4.2 this gives H1 \u2264 272 end to end. Reproduction, not new.",
+   "text": "M_55 ≥ 4.00516 with even power sums of degree 20 (707 coefficients). With the Lean tuple (55, 272), Bombieri-Vinogradov and Maynard's Prop. 4.2 this gives H1 ≤ 272 end to end. Reproduction, not new.",
    "where": "code/cert_M55_D20e.json; re-check with code/verify_cert.py"
   },
   {
@@ -424,12 +424,12 @@
   },
   {
    "label": "Computed",
-   "text": "With polynomials in 1-P1 and P2 only: M_105 \u2265 4.00207, M_102 \u2265 4.00271, M_5 \u2265 2.00411. This family stops at k = 102.",
+   "text": "With polynomials in 1-P1 and P2 only: M_105 ≥ 4.00207, M_102 ≥ 4.00271, M_5 ≥ 2.00411. This family stops at k = 102.",
    "where": "code/cert_M105.json, cert_M102.json, cert_M5.json"
   },
   {
    "label": "Computed",
-   "text": "With all symmetric polynomials (new generating-function formula): M_105 \u2265 4.17427, M_64 \u2265 4.00363 (degree 12); even power sums: M_58 \u2265 4.00927 (degree 16), M_56 \u2265 4.00519 (degree 18). M_55 reaches only 3.99153 at degree 18.",
+   "text": "With all symmetric polynomials (new generating-function formula): M_105 ≥ 4.17427, M_64 ≥ 4.00363 (degree 12); even power sums: M_58 ≥ 4.00927 (degree 16), M_56 ≥ 4.00519 (degree 18). M_55 reaches only 3.99153 at degree 18.",
    "where": "code/mk_general.py; cert_M64_D12.json, cert_M58_D16e.json, cert_M56_D18e.json"
   },
   {
@@ -444,7 +444,7 @@
   },
   {
    "label": "Literature",
-   "text": "With Bombieri-Vinogradov and Maynard's Prop. 4.2, the M_54 certificate and the Lean tuple (54, 270) give H1 \u2264 270 end to end inside this project (was 278; superseded by 246 in session 4).",
+   "text": "With Bombieri-Vinogradov and Maynard's Prop. 4.2, the M_54 certificate and the Lean tuple (54, 270) give H1 ≤ 270 end to end inside this project (was 278; superseded by 246 in session 4).",
    "where": "paper, Corollary 5"
   },
   {
@@ -679,7 +679,7 @@
   },
   {
    "label": "Proved here relative to named inputs + Computed (one program)",
-   "text": "Sessions 67-69: steps of the analytic chain of OpenAI's 186 paper [8] checked relative to named inputs, no error or gap in [8]: finite-band realisation (\u00a74.2.4, Lemma 4.4), [14] Lemma 2.8, Lemma 3.8, Prop 3.5, the dense-divisibility chain, the instantiation of Polymath8a/Stadlmann, App. A.3-A.6 (with Stadlmann's mass integrals by arb: kappa_true = 9.334e-6 < 1/50000), and the masked q-van der Corput rerun in Lemma A.3 (63 exact checks; audited). Found on the way: a minor gap in Polymath8a's proof of Cor 4.16 (a CRT identity fails at degenerate shared primes); the statement is unaffected (sketch), repairable by the same expansion technique [8] uses. Deep analytic inputs and the restoration step not checked; 186 not adopted.",
+   "text": "Sessions 67-69: steps of the analytic chain of OpenAI's 186 paper [8] checked relative to named inputs, no error or gap in [8]: finite-band realisation (§4.2.4, Lemma 4.4), [14] Lemma 2.8, Lemma 3.8, Prop 3.5, the dense-divisibility chain, the instantiation of Polymath8a/Stadlmann, App. A.3-A.6 (with Stadlmann's mass integrals by arb: kappa_true = 9.334e-6 < 1/50000), and the masked q-van der Corput rerun in Lemma A.3 (63 exact checks; audited). Found on the way: a minor gap in Polymath8a's proof of Cor 4.16 (a CRT identity fails at degenerate shared primes); the statement is unaffected (sketch), repairable by the same expansion technique [8] uses. Deep analytic inputs and the restoration step not checked; 186 not adopted.",
    "where": "notes/drafts/186-check.md; notes/oai186-*-check.md; code/oai186_*_check.py"
   },
   {
@@ -761,6 +761,31 @@
    "label": "Proved here (folklore) + Computed + Literature (read)",
    "text": "Session 81 parity card O (class groups of Richaud-Degert fields Q(sqrt(n^2-1))): for even n, narrow 2-rank = omega(d0) and wide 2-rank = omega(d0)-1 (d0 = squarefree part of n^2-1; PARI/GP cross-check for even n <= 400), so twins are exactly n with n^2-1 squarefree and wide 2-rank 1, and (-1)^{omega(d0)} = lambda(n-1)lambda(n+1). Known class-group theorems are averages over all discriminants or finiteness/size results through L(1,chi) (parity-blind on the sieved family, Heuristic); Kopp-Lagarias' finiteness is for orders, not fields. Located; the first unresolved implication is the twin prime conjecture itself (circular).",
    "where": "notes/parity-attempts/2026-12-05-class-groups-richaud-degert.md (+ -audit.md); code/parity/class_group_twins_check.py; code/parity/class_group_twins_pari_check.py"
+  },
+  {
+   "label": "Proved here (possibly folklore) + Computed",
+   "text": "Session 82 parity card P (algebraic characterisations of primality by full-level divisor functions): every minorant of the twin indicator on [3, x] that is a polynomial of bounded degree in n, sigma(n), phi(n), sigma(n+2), phi(n+2) has sum <= 0 for large x; by LP duality a twin-free weight matches all such correlations. The obstacle is rigidity (positive-density clusters of even n), not precision. Located; first unresolved implication at tau (lower bounds for p with p+2 having exactly r prime factors in prescribed shapes, parity-sensitive).",
+   "where": "notes/parity-attempts/2026-12-05-divisor-characterisation.md (+ -audit.md); code/parity/divisor_characterisation_check.py"
+  },
+  {
+   "label": "Proved here (possibly folklore) + Computed",
+   "text": "Session 83 parity card Q (Hawkins' random sieve): twins hold a.s. in the random sieve because sieving decisions are independent; Eratosthenes has stage-wise independence only for z = x^{o(1)}. The weakest top-stage hypothesis HQ_theta suggested by the random proof is equivalent to pi_2(x) >> x/log^2 x for 0 < theta <= theta_0 ~ 0.23, i.e. the conjecture in lower-density form. Located (re-encoding).",
+   "where": "notes/parity-attempts/2026-12-05-hawkins-random-sieve.md (+ -audit.md); code/parity/hawkins_sieve_check.py"
+  },
+  {
+   "label": "Computed (screen; Heuristic for the restart decision)",
+   "text": "Session 83 H_m delta screen (option A of the restart proposal): best k_min = 35 262 (Stadlmann 2023, matched by [8] Cor 2.19 at r = 3); Sharifi's input gives 44 387 at delta = 1/108; nothing below the 34 000 restart threshold: no gain.",
+   "where": "notes/hm-delta-screen.md; code/hm/delta_screen.py; code/hm/delta_screen.json"
+  },
+  {
+   "label": "Literature (read) + Computed",
+   "text": "Session 84 parity card R (rough twin pairs; a model problem with a provable target): for n(n+2) a level beyond x exists (to x^{6/5}, relative to Duke-Friedlander-Iwaniec and Bettin-Chandee) only for weights bilinear in d = d1 d2; the best single-box vector sieve on that region gives roughness exponent c = 0.2022 < 1/beta_2 = 0.2344, while the prime route already gives c >= 2/7 - eps. Located (gain illusory); first unresolved: a separable lower-bound sieve proving c > 2/7 (Open).",
+   "where": "notes/parity-attempts/2026-12-06-rough-twins-kloosterman-level.md (+ -audit.md); code/parity/rough_twins_check.py"
+  },
+  {
+   "label": "Proved here (possibly folklore) + Computed",
+   "text": "Session 85 parity card S (model-theoretic transfer F_q[T] -> Z): no ultraproduct of F_q[T] is elementarily equivalent to Z (already an existential sentence separates them); only universal sentences transfer and only with growing characteristic; twin-shape sentences with shift 1 hold on the F_q[T] side and fail in Z; local Ax-Kochen-Ersov transfer is vacuous. Located; first unresolved: a universal ring sentence equivalent in Z to the twin sentence and true in almost all F_q[T] (Open; as strong as the conjecture).",
+   "where": "notes/parity-attempts/2026-12-06-logic-transfer.md (+ -audit.md); code/parity/logic_transfer_check.py"
   }
  ],
  "ideas": [
@@ -1044,7 +1069,7 @@
    "idea": "Dilation identity M_k(L,tau) = 4 A1 M_{k, eps/A1} plus the two-zone dual weight, to bound the one-band hybrid supports of 2026 as a function of the level omega.",
    "origin": "own",
    "status": "works",
-   "note": "Theorem 25: no k \u2264 28 at Stadlmann's omega = 0.003, no k \u2264 26 at omega = 0.007, no k \u2264 22 for omega \u2264 1/68, for any delta, caps and minorant. The same weight fails at the next k."
+   "note": "Theorem 25: no k ≤ 28 at Stadlmann's omega = 0.003, no k ≤ 26 at omega = 0.007, no k ≤ 22 for omega ≤ 1/68, for any delta, caps and minorant. The same weight fails at the next k."
   },
   {
    "idea": "Rigorous capped ratio from a polynomial P: penalise the exact integral of P^2 over the cap-violation set in a generalised eigenproblem, bound J_T by Cauchy-Schwarz.",
@@ -1056,19 +1081,19 @@
    "idea": "Union bound for the cap-violation set over m-subsets with sum above the cap, dropping the condition that each coordinate exceeds delta.",
    "origin": "own",
    "status": "ruled out",
-   "note": "Hopelessly loose: E/I \u2248 146 for the cap-free optimiser at degree 20 (the m = 4..6 terms explode)."
+   "note": "Hopelessly loose: E/I ≈ 146 for the cap-free optimiser at degree 20 (the m = 4..6 terms explode)."
   },
   {
    "idea": "Optimise Lemma 13 over ALL weights psi_m = Psi(S - t_m, t_m) (the family containing Cor. 6.4 and the two-zone weight) as a convex program, to learn the limit of this family.",
    "origin": "own",
    "status": "ruled out",
-   "note": "Discretised optimum \u2248 4.14 at (k, eps) = (50, 1/25) vs truth \u2265 4.0012; equals k/(k-1) log k at eps = 0. The family cannot reach the true threshold; need weights seeing more of t (Proposition 19)."
+   "note": "Discretised optimum ≈ 4.14 at (k, eps) = (50, 1/25) vs truth ≥ 4.0012; equals k/(k-1) log k at eps = 0. The family cannot reach the true threshold; need weights seeing more of t (Proposition 19)."
   },
   {
    "idea": "Degree extrapolation of certified M_{k,eps}: does the eps-enlarged simplex reach k = 49?",
    "origin": "own",
    "status": "partial",
-   "note": "Geometric model validated at k = 50 (optimistic by \u2264 0.0012) predicts sup_eps M_{49,eps} \u2248 3.991-3.994 < 4: heuristic evidence that the method stops at 50 (Remark 20)."
+   "note": "Geometric model validated at k = 50 (optimistic by ≤ 0.0012) predicts sup_eps M_{49,eps} ≈ 3.991-3.994 < 4: heuristic evidence that the method stops at 50 (Remark 20)."
   },
   {
    "idea": "Collatz-Wielandt weights psi_m = (int F dt_m)/F from a positive approximate extremal F, to approach the true floor near k = 50.",
@@ -1077,7 +1102,7 @@
    "note": "Exact for the extremal F; the obstacle is controlling sup over t of the ratio for a polynomial F."
   },
   {
-   "idea": "Active-count-normalised weight (beta/n)(a \u2212 S_A + n t_m) to beat scaling at small eps.",
+   "idea": "Active-count-normalised weight (beta/n)(a − S_A + n t_m) to beat scaling at small eps.",
    "origin": "own",
    "status": "ruled out",
    "note": "Exact fiber evaluation at k = 50, eps = 1/25: never below 4.178, worse than the scaling bound 4.1515 (Remark 18)."
@@ -1086,7 +1111,7 @@
    "idea": "Two-zone dual weight (linear in t_m below s1, proportional to t_m/S above) in Polymath8b's Lemma 6.1 with the marginal region kept, to bound M_{k,eps} uniformly in eps.",
    "origin": "own",
    "status": "works",
-   "note": "Theorem 15: no k \u2264 29 for any eps < 1, beating the k \u2264 23 floor from Polymath8b Prop. 6.5."
+   "note": "Theorem 15: no k ≤ 29 for any eps < 1, beating the k ≤ 23 floor from Polymath8b Prop. 6.5."
   },
   {
    "idea": "Exponential-moment generating function for simplex integrals of power-sum products, to make certified high-degree computations cheap.",
@@ -1104,7 +1129,7 @@
    "idea": "Floor of the method: a rigorous upper bound (dual certificate) for the 2026 hybrid sieve supports, to learn how far below 186 the present inputs can go.",
    "origin": "own",
    "status": "partial",
-   "note": "eps-enlarged simplex down to k \u2264 29 (Theorem 15). Session 5: one-band hybrid supports (Stadlmann, Charton et al.) cannot reach k \u2264 28 at omega = 0.003, k \u2264 26 at omega = 0.007, whatever the caps (Theorem 25). Multi-band supports and the 186/182 constructions still open; a floor that sees the caps is next."
+   "note": "eps-enlarged simplex down to k ≤ 29 (Theorem 15). Session 5: one-band hybrid supports (Stadlmann, Charton et al.) cannot reach k ≤ 28 at omega = 0.003, k ≤ 26 at omega = 0.007, whatever the caps (Theorem 25). Multi-band supports and the 186/182 constructions still open; a floor that sees the caps is next."
   },
   {
    "idea": "Does the slicing lemma behind Proposition 8 survive on enlarged supports?",
@@ -1116,7 +1141,7 @@
    "idea": "Richer symmetric test functions to pass k = 102 and reach M_54 > 4 (270).",
    "origin": "literature",
    "status": "works",
-   "note": "M_54 \u2265 4.0023860 at degree 23 (1236 coefficients): 270 reproduced. Next rung needs the enlarged simplex."
+   "note": "M_54 ≥ 4.0023860 at degree 23 (1236 coefficients): 270 reproduced. Next rung needs the enlarged simplex."
   },
   {
    "idea": "One explicit bilinear hypothesis that implies twin primes, formalised in Lean.",
@@ -1477,6 +1502,42 @@
    "origin": "own",
    "status": "ruled out",
    "note": "Genus theory makes the 2-rank a restatement of omega; available class-group theorems are averages over all discriminants or go through L(1,chi); circular."
+  },
+  {
+   "idea": "Polynomial minorants in n, sigma, phi at n and n+2 (full-level divisor functions) as twin sieve weights (card P, Session 82)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Every such minorant has sum <= 0 (rigidity, LP duality); with tau admitted the problem becomes parity-sensitive."
+  },
+  {
+   "idea": "Sum-product / additive energy statistics of the twin set (exploration, Session 82)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Excess over random prime subsets is explained by local constraints; vanishes against sieved nulls."
+  },
+  {
+   "idea": "Deterministic counterpart of Hawkins' random sieve (stage-wise independence of Eratosthenes) (card Q, Session 83)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "The needed top-stage hypothesis is equivalent to the twin conjecture in lower-density form (re-encoding)."
+  },
+  {
+   "idea": "Rough twin pairs with a Kloosterman-fraction level beyond x (card R, Session 84)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Level beyond x exists only for bilinear weights; best sieve on that region (c = 0.2022) is below the prime route's 2/7; c > 2/7 by a separable sieve is open."
+  },
+  {
+   "idea": "Chebyshev-type races of twin primes in residue classes up to 1e11 (exploration, Session 84)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Prime-power bias is 3-15 times smaller than the observed class fluctuations; no visible bias."
+  },
+  {
+   "idea": "Model-theoretic transfer of twin statements from F_q[T] to Z (ultraproducts, Ax-Kochen-Ersov) (card S, Session 85)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Only universal sentences transfer; twin sentences are not universal, and the twin-shape family fails in Z."
   }
  ],
  "phase": "B",
