@@ -14,11 +14,18 @@ cofactor > 1 is one prime and adds 1. Squarefreeness is marked on multiples of q
 Independent checks: a pure-Python LINEAR sieve (smallest prime factor) for n <= 1e6 + 16,
 an independent numpy Eratosthenes sieve for primes and twin primes up to 1e8 + 16,
 trial division at random points, and Q(x) = sum_{d <= sqrt x} mu(d) floor(x/d^2).
+[audit 2026-12-07] Two GLOBAL identities that test Omega (resp. its parity) at every n, in every
+sieve block, against the independent Eratosthenes prime list:
+  B7  sum_{n <= X} Omega(n) = sum_{p^k <= X} floor(X/p^k),   X = 1e8 + 16;
+  B8  sum_{n <= x} lambda(n) floor(x/n) = floor(sqrt x)   (since lambda * 1 = 1_squares), x = 1e6, 1e7, 1e8;
+and E2 now compares mu(p+2) with the linear-sieve Moebius function (p <= 1e6) instead of a tautology.
 Negative controls (each PASSES when the planted error is DETECTED):
   NC1 a deliberately wrong lambda (counting distinct prime factors, (-1)^omega);
-  NC2 the parity-conspiracy model lambda_fake(p+2) = +1 for every p;
-  NC3 a wrong "prime" list (all odd numbers);
-  NC4 a wrong Omega that forgets the large cofactor.
+  NC2 the parity-conspiracy model lambda_fake(p+2) = +1 for every p (criterion-only, weak);
+  NC3 a wrong "prime" list (all odd numbers) (criterion-only, weak);
+  NC4 a wrong Omega that forgets the large cofactor;
+  NC5 [audit] Omega replaced by omega (multiplicity forgotten) must fail B7 and B8;
+  NC6 [audit] Omega without the large cofactor must fail B7.
 Tolerances were fixed before the first run and not re-tuned.
 """
 import math, random, sys, time
@@ -159,6 +166,45 @@ pts = [rng.randrange(1, M) for _ in range(400)] + list(range(N - 50, N + D + 1))
 bad = [n for n in pts if omega_td(n) != OM[n]]
 check("B6 trial division Omega at 400 random n and n in [1e8-50, 1e8+16]", not bad, f"bad = {bad[:5]}")
 
+# [audit] B7 global identity for Omega over ALL n <= X (every block), primes from the independent sieve ER
+X7 = M - 1
+PRER = np.nonzero(ER)[0].astype(np.int64)
+
+
+def omega_total(arr):
+    return int(arr[1:X7 + 1].sum(dtype=np.int64))
+
+
+rhs7 = 0
+for p in PRER:
+    p = int(p)
+    if p * p > X7:
+        break
+    pk = p * p
+    while pk <= X7:
+        rhs7 += X7 // pk
+        pk *= p
+rhs7 += int((X7 // PRER).sum())
+lhs7 = omega_total(OM)
+check("B7 sum_{n<=1e8+16} Omega(n) == sum_{p^k<=1e8+16} floor(X/p^k) (all blocks)", lhs7 == rhs7,
+      f"sieve {lhs7}, formula {rhs7}")
+
+
+# [audit] B8 sum_{n<=x} lambda(n) floor(x/n) = floor(sqrt x), from (lambda * 1)(n) = 1_{n square}
+def lam_floor_sum(lam, x):
+    tot = 0
+    for a in range(1, x + 1, 1 << 24):
+        b = min(a + (1 << 24), x + 1)
+        n = np.arange(a, b, dtype=np.int64)
+        tot += int((lam[a:b].astype(np.int64) * (x // n)).sum())
+    return tot
+
+
+for x in XS:
+    v = lam_floor_sum(LAM, x)
+    check(f"B8 sum_(n<={x:.0e}) lambda(n) floor(x/n) == floor(sqrt x) = {math.isqrt(x)}", v == math.isqrt(x),
+          f"computed {v}")
+
 # ---------------------------------------------------------------- C. main counts
 print("== C. delta_+-(x) for lambda(p+2) ==")
 PR = np.nonzero(ISPRIME[:N + 1])[0]
@@ -204,7 +250,13 @@ PP = small_primes(10**6)
 A = 1.0
 for q in PP[1:]:
     A *= 1 - 1 / (q * (q - 1.0))
-print(f"   A = prod_(2<q<=1e6) (1 - 1/(q(q-1))) = {A:.7f} (tail < 1e-6); A/2 = {A/2:.7f}")
+# [audit] the truncated product exceeds A_2 by about A_2 * sum_{q>1e6} 1/q^2 ~ 5e-8, enough to change the
+# 7th digit; A_2/2 is Artin's constant 0.3739558136... (standard value), so A_2 = 0.7479116272...
+ARTIN = 0.3739558136
+print(f"   A = prod_(2<q<=1e6) (1 - 1/(q(q-1))) = {A:.9f} (truncated; true A_2 = 2*Artin = {2*ARTIN:.9f}); "
+      f"A/2 = {A/2:.9f}")
+check("E0 truncated product A/2 agrees with Artin's constant to 1e-7", abs(A / 2 - ARTIN) < 1e-7,
+      f"{A/2 - ARTIN:+.2e}")
 for x in XS:
     P = PR[PR <= x]
     sq = SQF[P + 2]
@@ -216,8 +268,13 @@ for x in XS:
     if x == N:
         check("E1 squarefree fraction of p+2 within 0.003 of A at 1e8 (heuristic consistency)",
               abs(nsq / P.size - A) < 0.003, f"{nsq/P.size - A:+.6f}")
-        check("E2 mu(p+2) = -1 implies lambda(p+2) = -1 (identity, every p <= 1e8)",
-              bool(np.all(LAM[P[sq] + 2] == np.where(OM[P[sq] + 2] % 2 == 1, -1, 1))))
+    if x == XS[0]:
+        # [audit] E2 was a tautology (LAM is defined from OM); now: the sieve's mu(p+2) = SQF*LAM against
+        # the Moebius function of the independent pure-Python linear sieve, every p <= 1e6.
+        mu_sieve = np.where(sq, LAM[P + 2], 0)
+        mu_lin = np.array([mu_small(int(p) + 2) for p in P], dtype=np.int64)
+        check("E2 mu(p+2) from sieve (SQF*lambda) == linear-sieve mu(p+2), every p <= 1e6",
+              bool(np.array_equal(mu_sieve, mu_lin)), f"mismatches {int(np.count_nonzero(mu_sieve != mu_lin))}")
 
 print("== F. other shifts d (Pintz 2010 Thm 1 concerns some even d, 0 < |d| <= 16) ==")
 for d in (-1, 1, 2, 4, 6, 8, 16):
@@ -237,17 +294,26 @@ check("NC1 (-1)^omega(p+2) differs from lambda(p+2) at some p (wrong lambda dete
 # NC2 parity-conspiracy model: lambda_fake(p+2) = +1 for all p. A test 'delta_- >= 0.4' must reject it,
 # while it is consistent with all Omega <= 1 data (it is wrong at every twin pair) -> detected via twins.
 fake = np.ones(P.size, dtype=np.int8)
-check("NC2 conspiracy model lambda_fake = +1 rejected by the delta_- >= 0.4 test",
+check("NC2 conspiracy model lambda_fake = +1 rejected by the delta_- >= 0.4 test (criterion-only)",
       not (np.count_nonzero(fake == -1) / P.size >= 0.4))
 check("NC2b conspiracy model disagrees with true lambda at every twin prime p (detected)",
       int(np.count_nonzero((fake != LAM[P + 2]) & (OM[P + 2] == 1))) == REF_TW[N])
 # NC3 wrong prime list: odd numbers
 odds = np.arange(3, 10**6 + 1, 2)
-check("NC3 'primes' = odd numbers fails pi(1e6) = 78498 (detected)", odds.size != REF_PI[10**6],
+check("NC3 'primes' = odd numbers fails pi(1e6) = 78498 (criterion-only)", odds.size != REF_PI[10**6],
       f"size {odds.size}")
 # NC4 Omega forgetting the large cofactor
 nd4 = int(np.count_nonzero(OMSMALL[1:L] != np.array(om_lin[1:], dtype=np.int8)))
 check("NC4 Omega without the large cofactor disagrees with the linear sieve (detected)", nd4 > 0,
       f"mismatches {nd4}")
+# [audit] NC5: Omega -> omega (forget multiplicity) must fail the global identities B7 and B8
+l5 = omega_total(OMEGA_DISTINCT)
+LAMW = np.where(OMEGA_DISTINCT % 2 == 0, 1, -1).astype(np.int8); LAMW[0] = 0
+v5 = lam_floor_sum(LAMW, XS[0])
+check("NC5 omega in place of Omega fails B7 and B8 at 1e6 (detected)", l5 != rhs7 and v5 != math.isqrt(XS[0]),
+      f"B7: {l5} vs {rhs7}; B8: {v5} vs {math.isqrt(XS[0])}")
+# [audit] NC6: Omega without the large cofactor must fail B7
+l6 = omega_total(OMSMALL)
+check("NC6 Omega without the large cofactor fails B7 (detected)", l6 != rhs7, f"{l6} vs {rhs7}")
 
 print(f"== summary: {NPASS} PASS, {NFAIL} FAIL, run time {time.time() - T0:.1f} s ==")

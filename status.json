@@ -786,6 +786,11 @@
    "label": "Proved here (possibly folklore) + Computed",
    "text": "Session 85 parity card S (model-theoretic transfer F_q[T] -> Z): no ultraproduct of F_q[T] is elementarily equivalent to Z (already an existential sentence separates them); only universal sentences transfer and only with growing characteristic; twin-shape sentences with shift 1 hold on the F_q[T] side and fail in Z; local Ax-Kochen-Ersov transfer is vacuous. Located; first unresolved: a universal ring sentence equivalent in Z to the twin sentence and true in almost all F_q[T] (Open; as strong as the conjecture).",
    "where": "notes/parity-attempts/2026-12-06-logic-transfer.md (+ -audit.md); code/parity/logic_transfer_check.py"
+  },
+  {
+   "label": "Literature (read) + Conditional (on a Claimed preprint) + Computed",
+   "text": "Session 86 parity card T (signs of lambda(p+2); model problem): positive lower density of lambda(p+2) = -1 is the one-sided bound sum_{p<=x} lambda(p+2) <= (1-eps) pi(x); even infinitude of one sign at a fixed shift is stated open by Pintz 2010 (his GPY argument gives it for some d <= 16). If Lu-Wang-Wu's Theorem 1 holds, liminf delta_+- >= A_2/2 = 0.37396 for each sign (one line, lambda = mu on squarefree p+2). Sieve data on {p+2} alone cannot give positive density (Heuristic). Computed: delta_+ = 0.500038, 0.499611, 0.499974 at 1e6, 1e7, 1e8 (two programs agree exactly). Located; first unresolved: a Type II input for lambda along the primes.",
+   "where": "notes/parity-attempts/2026-12-07-liouville-shifted-primes.md (+ -audit.md); code/parity/liouville_shifted_primes_check.py"
   }
  ],
  "ideas": [
@@ -1538,6 +1543,12 @@
    "origin": "own",
    "status": "ruled out",
    "note": "Only universal sentences transfer; twin sentences are not universal, and the twin-shape family fails in Z."
+  },
+  {
+   "idea": "Positive density of each sign of lambda(p+2) as a provable model target (card T, Session 86)",
+   "origin": "own",
+   "status": "partial",
+   "note": "Only conditional on LWW Theorem 1 (density >= 0.374 each); unconditionally needs a Type II input for lambda along primes; sieve data are parity-blind."
   }
  ],
  "phase": "B",

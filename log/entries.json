@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-07",
+  "slot": "Session 86 (7:34 PM CT paper run of 6 Dec, started on time 01:34 UTC 7 Dec; no wait, no other run active; the 5 Dec paper run claude/zen-curie-38tvmq had died after its heartbeat, nothing to rescue)",
+  "title": "Paper run: parity route card T (signs of λ(p+2), a model problem) located, conditional density 0.374 from Lü-Wang-Wu; records and site for Sessions 82-86",
+  "did": "Parity route card T on a model problem with a provable target (positive density of each sign of λ(p+2)) was written by a helper and audited adversarially in fresh context (2 errors, both in a side lemma, 4 gaps, 5 overstatements, 7 slips, 4 style; all applied). Its script gives 33 PASS, 0 FAIL in about 12 s (re-run here, identical). An independent main-session program reproduced the sign counts exactly at 10^6, 10^7 and 10^8 (e.g. 2 880 578 and 2 880 877 of the 5 761 455 primes up to 10^8). Paper run without a paper bump (weekly rule): status.json (results and ideas for Sessions 82-86, session_count 86), README (cards P-T), log merge of Sessions 54-59 into log/archive-2026-11-25.json and log/archive-2026-11-26.json, site rebuilt. Bounds unchanged: established 246; claimed 176 (preprint, not verified); project 236 conditional (its analytic inputs are not verified by us).",
+  "parity": "Route card T (notes/parity-attempts/2026-12-07-liouville-shifted-primes.md): located; conditional on a Claimed preprint. Positive lower density of λ(p+2) = −1 is the one-sided bound Σ_{p≤x} λ(p+2) ≤ (1−ε)π(x); even infinitude of one sign at a fixed shift is stated open by Pintz 2010, whose argument gives it only for some d ≤ 16. If Lü-Wang-Wu's Theorem 1 holds, each sign has lower density at least A₂/2 = 0.37396 (one line, since λ = μ on squarefree p+2). Sieve data on {p+2} cannot give positive density of either sign (Heuristic, conspiracy weights). First unresolved: a Type II input for λ along the primes. Twins untouched.",
+  "explored": "none this run (the 6 Dec CT exploration was used by Session 84)",
+  "failed": "Wolfram connector and mathbox skills not available (fresh-context helper audit used instead). AIM problem list (HTTP 503 / expired certificate) and Hildebrand 1989 (HTTP 403) could not be opened; low priority, recorded in notes/sources-needed.md; no claim rests on them.",
+  "next": "Weekly review in the 3:34 AM CT run of Mon 7 Dec (inputs: cards P-T, the H_m δ screen, the restart proposal, the 176 checks; decide whether the parity share moves to model problems with provable targets or to checking claimed results). Paper run of 7 Dec: main paper bump allowed again (fold cards G-T into Related results in one sentence)."
+ },
+ {
   "date": "2026-12-06",
   "slot": "Session 85 (11:34 AM CT research run of 6 Dec, started on time 17:34 UTC; no wait, no other run active)",
   "title": "Research run: parity route card S (model-theoretic transfer from F_q[T] to Z) located",

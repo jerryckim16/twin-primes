@@ -1,5 +1,5 @@
 == A. segmented sieve for Omega(n), squarefreeness, n <= 1e8 + 16 ==
-   sieve done, 4.5 s
+   sieve done, 4.8 s
 == B. independent checks ==
 [PASS] B1 linear sieve Omega == segmented Omega for 1 <= n <= 1e6+16  (mismatches = 0)
 [PASS] B2 Eratosthenes primes == {Omega = 1} up to 1e8+16
@@ -13,6 +13,10 @@
 [PASS] B5 #squarefree <= 1e+07 matches the Moebius formula  (sieve 6079291, formula 6079291)
 [PASS] B5 #squarefree <= 1e+08 matches the Moebius formula  (sieve 60792694, formula 60792694)
 [PASS] B6 trial division Omega at 400 random n and n in [1e8-50, 1e8+16]  (bad = [])
+[PASS] B7 sum_{n<=1e8+16} Omega(n) == sum_{p^k<=1e8+16} floor(X/p^k) (all blocks)  (sieve 392351330, formula 392351330)
+[PASS] B8 sum_(n<=1e+06) lambda(n) floor(x/n) == floor(sqrt x) = 1000  (computed 1000)
+[PASS] B8 sum_(n<=1e+07) lambda(n) floor(x/n) == floor(sqrt x) = 3162  (computed 3162)
+[PASS] B8 sum_(n<=1e+08) lambda(n) floor(x/n) == floor(sqrt x) = 10000  (computed 10000)
 == C. delta_+-(x) for lambda(p+2) ==
    x = 1e+06: pi = 78498, #lambda(p+2)=+1: 39252, #=-1: 39246, delta_+ = 0.500038, delta_- = 0.499962, S = sum lambda(p+2) = 6, S/pi = +0.000076, S/sqrt(pi) = +0.021
 [PASS] C1 counts add up at 1e+06
@@ -51,12 +55,13 @@
 [PASS] D1 #(Omega(p+2)=1) equals the twin count (independent sieve)
       P_2 split at 1e8: twins 440312, Omega=2 1322267, ratio semi/twin = 3.0030
 == E. mu(p+2): squarefree shifted primes (cf. LWW Thm 2, CLAIMED) ==
-   A = prod_(2<q<=1e6) (1 - 1/(q(q-1))) = 0.7479117 (tail < 1e-6); A/2 = 0.3739558
+   A = prod_(2<q<=1e6) (1 - 1/(q(q-1))) = 0.747911678 (truncated; true A_2 = 2*Artin = 0.747911627); A/2 = 0.373955839
+[PASS] E0 truncated product A/2 agrees with Artin's constant to 1e-7  (+2.54e-08)
    x = 1e+06: #mu(p+2)!=0 = 58692 (0.747688 of primes), #mu=+1 29274 (0.372927), #mu=-1 29418 (0.374761); among squarefree: +1 0.498773, -1 0.501227
+[PASS] E2 mu(p+2) from sieve (SQF*lambda) == linear-sieve mu(p+2), every p <= 1e6  (mismatches 0)
    x = 1e+07: #mu(p+2)!=0 = 497234 (0.748194 of primes), #mu=+1 248149 (0.373393), #mu=-1 249085 (0.374801); among squarefree: +1 0.499059, -1 0.500941
    x = 1e+08: #mu(p+2)!=0 = 4309466 (0.747982 of primes), #mu=+1 2154714 (0.373988), #mu=-1 2154752 (0.373994); among squarefree: +1 0.499996, -1 0.500004
 [PASS] E1 squarefree fraction of p+2 within 0.003 of A at 1e8 (heuristic consistency)  (+0.000071)
-[PASS] E2 mu(p+2) = -1 implies lambda(p+2) = -1 (identity, every p <= 1e8)
 == F. other shifts d (Pintz 2010 Thm 1 concerns some even d, 0 < |d| <= 16) ==
    d = -1: x = 1e8, pi' = 5761454, delta_- = 0.500333, sum lambda(p+d)/pi' = -0.000666
    d = +1: x = 1e8, pi' = 5761455, delta_- = 0.500203, sum lambda(p+d)/pi' = -0.000406
@@ -67,8 +72,10 @@
    d = +16: x = 1e8, pi' = 5761455, delta_- = 0.500154, sum lambda(p+d)/pi' = -0.000308
 == G. negative controls (PASS = planted error detected) ==
 [PASS] NC1 (-1)^omega(p+2) differs from lambda(p+2) at some p (wrong lambda detected)  (differs at 1096656 primes; e.g. p = 2)
-[PASS] NC2 conspiracy model lambda_fake = +1 rejected by the delta_- >= 0.4 test
+[PASS] NC2 conspiracy model lambda_fake = +1 rejected by the delta_- >= 0.4 test (criterion-only)
 [PASS] NC2b conspiracy model disagrees with true lambda at every twin prime p (detected)
-[PASS] NC3 'primes' = odd numbers fails pi(1e6) = 78498 (detected)  (size 499999)
+[PASS] NC3 'primes' = odd numbers fails pi(1e6) = 78498 (criterion-only)  (size 499999)
 [PASS] NC4 Omega without the large cofactor disagrees with the linear sieve (detected)  (mismatches 513948)
-== summary: 26 PASS, 0 FAIL, run time 8.9 s ==
+[PASS] NC5 omega in place of Omega fails B7 and B8 at 1e6 (detected)  (B7: 315037328 vs 392351330; B8: 992 vs 1000)
+[PASS] NC6 Omega without the large cofactor fails B7 (detected)  (321007500 vs 392351330)
+== summary: 33 PASS, 0 FAIL, run time 12.0 s ==
