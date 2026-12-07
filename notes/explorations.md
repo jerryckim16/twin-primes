@@ -3,6 +3,27 @@
 Each entry: date, session, idea, what was tried, outcome (dead end / inconclusive / promising), why.
 "Promising" is not a result: it goes to the ideas ledger (origin "exploration") and needs the usual checks.
 
+## 2026-12-07, Session 87 -- Sato-Tate angles of elliptic curves at twin primes (automorphic forms / Galois representations)
+- Idea (risky, cheap; a field not used in explorations before): if the Hecke eigenvalues a_p(E) at the two members of a
+  twin pair were correlated beyond the independent Sato-Tate prediction, a GL2 twist of the twin sum would carry
+  structure that a parity-blind sieve cannot see. Expected: no correlation (heuristically, Hardy-Littlewood for GL2 x GL2
+  shifted sums along prime pairs); only the CM case is structured.
+- Tried: code/explore/sato_tate_twins.py (python3.13 -I, cypari2 + numpy; N = 10^8 in about 9 min, one core) ->
+  runs/explore/sato_tate_twins_1e8.out. Curves 11a1, 37a1, 5077a1 (non-CM, ranks 0, 1, 2) and the CM control 32a2
+  (y^2 = x^3 - x). Statistics <U1(x_p)U1(x_p')> and <U2 U2> (Chebyshev U_j of x_p = a_p/(2 sqrt p), mean 0, variance 1
+  under Sato-Tate) over twins (440 310 pairs), (p, p+6), (p, p+4) and consecutive primes (5 761 450 pairs) up to 10^8.
+  Sanity: Hasse bound holds; a_p = 1 + p mod 5 for 11a1 (rational 5-torsion) with 0 violations; overall means of U1, U2
+  within 5e-4 of 0.
+- Outcome: **dead end.** All 24 non-CM statistics are within 2.8 standard errors of 0; the largest are 11a1 at (p, p+6),
+  <U1U1> = -0.00292 (se 0.00107, z = -2.73, Bonferroni-adjusted p ~ 0.15 over 24 tests) and 11a1 on twins, -0.00336
+  (se 0.00151, z = -2.2). The CM control behaves exactly as predicted: on twins and (p, p+6) one member is 3 mod 4, so
+  a = 0 there and U1U1 = 0 identically, U2U2 = -0.998 (the other member has CM measure, <U2> = +1); on (p, p+4)
+  U2U2 = +0.9995.
+- Why: the only arithmetic link between a_p and a_{p+2} is through Galois representations mod l (congruences such as
+  a_p = 1 + p mod 5), which constrain integers of size sqrt p and give no real-valued correlation at this scale.
+  Heuristic / exploratory; nothing to promote. (Started before the 7 Dec review; counts as one of this week's at most two
+  explorations.)
+
 ## 2026-12-06, Session 84 -- Chebyshev-type races of twin primes in residue classes, and whether prime-power pairs explain them (analytic number theory / prime races)
 - Idea (risky, cheap): for primes, Chebyshev's bias comes from prime squares (the passage from psi to pi). The twin
   analogue: if the Lambda-weighted sums sum_{n <= x, n = a (q)} Lambda(n)Lambda(n+2) were unbiased across the admissible
