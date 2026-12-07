@@ -1,0 +1,28 @@
+segments: 28 (eq. (66) segments + split at 376489)
+   info: cap 141720: 458 truncated products, 952 s
+   info: cap 177528: 458 truncated products, 937 s
+   info: cap 186253: 458 truncated products, 954 s
+   info: cap 196608: 458 truncated products, 942 s
+   info: cap 246256: 458 truncated products, 888 s
+products: 2290, 1826 s
+total (all r) = 4.798659598062483106553367e-11 ; /L - 1 = -2.075e-19
+PASS control: split-segment total reproduces printed L to 1e-16
+PASS eight printed rows sum below printed V  sum = 0.000016238421666688596196
+  ceiling r>=352699          mass/I = 0.10646616243311718416   (sum|WP|/I = 717.57, grid-rounding bound/I = 2.59e-19)
+  G1a piece 352699-376450    mass/I = 0.079969779621808951351   (sum|WP|/I = 358.41, grid-rounding bound/I = 2.59e-19)
+  G1b piece 376451-376488    mass/I = 0.000072089585530181373516   (sum|WP|/I = 0.057796, grid-rounding bound/I = 2.59e-19)
+  G2 piece 376451-393177     mass/I = 0.026496382811308232814   (sum|WP|/I = 359.17, grid-rounding bound/I = 2.59e-19)
+  complement r<=352698       mass/I = 0.89353383756688281584   (sum|WP|/I = 1803.3, grid-rounding bound/I = 2.59e-19)
+PASS additivity: ceiling = G1a + G2 pieces (to 1e-25)
+PASS additivity: ceiling + complement = 1 (to 1e-25)
+PASS mass of ceiling r>=352699 is positive (F^2 >= 0)
+PASS mass of G1a piece 352699-376450 is positive (F^2 >= 0)
+PASS mass of G1b piece 376451-376488 is positive (F^2 >= 0)
+PASS mass of G2 piece 376451-393177 is positive (F^2 >= 0)
+PASS mass of complement r<=352698 is positive (F^2 >= 0)
+PASS G1b piece contained in G2 piece (mass <=)
+  printed V = 1.6238421666689e-5 ; ceiling/V = 6556.4354
+  G1 printed rows total = 4.6988325589e-7 vs G1 pieces mass = 0.0800418692073 (ratio 5.87047e-6)
+  G2 printed rows total = 1.57685384108e-5 vs G2 piece mass = 0.0264963828113 (ratio 0.00059512)
+  (informative, not a test of the paper: if a piece mass were below its printed rows, the trivial bound would beat them)
+ALL OK (78 s contraction)
