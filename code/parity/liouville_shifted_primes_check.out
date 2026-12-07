@@ -1,0 +1,74 @@
+== A. segmented sieve for Omega(n), squarefreeness, n <= 1e8 + 16 ==
+   sieve done, 4.5 s
+== B. independent checks ==
+[PASS] B1 linear sieve Omega == segmented Omega for 1 <= n <= 1e6+16  (mismatches = 0)
+[PASS] B2 Eratosthenes primes == {Omega = 1} up to 1e8+16
+[PASS] B3 pi(1e+06) = 78498  (computed 78498)
+[PASS] B4 twin pairs p <= 1e+06: 8169 (independent sieve)  (computed 8169)
+[PASS] B3 pi(1e+07) = 664579  (computed 664579)
+[PASS] B4 twin pairs p <= 1e+07: 58980 (independent sieve)  (computed 58980)
+[PASS] B3 pi(1e+08) = 5761455  (computed 5761455)
+[PASS] B4 twin pairs p <= 1e+08: 440312 (independent sieve)  (computed 440312)
+[PASS] B5 #squarefree <= 1e+06 matches the Moebius formula  (sieve 607926, formula 607926)
+[PASS] B5 #squarefree <= 1e+07 matches the Moebius formula  (sieve 6079291, formula 6079291)
+[PASS] B5 #squarefree <= 1e+08 matches the Moebius formula  (sieve 60792694, formula 60792694)
+[PASS] B6 trial division Omega at 400 random n and n in [1e8-50, 1e8+16]  (bad = [])
+== C. delta_+-(x) for lambda(p+2) ==
+   x = 1e+06: pi = 78498, #lambda(p+2)=+1: 39252, #=-1: 39246, delta_+ = 0.500038, delta_- = 0.499962, S = sum lambda(p+2) = 6, S/pi = +0.000076, S/sqrt(pi) = +0.021
+[PASS] C1 counts add up at 1e+06
+[PASS] C2 |delta_+ - 1/2| < 0.02 at 1e+06 (heuristic consistency)  (+0.000038)
+   x = 1e+07: pi = 664579, #lambda(p+2)=+1: 332031, #=-1: 332548, delta_+ = 0.499611, delta_- = 0.500389, S = sum lambda(p+2) = -517, S/pi = -0.000778, S/sqrt(pi) = -0.634
+[PASS] C1 counts add up at 1e+07
+[PASS] C2 |delta_+ - 1/2| < 0.02 at 1e+07 (heuristic consistency)  (-0.000389)
+   x = 1e+08: pi = 5761455, #lambda(p+2)=+1: 2880578, #=-1: 2880877, delta_+ = 0.499974, delta_- = 0.500026, S = sum lambda(p+2) = -299, S/pi = -0.000052, S/sqrt(pi) = -0.125
+[PASS] C1 counts add up at 1e+08
+[PASS] C2 |delta_+ - 1/2| < 0.02 at 1e+08 (heuristic consistency)  (-0.000026)
+== D. biased variants: primes p <= x with Omega(p+2) <= k ==
+   x = 1e+06: distribution of Omega(p+2): 1:8169, 2:21780, 3:23929, 4:15002, 5:6421, 6:2287, 7:678, 8:171, 9:49, 10:11, 12:1
+      Omega(p+2) <= 1: count 8169 (fraction of primes 0.104066), lambda=-1 among them: 8169 (1.000000), lambda=+1: 0 (0.000000)
+      Omega(p+2) <= 2: count 29949 (fraction of primes 0.381526), lambda=-1 among them: 8169 (0.272764), lambda=+1: 21780 (0.727236)
+      Omega(p+2) <= 3: count 53878 (fraction of primes 0.686361), lambda=-1 among them: 32098 (0.595753), lambda=+1: 21780 (0.404247)
+      Omega(p+2) <= 4: count 68880 (fraction of primes 0.877475), lambda=-1 among them: 32098 (0.465999), lambda=+1: 36782 (0.534001)
+      Omega(p+2) <= 5: count 75301 (fraction of primes 0.959273), lambda=-1 among them: 38519 (0.511534), lambda=+1: 36782 (0.488466)
+      Omega(p+2) <= 6: count 77588 (fraction of primes 0.988407), lambda=-1 among them: 38519 (0.496456), lambda=+1: 39069 (0.503544)
+      mean Omega(p+2) = 3.0068, variance = 1.6972, log log x = 2.6258
+   x = 1e+07: distribution of Omega(p+2): 1:58980, 2:166650, 3:198645, 4:137922, 5:66173, 6:24861, 7:8017, 8:2407, 9:690, 10:179, 11:40, 12:12, 13:3
+      Omega(p+2) <= 1: count 58980 (fraction of primes 0.088748), lambda=-1 among them: 58980 (1.000000), lambda=+1: 0 (0.000000)
+      Omega(p+2) <= 2: count 225630 (fraction of primes 0.339508), lambda=-1 among them: 58980 (0.261401), lambda=+1: 166650 (0.738599)
+      Omega(p+2) <= 3: count 424275 (fraction of primes 0.638412), lambda=-1 among them: 257625 (0.607212), lambda=+1: 166650 (0.392788)
+      Omega(p+2) <= 4: count 562197 (fraction of primes 0.845945), lambda=-1 among them: 257625 (0.458247), lambda=+1: 304572 (0.541753)
+      Omega(p+2) <= 5: count 628370 (fraction of primes 0.945516), lambda=-1 among them: 323798 (0.515298), lambda=+1: 304572 (0.484702)
+      Omega(p+2) <= 6: count 653231 (fraction of primes 0.982925), lambda=-1 among them: 323798 (0.495687), lambda=+1: 329433 (0.504313)
+      mean Omega(p+2) = 3.1658, variance = 1.8607, log log x = 2.7799
+   x = 1e+08: distribution of Omega(p+2): 1:440312, 2:1322267, 3:1684162, 4:1262607, 5:655663, 6:264687, 7:91554, 8:28431, 9:8461, 10:2396, 11:672, 12:180, 13:50, 14:10, 15:3
+      Omega(p+2) <= 1: count 440312 (fraction of primes 0.076424), lambda=-1 among them: 440312 (1.000000), lambda=+1: 0 (0.000000)
+      Omega(p+2) <= 2: count 1762579 (fraction of primes 0.305926), lambda=-1 among them: 440312 (0.249811), lambda=+1: 1322267 (0.750189)
+      Omega(p+2) <= 3: count 3446741 (fraction of primes 0.598241), lambda=-1 among them: 2124474 (0.616372), lambda=+1: 1322267 (0.383628)
+      Omega(p+2) <= 4: count 4709348 (fraction of primes 0.817389), lambda=-1 among them: 2124474 (0.451118), lambda=+1: 2584874 (0.548882)
+      Omega(p+2) <= 5: count 5365011 (fraction of primes 0.931190), lambda=-1 among them: 2780137 (0.518198), lambda=+1: 2584874 (0.481802)
+      Omega(p+2) <= 6: count 5629698 (fraction of primes 0.977131), lambda=-1 among them: 2780137 (0.493834), lambda=+1: 2849561 (0.506166)
+      mean Omega(p+2) = 3.3035, variance = 1.9929, log log x = 2.9135
+[PASS] D1 #(Omega(p+2)=1) equals the twin count (independent sieve)
+      P_2 split at 1e8: twins 440312, Omega=2 1322267, ratio semi/twin = 3.0030
+== E. mu(p+2): squarefree shifted primes (cf. LWW Thm 2, CLAIMED) ==
+   A = prod_(2<q<=1e6) (1 - 1/(q(q-1))) = 0.7479117 (tail < 1e-6); A/2 = 0.3739558
+   x = 1e+06: #mu(p+2)!=0 = 58692 (0.747688 of primes), #mu=+1 29274 (0.372927), #mu=-1 29418 (0.374761); among squarefree: +1 0.498773, -1 0.501227
+   x = 1e+07: #mu(p+2)!=0 = 497234 (0.748194 of primes), #mu=+1 248149 (0.373393), #mu=-1 249085 (0.374801); among squarefree: +1 0.499059, -1 0.500941
+   x = 1e+08: #mu(p+2)!=0 = 4309466 (0.747982 of primes), #mu=+1 2154714 (0.373988), #mu=-1 2154752 (0.373994); among squarefree: +1 0.499996, -1 0.500004
+[PASS] E1 squarefree fraction of p+2 within 0.003 of A at 1e8 (heuristic consistency)  (+0.000071)
+[PASS] E2 mu(p+2) = -1 implies lambda(p+2) = -1 (identity, every p <= 1e8)
+== F. other shifts d (Pintz 2010 Thm 1 concerns some even d, 0 < |d| <= 16) ==
+   d = -1: x = 1e8, pi' = 5761454, delta_- = 0.500333, sum lambda(p+d)/pi' = -0.000666
+   d = +1: x = 1e8, pi' = 5761455, delta_- = 0.500203, sum lambda(p+d)/pi' = -0.000406
+   d = +2: x = 1e8, pi' = 5761455, delta_- = 0.500026, sum lambda(p+d)/pi' = -0.000052
+   d = +4: x = 1e8, pi' = 5761455, delta_- = 0.500119, sum lambda(p+d)/pi' = -0.000238
+   d = +6: x = 1e8, pi' = 5761455, delta_- = 0.499981, sum lambda(p+d)/pi' = +0.000038
+   d = +8: x = 1e8, pi' = 5761455, delta_- = 0.500139, sum lambda(p+d)/pi' = -0.000278
+   d = +16: x = 1e8, pi' = 5761455, delta_- = 0.500154, sum lambda(p+d)/pi' = -0.000308
+== G. negative controls (PASS = planted error detected) ==
+[PASS] NC1 (-1)^omega(p+2) differs from lambda(p+2) at some p (wrong lambda detected)  (differs at 1096656 primes; e.g. p = 2)
+[PASS] NC2 conspiracy model lambda_fake = +1 rejected by the delta_- >= 0.4 test
+[PASS] NC2b conspiracy model disagrees with true lambda at every twin prime p (detected)
+[PASS] NC3 'primes' = odd numbers fails pi(1e6) = 78498 (detected)  (size 499999)
+[PASS] NC4 Omega without the large cofactor disagrees with the linear sieve (detected)  (mismatches 513948)
+== summary: 26 PASS, 0 FAIL, run time 8.9 s ==
