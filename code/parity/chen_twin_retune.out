@@ -1,0 +1,48 @@
+A1 spectral pieces built (N=56, dps=40, s<= 64) in 12.5s
+PASS A0 f(2.5) closed form 2e^g log(s-1)/s  [0.577730176407092]
+PASS A0 f(3.7) closed form 2e^g log(s-1)/s  [0.956245047042420]
+PASS A0 f(3.99) closed form 2e^g log(s-1)/s  [0.977825173163636]
+PASS A0 F(3.5) closed form  [1.065193558002914]
+PASS A0 F(4.6) closed form  [1.005014608064519]
+PASS A1 joints continuous to 1e-30  [1.03e-39]
+PASS A1 DDE residual < 1e-25  [5.59e-37]
+PASS A1 F decreasing, f nondecreasing, f<=1<=F
+PASS A1 |F-1|,|f-1| < 1e-20 at s=40  [F(40)-1=1.7e-38, f(40)-1=1.7e-38]
+PASS A2 grid DDE (Richardson) agrees with A1 to 2e-7  [max dF=8.0e-15, df=9.7e-15]
+   F(4),f(4),F(6),f(6) = 1.021641552540074 0.9783540227059278 1.0001056568104192 0.9998950600170984
+PASS B (32-34t)/39 is Lichtman's middle entry at theta=7/32
+PASS B balance point theta=7/32: 25/107; theta=0: 1/4
+PASS B r=0 level with u=1/500 (Li Lemma 2.3): w(t,t,1/500) at theta=0 = 2497/4000
+PASS B theta=7/32 peak level 66/107
+PASS B control: alpha=1 Goldbach cap differs from twin cap at t=0.3
+PASS C Li (51) S9' <= 0.111039  [ours 0.1110387]
+PASS C Li (52) S10' <= 1.169696  [ours 1.1696956]
+PASS C Li (44) S12' = 1.960955 (with printed G2 upper bound; diff < 3e-6)  [ours 1.9609569]
+PASS C Li (45) S13' = 1.699112 (with printed G2 upper bound; diff < 3e-6)  [ours 1.6991135]
+PASS C Li (46) S14' <= 0.152213 (with printed G2; 6-digit rounding)  [ours 0.1522132]
+PASS C Li (41) S5' >= 0.282826  [ours 0.2828266]
+   (41) with theta=7/32 caps instead: 0.251421  (control: theta matters)
+PASS C control: theta=7/32 gives a different (smaller) S5'
+[time so far 14.4s]
+PASS B vectorized cap3 = scalar cap3 (2000 random ordered triples)
+PASS C telescoping: 500 - 500L + 250L^2 - C3 = 1/Z  [12.0]
+   G2: GL n=100 5.816211, n=150 5.816264; RQMC 4x2^21 mean 5.816173 +- 2.3e-04  [53.3s]
+PASS C two methods agree on G2 (|GL150 - RQMC| < 3 se + 1e-4)
+PASS C Li (49) G2 < 5.81637 reproduced (ours <= printed, gap < 5e-4)  [5.816264]
+   S1' GL60 6.7375031 GL120 6.7375031;  S2' GL60 4.0117402 GL120 4.0117359
+PASS C Li (37) S1' >= 6.737439 reproduced (ours >= printed, gap < 2e-4)  [6.7375031]
+PASS C Li (38) S2' >= 4.011646 reproduced (ours >= printed, gap < 2e-4)  [4.0117359]
+   S2' with theta=7/32 caps: 4.008827
+PASS C control: theta=7/32 lowers S2' by > 1e-3
+PASS C Li final sum of printed components >= 5.1036, /4 >= 1.2759 (Pi units)  [4pi >= 5.103889, pi >= 1.275972]
+PASS C card-M verbatim transfer control: 1.98819/2 = 0.994 Pi
+PASS D WZS ordering alpha<beta<d0<sigma<tau holds for Goldbach
+PASS D twin breakpoints exceed sigma: 25/107 > 29/125 and 1/4 > 29/125 (class [d0,sigma) empties)  [25/107=0.23364, 1/4, sigma=0.23200]
+   K_wzs = 6.78273257, 2*G2/e^g = 6.531193;  L-KJ: Goldbach 1.988199 H; with K->2G2/e^g: 2.107319 H = 1.0537 Pi  [Heuristic, not asserted]
+PASS D arithmetic: WZS L-KJ = 1.98819...
+
+SUMMARY: 34 PASS, 0 FAIL, total 114.4s
+
+real	1m55.458s
+user	2m43.370s
+sys	0m0.671s
