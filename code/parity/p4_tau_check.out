@@ -1,0 +1,50 @@
+[Info] sieves to 1000003 done in 1.0s
+
+== E  Proposition B: k = 0 (M = a + b tau(n) + c tau(n+2)) ==
+PASS  E1 tau(7)=2, tau(9)=3, tau(9)=3, tau(11)=2; 7 and 9 are non-twins (7+2=9, 9 composite)  
+PASS  E2 S(N) := sum_{3<=n<=N}(5 - tau(n) - tau(n+2)) <= 0 for every 4 <= N <= 1e6 (exact integers); S(N) > 0 only for N in [3]  (last N with S(N) > 0: 3; S(1e6) = -22940079)
+PASS  E3 elementary bound D(y) = sum_{n<=y} tau(n) >= y log y - y for 1 <= y <= 1e6  
+PASS  E4 the elementary bound N(7 - 2 log N) + 1 is <= 0 for N >= 34 and > 0 at N = 33  
+PASS  E5 S(N) <= N(7 - 2 log N) + 1 for 3 <= N <= 1e6 (the bound used in the proof)  
+
+== F  divisor averages used in Theorem A ==
+PASS  F1 N=1e+04: sum_{4|n<=N} tau(n) = (N/2)log N + O(N) and sum_{4|n<=N} tau(n+2) = (N/4)log N + O(N) (|O|/N <= 2)  (errors/N: -0.440, +0.212)
+PASS  F2 N=1e+04: test h_A: E_nt[(tau(n)-mean)h_A] = (log N)/2 + O(1), E_nt[(tau(n+2)-mean)h_A] = O(1); same for h_B with roles swapped (|O(1)| <= 2)  (log N/2 = 4.605; h_A: 3.644, +0.274; h_B: +0.274, 3.645; rho = 0.02050)
+PASS  F3 N=1e+04: |E_nt[(tau - mean) psi(n/N)]| <= 2 for six sign-pattern tests psi (bounded, not ~ log N)  (max 0.670; log N = 9.21)
+PASS  F4 N=1e+04: twin share rho = pi_2-type count/(N-2) <= pi(N)/(N-2) and rho*log N <= 1.5  (rho log N = 0.189, rho log^2 N = 1.739)
+PASS  F1 N=1e+05: sum_{4|n<=N} tau(n) = (N/2)log N + O(N) and sum_{4|n<=N} tau(n+2) = (N/4)log N + O(N) (|O|/N <= 2)  (errors/N: -0.442, +0.212)
+PASS  F2 N=1e+05: test h_A: E_nt[(tau(n)-mean)h_A] = (log N)/2 + O(1), E_nt[(tau(n+2)-mean)h_A] = O(1); same for h_B with roles swapped (|O(1)| <= 2)  (log N/2 = 5.756; h_A: 4.793, +0.290; h_B: +0.290, 4.793; rho = 0.01224)
+PASS  F3 N=1e+05: |E_nt[(tau - mean) psi(n/N)]| <= 2 for six sign-pattern tests psi (bounded, not ~ log N)  (max 0.683; log N = 11.51)
+PASS  F4 N=1e+05: twin share rho = pi_2-type count/(N-2) <= pi(N)/(N-2) and rho*log N <= 1.5  (rho log N = 0.141, rho log^2 N = 1.622)
+PASS  F1 N=1e+06: sum_{4|n<=N} tau(n) = (N/2)log N + O(N) and sum_{4|n<=N} tau(n+2) = (N/4)log N + O(N) (|O|/N <= 2)  (errors/N: -0.443, +0.212)
+PASS  F2 N=1e+06: test h_A: E_nt[(tau(n)-mean)h_A] = (log N)/2 + O(1), E_nt[(tau(n+2)-mean)h_A] = O(1); same for h_B with roles swapped (|O(1)| <= 2)  (log N/2 = 6.908; h_A: 5.945, +0.300; h_B: +0.300, 5.945; rho = 0.00817)
+PASS  F3 N=1e+06: |E_nt[(tau - mean) psi(n/N)]| <= 2 for six sign-pattern tests psi (bounded, not ~ log N)  (max 0.687; log N = 13.82)
+PASS  F4 N=1e+06: twin share rho = pi_2-type count/(N-2) <= pi(N)/(N-2) and rho*log N <= 1.5  (rho log N = 0.113, rho log^2 N = 1.559)
+F time 1.2s
+
+== G  finite-N LP for T_k (exact certificates) ==
+PASS  G1 k=0: for every 3 <= N <= 3000 the LP is certified exactly (no '?' cases)  (uncertified: [])
+PASS  G2 k=0: LP value 0 (mean point in the non-twin hull) for every N in (8, 3000]; positive-value N: 6 values, list [3, 4, 5, 6, 7, 8]  (#certified <= 0: 2992)
+[Info] G k=0 scan done 2.5s
+PASS  G1 k=1: for every 3 <= N <= 3000 the LP is certified exactly (no '?' cases)  (uncertified: [])
+PASS  G2 k=1: LP value 0 (mean point in the non-twin hull) for every N in (9, 3000]; positive-value N: 7 values, list [3, 4, 5, 6, 7, 8, 9]  (#certified <= 0: 2991)
+[Info] G k=1 scan done 4.7s
+PASS  G1 k=2: for every 3 <= N <= 3000 the LP is certified exactly (no '?' cases)  (uncertified: [])
+PASS  G2 k=2: LP value 0 (mean point in the non-twin hull) for every N in (12, 3000]; positive-value N: 9 values, list [3, 4, 5, 6, 7, 8, 9, 11, 12]  (#certified <= 0: 2989)
+[Info] G k=2 scan done 7.9s
+PASS  G3 k=0, N=1e+04: exact convex combination of non-twin feature vectors = full mean vector (so every M in T_k with M <= 0 on non-twins has sum M <= 0)  (support 3 points n: [7, 8398, 9240]; (tau(n), tau(n+2)) = [(2, 3), (16, 60), (64, 4)])
+PASS  G3 k=1, N=1e+04: exact convex combination of non-twin feature vectors = full mean vector (so every M in T_k with M <= 0 on non-twins has sum M <= 0)  (support 4 points n: [9, 8398, 9240, 9967]; (tau(n), tau(n+2)) = [(3, 2), (16, 60), (64, 4), (2, 4)])
+PASS  G3 k=2, N=1e+04: exact convex combination of non-twin feature vectors = full mean vector (so every M in T_k with M <= 0 on non-twins has sum M <= 0)  (support 5 points n: [18, 3347, 9238, 9240, 9967]; (tau(n), tau(n+2)) = [(6, 6), (2, 4), (8, 64), (64, 4), (2, 4)])
+PASS  G3 k=1, N=1e+05: exact convex combination of non-twin feature vectors = full mean vector (so every M in T_k with M <= 0 on non-twins has sum M <= 0)  (support 4 points n: [7, 98278, 98280, 99987]; (tau(n), tau(n+2)) = [(2, 3), (4, 128), (128, 8), (4, 2)])
+PASS  G3 k=2, N=1e+05: exact convex combination of non-twin feature vectors = full mean vector (so every M in T_k with M <= 0 on non-twins has sum M <= 0)  (support 5 points n: [40, 33357, 98278, 98280, 99987]; (tau(n), tau(n+2)) = [(8, 8), (4, 2), (4, 128), (128, 8), (4, 2)])
+PASS  G3 k=1, N=1e+06: exact convex combination of non-twin feature vectors = full mean vector (so every M in T_k with M <= 0 on non-twins has sum M <= 0)  (support 4 points n: [7, 997918, 997920, 999917]; (tau(n), tau(n+2)) = [(2, 3), (8, 240), (240, 4), (2, 4)])
+G time 8.5s
+
+== H  controls ==
+PASS  H1 [Control-type] with the feature T(n) added, M = T is a valid minorant with sum pi_2(N) > 0 (the LP criterion must then fail: the twin mean is not reachable)  (sum = 205)
+PASS  [Control] H1b N=100: with the feature T(n) added to T_1, the LP still certifies 'sum M <= 0' (must fail)  (result gt0, certified positive value 8)
+PASS  [Control] H1b N=10000: with the feature T(n) added to T_1, the LP still certifies 'sum M <= 0' (must fail)  (result gt0, certified positive value 205)
+PASS  [Control] H2 claim 'E_nt[(tau(n)-mean) h_A] = (log N)/2 + O(1)' with 1/2 replaced by 1 (|O(1)| <= 2), N = 1e6 (must fail)  
+PASS  [Control] H3 restricting the comparison set to non-twin primes (k=0): full mean of tau(n) reachable (needs mean tau(n) <= 2 on that set) (must fail)  (mean tau(n) over [3,N] = 9.37)
+
+TOTAL: 34 PASS, 0 FAIL, 8.5s

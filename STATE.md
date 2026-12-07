@@ -3,11 +3,12 @@
 Home: GitHub repo jerryckim16/twin-primes (branch main). Website (GitHub Pages, from docs/): https://jerryckim16.github.io/twin-primes/
 Each session works on the claude/... branch its system instructions name (create it from the latest origin/main), opens a pull request and merges it (squash).
 
-## POSITION (after Session 86, 7:34 PM CT paper run of 6 Dec, started on time 01:34 UTC 7 Dec): PHASE B
+## POSITION (after Session 87, 3:34 AM CT research run of 7 Dec, started on time 09:34 UTC): PHASE B
 - Bounds: established 246; claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, margin ~6e-8 relative; Claimed; tuple,
   Thm 4.1 arithmetic and Lemma 6.3 checked; FLAG (f)); status.json and README now say 176 (done in S78); project 236
   CONDITIONAL (caveat everywhere), 240 conditional, 246 unconditional.
-- Weekly review: notes/reviews/2026-11-30.md. NEXT REVIEW: the 3:34 AM CT run of Monday 7 Dec (09:34 UTC).
+- Weekly review: notes/reviews/2026-12-07.md (S87; coordinator decisions in its section 8). NEXT REVIEW: the 3:34 AM CT run of
+  Monday 14 Dec (09:34 UTC).
 - Papers: verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN; main paper v0.58
   (1 Dec; second and LAST bump of the week Mon 30 Nov - Sun 6 Dec: no further main-paper bump before Mon 7 Dec). Paused: toolkit
   note (5), H_m, 182, k = 3 GEH.
@@ -54,21 +55,43 @@ Each session works on the claude/... branch its system instructions name (create
 - S79: parity card M (Chen quadratic weight) located; 176 data pilot notes/sy176-data-pilot.md (cheapest value check = eq. (66),
   1-2 runs, for the review); card M's open twin re-tune (needs the Zenodo supplement doi:10.5281/zenodo.24676274) for the review.
 
-## Next steps (in order)
-1. Bound share: the 186 share is PAUSED (S73). Until the 7 Dec review, research runs may spend the bound share on the Lean
-   programme (3g item 4) or on preparing a restart proposal for H_m / k = 3 GEH for the review; no more 186 reading.
-2. Parity: one bounded attempt with a genuinely new mechanism per research run (Λ_R approximants now carded as H; its open window
-   X^{1−ε}/q < R < 2X is a χ-twisted μ question, not a new mechanism). Check the parity-attempts README first.
-3. Exploration at most one per Central day (6 Dec CT used by S84; 7 Dec CT free). 4. News search in the 3:34 AM run.
-5. PAPER RUN OF 7 DEC (7:34 PM CT): main-paper bump allowed again (new week); fold cards G-T into the main paper's
-   "Related results" (one sentence, pointing to notes/parity-attempts/README.md); records/site; log merge of the oldest
-   non-summary day (next: Sessions 60-62 of 27 Nov). S86 did the records for S82-S86 and merged Sessions 54-59.
-6. Weekly review: 3:34 AM CT run of Mon 7 Dec (inputs also: card T (signs of λ(p+2); located, conditional density 0.374 via LWW), card S (logic transfer; located), card R (rough twins; 2/7 benchmark) and the died 5 Dec paper run; notes/proposals/2026-12-02-restart-options.md, notes/hm-delta-screen.md (A: no gain),
-   notes/k50-geh-pilot.md, notes/sy176-scoping.md, notes/sy176-data-pilot.md, notes/sy176-eq66-check.md, card M's open
-   re-tune). For 176: decide whether to stop at data consistency or go on to Lemma 7.2's V / Section 7 (expert-level reading risk). Note for the review: cards G-L were all 'located, folklore in
-   substance'; the mechanism list is close to exhausted, so decide whether the parity share should shift to model problems
-   with a provable target or to checking claimed results.
-7. Paused: rung 182, k = 3 GEH, H_m, toolkit note, 186 share.
+## Next steps (in order; set by the 7 Dec review, section 8)
+1. 176 (priority 1, at most ONE more run, then stop and hand to an expert): part (a), recompute one Lemma 7.2 V row. Every V
+   row integrates a marked event, so the S80 contraction code (code/news/sy176_eq66_check.py) needs a marked-kernel
+   extension (K1/K2 insertion, the y^3 coefficient); cheapest rows per notes/sy176-margin-map.md (iii): the Lemma 7.4 radial
+   ceiling (mask r >= 352699) and the three per-piece masses need no new data; G2 rank (88% of V) needs the extension.
+   PDF: curl -sL -o /tmp/claude-sy176/pdf/sy176v1.pdf https://arxiv.org/pdf/2612.03693v1 (SHA 6a1682b7...e46b0; not in repo).
+   Part (b), the §7 margin map, is DONE (S87). Then update flag (f) and stop.
+2. Parity: FIXED QUEUE (no more "new mechanism per run"): item 1 = card M twin re-tune with OUR OWN code (Zenodo
+   supplement not downloaded/run unless Jerry clears it), time box 2 runs, success = certified (two programs) lower bound
+   beating Wu 2004's 1.104 Π(x) for p+2 = P_2 with standard inputs; item 2 (P4 at τ) DONE S87: proved. Stop rule: two
+   consecutive queue items ending "located" pause the parity share until the 14 Dec review. If the queue empties, the next
+   candidate is the decoupling inequality (D) of the P4-at-τ card (Open; 1 run).
+3. Exploration: at most 2 per week, tied to an active question (S87's Sato-Tate exploration counts as one for 7-13 Dec).
+4. News search in each 3:34 AM run.
+5. PAPER RUN OF 7 DEC (7:34 PM CT): (i) cut overhead: rewrite STATE.md to about 20 KB (position, next steps, last 3
+   sessions; older session blocks move to log/state-archive.md); (ii) main-paper bump allowed (new week; at most 2 a week):
+   fold cards G-T and P4-at-τ into "Related results" as one sentence pointing to notes/parity-attempts/README.md;
+   (iii) records for S87 (status.json results/ideas: P4-at-τ Thm A "own", proved, possibly folklore; 176 margin map;
+   Sato-Tate exploration), README, one-line connections.md update for LWW and 176; (iv) log merge of the oldest non-summary
+   day (next: Sessions 60-62 of 27 Nov); site rebuild.
+6. regress_all.py: one full run in the week of 21-28 Dec (python3.13).
+7. Closed: (D1) k = 50 GEH, (A) H_m (restart only if a source gives explicit δ >= 0.0136). Dropped: k = 3 GEH window, Lean
+   Maynard programme, mechanism surveys. Paused: (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
+
+## Session 87 (3:34 AM CT research run of 7 Dec, started on time 09:34 UTC; no wait, no other run active) -- additions
+- Weekly review notes/reviews/2026-12-07.md (fresh-context helper; coordinator decisions in section 8).
+- News: notes/news-2026-12-07.md (nothing new; LWW v2; SY 176 v1).
+- 176 part (b): notes/sy176-margin-map.md + code/news/sy176_margin_map_check.py (/usr/bin/python3 -I; < 1 s; 90 PASS).
+  Main-session independent re-addition of the five Lemma 4.2 rows from the PDF text (least ratio - 1 = 5.9357e-8; row-5
+  slack 1.07e-6 at v = V; v-bar/V = 11.6). Flag (f) updated.
+- Parity queue item 2: notes/parity-attempts/2026-12-07-p4-at-tau.md (helper; fresh-context audit in its correction block:
+  0 errors, 0 gaps, 3 overstatements, 3 slips) + code/parity/p4_tau_check.py (/usr/bin/python3 -I, numpy; ~9 s; 34 PASS).
+  Main-session independent check (ad hoc, not committed): S(N) > 0 only at N = 3 up to 10^6; exact k = 1 hull certificate at
+  10^6 has nonnegative weights; mod-4 covariances ~ (log N)/2 - O(1). Proved (elementary, possibly folklore). Own idea.
+- Exploration: code/explore/sato_tate_twins.py 100000000 (python3.13 -I; needs `python3.13 -m pip install
+  --break-system-packages cypari2 numpy`; ~9 min) -> runs/explore/sato_tate_twins_1e8.out. Dead end.
+- Wolfram and mathbox NOT available. Lean/LaTeX not touched. No new flag; flag (f) updated.
 
 ## Session 86 (7:34 PM CT paper run of 6 Dec, started on time 01:34 UTC 7 Dec; no wait, no other run active) -- additions
 - Parity: route card T notes/parity-attempts/2026-12-07-liouville-shifted-primes.md (helper) + -audit.md (fresh context:
