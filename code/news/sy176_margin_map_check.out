@@ -1,0 +1,130 @@
+== A. Lemma 7.2 (p. 77): outer removed mass V ==
+PASS 9 G2-low group rows sum to printed 0.00000083097640689626914771
+PASS 8 event rows sum to printed 0.000016238421666688596196
+PASS sum < V = 0.000016238421666689  slack 4.04e-19
+INFO largest event G2 rank share of V  0.883168
+PASS D.36 g1 (G1 rank+low+high a,b) = 469883255889625809274395e-30 matches Lemma 7.2 rows up to their 24-dp rounding  rows-D.36 = 1.73e-24
+PASS D.36 g0 (G2 high + both G2 lows) = 1427287565517360740209329e-30 matches Lemma 7.2 rows up to their 24-dp rounding  rows-D.36 = 7.91e-25
+PASS D.36 gr (G2 rank) = 14341250845281609643290234e-30 matches Lemma 7.2 rows up to their 24-dp rounding  rows-D.36 = 7.1e-25
+PASS D.36: gr lies in (7V/8, 15V/16], so min(g,v_i)=g for i=4,5 (explains equal S^h columns 4,5)
+PASS D.7 ceil(1e18 m_C) for G2 rank = 14341250845282 from Lemma 7.2 rows
+PASS D.7 ceil(1e18 m_C) for G2 low 43-45 = 65606044990 from Lemma 7.2 rows
+PASS D.7 ceil(1e18 m_C) for G2 low 46-48 = 188828328604 from Lemma 7.2 rows
+PASS D.7 ceil(1e18 m_C) for G2 high and low 49-52 = 1069160742102 from Lemma 7.2 rows
+PASS D.7 ceil(1e18 m_C) for G1 rank = 126109755808 from Lemma 7.2 rows
+PASS D.7 ceil(1e18 m_C) for G1 low = 343466223700 from Lemma 7.2 rows
+PASS D.7 ceil(1e18 m_C) for G2 low through 21/500 = 68014532187 from Lemma 7.2 rows
+PASS D.7 ceil(1e18 m_C) for G2 low 0-29 = 2344879288 from Lemma 7.2 rows
+PASS D.7 ceil(1e18 m_C) for G2 low 30-42 = 33333038350 from Lemma 7.2 rows
+PASS D.7 ceil(1e18 m_C) for G1 high = 307276383 from Lemma 7.2 rows
+PASS D.7 ceil(1e18 m_C) for G1 all (hered.) = 469883255890 from Lemma 7.2 rows
+PASS D.7 ceil(1e18 m_C) for G2 high and low 0-52 (hered.) = 1359273033331 from Lemma 7.2 rows
+INFO D.6/D.7 sensitivity of C_F to the G2-rank mass (Heuristic, sqrt branch)  dC_F/dm = K/(2 sqrt m) = 0.81685; p0 carries -2 C_F
+== B. Lemmas 7.31-7.36 (pp. 105-112): inner deletion rows ==
+PASS L7.31 two ranges sum < 0.000013299308095601 (111)  sum=0.0000132993080956002931
+PASS L7.32 sum < 37249271743/(5e17) = 0.000000074498543486 (112)
+PASS L7.34 three rows sum < 0.000001065925599511  sum=1.0659255995103048e-6
+INFO L7.33 displayed high rows sum  8.460234197e-6 (text: exact sum < 0.000008460234196; rows rounded up, so consistent only if total rounding-up >= 1.0e-15)
+INFO L7.33 displayed rank rows sum  3.5123476095e-5 (text: exact sum < 0.000035123476092; needs rounding-up >= 3.0e-15)
+PASS L7.33 displayed-row excesses are each < 5 rows x 1e-15 (possible from row rounding)
+PASS L7.14 first-bin terms: rho*/135*1.5712e-12 ~ 3.056e-15 and rho**6.468e-23 ~ 1.6979e-23
+INFO L7.33 b_covered = high + first bins  needs exact high sum < 8.460234195944e-6; printed bound only gives < 0.000008460234196 (+3.056e-15 = 0.000008460234199056)
+PASS L7.33 six affine G6 rank integers x1e-20 sum < 0.000016646529423  sum=1.664652942267338e-5
+INFO L7.33 G6 rank: affine vs constant hull  0.000016646529423 replaces 0.000099195417023 (diff 8.25489e-5)
+PASS L7.36 b_original: high(<..196)+rank(<..092)+G4low+G6low+L7.34 < 0.000058023442527  sum of printed bounds=0.000058023442526598 slack 4.02e-16
+INFO L7.36 if b_covered (..199) were used instead of high only  0.000058023442529598 (> bound by 2.6e-15; text says first bins are inside the group lows, so ..196 is the right input)
+PASS L7.35 bC = C high + C rank + C low ~ 0.0000044326325322746  displayed rows give 4.4326325334564578e-6
+== C. Lemma D.31 (p. 311): which Sec. 7 rows enter the final ratio ==
+PASS fo/135 terms = L7.33 G3,G4 high+rank, L7.34 G3 low (rounded up), L7.32 G4 low
+PASS fn terms = L7.33 G5,G6 high+rank, L7.34 G5 low (rounded up), L7.31 G6 low
+INFO fo/135, fo, fn  8.72464716945e-6, 0.00117782736788, 4.48661628277e-5
+INFO C (subtraction) rows of L7.33-7.35 are NOT in fo/fn  C high+rank+low = 4.4326325e-6
+INFO Un^2 = (s(fn)+b s(gn))^2 (charged in every p0,i)  5.364133799e-5 ; d(Un^2)/dfn = 1.09343
+== D. Lemma 4.2 / D.35 / Thm D.1 / Thm 4.1 (pp. 36-37, 256, 320-321) ==
+PASS row 1: p0+A+J+H = Lemma 4.2 numerator (rounded down at 1e-18)  S=0.9174338282312413427
+PASS row 1: D_i = Lemma 4.2 denominator
+PASS row 1: D_i = ceil15(1 - v_{i-1} - 0.082571753599534899)
+PASS row 1: floor(1e11 N/d) = Thm D.1 integer 1000006084215084
+PASS row 2: p0+A+J+H = Lemma 4.2 numerator (rounded down at 1e-18)  S=0.9174220204046736116
+PASS row 2: D_i = Lemma 4.2 denominator
+PASS row 2: D_i = ceil15(1 - v_{i-1} - 0.082571753599534899)
+PASS row 2: floor(1e11 N/d) = Thm D.1 integer 1000002063629285
+PASS row 3: p0+A+J+H = Lemma 4.2 numerator (rounded down at 1e-18)  S=0.9174169905289839413
+PASS row 3: D_i = Lemma 4.2 denominator
+PASS row 3: D_i = ceil15(1 - v_{i-1} - 0.082571753599534899)
+PASS row 3: floor(1e11 N/d) = Thm D.1 integer 1000001006026382
+PASS row 4: p0+A+J+H = Lemma 4.2 numerator (rounded down at 1e-18)  S=0.9174149254691085339
+PASS row 4: D_i = Lemma 4.2 denominator
+PASS row 4: D_i = ceil15(1 - v_{i-1} - 0.082571753599534899)
+PASS row 4: floor(1e11 N/d) = Thm D.1 integer 1000000967597578
+PASS row 5: p0+A+J+H = Lemma 4.2 numerator (rounded down at 1e-18)  S=0.9174130773349141348
+PASS row 5: D_i = Lemma 4.2 denominator
+PASS row 5: D_i = ceil15(1 - v_{i-1} - 0.082571753599534899)
+PASS row 5: floor(1e11 N/d) = Thm D.1 integer 1000000059356865
+PASS Thm 4.1: 0.917413077334914134/0.917413022880153 > 1.000000059356864  ratio-1 = 5.93568652e-8
+INFO row 1 (v<=1/2 V) absolute margin S-D  5.58183e-6  relative 6.08422e-6
+INFO row 2 (v<=3/4 V) absolute margin S-D  1.89322e-6  relative 2.06363e-6
+INFO row 3 (v<=7/8 V) absolute margin S-D  9.22945e-7  relative 1.00603e-6
+INFO row 4 (v<=15/16 V) absolute margin S-D  8.87688e-7  relative 9.67598e-7
+INFO row 5 (v<=1 V) absolute margin S-D  5.44548e-8  relative 5.93569e-8
+INFO slope dS/dv between rows 1,2  -2.9086 ; dp0/dv -2.5674 ; dA/dv 0.21836 ; dJ/dv -0.022818 ; dH/dv -0.53672
+INFO slope dS/dv between rows 2,3  -2.478 ; dp0/dv -2.2007 ; dA/dv 0.19113 ; dJ/dv -0.020282 ; dH/dv -0.44817
+INFO slope dS/dv between rows 3,4  -2.0347 ; dp0/dv -2.0705 ; dA/dv 0.18105 ; dJ/dv -0.019344 ; dH/dv -0.12595
+INFO slope dS/dv between rows 4,5  -1.821 ; dp0/dv -1.9 ; dA/dv 0.17522 ; dJ/dv -0.0188 ; dH/dv -0.077442
+INFO row 5 margin if D used v=V instead of v_4=15V/16 (Heuristic)  1.06936e-6 (= margin + V/16)
+INFO V' at which row 5 margin vanishes, holding the 5-interval scheme (Heuristic, linear)  V + 6.164e-8 (relative +0.003796)
+INFO tolerance of row 5 to an error in fn (Heuristic)  dfn = 4.98e-8 (relative 0.00111 of fn)
+INFO row 5 components / margin  p0 0.911617668171, A 4.9182805e-5, J 0.005579490001, H 0.00016673636; margin 5.44548e-8
+INFO relative tolerance on each credit (margin/credit)  A: 0.001107  J: 9.76e-6  H: 0.0003266
+== E. Lemma 7.37 (p. 112-113): u, uC, capped k, four score rows ==
+PASS Original: uC = ceil(c*UC) at 1e-18  c*UC=4.4193781907069559334e-6
+INFO Original: u from the printed bound for U0  (U0-UC)+c*UC = 5.801018818543232e-5 vs printed 0.000058010188185: consistent only if exact U0 < printed-bound sum - 4.32e-16 (U0 itself not printed; undecidable here)
+PASS Capped: uC = ceil(c*UC) at 1e-18  c*UC=4.441018917777694049e-6
+INFO Capped: u from the printed bound for U0  (U0-UC)+c*UC = 5.803182891250306e-5 vs printed 0.000058031828912: consistent only if exact U0 < printed-bound sum - 5.03e-16 (U0 itself not printed; undecidable here)
+PASS Capped k = k0 + upper(deltaGamma) rounded up
+PASS L7.37 Original v=0.00001630 b=0.0001033: our reading of the proof reproduces printed score 1.000000142400051033  ours 1.0000001424000510339
+PASS L7.37 Original v=0.00001650 b=0.0000948: our reading of the proof reproduces printed score 1.000000186460652668  ours 1.0000001864606526689
+PASS L7.37 Capped v=0.00001630 b=0.0001027: our reading of the proof reproduces printed score 1.000000165402005684  ours 1.0000001654020056842
+PASS L7.37 Capped v=0.00001650 b=0.0000943: our reading of the proof reproduces printed score 1.000000107026218247  ours 1.0000001070262182474
+PASS L7.19 eq. (96) at l=l38 reproduces printed lower endpoint 1.001558314831995350  ours 1.001558314831995350444
+PASS L7.19 eq. (96) at l=1/135 reproduces printed lower endpoint 1.001579840214706206  ours 1.001579840214706206703
+== F. Lemma 7.9 (pp. 83-85) with v-bar = 0.000188665107427017 ==
+PASS U = rho* R38 = 1.0306402436085 (to 13 dp)  exact 1.0306402436085
+PASS Phi(q+, vbar) in (0.999478755874422, 0.999478755874423)  0.99947875587442208259
+PASS Theta_free(q+) in [0.000231593572945593, ...594]  0.00023159357294559344622
+PASS eq. (90) threshold in (0.002135280833775964, ...965)  0.0021352808337759642304
+INFO L7.9/7.16/7.19/7.27 v-bar vs Lemma 7.2 V  vbar/V = 11.6184 (vbar is cited 'by Lemma 7.2' but Lemma 7.2 prints V)
+== G. Lemmas 7.28-7.30 (pp. 100-105) ==
+PASS hinge rows 11.8008, >=7.6476, 3.7344
+PASS (1-a-1e-3)/2 - rho*S - 1e-4 = 0.0167203066...  0.0167203066
+PASS L7.29(b) 5^5 u^4 (|P1|+|P2,L|) > 0.000377115138895444  0.00037711513889544492545
+PASS L7.30 C = 6a-2-Gamma = 783/50000 and 2Gamma-7a+2 = 0.03673
+PASS L7.30 vertices sum to 1
+PASS L7.30 (110) lower = C^4 f(centroid)/432 = 1087610306484375/2381738148498026369849  4.5664562545225413959e-7
+PASS L7.30 (110) upper C^4/2160 sum f(v_j) < 0.000000456904375468003  4.569043754680026124e-7
+PASS L7.30 printed lower 0.000000456645625452254 < exact lower
+PASS L7.37 capped (Gamma=233/500) equals L7.30 Gamma=0.466
+== H. Lemmas 7.3, 7.4, 7.15 index arithmetic (pp. 75-79, 88-89) ==
+PASS L7.4: smallest r with (r+38)h > a0 is 352699  floor(a0/h)=352736
+PASS L7.3 piece G1/G2 boundary: floor(a1/h) = 376488 and floor(a1/h)-37 = 376451
+PASS L7.2: 376526 < 4*98304
+PASS L7.15 R_1/50 = 367380, R_1/25 = 374863  (367380, 374863)
+PASS L7.15 T1 ends the old domain: floor(T1/h)-37 = 359897  359897
+PASS L7.26 7483 cells
+PASS L7.33 0.001346799299530 - 0.000058023442527 = 0.001288775857003
+== I. Lemma D.36 (pp. 321-323): inner credit J_i and excluded-root credit H_i from the printed tables ==
+PASS D.36 J_1 recomputed = printed 5579662513408078 (1e-18 units, rounded down)  hull vertices 26
+PASS D.36 H_1 recomputed = printed 170031348708 (1e-15 units, rounded down)  hull vertices 16
+PASS D.36 J_2 recomputed = printed 5579569883098013 (1e-18 units, rounded down)  hull vertices 26
+PASS D.36 H_2 recomputed = printed 167852489662 (1e-15 units, rounded down)  hull vertices 16
+PASS D.36 J_3 recomputed = printed 5579528713631295 (1e-18 units, rounded down)  hull vertices 26
+PASS D.36 H_3 recomputed = printed 166942785178 (1e-15 units, rounded down)  hull vertices 16
+PASS D.36 J_4 recomputed = printed 5579509081710748 (1e-18 units, rounded down)  hull vertices 26
+PASS D.36 H_4 recomputed = printed 166814953369 (1e-15 units, rounded down)  hull vertices 16
+PASS D.36 J_5 recomputed = printed 5579490001289266 (1e-18 units, rounded down)  hull vertices 26
+PASS D.36 H_5 recomputed = printed 166736357104 (1e-15 units, rounded down)  hull vertices 16
+INFO row-5 flip: uniform relative increase of all 26 inner exterior norms C_5j  2.224e-05
+INFO row-5 flip: uniform relative decrease of all 26 inner signals S_j  8.004e-06
+INFO row-5 flip: uniform relative increase of all 16 excluded-root prices C^h_5j  7.148e-03
+INFO rows 4->5: -(2 dCF + 2b dCG + 2rho* d(XT))/dv  -1.9 (compare dp0/dv above)
+ALL PASS

@@ -28,6 +28,20 @@
 - **Files.** notes/news-2026-12-03.md, code/news/sy176_tuple_check.py (.out).
 - **Needs outside expert review.** Yes. A possible check (rung "176") would first need the authors' certificate data;
   for the weekly review to decide.
+- **Update 7 Dec (Session 87): §7 margin map; no arithmetic slip on the Theorem 4.1 path; status unchanged (Claimed).**
+  A helper read Thm 4.1 / Lemma 4.2 / Thm D.1, Section 7 and the Appendix D interface (pp. 36-37, 77-112, 158-161,
+  255-261, 311-323) and mapped every §7 term that reaches the final ratio: notes/sy176-margin-map.md,
+  code/news/sy176_margin_map_check.py (python3 -I, < 1 s, 90 PASS). The main session independently re-added the five
+  printed Lemma 4.2 rows from the PDF text (least ratio - 1 = 5.9357e-8, on row 5, absolute margin 5.45e-8) and the
+  left-endpoint denominator formula. Findings: (i) the binding row is largely a binning artifact (its denominator is taken
+  at 15V/16, its numerator at V; at v = V the slack would be 1.07e-6), so the thin printed margin is not where an error
+  is most likely to hide (Heuristic); (ii) the smallest-slack loss terms are the inner credit J5 (flips at a 9.8e-6
+  relative change), the excluded-root credit H5 (3.3e-4 relative) and the §7 new-row inner losses fn (+0.11 %), then V
+  itself (+0.38 %, 88 % from the G2-rank row); (iii) minor slips, none on the Thm 4.1 path: Lemmas 7.9, 7.16, 7.19, 7.27
+  (e.g. p. 84) cite v-bar = 0.000188665107427017 "by Lemma 7.2", 11.6 times the V = 0.000016238421666689 that Lemma 7.2
+  prints (harmless since V < v-bar; checked here); Lemma 7.33's displayed rows sum slightly above its stated sums,
+  consistent only if per-row rounding adds >= 1e-15 (undecidable from the print). Not checked: any V row (each needs a
+  marked-kernel extension of our contraction code, about 1-2 runs), §8, the analytic inputs. Needs outside expert review.
 - **Update 4 Dec (Session 80): eq. (66) reproduced from the printed coefficients; no error found; status unchanged
   (Claimed).** Reading §6.2–§6.5 (pp. 51–58) and App. C, the Lemma 6.9 contraction was implemented with exact integer
   truncated products on a 2^-256 grid (python-flint) and 200-digit weights: I_λ/H^38 = 4.798659598062483106553·10^-11,
