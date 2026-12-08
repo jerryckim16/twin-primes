@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-08",
+  "slot": "Session 91 (11:34 AM CT research run of 8 Dec, started on time 17:34 UTC; no wait, no other run active)",
+  "title": "Research run: pilot recomputation of Lichtman's twin-prime upper-bound constant 3.29956; two numerical slips found (they cancel); the 2023 preprint's 3.2290 is not established by its printed computation",
+  "did": "Two independent float programs (main session; fresh-context helper) recomputed every number of Lichtman arXiv:2109.02851v2 §6.2 (ANT 2025). They agree to <= 3e-11. I_9..I_15 match the paper (I_10, I_14 notebook values low by 5e-7). G_1 is 7.0e-4 too large in our computation, i.e. the paper's is low, probably from quadrature cancellation. I_16..I_21 were computed in his public notebook with omega := 1 below 1; the true terms are m = 1 prime-product counts (true 0, 6.36e-6, 4.69e-4, 1.08e-4, 0, 0 against printed 1.31e-4, 3.15e-4, 2.69e-4, 1.64e-4). Net corrected constant 3.299434, so the theorem's 3.29956 holds; in the 2023 preprint the I-correction alone gives 3.22911 > stated 3.2290. Bounds unchanged: established 246; claimed 176 (preprint, not verified); project 236 conditional (its analytic inputs are not verified by us).",
+  "parity": "none this run (parity share paused until the 14 Dec review)",
+  "explored": "none this run (one exploration slot left for 7-13 Dec)",
+  "failed": "Wolfram connector and mathbox skills not available (fresh-context helpers used for Program 2 and the adversarial audit). The first G_n runs at tolerance 1e-12 were too slow and were restarted after a 20x speed-up (Hermite tables for f). No interval certification yet. The 2023 preprint's G_n (Kim-Sarnak theta) were not recomputed.",
+  "next": "Paper run of 8 Dec: records, site, one main-paper sentence at most (pilot is verification material, flag (c)). 14 Dec review: decide on the twin upper-bound programme with this pilot as evidence (next: interval versions of both programs, then the 2023 G's). News in the 3:34 AM run.",
+  "flag": "(c) new: Lichtman twin upper-bound slips (refereed 3.29956 survives; 2023 preprint 3.2290 not established by its printed computation, about 3.2291); needs outside expert review"
+ },
+ {
+  "date": "2026-12-08",
   "slot": "Session 90 (3:34 AM CT research run of 8 Dec, started on time 09:34 UTC; no wait, no other run active)",
   "title": "Research run: decoupling (D+) with tau(n)tau(n+2) proved for the model class (audited); news; proposals and twin upper-bound scoping for the 14 Dec review",
   "did": "Theorem D+ (model problem): every M = (polynomial in n, sigma, phi at n and n+2) + b tau(n) + c tau(n+2) + d tau(n)tau(n+2) that is <= 0 off the twins has non-positive sum for large x. New tools: an elementary re-proof of Ingham's asymptotic for sum tau(n)tau(n+2) in residue classes (constant 9/pi^2) and the product test h_q(n)h'_q'(n+2). Script code/parity/decoupling_Dplus_check.py: 38 PASS, 1 FAIL (an a-priori 0.3 threshold too tight for one small weight; the error is visibly O(L)). Proposal material for the 14 Dec review (notes/proposals-2026-12-14.md) and a literature scoping of the twin-prime upper-bound constant (best refereed C = 3.29956, Lichtman, ANT 2025; claimed 3.203, Pascadi preprint). Bounds unchanged: established 246; claimed 176 (preprint, not verified); project 236 conditional (its analytic inputs are not verified by us).",

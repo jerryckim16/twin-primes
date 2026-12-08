@@ -1,0 +1,172 @@
+# Pilot: recomputing Lichtman's twin-prime upper-bound constant 3.29956 (float64, two programs)
+
+Session 91 (11:34 AM CT research run, 8 Dec 2026). This refines the 14 Dec review material
+(notes/proposals-2026-12-14.md §3; scoping in notes/twin-upper-constant-scoping.md). It is a **pilot**: floating-point,
+**not a certificate**. The twin prime conjecture is open. This concerns the *upper* bound
+π₂(x) ≤ (C + o(1))·2Π₂x/log²x, which the parity barrier does not block.
+
+Source: J. D. Lichtman, arXiv:2109.02851v2 (SHA-256 9abce2d6…3d0f07f0), §6.1-6.3 and the table on p.35. Published in
+Algebra Number Theory 19(1) (2025); only the arXiv version was read. Ancillary files on arXiv v1 (openly downloadable
+from arxiv.org/src/2109.02851v1/anc/): LinearTwin.nb (481 093 bytes) and SieveFunctions.m (Diamond-Halberstam-Galway
+2009 package). We read the notebook as text and did not run it. Neither file is committed here.
+
+## 1. What was recomputed (Program 1, main session: code/twinupper/)
+- `sieve_functions.py`: F, f (linear sieve) and the Buchstab ω are built per unit interval as degree-48 Chebyshev
+  series, from the delay-differential equations. Closed-form spot checks agree to 1e-15.
+- `lichtman_In.py`: I₉..I₁₉ by nested quadrature. The innermost variable uses Gauss-Legendre split at the kinks of ω.
+  A second variable order (`/tmp` script, same ω) agrees to 1e-12 on I₉, I₁₀ and I₁₄.
+- `lichtman_Gn.py` and `lichtman_Gn_part.py`: G(c), G₀..G₈ and G₂^Wu. Exact reductions remove the 1/ε cancellations;
+  they are listed in the module docstring, e.g. G(c) = 1/c + R(c) for c ≤ 1/5, where R is the triple integral of 1 − f.
+- `lichtman_delta.py`, `lichtman_delta_bruteforce.py`: the m = 1 terms of Γ₁₆..Γ₂₁ (§3).
+
+## 2. Agreement with the paper (3-dimensional I_n and the G_n)
+| quantity | ours (Program 1) | paper (table p.35) | notebook output |
+|---|---|---|---|
+| I₉ | 0.0332156954 | 0.0332157 | |
+| I₁₀ | 0.0228327048 | 0.0228322 | 0.02283212468 |
+| I₁₁ | 0.0092563762 | 0.0092564 | |
+| I₁₂ | 0.0150100922 | 0.0150101 | |
+| I₁₃ | 0.0547244376 | 0.0547244 | |
+| I₁₄ | 0.0260206951 | 0.0260202 | 0.02602019293 |
+| I₁₅ | 0.0124635926 | 0.0124636 | |
+(G-table: §5.)
+
+- **I₁₀, I₁₄.** Ours differ from the notebook by +5.8e-7 and +5.0e-7 (relative 2e-5).
+  - Two variable orders of our code agree to 1e-12, and the helper's independent program (Program 2) gives the same
+    Σ_{9..15} I_n = 0.173523593907, to 1e-11.
+  - The notebook's NIntegrate values are therefore slightly low. The effect on C is below 1e-6.
+
+## 3. Finding: the 4-prime terms I₁₆..I₂₁ are computed with ω := 1 below 1
+- **Notebook.** `BuchF[u_] := Piecewise[{{BuchstabF[u], 1<u<5}, {BF5, u>5}}, 1]`, so ω is set to **1** for u ≤ 1, and
+  also for negative arguments. I₁₆..I₂₁ are `NIntegrate[BuchF[(1-t-u-v-w)/v]/(t u v^2 w), {t,u,v,w} ∈ D_n]`.
+- **Reproduced.** Monte Carlo with ω := 1 below 1 (our ω elsewhere, 6·10⁶ points) gives
+  I₁₆..I₁₉ = 1.3167e-4, 3.1498e-4, 2.6866e-4, 1.6318e-4 (±3e-7). The paper prints 1.314e-4, 3.15e-4, 2.69e-4 and
+  1.64e-4.
+- **What is true (Proved here, elementary; possibly folklore).**
+  - On every D_n with n ≥ 16 we have t + u + v + w ≥ 4τ₂ = 0.8347. So the cofactor m ≤ x^{1−Σ} < x^{0.166} is smaller
+    than p₃ ≥ x^{0.2087}. Since m has no prime factor < p₃, this forces **m = 1**.
+  - Hence the switched set B_n consists of the numbers p₁p₂p₃p₄ − 2 ≤ x, and the true ω-part of every I_n
+    (n ≥ 16) is 0.
+  - The m = 1 terms are not negligible when the product of the four primes can reach x:
+    |B_n| ~ (x/log x)·δ_n, where δ_n = ∫ dt du dv/(t u v w) with w = 1 − t − u − v and (t,u,v,w) ∈ D_n.
+- **Values (closed-form inner integral plus quad; an independent Monte Carlo with 2·10⁷ points agrees to 3σ).**
+
+| n | δ_n (true) | paper prints | sign of the error |
+|---|---|---|---|
+| 16 | 0 (4τ₃ = 0.9836 < 1, so no product reaches x) | 1.314e-4 | over |
+| 17 | 6.3566e-6 | 3.15e-4 | over |
+| 18 | **4.6885e-4** | **2.69e-4** | **under** |
+| 19 | 1.0773e-4 | 1.64e-4 | over |
+| 20 | 0 (min sum τ₂ + 4τ₃ = 1.192 > 1, so the set is empty) | ≤ 2.70e-6 | over |
+| 21 | 0 (min sum 6τ₃ = 1.475 > 1, so the set is empty) | ≤ 5.50e-9 | over |
+| total | 5.8293e-4 | 8.80e-4 (table); 8.79e-4 (notebook) | over in total |
+
+- **Direct count.** We counted the products for Γ₁₈ exactly, #{p₁<p₂ in [x^τ₂, x^τ₃), p₃<p₄ in [x^τ₃, x^ρ),
+  p₁p₂p₃p₄ ≤ x}, at x = 10¹⁰, 10¹², 10¹⁴: 273 691, 26 210 570 and 2 530 614 533.
+  - These counts match the finite-x continuous model ∫ x^{Σ} dt du dv dw/(tuvw) to ratios 0.82, 0.88 and 0.95, rising
+    toward 1.
+  - The model's normalised value tends slowly to δ₁₈ = 4.69e-4 (5.5e-4 at x = 10²⁰⁰).
+  - All of these are well above the paper's 2.69e-4.
+- **Consequence.**
+  - One printed term (I₁₈) is **too small**, which is the unsafe direction. But the printed total of I₁₆..I₂₁ exceeds
+    the true total by about 2.97e-4, so the final inequality still holds.
+  - Correcting the total lowers C by about G(1/5)·2.97e-4/(5e^γ) ≈ 2.0e-4, from 3.299556 to about **3.29936**
+    (float, pending §5). This is a bookkeeping slack, not new mathematics.
+  - It is not a record: the unrefereed preprints claim 3.2290 (Lichtman 2023) and 3.203 (Pascadi 2025).
+  - Whether the same ω := 1 convention enters those preprints (same 21-term inequality) has **not** been checked.
+- **Label.** Computed (float64, two methods) and Proved here (elementary counting). The finding needs outside expert
+  review before it is quoted. Flagged as a minor (c) item in notes/flags-for-jerry.md: the paper's theorem is
+  unaffected.
+
+## 4. Misprints / slips noticed (minor; Literature, read in the source)
+1. p.29: "F(s) = 2e^γ/s·[1 + ∫₂^{s−1} f(t)dt]" should be sF(s) = 2e^γ + ∫₂^{s−1} f(t) dt. The printed form does not tend
+   to 1; Theorem 2.10 and the notebook use the standard F.
+2. After (6.21): "Σ G_n ≤ 28.34581". The table on p.35 sums to 28.346282 and the notebook prints 28.3452804. The table
+   values reproduce (6.22) 3.30041 and (6.24) 3.299553.
+3. (6.24) prints 3.299552; the notebook's final output is 3.2995562633. Theorem 1.2's 3.29956 is still ≥ both.
+4. "Σ I_n ≤ 0.174404": the table entries sum to 0.1744047 (rounding); the notebook gives 0.1744032.
+5. p.32, the |B| integral after (6.19) runs over τ₁ < t₁ < t₂ < t₃ < τ₂, but D₉ has upper limit τ₃ (found by Program 2).
+6. G₁ is low by 7.0e-4 and G(1/5) high by 4.3e-5 (§5). The table's G entries, not "28.34581", are what reproduce (6.22).
+
+## 5. G-table (two programs) and the constant
+- **Programs.**
+  - Program 1 (main session; `lichtman_Gn*.py`, parts in `lichtman_Gn_parts.jsonl`, assembly in
+    `lichtman_assemble.py/.out`).
+  - Program 2 (fresh-context helper; written from the paper alone; plane splitting; `code/twinupper/indep/`). It
+    reached the same 1/c reduction independently.
+  - The two agree on every G to ≤ 3e-11. Program 1 is stable to 1e-11 under a change of Gauss order (24 → 40) and of
+    tolerance (1e-10 → 1e-12).
+
+| | ours (both programs) | paper table | notebook |
+|---|---|---|---|
+| G₁ = 4G(ρ′)+G(τ₁) | **39.0023318** | 39.00163 | 39.0016252 |
+| G₂ | −5.5910004 | −5.591009 | |
+| G₃ | −3.9865366 | −3.986553 | |
+| G₄ | −5.0604926 | −5.060499 | |
+| G₅ | 1.8641338 | 1.864133 | 1.8641329 |
+| G₆ | 0.7411801 | 0.741181 | 0.7411801 |
+| G₇ | 0.4536627 | 0.453663 | 0.4536625 |
+| G₈ | 0.9237344 | 0.923736 | 0.9237356 |
+| G₀ | −3.6839309 | | −3.6839474 |
+| G(1/5) | 5.9923273 | ≤ 5.99237 | 5.9923694 |
+| G₂^Wu | −5.5986586 | ≤ −5.598667 | −5.5986674 |
+| Σ G_n | 28.3470133 | ≤ 28.34581 | 28.3452804 |
+
+- **The difference is in G₁.** Ours is 7.1e-4 above the notebook's.
+  - Probable cause: in G(c) the notebook evaluates terms of size about (1/ε)·½log²(c/ε) ≈ 4·10³ that cancel down to
+    about 8. It does this with NIntegrate at WorkingPrecision 15 and the default PrecisionGoal (about 7-8 digits), so
+    an absolute error of order 10⁻⁴ per G is expected.
+  - Our reduction G(c) = 1/c + R(c) has no cancellation. This explanation is a hypothesis: we did not run the
+    notebook.
+  - G₂..G₄ and G(1/5) differ by 1e-5 to 4e-5, in both directions.
+- **The constant (6.24)** uses Σ G with G₂ → G₂^Wu: C = (Σ_{n≠2} G_n + G₂^Wu + G(1/5) Σ I_n)/(5e^γ).
+
+| inputs | C |
+|---|---|
+| paper's printed numbers | 3.299552 (notebook 3.2995563) |
+| our G's + printed I₁₆..I₂₁ (ω := 1) | 3.299636 (above 3.29956: the G correction alone would break the stated value) |
+| **our G's + true I₁₆..I₂₁ (m = 1 counts)** | **3.299434** |
+
+- **Net effect.** The two corrections pull in opposite directions: +7.9e-5 from G₁ and −2.0e-4 from the I's.
+  - With both applied, Lichtman's Theorem 1.2 (π₂(x) ≤ 3.29956 Π(x)) **holds** under its stated inputs, with about
+    1.3e-4 to spare.
+  - Labels: Computed (float64, two independent programs; not interval-certified); the analytic inputs are the paper's
+    (Literature).
+- **2023 preprint.** Its I₁₆..I₁₉ understate the true m = 1 counts by 1.8e-4 in total (§3; adversarial audit below).
+  - This alone moves (7.13) from 3.22899 to 3.22911, above the stated 3.2290.
+  - Its G's (different θ(t), Kim-Sarnak) were **not** recomputed. The G₁-type cancellation could move the value
+    either way. So the honest statement is "the printed computation does not establish 3.2290; the true value of the
+    method is open (≈ 3.2291 ± 10⁻³)". It is unrefereed and needs outside expert review.
+  - Pascadi's 3.20254 shares these I's: +1.2e-4 from the I's, still below his stated 3.203. His G's were not
+    recomputed.
+
+## 6. Audit (fresh-context, adversarial; Session 91)
+- **Claims (1)-(3) of §3 hold.** "I could not break the claim."
+- **(1) m = 1 is forced.** The maxima of 1−Σ on D₁₆..D₁₉ (0.165, 0.128, 0.092, 0.100) lie below the sifting prime's
+  exponent. Nothing in (6.17)-(6.20) or Lemma 6.2 excludes m = 1.
+- **ω := 1 is not a structural upper bound.** For X < y the true count of rough m ≤ X is exactly 1, not X/log y.
+  Whether the notebook's value is too high or too low is a numerical accident.
+- **The notebook's regions are wrong as well as its ω.** Its D₁₆..D₂₁ do not impose Σ < 1, and BuchF returns 1 at
+  negative arguments, so the notebook also integrates over prime products above x.
+- **Numbers.**
+  - Its independent δ values match ours to 6 digits (2021: 0, 6.3566e-6, 4.68851e-4, 1.07726e-4; 2023: 0,
+    1.45372e-5, 7.34166e-4, 3.34320e-4).
+  - Its direct prime count for D₁₈ (x = 10¹²..10¹⁶) is within 3-13% of the finite-x integral. Convergence to δ is very
+    slow, which does not matter for an asymptotic theorem.
+  - For 2023 it gets (7.13) → 3.229113.
+- **2023 Goldbach (7.15) is unaffected.** There Σ ≤ 0.9385 on D₁₆..D₁₉ and min Σ = 1.101 on D₂₀, so the true terms are
+  O(x^0.94). The printed ones are overestimates, so (7.15) is conservative.
+- **Uncertain.** The 2023 I₉..I₁₅ were not recomputed, and the 2023 (6.1) analogue was not read line by line.
+- Scripts: /tmp/claude-0/audit/ (not committed; the δ code is reproduced by `lichtman_delta.py`).
+
+## 7. What this means for the 14 Dec review (proposal §3)
+- **Feasibility.** The certified reproduction looks feasible. Every printed number of §6.2 is reproduced or explained
+  by two float programs in one run (about 1 h of compute).
+- **The pilot already found two real slips** in the refereed computation (G₁ and the I₁₆..I₂₁ convention). They cancel
+  in sign, so the theorem stands. In the 2023 preprint the I-slip alone breaks the 4th decimal of the stated constant.
+- **Next step, if the review adopts it.**
+  1. Interval versions of Programs 1 and 2 (arb/flint): F and f via rigorous DDE enclosures, the R-integrals with
+     validated quadrature.
+  2. Then the 2023 G's under Kim-Sarnak θ, to settle 3.2290 vs 3.2291.
+- **Novelty.** This is verification work, not a record. The best claimed constants (3.2290, 3.203) are unrefereed and
+  use stronger inputs.

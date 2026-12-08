@@ -1,5 +1,34 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-08 (Session 91) — (c) Numerical slips in Lichtman's twin-prime upper-bound computations: the refereed 3.29956 survives; the 2023 preprint's 3.2290 is not established by its printed computation (about 3.2291)
+- **What.** We recomputed every number in §6.2 of J. D. Lichtman, arXiv:2109.02851v2 (Algebra Number Theory 19 (2025)),
+  π₂(x) ≤ 3.29956 Π(x), with two independent float programs. We also read his openly posted Mathematica notebook as text.
+  - (i) The four-prime switched terms I₁₆..I₂₁ are computed with the Buchstab function set to 1 below argument 1
+    (`BuchF[...] := Piecewise[..., 1]`) and over regions where the product of the primes exceeds x.
+    - In truth the cofactor must be m = 1, and the correct terms are the counts of p₁p₂p₃p₄ ≤ x.
+    - For 2021 the true values are 0, 6.36e-6, 4.69e-4, 1.08e-4, 0, 0. The printed ones are 1.31e-4, 3.15e-4,
+      2.69e-4, 1.64e-4, ≤2.7e-6, ≤5.5e-9. So I₁₈ is understated, but the printed total is conservative.
+  - (ii) G₁ is 7.0e-4 too small, probably from adaptive quadrature on terms of size about 4·10³ that cancel.
+  - Net for the refereed theorem: corrected constant 3.299434. So **3.29956 holds**; the two slips have opposite signs.
+  - The 2023 preprint (arXiv:2309.08522v1, Thm 1.1, 3.2290) uses the same notebook convention. There the true m = 1
+    terms exceed the printed ones by 1.8e-4, so (7.13) 3.22899 becomes **3.22911 > 3.2290** (its G's not recomputed).
+  - Pascadi's 3.203 (arXiv:2505.00653v2) keeps its slack (about 3.2027 after the I correction).
+- **Why it might matter.** Small. These are corrections at the 4th-5th decimal of upper-bound constants. Nothing about
+  twin-prime existence; the twin prime conjecture is open. It is the first concrete output of the candidate
+  "certified twin upper-bound constant" programme for the 14 Dec review. It is **not** a new bound or record.
+- **Evidence label.** Computed (float64, two independent programs agreeing to ≤ 3e-11 on every G and I₉..I₁₅; not
+  interval-certified) + Proved here (elementary: m = 1 forced; counting normalisation) + Literature (paper and
+  notebook read).
+- **Checked.**
+  - Program 1 (main session, code/twinupper/) and Program 2 (fresh-context helper, code/twinupper/indep/).
+  - Monte Carlo reproductions of the notebook's I₁₆..I₁₉, and a direct prime count for Γ₁₈ to 10¹⁴ (helper: 10¹⁶).
+  - A fresh-context adversarial audit (could not break claims (1)-(3); also: the 2023 Goldbach bound (7.15) is
+    unaffected).
+- **Not checked.** The 2023 G's (Kim-Sarnak θ), so the true 2023 value could move by about ±10⁻³ either way. The
+  analytic inputs of either paper. No interval certification yet.
+- **Files.** notes/twin-upper-lichtman-pilot.md; code/twinupper/.
+- **Needs outside expert review:** yes (low-medium priority). Nothing has been sent to anyone.
+
 ## 2026-12-04 (Session 80) — (minor) Two printed slips in the Apollonian-packing literature: Sarnak's 2007 letter to Lagarias, eq. (21), and the Fuchs–Sanden constant 1.646 (should be 1.6493)
 - **What.** (i) Sarnak's letter (p. 7, eq. (21)) prints B₀ = (a+d−c)/2; his own (15) gives (a+b+d−c)/2, and the
   parametrisation checks exactly only with the latter (rendered page inspected). (ii) The constant c in Fuchs–Sanden's
