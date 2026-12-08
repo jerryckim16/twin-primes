@@ -17,7 +17,7 @@ Script: `code/parity/decoupling_Dplus_check.py`, output `.out` (python3 -I, nump
 - Part (i): **proved** (given card P's P4 (b)–(d) through Lemma N, as Theorem D). No parity-sensitive input.
 - Part (ii): **located** (first unresolved lemma below; Heuristic: elementary, but not proved here).
 
-## New lemmas (Proved here; elementary)
+## New lemmas (Proved here; elementary; Lemma TT is a re-proof of Ingham's 1927 asymptotic with congruence conditions added [audit])
 Notation as card D. X(n) = τ(n)τ(n+2), L = log N, h_q = 1_{q|n} − 1/q, h′_q = 1_{q|n+2} − 1/q; q ≠ q′ odd primes ≥ 5.
 C₀ = 9/π² (Ingham's constant (6/π²)σ₋₁(2); Literature: Ingham 1927, not reopened here; not needed, since Lemma TT
 re-proves the asymptotic).
@@ -27,7 +27,7 @@ may be absent). Then Σ_{n≤N} X(n)w(n) = H(w)·N L² + O_w(N L), where H is li
 H(1) = C₀, H(1_{q|n}) = C₀R_q, H(1_{q|n}1_{q′|n+2}) = C₀R_qR_{q′}, with R_p = (2p−1)/(p(p+1)). Hence
 H(h_q) = C₀(q−2)/(q(q+1)) ≤ C₀/q and H(h_qh′_{q′}) = C₀(q−2)(q′−2)/(q(q+1)q′(q′+1)) ≥ C₀/(2qq′) for q, q′ ≥ 11.
 *Proof.*
-- Hyperbola: τ(m) = 2A(m) + 1_□(m), A(m) = #{d | m : d < √m}. The terms with a square cost ≤ Σ_{j≤√(N+2)} τ(j²−2) = o(N).
+- Hyperbola: τ(m) = 2A(m) + 1_□(m), A(m) = #{d | m : d < √m}. The terms with a square cost ≤ Σ_{j≤√(N+2)} (τ(j²−2) + τ(j²+2)) = o(N) [audit slip: the τ(j²+2) sum added].
 - Σ_n w A(n)A(n+2) = Σ_{d,e≤√(N+2)} Σ_{n≤N, d|n, e|n+2, n>d², n+2>e²} w(n). Each inner sum is a sum over an interval
   in finitely many residue classes: (N − max(d², e²−2))⁺·g_w(d,e) + O_w(1), with g_w(d,e) the (signed) density of
   w on {d | n, e | n+2}. The O(1)s cost O(N). Since |g_w(d,e)| ≤ C_w·(d,e)/(de)·1_{(d,e)|2}, the max-terms cost
@@ -76,6 +76,11 @@ s = (|b| + |c|)L, e = |d|L². By Lemma TT (w = 1) and card D, EX ≤ 2L² and E�
   (E|τ̃| ≤ 2Eτ, E|X̃| ≤ 2EX ≤ 4L²).
 - *Case 2: e < (A + s)/κ and A < 4s.* Card D's Case 2 with the test h_{q₀} gives |E[(R₀ + bτ̃ + cτ̃₂)h_{q₀}]| ≥ s/(6q₀).
   The new term: |d·E[X̃h_{q₀}]| ≤ |d|(C₀L²/q₀ + O(L)) ≤ 1.01C₀e/q₀ ≤ 1.01C₀·5s/(κq₀) ≤ s/(30q₀). So E|Z| ≥ s/(8q₀).
+- *Twin removal [audit gap].* Lemmas TT and T2 are stated over all n ≤ N; the theorem averages over non-twins. Removing
+  the twins (|w| ≤ 1, X = 4, τ = 2 there, density ρ = O(1/L²)) changes E[Xw] by O(ρ) and E[τw] by O(ρ), and the
+  normalisation 1/(1 − ρ) changes them by O(ρL²) = O(1) and O(ρL) = o(1): within the o(L²) and o(L) errors used above.
+- *Side conditions [audit slips].* Case 1 uses 2.1s ≥ 2s(1 + 2/L), so N₀ includes log N ≥ 40. When Case 2 uses
+  h′_{q₀} (|c| > |b|), it needs H(h′_{q₀}) = C₀(q₀−2)/(q₀(q₀+1)), the same value by the symmetry n ↔ n+2 of Lemma TT.
 - In each case E|Z| ≥ c(A + s + e) (using A + s < (1 + κ)e in Case E, s ≤ A/4 and e < 2A/κ in Case 1, A < 4s and
   e < 5s/κ in Case 2). ∎
 
@@ -90,7 +95,7 @@ Run: `OMP_NUM_THREADS=3 python3 -I code/parity/decoupling_Dplus_check.py > code/
 - **A (Lemma TT), N = 10⁵, 10⁶, 10⁷.** (E[Xw] − H(w)L²)/L is nearly constant in N for all 7 weights (A2, 7 PASS;
   e.g. w = 1: +1.406, +1.424, +1.438), as an O(L) error term predicts. A1 (criterion fixed in advance: relative error
   decreasing and < 0.3 at 10⁷) PASSES for 6 weights and **FAILS for w = h₁₁h′₁₃** (0.509, 0.440, 0.393): there H is
-  small (0.0043·L²) and the secondary term −0.024L is 39 % of it at L = 16. The decrease is as predicted; the 0.3
+  small (0.0038·L²) [audit slip: was 0.0043] and the secondary term −0.024L is 39 % of it at L = 16. The decrease is as predicted; the 0.3
   threshold was too tight for this weight. Not a counterexample (the error is visibly O(L)); recorded as a FAIL.
 - **B (Lemma T2).** The O(1) remainders are within 2/(qq′) at all three N (4 PASS). Scale separation at 10⁷:
   E[Xw] exceeds (L·min(q,q′)/4)·max(|E[τw]|, |E[τ₂w]|) (4 PASS).
@@ -123,3 +128,12 @@ reasons. It is not progress on twins. The twin prime conjecture remains open.
 The model-problem line (P → P4 at τ → D → D⁺) now yields modest, correct, possibly folklore extensions, each one class
 larger. Part (ii) would be one more of the same. Recommendation: close the line after D⁺ (at most one remark-level
 mention), unless the review sees a target with a provable statement that says something new about minorant classes.
+
+## Audit [audit]
+Fresh-context audit: `2026-12-08-decoupling-Dplus-audit.md`. Verdict **holds with repairs**: 0 errors, 1 gap (twin
+removal, written above), 1 overstatement (Lemma TT is Ingham's asymptotic re-proved, now labelled), 4 slips (square
+term, log N ≥ 40, symmetric H for h′, the 0.0038; all applied), 2 style (the QQ′ factor (1+1/q)(1+1/q′) is not needed;
+D2 "ratio increases with N" is not predicted by the theorem, only an observation). The auditor recomputed κ_p at an
+odd prime, at 2 and at q with q | n by exact enumeration, the T2 coefficient (exactly −4/1225 at (5,7)), and every
+inequality of the case split. No parity-sensitive input. "Possibly folklore" stands (5-minute search: nothing on this
+exact statement).

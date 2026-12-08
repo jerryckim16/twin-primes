@@ -22,13 +22,18 @@ review decides; nothing here changes the programme by itself. The twin prime con
   parity, and this is the twin-prime quantity where sieve optimisation is still live.
 - Why it fits: it uses the project's existing machinery (exact certification of sieve variational problems, two
   independent programs, distribution inputs of the BV / Bombieri-Friedlander-Iwaniec type already carded for 186).
-- Literature first (not done; never cite from memory): the known values (Chen 1978; Wu 2004; any later improvement,
-  e.g. by Lichtman) must be opened and read before a target is set. If the best value already uses inputs we cannot
-  check, the item becomes a reproduction rung, like 236.
+- Literature scoping DONE (helper, S90): notes/twin-upper-constant-scoping.md (read in the sources, with SHA-256 of the
+  PDFs). Best refereed: C = 3.29956 (Lichtman, Algebra Number Theory 19(1), 2025; arXiv:2109.02851v2 Thm 1.2; only the
+  arXiv version was read in full). Claimed (preprints): 3.2290 (Lichtman, arXiv:2309.08522v1) and 3.203 (Pascadi,
+  arXiv:2505.00653v2), with stronger level inputs. Wu 2004: 3.3996 (refereed). All are floating-point Mathematica
+  computations; none is certified. Lichtman 2025 prints every parameter and every term (about 30 numbers).
+- Main risk: Wu's H_{4/7}, imported by Lichtman as a numerical step function; exact reproduction either takes it as an
+  input or reimplements Wu's recursion. A certified re-optimisation under the same refereed inputs would be a
+  certification contribution, not a record (it would sit above the unrefereed 3.2290 and 3.203).
 - Success: reproduce the best refereed C exactly (two programs). Stretch: a certified small improvement from a better
   weight choice under the same inputs, flagged and labelled "needs outside expert review".
 - No-go: reproducing the refereed value needs unpublished numerics, or more than 3 runs of new code.
-- Time box: 1 run of literature reading and scoping, then the review decides.
+- Time box if adopted: 3 runs for the certified reproduction of 3.29956 (H_{4/7} taken as a stated input first).
 
 ## 4. Other options considered (lower value)
 - Variable-coefficient D⁺ (part (ii)): see §1.
