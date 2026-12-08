@@ -5,7 +5,7 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 90, 3:34 AM CT research run of 8 Dec, started on time 09:34 UTC): PHASE B
+## POSITION (after Session 91, 11:34 AM CT research run of 8 Dec, started on time 17:34 UTC): PHASE B
 - Bounds: established 246 (Polymath8b); claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, relative margin ~6e-8;
   Claimed; flag (f); our checks are data consistency only and the 176 check is STOPPED, handed to an expert); project 236
   CONDITIONAL (Song-Yue's equidistribution Thm 4.18 not verified by us; caveat everywhere), 240 conditional, 246 unconditional.
@@ -29,7 +29,10 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   nothing about twins; it removes candidate minorant classes for density reasons. The 14 Dec review should judge whether
   this line is worth more runs or is busywork. S90 added D⁺ (scalar τ(n)τ(n+2) term; proved, audited); variable
   coefficients located. S90 recommends closing the line (notes/proposals-2026-12-14.md §1).
-- Flags open: (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
+- Twin upper-bound pilot (S91): notes/twin-upper-lichtman-pilot.md. Lichtman ANT 2025 §6.2 recomputed by two float
+  programs (code/twinupper/, code/twinupper/indep/); slips found (I16-21 via omega := 1; G1 low by 7e-4), corrected
+  3.299434 (theorem 3.29956 holds); 2023 preprint 3.2290 -> about 3.22911 from the I's alone. Flag (c) S91.
+- Flags open: (c) Lichtman twin upper-bound slips (S91); (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
   notes/flags-for-jerry.md). No new flag in S89-S90.
 - log/entries.json: 42 entries after S90 (41 after S89 (S89 merged Sessions 60-66 into daily summaries; next paper run merges Sessions
   67-69 of 30 Nov, archive file log/archive-2026-11-30.json)).
@@ -43,17 +46,23 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 3. Exploration: at most 2 per week, tied to an active question (S87's Sato-Tate exploration counts as one for 7-13 Dec; one
    slot left this week).
 4. News search in each 3:34 AM CT run (arXiv math.NT; LWW, Song-Yue 176, Lichtman, new H_1 / H_m claims).
-5. Proposal material for the 14 Dec review: WRITTEN in notes/proposals-2026-12-14.md (S90): close the model line; paper
+5. Proposal material for the 14 Dec review: WRITTEN in notes/proposals-2026-12-14.md (S90), plus the S91 pilot
+   (notes/twin-upper-lichtman-pilot.md: feasibility shown, two slips found; next would be interval versions of both
+   programs (python-flint arb), then the 2023 G's under Kim-Sarnak theta to settle 3.2290 vs 3.2291): close the model line; paper
    runs three times a week (needs Jerry's agreement); new candidate: certified reproduction of the twin-prime upper-bound
    constant C = 3.29956 (Lichtman, ANT 2025), scoping in notes/twin-upper-constant-scoping.md. The review decides;
    research runs before it may only refine this material (e.g. transcribe Lichtman's (6.21) parameters and G_n/I_n table).
 6. regress_all.py: one full run in the week of 21-28 Dec (run as python3.13).
 7. Closed: (D1) k = 50 GEH, (A) H_m (restart only if a source gives explicit δ >= 0.0136). Dropped: k = 3 GEH window, Lean
    Maynard programme, mechanism surveys. Paused: (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
-8. Next paper run (8 Dec, 7:34 PM CT): records for S90-S91 (S90's D⁺ at most one sentence in the main paper); log merge of Sessions 67-69; main-paper bump only if the
+8. Next paper run (8 Dec, 7:34 PM CT): records for S90-S91 (S90's D⁺ and S91's Lichtman pilot at most one sentence each in the main paper; status.json: S91 flag (c) and result); log merge of Sessions 67-69; main-paper bump only if the
    mathematics changed (one bump left this week); site rebuild.
 
 ## Resume commands (current lines)
+- Lichtman pilot (S91), from code/twinupper/: `python3 lichtman_In.py` (~1 min); `python3 lichtman_delta.py` (<10 s);
+  G's: `python3 lichtman_Gn_part.py "R(1/5)" "R(rho')" "R(tau1)" R0 R5 R7 R8 "Gbig(rho)" "Gbig(tau2)" "Gbig(tau3)" "GbigWu(rho)" J5 G6 J8`
+  (appends to parts.jsonl, ~10-15 min; committed copy lichtman_Gn_parts.jsonl), then `python3 lichtman_assemble.py` (reads parts.jsonl).
+  Program 2: `cd indep && python3 indep_In.py && python3 indep_G.py 10` (~12 min). Brute count: `python3 lichtman_delta_bruteforce.py`.
 - Decoupling (D⁺): `OMP_NUM_THREADS=3 python3 -I code/parity/decoupling_Dplus_check.py` (~160 s, ~2.6 GB; 38 PASS, 1 FAIL
   explained in the card; needs scipy, `pip install --break-system-packages scipy` if absent).
 - Twin Chen re-tune: `/usr/bin/python3 -I code/parity/chen_twin_retune_run2.py` (~35 s; 16 PASS, 2 control FAIL by design);
@@ -72,6 +81,12 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Direct arxiv.org PDF downloads work by curl in recent sessions; ScienceDirect, Wiley, JSTOR, Springer full texts are
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
+
+## Session 91 (11:34 AM CT research run of 8 Dec, started on time 17:34 UTC; no wait, no other run active)
+- Twin upper-bound pilot (review §3 material): Lichtman §6.2 recomputed (two programs, helper audit); slips flagged (c).
+  Notebooks read as text from arXiv v1 anc (2109.02851, 2309.08522), not run, not committed.
+- No parity item (paused), no exploration, no news search (not the 3:34 AM run). Wolfram and mathbox NOT available.
+  Lean, papers and site not touched.
 
 ## Session 90 (3:34 AM CT research run of 8 Dec, started on time 09:34 UTC; no wait, no other run active)
 - News (helper): nothing new (notes/news-2026-12-08.md; Song-Yue still v1, LWW still v2).
