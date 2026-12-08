@@ -98,3 +98,38 @@ if __name__ == "__main__":
     # omega(3.5) by mpmath directly: 3.5 w = 1 + int_1^2 dt/t + int_2^2.5 (1+log(t-1))/t
     v = (1 + mp.log(2) + mp.quad(lambda t: (1 + mp.log(t - 1)) / t, [2, 2.5])) / 3.5
     print("omega(3.5)", omega(np.array([3.5]))[0], float(v))
+
+
+# ---- fast evaluation: per-cell cubic Hermite on a grid of step 1/1000 aligned with the integers (kinks of F, f
+# ---- at integers are cell boundaries; each cell uses one-sided derivatives from its own Chebyshev piece).
+def _hermite_table(tab, lo, hi, h=1e-3):
+    from numpy.polynomial import chebyshev as C
+    n_per = int(round(1 / h))
+    V0, V1, D0, D1 = [], [], [], []
+    for k in range(lo, hi):
+        c = tab[k]; dc = C.chebder(c) * 2.0  # d/dx of c(2x-1)
+        x = np.arange(n_per + 1) / n_per
+        v = C.chebval(2 * x - 1, c); d = C.chebval(2 * x - 1, dc)
+        V0.append(v[:-1]); V1.append(v[1:]); D0.append(d[:-1]); D1.append(d[1:])
+    return lo, h, np.concatenate(V0), np.concatenate(V1), np.concatenate(D0), np.concatenate(D1)
+
+
+def _hermite_eval(tb, s):
+    lo, h, V0, V1, D0, D1 = tb
+    y = (s - lo) / h
+    i = np.clip(np.floor(y).astype(int), 0, len(V0) - 1)
+    x = y - i
+    x2, x3 = x * x, x * x * x
+    return ((2 * x3 - 3 * x2 + 1) * V0[i] + (x3 - 2 * x2 + x) * h * D0[i] + (-2 * x3 + 3 * x2) * V1[i]
+            + (x3 - x2) * h * D1[i])
+
+
+_FT = _hermite_table(T.f, 1, SMAX)
+
+
+def f_fast(s):
+    s = np.asarray(s, dtype=float)
+    out = np.where(s >= SMAX, 1.0, 0.0)
+    m = (s >= 2.0) & (s < SMAX)
+    out[m] = _hermite_eval(_FT, s[m])
+    return out

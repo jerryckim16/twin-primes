@@ -13,11 +13,11 @@ where every R is the triple integral of (1 - f((theta(t,u,v)-t-u-v)/v)) dv du dt
 of the corresponding f-term in the paper."""
 import numpy as np
 from scipy.integrate import quad
-from sieve_functions import F, f, EG2
+from sieve_functions import F, f, EG2, f_fast
 
 rho, rhop, t1, t2, t3, eps = 0.27195, 0.12313, 0.16288, 0.20867, 0.24589, 0.002
 GL_X, GL_W = np.polynomial.legendre.leggauss(24)
-TOL = dict(epsabs=1e-8, epsrel=1e-8, limit=200)
+TOL = dict(epsabs=1e-10, epsrel=1e-10, limit=200)
 
 
 def th1(t):
@@ -63,7 +63,7 @@ def inner_v(lo, hi, t, u):
             (a1, b1), (a2, b2) = P[i][0], P[j][0]
             if b1 != b2:
                 v = (a2 - a1) / (b1 - b2)
-                if lo < v < hi:
+                if lo < v < hi and abs(a1 + b1 * v - theta3(t, u, v)) < 1e-13:
                     cuts.add(v)
     cuts = sorted(cuts)
     pts = set(cuts)
@@ -77,7 +77,7 @@ def inner_v(lo, hi, t, u):
                 best = (al, be)
         al, be = best
         # arg = (al - t - u + (be-1) v)/v = k  <=> v = (al-t-u)/(k + 1 - be)
-        for k in range(1, 17):
+        for k in (2, 3, 4, 5, 6, 8, 16):
             den = k + 1 - be
             v = (al - t - u) / den
             if a < v < b:
@@ -88,7 +88,7 @@ def inner_v(lo, hi, t, u):
     a, b = a[keep], b[keep]
     x = (0.5 * (b - a))[:, None] * GL_X[None, :] + (0.5 * (a + b))[:, None]
     th = theta3v(t, u, x)
-    g = (1 - f((th - t - u - x) / x)) / (x * x)
+    g = (1 - f_fast((th - t - u - x) / x)) / (x * x)
     return float(np.sum((0.5 * (b - a))[:, None] * GL_W[None, :] * g))
 
 
