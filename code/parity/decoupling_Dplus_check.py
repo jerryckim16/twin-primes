@@ -12,7 +12,8 @@ Parts
   A  Lemma TT: E[X w] = H(w) L^2 + O_w(L), L = log N, for w in {1, 1_{q|n}, h_q, h_q h'_q'}, N = 1e5, 1e6, 1e7
   B  Lemma T2 (product test): E[tau w] = -(q-1)/(q^2 q'^2) L + O(1), E[tau(n+2) w] = -(q'-1)/(q^2 q'^2) L + O(1)
   C  Lemma QQ': max over the 96 W_1 monomials of |E[m h_q h'_q']| is O(1/(q^2 q'^2))
-  D  probe of (D+): L1 minimisation of E|Z| subject to E_T Z = 1 over V_1+ (35 features), N = 1e4, 1e5, 1e6
+  D  probe of (D+): L1 minimisation of E|Z| subject to E_T Z = 1 over V_1+ (35 features), N = 1e4, 3e4
+     (HiGHS interior point; larger N is too slow for a full LP with one variable per n)
   E  controls (must fail)
 Labels: PASS/FAIL lines; [Control] PASS means the false claim failed as required; [Info] lines are not counted.
 """
@@ -258,7 +259,7 @@ def l1_ratio(N, with_X=True, with_tau=True):
     A_eq = csr_matrix(np.concatenate([Gt.mean(axis=0), np.zeros(m)])[None, :])
     c = np.concatenate([np.zeros(k), np.ones(m) / m])
     res = linprog(c, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=[1.0],
-                  bounds=[(None, None)] * k + [(0, None)] * m, method="highs")
+                  bounds=[(None, None)] * k + [(0, None)] * m, method="highs-ipm")
     if res.status != 0:
         return None, rho
     return res.fun / (2 * rho), rho
@@ -266,16 +267,16 @@ def l1_ratio(N, with_X=True, with_tau=True):
 
 ratios = {}
 if have_scipy:
-    for N in [10 ** 4, 10 ** 5, 10 ** 6]:
+    for N in [10 ** 4, 3 * 10 ** 4]:
         t1 = time.time()
         r1, rho = l1_ratio(N, with_X=True)
         r0, _ = l1_ratio(N, with_X=False)
         ratios[N] = (r0, r1)
         print(f"[Info] N={N:.0e}: rho={rho:.5f}; min E|Z|/(2 rho |E_T Z|): V_1 (34 feat.) {r0:.4f}, "
               f"V_1+ (35 feat., + tau tau2) {r1:.4f}  ({time.time() - t1:.0f}s)")
-    check("D1 L1 probe: min ratio for V_1+ > 1 at N = 1e4, 1e5, 1e6 (illustration; asymptotics invisible here)",
+    check("D1 L1 probe: min ratio for V_1+ > 1 at N = 1e4, 3e4 (illustration; asymptotics invisible here)",
           all(ratios[N][1] is not None and ratios[N][1] > 1 for N in ratios))
-    check("D2 L1 probe: min ratio for V_1+ increases with N", ratios[10 ** 4][1] < ratios[10 ** 5][1] < ratios[10 ** 6][1])
+    check("D2 L1 probe: min ratio for V_1+ increases from N = 1e4 to 3e4", ratios[10 ** 4][1] < ratios[3 * 10 ** 4][1])
     check("D3 L1 probe: adding tau tau2 cannot raise the minimum (sanity: V_1+ ratio <= V_1 ratio + 1e-6)",
           all(ratios[N][1] <= ratios[N][0] + 1e-6 for N in ratios))
 

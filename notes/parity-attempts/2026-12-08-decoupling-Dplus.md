@@ -85,7 +85,7 @@ upper-and-lower asymptotic for a divisor correlation in residue classes (no prim
 
 ## Computations (Computed; `code/parity/decoupling_Dplus_check.out`)
 Run: `OMP_NUM_THREADS=3 python3 -I code/parity/decoupling_Dplus_check.py > code/parity/decoupling_Dplus_check.out`
-(see the .out for the PASS/FAIL count and runtime; τ sieved to 10⁷).
+**38 PASS, 1 FAIL** (A1 at w = h₁₁h′₁₃, explained below), about 160 s wall, about 2.6 GB (τ sieved to 10⁷).
 - **L1–L2.** Local means by exact enumeration mod p^K (p = 2, 5, 7, 11, 13) agree with the closed forms.
 - **A (Lemma TT), N = 10⁵, 10⁶, 10⁷.** (E[Xw] − H(w)L²)/L is nearly constant in N for all 7 weights (A2, 7 PASS;
   e.g. w = 1: +1.406, +1.424, +1.438), as an O(L) error term predicts. A1 (criterion fixed in advance: relative error
@@ -96,8 +96,11 @@ Run: `OMP_NUM_THREADS=3 python3 -I code/parity/decoupling_Dplus_check.py > code/
   E[Xw] exceeds (L·min(q,q′)/4)·max(|E[τw]|, |E[τ₂w]|) (4 PASS).
 - **C (Lemma QQ′), N = 10⁶.** q²q′²·max_m|E[m h_qh′_{q′}]| over the 96 W₁ monomials is 1.1 to 2.8 for
   (q,q′) = (5,7) … (29,53) (5 PASS; the script's bound is cruder than the proof's).
-- **D (L¹ probe).** See the .out: min E|Z|/(2ρ|E_𝒯Z|) over 𝒱₁ (34 features, t-linear W-type monomials, τ, τ₂) and
-  𝒱₁⁺ (+X) at N = 10⁴, 10⁵, 10⁶ (HiGHS LP). Illustration only; N₀ is astronomically large.
+- **D (L¹ probe; float LP, HiGHS interior point, not certified).** min E|Z|/(2ρ|E_𝒯Z|) over 𝒱₁ (34 features:
+  t-linear W-type monomials, τ, τ₂) and 𝒱₁⁺ (+X): N = 10⁴: 1.8743 and 1.8739; N = 3·10⁴: 2.6766 and 2.6760 (3 PASS:
+  > 1, increasing, adding X does not raise it). The 10⁴ value matches card D's audit (1.87). Adding X lowers the
+  minimum only in the 4th digit. Larger N was too slow for a full LP (one variable per n; the first attempt at 10⁵–10⁶
+  was stopped). Illustration only; N₀ is astronomically large.
 - **Controls (must fail).** E1: "the product test sees X only at L²/(q²q′²)" fails. E2: C₀ = 6/π² (shift factor
   σ₋₁(2) = 3/2 omitted) fails.
 
