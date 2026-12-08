@@ -208,3 +208,11 @@
   Matomäki–Radziwiłł–Tao arXiv:1509.01545v2 Thm 1.4.
 - Tried (7 Dec 2026, Session 86 helper): doi.wiley.com returned HTTP 403.
 - Status: needed (low priority)
+
+## Y. Cai: "On Chen's theorem (II)", J. Number Theory 128(5) (2008) 1336-1357, doi:10.1016/j.jnt.2007.04.010; and Y. Cai: "A remark on Chen's theorem (II)", Chinese Ann. Math. Ser. B 29(6) (2008) 687-698, doi:10.1007/s11401-007-0234-8
+- Why: the refereed record for #{p <= x : p+2 = P_2} (1.123 and 1.13 times Π(x), after Wu 2004's 1.104), the threshold of
+  the twin Chen re-tune (notes/parity-attempts/2026-12-07-chen-twin-retune.md, run 2). Only the CAM-B abstract was read
+  (it says 1.13 improves Wu's 1.104); the units and the method were not read.
+- Tried (8 Dec 2026, Session 89 helper): https://www.sciencedirect.com/science/article/pii/S0022314X07001217 returned
+  HTTP 403; the Springer page for the CAM-B paper shows the abstract only ("This is a preview of subscription content").
+- Status: needed (low priority; the re-tune item is closed as inconclusive)

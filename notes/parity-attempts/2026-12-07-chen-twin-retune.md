@@ -115,3 +115,73 @@ Lemma 3.2 of [Li] and its weight inequality. [Li] S₃′, S₄′, S₆′, S�
 (not opened). The Buchstab-piece integrals carry no rigorous error bound: they rest on GL convergence and RQMC
 agreement, not on interval arithmetic. The cutoff F = f = 1 beyond s = 64 is justified only by the computed decay.
 No part of WZS §3 was audited.
+
+## Run 2 (8 Dec, Session 89)
+
+Twin prime conjecture: still OPEN. Nothing here is about p + 2 prime. Script: `code/parity/chen_twin_retune_run2.py`
+(engine `code/parity/chen_retune_engine.py`), output `code/parity/chen_twin_retune_run2.out`. Run command:
+`/usr/bin/python3 -I code/parity/chen_twin_retune_run2.py > code/parity/chen_twin_retune_run2.out`. Result: 16 PASS,
+2 FAIL (the two FAILs are the control lines, by design of the gate), 29 s script time (34 s wall), under 1 GB, deterministic.
+
+**Classification: inconclusive (control failed).** Our code does not reproduce WZS's L = 5.20025515 to 4 digits. Exact
+integrals give 5.20863 (+8.4e-3). A partial emulation of WZS's certificate programs gives 5.20224 (+2.0e-3). By the
+pre-stated rule I stopped there. No twin constant was certified. No record is claimed.
+
+### Read (curl + pdftotext into /tmp/claude-chen/; pages are PDF pages)
+- Literature (opened). [WZS] arXiv:2612.04863v1, p. 2–6 (Prop. 2.1; normalization of F, f on p. 3; caps (3.6)–(3.8)
+  on p. 5), p. 15–16 (Lemma 3.12, (3.37): densities 4F(T/z)/z, 4f(T/z)/z in H_N units), p. 16–17 (§4, (4.1)–(4.4)),
+  p. 18–21 (weight (5.1)–(5.4), component prescriptions (5.5)–(5.10), Table 1, §6), p. 22–23 (§7 certificate method:
+  grids M, step lower bounds for Q_F and Q_f), p. 23 (§8).
+- Literature (opened). [Li] arXiv:2405.05727v4, p. 2 and p. 17 (refs [1]–[3], Cai).
+- Literature (opened, abstract only). Y. Cai, "A remark on Chen's theorem (II)", Chinese Ann. Math. Ser. B 29(6)
+  (2008) 687–698, doi:10.1007/s11401-007-0234-8. The Springer landing page abstract says the constant 1.13
+  "constitutes an improvement of the previous result 1.104 due to J. Wu". The formula itself is an image and was not
+  visible. The full text is paywalled ("This is a preview of subscription content"). So 1.13 is confirmed from the
+  abstract; the normalization (Π units, same as Wu's 1.104) is inferred from "improvement of 1.104", not read.
+- Not accessible. Y. Cai, "On Chen's theorem (II)", J. Number Theory 128(5) (2008) 1336–1357,
+  doi:10.1016/j.jnt.2007.04.010, https://www.sciencedirect.com/science/article/pii/S0022314X07001217: HTTP 403 from
+  ScienceDirect. The 1.123 value stays secondhand ([Li] p. 2).
+- Threshold used: 1.13 Π (Cai 2008, abstract).
+
+### Control (step 2): what was computed
+- Computed. All 12 entries of Table 1 (S4–S6 merged, since they share coefficient −2) as exact integrals of the
+  Sect. 5 prescriptions, at two quadrature resolutions (composite Gauss–Legendre, log variables). Every entry is stable
+  to < 4e-5 between resolutions. Every entry lies on the certified side of its Table 1 endpoint (lower terms ≥ Table,
+  upper terms ≤ Table), 12 of 12.
+- Computed. Exact-integral L = 5.208632. Gap to 5.20025515: +8.38e-3 (relative 1.6e-3). Gap by component (coef ×
+  (ours − Table)/7): g8 +0.0036, S2 +0.0012, g9 +0.0009, sav3 +0.0008, S3 +0.0007, S1 +0.0007, others < 0.0003 each.
+- Computed. Partial emulation of the certificate (§7, p. 22–23). (a) Upper Riemann sums on the M = 32000 grid for S3,
+  S4, S7 match Table 1 to ≤ 2e-5 (9.699719 vs 9.699736). (b) Lower grid sums for S8, S9, S10, SBB match to ≤ 4e-4.
+  (c) The derivative gains g8, g9, sav3 with WZS's step lower bounds for Q_F (1, 23/36, 3/10, 2/11, 1/15) and
+  quarter-step Q_f fall between Table 1 and our exact values (g8: Table 0.017663, step 0.018990, exact 0.030295).
+  (d) g1 with the root.py grid M = 4000 loses 0.0032 in S2. With these substituted, L = 5.202239 (+1.98e-3).
+- Heuristic. The remaining +2e-3 is consistent with grid losses I did not emulate: g2, g3 in S1/S2 (3-dim grid
+  M = 4000), the grid part of the gains, the S5/S6 jump at 57/224, and the directed F, f tables. All gaps point the
+  way a directed lower bound should. I found no sign of a wrong formula. But I did not close the gap, so the control
+  fails the 4-digit gate.
+- Computed (negative controls). Dropping SBB lowers L by 0.0326 (= SBB/7). Swapping in twin caps changes L (below).
+
+### Twin step (step 3): not done
+- Not computed, by the gate. No re-optimised endpoints, no K_tw, no J_tw, no RQMC certification.
+- Computed, sensitivity only. The same code with twin caps (Lichtman (6.2)/(6.4), a = 0, θ = 0: input set (b),
+  Pascadi's preprint levels) at WZS's Goldbach endpoints gives exact-integral L_tw = 5.4984 H.
+- Heuristic, not a bound. Keep WZS's K = 6.78273257 and J = 0.473563690 (valid for twins only if K_tw ≤ K_Gb by cap
+  monotonicity, not checked). Then (L_tw − KJ)/2 = 1.143 Π, or 1.139 Π after subtracting the Goldbach certificate
+  loss. This is above 1.13 and below 1.2759 (R. Li, same preprint levels). Even if certified, it would be a
+  conditional result that does not beat the existing conditional 1.2759. A re-tune of the endpoints would have to add
+  about +0.27 H to L to pass 1.2759.
+- Open. Input set (a), BV + BFI 4/7 only. It would need: the BFI well-factorable level as a cap (BFI 1986 must be
+  opened); all components re-derived with a cap ≤ 4/7 in place of v, w, V; the 3-variable caps replaced by
+  one-variable ones; and K from a BV-only switched sieve. I expect a large loss (the weight's gains come from levels
+  above 4/7), but did not compute it.
+
+### What was NOT checked
+- The remaining +2e-3 in L (g2, g3 grid losses not emulated). The Zenodo supplement was not run (untrusted code).
+- K = 6.78273257 and J were not recomputed in this run (J: card M, MC). K_tw for twins was never computed.
+- Whether the Goldbach endpoints, caps and square conditions stay legal for twins in every component (Heuristic: the
+  twin caps are larger, so the same factorizations apply).
+- Integrals rest on quadrature convergence (two resolutions), not interval arithmetic. No RQMC run this time.
+
+### First unresolved implication
+Open. Can our code be brought to WZS's 5.20025515 within 5e-4, by emulating root.py's 3-dim grid for g2, g3? Only
+then would a twin L_tw, K_tw, J_tw computation count. This was the last scheduled run; the item stays open.

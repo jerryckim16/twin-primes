@@ -1,0 +1,61 @@
+=== E. engine checks ===
+PASS E f(3.7) = log(s-1)/s (normalized closed form on [2,4])  [0.2684464251]
+PASS E F(3.5) closed form 1/s (1 + int_2^{s-1} log(t-1)/t dt)
+PASS E interpolation vs spectral at 50 random points < 3e-8
+PASS E F(40), f(40) within 1e-15 of e^-g/2
+PASS E Q_f(3) = 3F(2) - 3f(3) = 3/2 - log 2
+PASS E Goldbach v = WZS (3.6) min((1+t)/2,(32-34t)/39,57/64-3t/2)
+PASS E Goldbach w = WZS (3.7)
+PASS E Goldbach mu = 25/128
+
+=== G1. Goldbach control: WZS Table 1 recomputed as exact integrals (Sect. 5 prescriptions) ===
+  two quadrature resolutions done [13s]
+  S1    ours A 12.476562  B 12.476562  |A-B| 1.2e-08   Table1 12.475796 (lo)  ours-Table +0.000766
+  S2    ours A 6.959900  B 6.959939  |A-B| 3.9e-05   Table1 6.951911 (lo)  ours-Table +0.008028
+  S3    ours A 9.698540  B 9.698540  |A-B| 2.9e-12   Table1 9.699736 (up)  ours-Table -0.001196
+  S456  ours A 5.827647  B 5.827679  |A-B| 3.2e-05   Table1 5.828495 (up)  ours-Table -0.000816
+  S7    ours A 2.207749  B 2.207749  |A-B| 5.3e-13   Table1 2.207973 (up)  ours-Table -0.000224
+  S8    ours A 1.744996  B 1.744996  |A-B| 2.5e-08   Table1 1.744428 (lo)  ours-Table +0.000568
+  S9    ours A 1.383094  B 1.383094  |A-B| 2.2e-14   Table1 1.382621 (lo)  ours-Table +0.000473
+  S10   ours A 0.713051  B 0.713051  |A-B| 4.2e-09   Table1 0.712449 (lo)  ours-Table +0.000602
+  SBB   ours A 0.228186  B 0.228186  |A-B| 8.0e-13   Table1 0.228061 (lo)  ours-Table +0.000125
+  sav3  ours A 0.005616  B 0.005616  |A-B| 5.1e-09   Table1 0.004271 (lo)  ours-Table +0.001345
+  g8    ours A 0.030295  B 0.030295  |A-B| 4.1e-08   Table1 0.017663 (lo)  ours-Table +0.012632
+  g9    ours A 0.008956  B 0.008956  |A-B| 1.1e-07   Table1 0.005986 (lo)  ours-Table +0.002970
+  S1 parts (base, g1, g2, g3): 12.470393, 0.005921, 0.000244, 0.000004
+  S2 parts (base, g1, g2, g3): 6.291473, 0.611112, 0.011965, 0.045389
+PASS G1 quadrature: all components stable between resolutions A and B (< 2e-4)
+PASS G1 every exact component lies on the certified side of its Table 1 endpoint (12/12)
+  L (exact integrals) A 5.20863609  B 5.20863238   WZS 5.20025515   diff +8.377e-03 (rel +1.61e-03)
+FAIL G1 CONTROL: exact-integral L reproduces 5.20025515 to ~4 digits (|diff| < 5e-4)  [5.208632]
+  gap decomposition, coef*(ours-Table)/7: S1 +0.00066, S2 +0.00115, S3 +0.00068, S456 +0.00023, S7 +0.00003, S8 +0.00016, S9 +0.00014, S10 +0.00009, SBB +0.00002, sav3 +0.00077, g8 +0.00361, g9 +0.00085
+
+=== G2. Partial emulation of the certificate programs (WZS Sect. 7) ===
+  [9s]
+  g1_S1  emulated 0.005789  exact 0.005921
+  g1_S2  emulated 0.607916  exact 0.611112
+  S3     emulated 9.699719  exact 9.698540  Table1 9.699736
+  S4     emulated 3.259331  exact 3.258935  Table1 3.259341
+  S7     emulated 2.207969  exact 2.207749  Table1 2.207973
+  S8     emulated 1.744045  exact 1.744996  Table1 1.744428
+  S9     emulated 1.382942  exact 1.383094  Table1 1.382621
+  S10    emulated 0.712618  exact 0.713051  Table1 0.712449
+  SBB    emulated 0.227935  exact 0.228186  Table1 0.228061
+  g8     emulated 0.018990  exact 0.030295  Table1 0.017663
+  g9     emulated 0.006606  exact 0.008956  Table1 0.005986
+  sav3   emulated 0.004407  exact 0.005616  Table1 0.004271
+PASS G2 single marks S3, S7 grid-upper emulation within 3e-5 of Table 1
+PASS G2 pair terms S8, S9, S10, SBB grid-lower emulation within 5e-4 of Table 1
+PASS G2 step-Q gains: Table <= emulated <= exact for g8, g9, sav3
+  L with the emulated pieces substituted (S4-S6, S1/S2 bases, g2, g3 kept exact): 5.202239; WZS 5.20025515; diff +1.98e-03
+FAIL G2 CONTROL (emulated): L within 5e-4 of 5.20025515  [5.202239]
+PASS G2 emulated L lies between WZS L and exact L
+
+=== N. negative controls ===
+PASS N dropping SBB changes L by SBB/7 ~ 0.0326 (> 0.03)
+  same WZS endpoints, twin caps (a=0, theta=0): L = 5.498359  (NOT a twin result; endpoints not re-tuned)
+PASS N twin caps at the Goldbach endpoints give a different L (> +0.05)
+  Heuristic only (control failed; not asserted): (L_tw_exact - K_Gb*J_Gb)/2 = 1.1432 Pi; with the Goldbach certificate loss 0.0084 subtracted: 1.1390 Pi
+
+SUMMARY: 16 PASS, 2 FAIL, runtime 28s
+Classification by the pre-stated rule: the control is the G1/G2 'CONTROL' lines.

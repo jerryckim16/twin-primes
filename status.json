@@ -801,6 +801,11 @@
    "label": "Claimed (preprint) + Computed (data consistency only)",
    "text": "Sessions 87-88, Song-Yue's claimed 176 (arXiv:2612.03693v1): margin map of their Section 7 (every link of Lemma 4.2 re-added exactly; least ratio - 1 = 5.9357e-8; the binding row is mostly a binning artifact, slack 1.07e-6 at v = V) and the Lemma 7.4 radial ceiling 0.10647 of the norm (not printed by them), 6556 times their V, so the margin rests entirely on the Lemma 7.2 offender cover. No error found; most of the argument unchecked; the project's 176 check stops here and is handed to an expert (flag (f)).",
    "where": "notes/sy176-margin-map.md; notes/sy176-radial-ceiling.md; code/news/sy176_margin_map_check.py (90 PASS); code/news/sy176_radial_ceiling.py (12 PASS)"
+  },
+  {
+   "label": "Computed + Heuristic (inconclusive)",
+   "text": "Sessions 88-89 parity queue item 1 (twin Chen re-tune of the WZS quadratic weight, own code): the Goldbach control is not reproduced to 4 digits (exact integrals 5.20863, partial grid emulation 5.20224, WZS 5.20025515), so by the pre-stated gate no twin constant was certified; heuristic sensitivity about 1.14 Pi with preprint twin levels (theta = 0), below R. Li's conditional 1.2759. Item closed after its two-run time box. Refereed threshold 1.13 Pi (Cai 2008; abstract only). Chen's theorem, not twins.",
+   "where": "notes/parity-attempts/2026-12-07-chen-twin-retune.md; code/parity/chen_twin_retune.py, chen_twin_retune_run2.py (16 PASS, 2 control FAIL)"
   }
  ],
  "ideas": [
@@ -1571,6 +1576,12 @@
    "origin": "own",
    "status": "ruled out",
    "note": "No correlation beyond Sato-Tate up to 1e8 (all non-CM statistics within 2.8 se); only congruences mod l link a_p and a_{p+2}."
+  },
+  {
+   "idea": "Twin Chen re-tune of the WZS quadratic Goldbach weight (card M follow-up, Sessions 88-89)",
+   "origin": "own",
+   "status": "open",
+   "note": "Inconclusive: our control misses WZS's L by 2e-3; even a certified twin value would be conditional on preprint levels and below 1.2759."
   }
  ],
  "phase": "B",
