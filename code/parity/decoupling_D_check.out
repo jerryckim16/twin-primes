@@ -1,0 +1,55 @@
+[Info] sieves (tau, sigma, phi, primes) to 1000003 done in 3.0s
+PASS  S0 sieve sanity: sigma(12)=28, phi(12)=4, tau(12)=6, sigma(p)=p+1 and phi(p)=p-1 for all primes <= 1e6  
+
+== A  Lemma Q: h_q is blind to W up to O(1/q^2) ==
+[Info] S = sum_(d1,d2) 1/(d1 d2 [d1,d2]) ~ 3.0051 (Euler product over p < 2e5)
+PASS  A1 q=5 h_q: max over the 96 W-monomials m of |E_nt[m h_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 6.71e-02 at (t-power, S)=(0, (1, 0, 1, 0)); bound 2.92e+00; q^2*max = 1.677)
+PASS  A1 q=5 h'_q: max over the 96 W-monomials m of |E_nt[m h'_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 6.71e-02 at (t-power, S)=(0, (1, 0, 1, 0)); bound 2.92e+00; q^2*max = 1.677)
+PASS  A1 q=7 h_q: max over the 96 W-monomials m of |E_nt[m h_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 4.17e-02 at (t-power, S)=(0, (1, 0, 1, 0)); bound 1.51e+00; q^2*max = 2.042)
+PASS  A1 q=7 h'_q: max over the 96 W-monomials m of |E_nt[m h'_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 4.17e-02 at (t-power, S)=(0, (1, 0, 1, 0)); bound 1.51e+00; q^2*max = 2.042)
+PASS  A1 q=11 h_q: max over the 96 W-monomials m of |E_nt[m h_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 1.98e-02 at (t-power, S)=(0, (1, 0, 1, 0)); bound 6.14e-01; q^2*max = 2.391)
+PASS  A1 q=11 h'_q: max over the 96 W-monomials m of |E_nt[m h'_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 1.98e-02 at (t-power, S)=(0, (1, 0, 1, 0)); bound 6.14e-01; q^2*max = 2.391)
+PASS  A1 q=13 h_q: max over the 96 W-monomials m of |E_nt[m h_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 1.47e-02 at (t-power, S)=(0, (1, 0, 1, 0)); bound 4.39e-01; q^2*max = 2.491)
+PASS  A1 q=13 h'_q: max over the 96 W-monomials m of |E_nt[m h'_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 1.47e-02 at (t-power, S)=(0, (1, 0, 1, 0)); bound 4.39e-01; q^2*max = 2.491)
+PASS  A1 q=29 h_q: max over the 96 W-monomials m of |E_nt[m h_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 3.41e-03 at (t-power, S)=(0, (1, 0, 1, 0)); bound 8.72e-02; q^2*max = 2.868)
+PASS  A1 q=29 h'_q: max over the 96 W-monomials m of |E_nt[m h'_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 3.41e-03 at (t-power, S)=(0, (1, 0, 1, 0)); bound 8.72e-02; q^2*max = 2.868)
+PASS  A1 q=53 h_q: max over the 96 W-monomials m of |E_nt[m h_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 1.12e-03 at (t-power, S)=(0, (1, 0, 1, 0)); bound 2.59e-02; q^2*max = 3.135)
+PASS  A1 q=53 h'_q: max over the 96 W-monomials m of |E_nt[m h'_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 1.12e-03 at (t-power, S)=(0, (1, 0, 1, 0)); bound 2.59e-02; q^2*max = 3.134)
+PASS  A1 q=101 h_q: max over the 96 W-monomials m of |E_nt[m h_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 3.44e-04 at (t-power, S)=(0, (1, 0, 1, 0)); bound 7.12e-03; q^2*max = 3.514)
+PASS  A1 q=101 h'_q: max over the 96 W-monomials m of |E_nt[m h'_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 3.47e-04 at (t-power, S)=(0, (1, 0, 1, 0)); bound 7.12e-03; q^2*max = 3.540)
+PASS  A1 q=211 h_q: max over the 96 W-monomials m of |E_nt[m h_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 9.28e-05 at (t-power, S)=(0, (1, 0, 1, 0)); bound 1.63e-03; q^2*max = 4.129)
+PASS  A1 q=211 h'_q: max over the 96 W-monomials m of |E_nt[m h'_q]| <= 2 S^2 (1 - F_q^-2) (card's Lemma Q bound) + 0.002 (finite-N slack)  (max 9.36e-05 at (t-power, S)=(0, (1, 0, 1, 0)); bound 1.63e-03; q^2*max = 4.167)
+A time 8.5s
+
+== B  Lemma T: h_q sees tau(n) at (log N)/q ==
+PASS  B1 N=1e+04: E_nt[(tau(n)-mean) h_q] = (log N/q)(1-1/q) + err, |err| <= (2 log q + 5)/q + 2 rho log N; same for tau(n+2) with h'_q (q = 5..101)  
+PASS  B2 N=1e+04: cross terms E_nt[(tau(n+2)-mean) h_q] = -(log N)/q^2 + O(1), |O(1)| <= 2 (and mirrored)  
+[Info] q=5: own 0.973 (main 1.474), cross -0.2830; q=7: own 0.663 (main 1.128), cross -0.1357; q=11: own 0.371 (main 0.761), cross -0.0506; q=13: own 0.295 (main 0.654), cross -0.0369
+PASS  B1 N=1e+05: E_nt[(tau(n)-mean) h_q] = (log N/q)(1-1/q) + err, |err| <= (2 log q + 5)/q + 2 rho log N; same for tau(n+2) with h'_q (q = 5..101)  
+PASS  B2 N=1e+05: cross terms E_nt[(tau(n+2)-mean) h_q] = -(log N)/q^2 + O(1), |O(1)| <= 2 (and mirrored)  
+[Info] q=5: own 1.345 (main 1.842), cross -0.3662; q=7: own 0.947 (main 1.410), cross -0.1779; q=11: own 0.564 (main 0.951), cross -0.0684; q=13: own 0.461 (main 0.817), cross -0.0489
+PASS  B1 N=1e+06: E_nt[(tau(n)-mean) h_q] = (log N/q)(1-1/q) + err, |err| <= (2 log q + 5)/q + 2 rho log N; same for tau(n+2) with h'_q (q = 5..101)  
+PASS  B2 N=1e+06: cross terms E_nt[(tau(n+2)-mean) h_q] = -(log N)/q^2 + O(1), |O(1)| <= 2 (and mirrored)  
+[Info] q=5: own 1.714 (main 2.210), cross -0.4535; q=7: own 1.230 (main 1.692), cross -0.2217; q=11: own 0.755 (main 1.142), cross -0.0855; q=13: own 0.625 (main 0.981), cross -0.0603
+B time 8.7s
+
+== C  L1 hull certificates for V_1 (34 features; exact rational verification) ==
+PASS  C1 scan N in [40,400] (all) and [410,3000] (step 10): every scanned N >= 100 is certified exactly '<= 0'  (certified: 587/621; float LP value > 0 (not certified): [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 71, 72, 73, 74, 75, 76, 77]; neither: [])
+[Info] C scan done 79.4s
+PASS  C2 N=1e+04: sum over I of all 34 V_1 features = exact nonnegative rational combination of non-twin feature vectors (so every M in V_1 with M <= 0 on non-twins has sum_I M <= 0 at this N)  (support 34 non-twins; first ones [9, 720, 929, 2518, 2685, 3253, 4020, 4162]; (tau(n),tau(n+2)) there [(3, 2), (30, 6), (2, 6), (4, 48), (8, 2), (2, 16), (24, 4), (4, 12)]; 79.6s)
+PASS  C2 N=1e+05: sum over I of all 34 V_1 features = exact nonnegative rational combination of non-twin feature vectors (so every M in V_1 with M <= 0 on non-twins has sum_I M <= 0 at this N)  (support 34 non-twins; first ones [838, 5040, 5561, 15118, 15506, 26640, 28199, 39679]; (tau(n),tau(n+2)) there [(4, 32), (60, 4), (4, 2), (4, 80), (4, 6), (60, 16), (4, 2), (2, 6)]; 80.4s)
+PASS  C2 N=1e+06: sum over I of all 34 V_1 features = exact nonnegative rational combination of non-twin feature vectors (so every M in V_1 with M <= 0 on non-twins has sum_I M <= 0 at this N)  (support 34 non-twins; first ones [5038, 95428, 150961, 280911, 332640, 457768, 509701, 580678]; (tau(n),tau(n+2)) there [(8, 60), (6, 16), (2, 4), (4, 2), (192, 8), (8, 16), (8, 16), (32, 48)]; 86.6s)
+C time 86.6s
+
+== D  direct probe of (D): E_nt|Z| >= 2 rho |E_T Z| at N = 1e6 ==
+PASS  D1 400 random M in V_1 (four families: generic, tau-heavy, Q-tiny, b = -c): min E|Z| / (2 rho |E_T Z|) >= 1  (min ratio 38.43; rho = 0.00817)
+PASS  D2 random local search (1500 steps) minimising E|Z| / (2 rho |E_T Z|) over V_1 stays >= 1  (best found 38.218; this is an upper bound for the true minimum, not a proof)
+D time 107.5s
+
+== E  controls ==
+PASS  [Control] E1 N=100: with the twin indicator T(n) added as a 35th feature, the hull certificate still exists (must fail)  (result gt0~)
+PASS  [Control] E1 N=1000: with the twin indicator T(n) added as a 35th feature, the hull certificate still exists (must fail)  (result gt0~)
+PASS  [Control] E2 Lemma Q with q^-2 replaced by q^-3: max_m |E_nt[m h_q]| <= 1/q^3 over the 96 W-monomials, q = 101, N = 1e6 (must fail)  (max 3.44e-04, 1/q^3 = 9.71e-07; so the q^-2 scale in Lemma Q is genuine)
+PASS  [Control] E3 'h_q sees tau(n+2) as strongly as tau(n)': |E_nt[(tau(n+2)-mean) h_q]| >= E_nt[(tau(n)-mean) h_q]/2, q = 11, N = 1e6 (must fail)  
+
+SUMMARY: 33 PASS, 0 FAIL, 108.2s

@@ -25,7 +25,7 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   propagation, Chen quadratic weights, affine sieve, class groups, σ/φ divisor characterisations, Hawkins sieve, rough twins,
   logic transfer, signs of λ(p+2).
 - Model-problem line (own; elementary; possibly folklore): card P (S82, P4 for the σ/φ class) -> P4 at τ (S87, Theorem A,
-  proved, audited) -> decoupling (D) (S89, Theorem D, proved given card P's P4 (b)-(d); audit: see Session 89 below). It says
+  proved, audited) -> decoupling (D) (S89, Theorem D, proved given card P's P4 (b)-(d); fresh-context audit: holds with repairs, 0 errors). It says
   nothing about twins; it removes candidate minorant classes for density reasons. The 14 Dec review should judge whether
   this line is worth more runs or is busywork.
 - Flags open: (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
@@ -37,8 +37,8 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 ## Next steps (in order; set by the 7 Dec review, section 8; updated S89)
 1. 176: STOPPED (handed to an expert via flag (f)). Reopen only if the authors release data/code or a new version appears.
 2. Parity queue: item 1 (twin Chen re-tune) CLOSED after its 2-run time box (S88 run 1, S89 run 2: inconclusive, control
-   failed: our L = 5.20224 vs WZS 5.20025515). Item 2 (P4 at τ) proved S87. Follow-up (D) proved S89 (pending audit result
-   recorded below). The fixed queue is now EMPTY. Next research run: one bounded run on the first unresolved implication of
+   failed: our L = 5.20224 vs WZS 5.20025515). Item 2 (P4 at τ) proved S87. Follow-up (D) proved S89 (audited, holds with repairs;
+   0 errors). The fixed queue is now EMPTY. Next research run: one bounded run on the first unresolved implication of
    card D, (D) for 𝒰₁ ⊗ span{1, τ(n), τ(n+2)} (products of τ with the σ/φ class) and τ(n)τ(n+2), notes in
    notes/parity-attempts/2026-12-08-decoupling-D.md; if it ends "located" or "inconclusive", pause the parity share until the
    14 Dec review and spend the research time on item 5 below. Stop rule (two consecutive "located") still applies.
@@ -79,7 +79,7 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Research: decoupling inequality (D) (helper; notes/parity-attempts/2026-12-08-decoupling-D.md;
   code/parity/decoupling_D_check.py, 33 PASS, re-run here identical apart from timings; main-session independent numpy check
   of Lemma T at N = 1e6, q = 5, 11, 29 agrees with the card). Classification: proved given card P's P4 (b)-(d).
-  Fresh-context audit: notes/parity-attempts/2026-12-08-decoupling-D-audit.md (AUDIT_RESULT).
+  Fresh-context audit: notes/parity-attempts/2026-12-08-decoupling-D-audit.md (holds with repairs; 0 errors, 3 gaps, 2 overstatements, 3 slips, 3 style; applied in the card).
 - Paper run: main paper v0.59 (claimed 176; parity paragraph); status.json (v0.59, session_count 89, S87-S89
   results/ideas), README (v0.59, small-results line), connections.md, log merge Sessions 60-66, STATE.md cut (archive in
   log/state-archive.md), site rebuilt.
