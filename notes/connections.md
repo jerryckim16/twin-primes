@@ -3,6 +3,9 @@
 The twin prime conjecture is open. Nothing below is a step that is known to lead to it.
 
 ## Bound work (main paper, verification note)
+- Session 89 (7 Dec): the claimed number is 176 (Song–Yue arXiv:2612.03693v1, Claimed). Our checks (tuple, Thm 4.1 arithmetic,
+  Lemma 6.3, eq. (66), the §7 margin map and the Lemma 7.4 radial ceiling) are data consistency only; the check is stopped and
+  handed to an expert. It is a statement about DHL[38,2], as far from twin primes as the rest of this line.
 - Session 27: the verification note is frozen as v1.0 (per-number account of one-program / two-program / probabilistic results).
 - Depends on: the 2026 preprints' analytic inputs (equidistribution estimates; NOT verified by us) and their reductions.
 - Feeds into: the reproduced conditional bounds (240, 236; 212 / 186 / 182 variational parts). These are statements about
@@ -152,6 +155,8 @@ The twin prime conjecture is open. Nothing below is a step that is known to lead
   class obstruction only for non-2-colourable targets; every blocked twin or bounded-gap target is 2-colourable. Distance to
   twins: none gained; within the class the twin obstruction lives in the two-point (even) correlation along the sieve
   weights (unweighted and log-averaged, the two-point input is Tao's 2016 theorem; along the weights it is open).
+- Session 89 (7 Dec): the LWW check is closed (notes/lww-check-report.md; no error found by an AI check; needs outside expert
+  review). Its mechanism needs μ multiplicative at p+2, so it does not bear on Λ(p+2) (route cards A, C, T).
 - Lü–Wang–Wu (arXiv:2610.20242, Claimed): sum_p mu(p+2) = o(pi(x)). If correct, a parity-breaking binary result with a prime
   variable, via multiplicativity of mu at n+2 plus the Type II structure of Lambda(n). Distance to twins: Lambda(n+2)
   has no such multiplicativity; in prop:ss-split the twin asymptotic would still need shift -2, a full log x saving and
