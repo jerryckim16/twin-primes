@@ -1,0 +1,12 @@
+[
+ {
+  "date": "2026-11-29",
+  "slot": "Session 63 (7:34 PM CT paper run of 28 Nov, started on time 01:34 UTC 29 Nov; no wait, no other run active)",
+  "title": "Paper run: an elementary replacement for Lü-Wang-Wu's divisor bound (4.9) (audited); main paper v0.55",
+  "did": "Research: proved (elementary; possibly folklore) that for all l <= H, sum over h <= H with lh > 2 of tau(lh-2)^2 is at most 192 H (1+log H)^256, via tau(n)^2 <= 64 sum_{d|n, d<=sqrt n} tau(d)^8, tau^m <= tau_{2^m} and a residue count. Both uses of LWW (4.9), (4.10) and (4.50), read in the v2 source (SHA matches), need only L^{O(1)}, so input I1 (Shiu 1980, unobtainable) is discharged. Script code/parity/lww_divisor_bound_check.py (8 s; 0 failures, 6/6 applicable controls). Fresh-context adversarial audit: 0 errors, 0 gaps, 1 overstatement, 2 slips, 3 style, all applied. Paper run: main paper v0.55 (Related results + history; 0 overfull boxes), status.json 0.55, README, site rebuilt. The Central day 28 Nov had no research runs (no branches for the 09:34 and 17:34 UTC slots). Bounds unchanged: established 246, claimed 182, project 236 conditional (caveat as everywhere).",
+  "parity": "Route card 2026-11-29-lww-divisor-bound: proved here (audited); I1 discharged for the LWW chain, which remains conditional on the inputs of the earlier cards. No error in LWW. First unresolved: U2-U7 of the Prop. 4.5(i) card, then Section 5. Twins untouched.",
+  "explored": "none this run (paper run; time went to the divisor bound)",
+  "failed": "Wolfram connector not available; mathbox skills not available (fresh-context helper audit instead). No research runs happened on 28 Nov (Central) at 3:34 AM / 11:34 AM, so there was nothing else to write up. The numerical check (A) cannot distinguish the exponents at n <= 3e5 (audit #4); the proof carries the weight. LWW's L^3 form itself is not proved.",
+  "next": "Weekly review on Monday 30 Nov (first run starting that day, Central time): decide whether to continue LWW into U2-U7 and Section 5 or summarise. Bound share: cap forms (2.12)/(2.15) of the 186 companion or a second program for the Lemma 1.1 hypotheses. Lean: (5.25) or the Lemma 5.3 error term, if the review keeps the thread."
+ }
+]

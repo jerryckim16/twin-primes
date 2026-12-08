@@ -1,7 +1,7 @@
 {
- "version": "0.58",
+ "version": "0.59",
  "updated": "2026-12-07",
- "session_count": 86,
+ "session_count": 89,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
@@ -791,6 +791,26 @@
    "label": "Literature (read) + Conditional (on a Claimed preprint) + Computed",
    "text": "Session 86 parity card T (signs of lambda(p+2); model problem): positive lower density of lambda(p+2) = -1 is the one-sided bound sum_{p<=x} lambda(p+2) <= (1-eps) pi(x); even infinitude of one sign at a fixed shift is stated open by Pintz 2010 (his GPY argument gives it for some d <= 16). If Lu-Wang-Wu's Theorem 1 holds, liminf delta_+- >= A_2/2 = 0.37396 for each sign (one line, lambda = mu on squarefree p+2). Sieve data on {p+2} alone cannot give positive density (Heuristic). Computed: delta_+ = 0.500038, 0.499611, 0.499974 at 1e6, 1e7, 1e8 (two programs agree exactly). Located; first unresolved: a Type II input for lambda along the primes.",
    "where": "notes/parity-attempts/2026-12-07-liouville-shifted-primes.md (+ -audit.md); code/parity/liouville_shifted_primes_check.py"
+  },
+  {
+   "label": "Proved here (elementary; possibly folklore) + Computed",
+   "text": "Session 87 parity queue item 2 (P4 at tau; model problem): if M(n) = P(n) + b tau(n) + c tau(n+2), P a polynomial of degree <= k, is <= 0 at every non-twin 3 <= n <= x, then sum_{n<=x} M(n) <= 0 for x >= N_0(k) (L^1 / LP-duality averaging lemma plus mod-4 divisor-sum tests; k = 0 sharp for every N >= 9). No parity-sensitive input is needed at this degree. Fresh-context audit: 0 errors, 0 gaps. First unresolved: the decoupling inequality (D) (Open). Twins untouched.",
+   "where": "notes/parity-attempts/2026-12-07-p4-at-tau.md; code/parity/p4_tau_check.py (34 PASS)"
+  },
+  {
+   "label": "Claimed (preprint) + Computed (data consistency only)",
+   "text": "Sessions 87-88, Song-Yue's claimed 176 (arXiv:2612.03693v1): margin map of their Section 7 (every link of Lemma 4.2 re-added exactly; least ratio - 1 = 5.9357e-8; the binding row is mostly a binning artifact, slack 1.07e-6 at v = V) and the Lemma 7.4 radial ceiling 0.10647 of the norm (not printed by them), 6556 times their V, so the margin rests entirely on the Lemma 7.2 offender cover. No error found; most of the argument unchecked; the project's 176 check stops here and is handed to an expert (flag (f)).",
+   "where": "notes/sy176-margin-map.md; notes/sy176-radial-ceiling.md; code/news/sy176_margin_map_check.py (90 PASS); code/news/sy176_radial_ceiling.py (12 PASS)"
+  },
+  {
+   "label": "Computed + Heuristic (inconclusive)",
+   "text": "Sessions 88-89 parity queue item 1 (twin Chen re-tune of the WZS quadratic weight, own code): the Goldbach control is not reproduced to 4 digits (exact integrals 5.20863, partial grid emulation 5.20224, WZS 5.20025515), so by the pre-stated gate no twin constant was certified; heuristic sensitivity about 1.14 Pi with preprint twin levels (theta = 0), below R. Li's conditional 1.2759. Item closed after its two-run time box. Refereed threshold 1.13 Pi (Cai 2008; abstract only). Chen's theorem, not twins.",
+   "where": "notes/parity-attempts/2026-12-07-chen-twin-retune.md; code/parity/chen_twin_retune.py, chen_twin_retune_run2.py (16 PASS, 2 control FAIL)"
+  },
+  {
+   "label": "Proved here (elementary; possibly folklore; given card P's P4 (b)-(d)) + Computed",
+   "text": "Session 89 decoupling inequality (D) (model problem): for every k there is N_0(k) such that E|Z| >= 2 rho |E_T Z| for every M = Q + b tau(n) + c tau(n+2), Q in U_k (polynomials in n, sigma, phi at n and n+2); hence every such M that is <= 0 at all non-twins has non-positive sum for x >= N_0(k). Mechanism: the test 1_{q|n} - 1/q for one fixed large prime q sees tau(n) at (log N)/q but the sigma/phi part only at O(1/q^2). Fresh-context audit: holds with repairs, 0 errors. First unresolved: products of tau with the sigma/phi class. Twins untouched.",
+   "where": "notes/parity-attempts/2026-12-08-decoupling-D.md (+ -audit.md); code/parity/decoupling_D_check.py (33 PASS)"
   }
  ],
  "ideas": [
@@ -1549,6 +1569,30 @@
    "origin": "own",
    "status": "partial",
    "note": "Only conditional on LWW Theorem 1 (density >= 0.374 each); unconditionally needs a Type II input for lambda along primes; sieve data are parity-blind."
+  },
+  {
+   "idea": "P4 at tau: linear-tau minorants of the twin indicator via L^1 / LP duality (Session 87)",
+   "origin": "own",
+   "status": "works",
+   "note": "Proved for every polynomial degree k (elementary, possibly folklore); says nothing about twins; next is the decoupling inequality (D)."
+  },
+  {
+   "idea": "Sato-Tate angles of elliptic curves at twin primes (exploration, Session 87)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "No correlation beyond Sato-Tate up to 1e8 (all non-CM statistics within 2.8 se); only congruences mod l link a_p and a_{p+2}."
+  },
+  {
+   "idea": "Twin Chen re-tune of the WZS quadratic Goldbach weight (card M follow-up, Sessions 88-89)",
+   "origin": "own",
+   "status": "open",
+   "note": "Inconclusive: our control misses WZS's L by 2e-3; even a certified twin value would be conditional on preprint levels and below 1.2759."
+  },
+  {
+   "idea": "Decoupling (D): a fixed-prime divisibility test separating tau from the sigma/phi class (Session 89)",
+   "origin": "own",
+   "status": "works",
+   "note": "Proves (D) for U_k + linear tau terms; removes one minorant class for density reasons; says nothing about twins."
   }
  ],
  "phase": "B",
@@ -1578,6 +1622,6 @@
    "summary": "Frozen v1.3 (29 Nov 2026). v1.2 (28 Nov 2026, 7 pp.): the Lean-checked finite steps of Maynard's reduction (skeleton, S1 expansion/CRT/bad pairs/diagonalisation, the finite expansion of S2 down to one prime count per pair, and now Maynard's change of variables lambda -> y^(m) with the diagonalisation of the unrestricted S2 main-term form, using phi([a,b])phi((a,b)) = phi(a)phi(b) for all a, b and g = mu*phi multiplicative on squarefree arguments; and the exact part of Maynard's Lemma 5.3) and a precise list of what stays a hypothesis (S1/S2 asymptotics via BV, error sizes, the coprimality restriction (s_{i,j} terms), the error term of Maynard's Lemma 5.3, M_50 > 4, finite glue). Audited. Not a formalisation of bounded gaps; nothing about twin primes. v1.3 (29 Nov): the exact Moebius removal of the coprimality restriction in the S2 main term (MaynardS2Coprime.lean; main term plus the s_{i,j} != 1 terms, every R, k); the bound (5.25) on those terms is not formalised."
   }
  ],
- "last_review": "2026-11-30",
+ "last_review": "2026-12-07",
  "phase_note": "Phase B since Session 17 (15 Nov 2026): rung 186 finished in the sense of the plan (main terms and loss bound L+ re-evaluated by two programs, L+ by two programs for the 17 components carrying 99.95% of the decisive group O_{5/2}; the rest by one program, with large margin slack). 186 is NOT adopted (majorisation lemmas, restoration step and analytic inputs unchecked). Rung 182 continues inside Phase B's bound share. Session 32: parity paper frozen as v1.0 (24 pp.) after a five-lane internal referee pass."
 }
