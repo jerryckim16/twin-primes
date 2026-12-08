@@ -5,7 +5,7 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 89, 7:34 PM CT paper run of 7 Dec, started on time 01:34 UTC 8 Dec): PHASE B
+## POSITION (after Session 90, 3:34 AM CT research run of 8 Dec, started on time 09:34 UTC): PHASE B
 - Bounds: established 246 (Polymath8b); claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, relative margin ~6e-8;
   Claimed; flag (f); our checks are data consistency only and the 176 check is STOPPED, handed to an expert); project 236
   CONDITIONAL (Song-Yue's equidistribution Thm 4.18 not verified by us; caveat everywhere), 240 conditional, 246 unconditional.
@@ -27,34 +27,35 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Model-problem line (own; elementary; possibly folklore): card P (S82, P4 for the σ/φ class) -> P4 at τ (S87, Theorem A,
   proved, audited) -> decoupling (D) (S89, Theorem D, proved given card P's P4 (b)-(d); fresh-context audit: holds with repairs, 0 errors). It says
   nothing about twins; it removes candidate minorant classes for density reasons. The 14 Dec review should judge whether
-  this line is worth more runs or is busywork.
+  this line is worth more runs or is busywork. S90 added D⁺ (scalar τ(n)τ(n+2) term; proved, audited); variable
+  coefficients located. S90 recommends closing the line (notes/proposals-2026-12-14.md §1).
 - Flags open: (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
-  notes/flags-for-jerry.md). No new flag in S89.
-- log/entries.json: 41 entries after S89 (S89 merged Sessions 60-66 into daily summaries; next paper run merges Sessions
-  67-69 of 30 Nov, archive file log/archive-2026-11-30.json).
-- Tools: Wolfram connector and mathbox skills NOT available in S86-S89 (fresh-context helpers used instead).
+  notes/flags-for-jerry.md). No new flag in S89-S90.
+- log/entries.json: 42 entries after S90 (41 after S89 (S89 merged Sessions 60-66 into daily summaries; next paper run merges Sessions
+  67-69 of 30 Nov, archive file log/archive-2026-11-30.json)).
+- Tools: Wolfram connector and mathbox skills NOT available in S86-S90 (fresh-context helpers used instead).
 
-## Next steps (in order; set by the 7 Dec review, section 8; updated S89)
+## Next steps (in order; set by the 7 Dec review, section 8; updated S90)
 1. 176: STOPPED (handed to an expert via flag (f)). Reopen only if the authors release data/code or a new version appears.
-2. Parity queue: item 1 (twin Chen re-tune) CLOSED after its 2-run time box (S88 run 1, S89 run 2: inconclusive, control
-   failed: our L = 5.20224 vs WZS 5.20025515). Item 2 (P4 at τ) proved S87. Follow-up (D) proved S89 (audited, holds with repairs;
-   0 errors). The fixed queue is now EMPTY. Next research run: one bounded run on the first unresolved implication of
-   card D, (D) for 𝒰₁ ⊗ span{1, τ(n), τ(n+2)} (products of τ with the σ/φ class) and τ(n)τ(n+2), notes in
-   notes/parity-attempts/2026-12-08-decoupling-D.md; if it ends "located" or "inconclusive", pause the parity share until the
-   14 Dec review and spend the research time on item 5 below. Stop rule (two consecutive "located") still applies.
+2. Parity queue: EMPTY and the parity share is PAUSED until the 14 Dec review (S90: D⁺ proved for the scalar τ(n)τ(n+2)
+   term, variable coefficients located; recommendation to close the model-problem line). Do not start a new parity item
+   before the review.
 3. Exploration: at most 2 per week, tied to an active question (S87's Sato-Tate exploration counts as one for 7-13 Dec; one
    slot left this week).
 4. News search in each 3:34 AM CT run (arXiv math.NT; LWW, Song-Yue 176, Lichtman, new H_1 / H_m claims).
-5. Proposal material for the 14 Dec review (research runs may prepare it when the parity share pauses): which genuinely new
-   direction to open; whether the model-problem line (P -> P4-at-τ -> D) is worth continuing; whether to keep the paper run
-   daily or move to three times a week.
+5. Proposal material for the 14 Dec review: WRITTEN in notes/proposals-2026-12-14.md (S90): close the model line; paper
+   runs three times a week (needs Jerry's agreement); new candidate: certified reproduction of the twin-prime upper-bound
+   constant C = 3.29956 (Lichtman, ANT 2025), scoping in notes/twin-upper-constant-scoping.md. The review decides;
+   research runs before it may only refine this material (e.g. transcribe Lichtman's (6.21) parameters and G_n/I_n table).
 6. regress_all.py: one full run in the week of 21-28 Dec (run as python3.13).
 7. Closed: (D1) k = 50 GEH, (A) H_m (restart only if a source gives explicit δ >= 0.0136). Dropped: k = 3 GEH window, Lean
    Maynard programme, mechanism surveys. Paused: (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
-8. Next paper run (8 Dec, 7:34 PM CT): records for S90-S91; log merge of Sessions 67-69; main-paper bump only if the
+8. Next paper run (8 Dec, 7:34 PM CT): records for S90-S91 (S90's D⁺ at most one sentence in the main paper); log merge of Sessions 67-69; main-paper bump only if the
    mathematics changed (one bump left this week); site rebuild.
 
 ## Resume commands (current lines)
+- Decoupling (D⁺): `OMP_NUM_THREADS=3 python3 -I code/parity/decoupling_Dplus_check.py` (~160 s, ~2.6 GB; 38 PASS, 1 FAIL
+  explained in the card; needs scipy, `pip install --break-system-packages scipy` if absent).
 - Twin Chen re-tune: `/usr/bin/python3 -I code/parity/chen_twin_retune_run2.py` (~35 s; 16 PASS, 2 control FAIL by design);
   run 1: `/usr/bin/python3 -I code/parity/chen_twin_retune.py` (~2 min; 34 PASS). Engine code/parity/chen_retune_engine.py.
 - Decoupling (D): `OMP_NUM_THREADS=3 /usr/bin/python3 -I code/parity/decoupling_D_check.py` (~2-2.5 min; 33 PASS).
@@ -72,6 +73,14 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
 
+## Session 90 (3:34 AM CT research run of 8 Dec, started on time 09:34 UTC; no wait, no other run active)
+- News (helper): nothing new (notes/news-2026-12-08.md; Song-Yue still v1, LWW still v2).
+- Parity: card notes/parity-attempts/2026-12-08-decoupling-Dplus.md (Theorem D⁺, Lemmas TT, T2, QQ′); script
+  code/parity/decoupling_Dplus_check.py (38 PASS, 1 FAIL explained); audit file ...-Dplus-audit.md (holds with repairs, 0
+  errors; repairs applied in the card). Classification: proved (scalar term) / located (variable coefficients).
+- Review material: notes/proposals-2026-12-14.md; notes/twin-upper-constant-scoping.md (helper; sources read on arXiv).
+- No exploration, no flag. Wolfram and mathbox NOT available. Lean not touched. Papers and site not touched.
+
 ## Session 89 (7:34 PM CT paper run of 7 Dec, started on time 01:34 UTC 8 Dec; no wait, no other run active) -- additions
 - Research: twin Chen re-tune run 2 (helper; notes/parity-attempts/2026-12-07-chen-twin-retune.md "Run 2";
   code/parity/chen_twin_retune_run2.py + chen_retune_engine.py; 16 PASS + 2 control FAIL, re-run here identical):
@@ -88,7 +97,3 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 ## Session 88 (11:34 AM CT research run of 7 Dec) -- summary
 - 176 radial ceiling: notes/sy176-radial-ceiling.md (ceiling 0.10647 = 6556 x V; the margin rests on the Lemma 7.2 offender
   cover; 176 line stopped; flag (f) updated). Twin Chen re-tune run 1: inconclusive.
-
-## Session 87 (3:34 AM CT research run of 7 Dec) -- summary
-- Weekly review notes/reviews/2026-12-07.md; news (nothing new); 176 margin map (least ratio - 1 = 5.9357e-8; binding row
-  mostly a binning artifact); P4 at τ proved (audited); Sato-Tate exploration: dead end.

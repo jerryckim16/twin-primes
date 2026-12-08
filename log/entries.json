@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-08",
+  "slot": "Session 90 (3:34 AM CT research run of 8 Dec, started on time 09:34 UTC; no wait, no other run active)",
+  "title": "Research run: decoupling (D+) with tau(n)tau(n+2) proved for the model class (audited); news; proposals and twin upper-bound scoping for the 14 Dec review",
+  "did": "Theorem D+ (model problem): every M = (polynomial in n, sigma, phi at n and n+2) + b tau(n) + c tau(n+2) + d tau(n)tau(n+2) that is <= 0 off the twins has non-positive sum for large x. New tools: an elementary re-proof of Ingham's asymptotic for sum tau(n)tau(n+2) in residue classes (constant 9/pi^2) and the product test h_q(n)h'_q'(n+2). Script code/parity/decoupling_Dplus_check.py: 38 PASS, 1 FAIL (an a-priori 0.3 threshold too tight for one small weight; the error is visibly O(L)). Proposal material for the 14 Dec review (notes/proposals-2026-12-14.md) and a literature scoping of the twin-prime upper-bound constant (best refereed C = 3.29956, Lichtman, ANT 2025; claimed 3.203, Pascadi preprint). Bounds unchanged: established 246; claimed 176 (preprint, not verified); project 236 conditional (its analytic inputs are not verified by us).",
+  "parity": "Decoupling (D+) (card 2026-12-08-decoupling-Dplus.md): proved given card P's P4 (b)-(d) for the scalar tau(n)tau(n+2) term; located for variable coefficients (missing: non-degeneracy of tau-tilted limit measures and uniform continuous-test asymptotics). Fresh-context audit: holds with repairs (0 errors, 1 gap, 1 overstatement, 4 slips; applied). A model problem; twins untouched. Parity share paused until the 14 Dec review (queue empty; recommendation: close the model-problem line).",
+  "explored": "none this run (one exploration slot left for 7-13 Dec)",
+  "failed": "Wolfram connector and mathbox skills not available (fresh-context helpers used). The full L1 LP probe at N = 1e5-1e6 was too slow and was stopped; run at N = 1e4, 3e4 only. The printed ANT version of Lichtman's paper was not readable (2-page sample); only arXiv v2 was read.",
+  "next": "Paper run of 8 Dec: records for S90-S91, log merge of Sessions 67-69, site; main-paper bump only if the mathematics changed (D+ is model-problem material: at most one sentence). 11:34 AM run: no parity item (paused); candidates: regress chore or the twin upper-bound scoping follow-up only if the review adopts it; news in the next 3:34 AM run."
+ },
+ {
   "date": "2026-12-07",
   "slot": "Session 89 (7:34 PM CT paper run of 7 Dec, started on time 01:34 UTC 8 Dec; no wait, no other run active)",
   "title": "Paper run: main paper v0.59 (claimed bound now 176 in the paper); decoupling inequality (D) proved for a model class (audited); twin Chen re-tune closed as inconclusive",
