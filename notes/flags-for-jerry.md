@@ -7,7 +7,8 @@
   - G₁, G₅-G₈, H₂^Wu match the notebook and the table. G₀ (shared by G₂-G₄) is lower by 1.69e-4, and G(µ) higher by
     2.21e-4, so the printed bound G(µ) ≤ 5.90044 fails (5.900657). ΣG = 27.708045 (the printed ≤ 27.7086 holds).
   - Constant (7.13): our G's + our I₉..I₁₅ + the certified lower bound on the true four-prime terms (S92) give
-    C ≥ 3.229050, i.e. 5.0e-5 above the stated 3.2290 (float midpoint 3.2290547).
+    C ≥ 3.229050, i.e. 5.0e-5 above the stated 3.2290 (float midpoint 3.2290547). [S94 correction: C ≥ 3.229049; see
+    the 2026-12-09 Session 94 update above.]
 - **Checked.** Two independent programs for the G's; level-function readings (paper vs notebook; Program 2 also tried
   three readings of the second w term): no effect. I₉..I₁₅ by one program (notebook differs by ≤ 2.4e-7).
 - **Not checked.** No interval certificate for the G's or I₉..I₁₅; no adversarial audit of §9 yet; the analytic inputs

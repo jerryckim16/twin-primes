@@ -173,6 +173,26 @@ def VF(V):
     return r[1]
 
 
+def structure_exact(t, u, merge=True):
+    """the same proposal in exact rational arithmetic (fallback near degenerate points)."""
+    lo, hi = eps, u
+    pts = sorted(((aval(z, t, u), i) for i, (_, z) in enumerate(EVENTS) if lo < aval(z, t, u) < hi))
+    xs = [lo] + [p[0] for p in pts] + [hi]
+    zs = [A(eps)] + [EVENTS[i][1] for _, i in pts] + [U_]
+    Z, ACT = [zs[0]], []
+    for k in range(len(xs) - 1):
+        a_, b_ = xs[k], xs[k + 1]
+        if b_ == a_:
+            continue
+        _, act = theta_at(t, u, (a_ + b_) / 2)
+        if merge and ACT and ACT[-1] == act:
+            Z[-1] = zs[k + 1]
+        else:
+            ACT.append(act)
+            Z.append(zs[k + 1])
+    return Z, ACT
+
+
 class Fail(Exception):
     def __init__(self, aff):
         self.aff = aff
@@ -475,13 +495,32 @@ def integrate(V0, PF, budget_density, min_area=Fr(1, 10 ** 22), log=None):
         except Fail as e:
             P, Q = cut(V, e.aff)
             if not P or not Q:
-                # the failing form does not actually split V (it vanishes on an edge): bisect instead
-                P, Q = bisect(V)
-                stats["bis"] += 1
-            else:
-                stats["cuts"] += 1
-            stack += [W for W in (P, Q) if W]
-            continue
+                for merge in (True, False):
+                    try:
+                        Z, ACT = structure_exact(ct, cu, merge)
+                        kinds = certify(Z, ACT, V)
+                        P = None
+                        break
+                    except Fail as e2:
+                        P, Q = cut(V, e2.aff)
+                        if P and Q:
+                            break
+                if P is not None and P and Q:
+                    stats["cuts"] += 1
+                    stack += [P, Q]
+                    continue
+                if P is not None:
+                    P, Q = [], []
+            if P is not None:
+                if not P or not Q:
+                    # the failing form does not split V (certified one-sided): bisect instead
+                    P, Q = bisect(V)
+                    stats["bis"] += 1
+                else:
+                    stats["cuts"] += 1
+                stack += [W for W in (P, Q) if W]
+                continue
+            stats["exact"] = stats.get("exact", 0) + 1
         (ta, tb), (ua, ub) = bbox(V)
         Tb = farb(ta).union(farb(tb)); Ub = farb(ua).union(farb(ub))
         H = g_jet(Z, ACT, kinds, Tb, Ub, PF)

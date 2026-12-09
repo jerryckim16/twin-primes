@@ -234,7 +234,12 @@ from arxiv.org/src/2109.02851v1/anc/): LinearTwin.nb (481 093 bytes) and SieveFu
   - notebook inputs: 3.2289991 (reproduced);
   - our G's with the notebook's I's: 3.228936 (the G-corrections alone lower C by 6.3e-5);
   - our G's + our I₉..I₁₅ + the certified lower bound on the true four-prime terms (§8, +1.7213e-4):
-    **C ≥ 3.229050**, i.e. 5.0e-5 above the stated 3.2290; with the float midpoints of the four-prime terms, 3.2290547.
+    **C ≥ 3.229049** (corrected S94 from "3.229050": the audit found that the certified excess had been added to the
+    notebook's unrounded I₁₆..I₂₁; with the certified lower bound Σδ ≥ 1.074740e-3 one gets 3.2290492, re-derived in the
+    main session), i.e. 4.9e-5 above the stated 3.2290; with the float midpoints of the four-prime terms, 3.2290547.
+  - **Framing (S94 audit, F1).** The G-corrections alone *lower* (7.13) (3.2289991 → 3.2289359); the only failing printed
+    G-inequality is G(µ) ≤ 5.90044 (effect on C +4.5e-6). The move above 3.2290 comes entirely from the four-prime
+    terms of §8.
 - **Conclusion.** The preprint's Theorem 1.1 constant 3.2290 is not reached by its own method with its stated inputs;
   the method gives about **3.22905** (so "3.2291" after rounding up). This is a 4th-5th decimal correction to an
   unrefereed preprint, not a new bound. Labels: Computed (G's and I₉..I₁₅: float64, two independent programs for the
