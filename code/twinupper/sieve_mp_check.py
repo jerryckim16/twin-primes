@@ -1,58 +1,43 @@
-"""Program B (independent check of sieve_arb.py): F, f by mpmath's Taylor-series ODE solver (mp.odefun), method of steps
-on unit intervals, 20 digits (KMAX = 8: s <= 8); no shared code with sieve_arb.py. Not rigorous; used only to test that Program A's
-enclosures contain an independent high-precision computation.
-  F' = (f(s-1) - F)/s  (s > 3),   f' = (F(s-1) - f)/s  (s > 2);   F = 2e^g/s on (0,3], f = 2e^g log(s-1)/s on [2,4].
-"""
+"""Program B (independent check of sieve_arb.py), Session 94: F on [3,5] and f on [4,6] from their explicit integral
+forms by mpmath quadrature at 30 digits (no shared code with sieve_arb.py; not rigorous):
+  sF(s) = 2e^g + int_2^{s-1} 2e^g log(x-1)/x dx            (3 <= s <= 5),
+  sf(s) = 2e^g log 3 + int_3^{s-1} F(x) dx                   (4 <= s <= 6), F from the line above (nested quad).
+(An earlier odefun version, s <= 13, was too slow: it ran 20 and 50 minutes without output and was replaced.)
+Tests that Program A's node enclosures (N = 4000) contain these values."""
 import mpmath as mp
+from flint import arb
 from sieve_arb import SieveArb
 
-mp.mp.dps = 20
+mp.mp.dps = 30
 EG2 = 2 * mp.exp(mp.euler)
-KMAX = 8
-
-
-def F0(s):
-    return EG2 / s
-
-
-def f0(s):
-    return EG2 * mp.log(s - 1) / s if s >= 2 else mp.mpf(0)
-
-
-Fs = {}   # Fs[k] solves on [k, k+1]
-fs = {}
-for k in range(3, KMAX):
-    Fprev_f = (lambda x: f0(x)) if k - 1 < 4 else fs[k - 1]          # f on [k-1, k]
-    Fstart = F0(mp.mpf(3)) if k == 3 else Fs[k - 1](mp.mpf(k))
-    Fs[k] = mp.odefun(lambda s, y, g=Fprev_f: (g(s - 1) - y) / s, mp.mpf(k), Fstart)
-    if k >= 4:
-        Fprev = (lambda x: F0(x)) if k - 1 < 3 else Fs[k - 1]
-        fstart = f0(mp.mpf(4)) if k == 4 else fs[k - 1](mp.mpf(k))
-        fs[k] = mp.odefun(lambda s, y, g=Fprev: (g(s - 1) - y) / s, mp.mpf(k), fstart)
 
 
 def Fmp(s):
     s = mp.mpf(s)
-    return F0(s) if s <= 3 else Fs[min(int(mp.floor(s)) if s < KMAX else KMAX - 1, KMAX - 1)](s)
+    if s <= 3:
+        return EG2 / s
+    return (EG2 + mp.quad(lambda x: EG2 * mp.log(x - 1) / x, [2, s - 1])) / s
 
 
 def fmp(s):
     s = mp.mpf(s)
-    return f0(s) if s <= 4 else fs[min(int(mp.floor(s)), KMAX - 1)](s)
+    return (EG2 * mp.log(3) + mp.quad(Fmp, [3, 4, s - 1] if s > 5 else [3, s - 1])) / s
 
 
 if __name__ == "__main__":
-    from flint import arb
-    N = 2000
-    A = SieveArb(N=N, SMAX=20)
-    bad = 0
-    pts = [mp.mpf(j) / 4 for j in range(12, 4 * 8)]
-    for s in pts:
-        j = int(s * N)
-        Fb, fb = Fmp(s), fmp(s)
-        okF = A.Fn[j].contains(arb(mp.nstr(Fb, 28)))
-        okf = A.fn[j].contains(arb(mp.nstr(fb, 28)))
-        if not (okF and okf):
-            bad += 1
-        print(f"s={float(s):6.2f}  F-1 mp {mp.nstr(Fb - 1, 12):>18}  in A: {okF}   1-f mp {mp.nstr(1 - fb, 12):>18}  in A: {okf}")
-    print("points:", len(pts), "not contained:", bad)
+    N = 4000
+    A = SieveArb(N=N, SMAX=8)
+    bad = n = 0
+    for j in range(3 * N, 6 * N + 1, N // 8):
+        s = mp.mpf(j) / N
+        tests = []
+        if j <= 5 * N:
+            tests.append(("F", A.Fn[j], Fmp(s)))
+        if j >= 4 * N:
+            tests.append(("f", A.fn[j], fmp(s)))
+        for nm, enc, v in tests:
+            n += 1
+            ok = enc.overlaps(arb(mp.nstr(v, 25), 1e-22))
+            bad += (not ok)
+            print(f"s={float(s):.4f} {nm} mp {mp.nstr(v, 16)} enclosure {enc.str(16, radius=True)} ok {ok}", flush=True)
+    print(f"checked {n}, failures {bad}")

@@ -33,6 +33,7 @@ from flint import arb, ctx
 from sieve_arb import SieveArb, hull
 
 ctx.prec = 128
+PROG = 5000
 TH = Fr(7, 32)
 rho, t3, t2, mu, t1, rhop, eps = (Fr(x) for x in ("0.275", "0.24589", "0.211", "0.210", "0.163", "0.12313", "0.002"))
 THL = [(Fr(1, 2), Fr(1, 2)), (1 / (1 + TH), -(Fr(3, 2) - 2 * TH) / (1 + TH)), (Fr(1), Fr(-3, 2))]
@@ -116,38 +117,60 @@ def theta_at(t, u, v):
     return best, arg
 
 
+import numpy as np
+EV_C = np.array([[float(z[0]), float(z[1]), float(z[2])] for _, z in EVENTS])
+LN = [(ci, li, float(L[0][0]), float(L[0][1]), float(L[0][2]), float(L[1])) for ci, li, L in ALL_LINES]
+
+
+def theta_at_f(t, u, v):
+    best, arg = None, None
+    for ci, (lines, thr) in enumerate(COMPF):
+        m, li = min((a0 + a1 * t + a2 * u + b * v, k) for k, (a0, a1, a2, b) in enumerate(lines))
+        if thr is not None and m < thr[0] + thr[1] * t + thr[2] * u + thr[3] * v:
+            m, li = 0.0, None
+        if best is None or m > best:
+            best, arg = m, (ci, li)
+    return best, arg
+
+
+COMPF = [([(float(a[0]), float(a[1]), float(a[2]), float(b)) for a, b in lines],
+          None if thr is None else (float(thr[0][0]), float(thr[0][1]), float(thr[0][2]), float(thr[1])))
+         for lines, thr in COMP]
+
+
 def structure_at(t, u):
-    """exact v-structure on (eps, u) at the point (t,u): list of breakpoints (as affine forms, z_0 = eps, z_K = u) and
-    the active (comp, line) on each interval."""
-    lo, hi = eps, u
-    pts = []
-    for lab, z in EVENTS:
-        x = aval(z, t, u)
-        if lo < x < hi:
-            pts.append((x, lab, z))
-    pts.sort(key=lambda p: p[0])
-    xs = [lo] + [p[0] for p in pts] + [hi]
-    zs = [A(eps)] + [p[2] for p in pts] + [U_]
-    acts = []
-    for a, b in zip(xs[:-1], xs[1:]):
-        if b == a:
-            acts.append(None)
-            continue
-        _, arg = theta_at(t, u, (a + b) / 2)
-        acts.append(arg)
-    # merge consecutive intervals with the same active line
+    """PROPOSED v-structure at (t,u) (floats; only a proposal: certify() checks it exactly on the polygon)."""
+    tf, uf = float(t), float(u)
+    lo, hi = float(eps), uf
+    x = EV_C[:, 0] + EV_C[:, 1] * tf + EV_C[:, 2] * uf
+    idx = np.nonzero((x > lo) & (x < hi))[0]
+    idx = idx[np.argsort(x[idx], kind="stable")]
+    xs = [lo] + [x[i] for i in idx] + [hi]
+    zs = [A(eps)] + [EVENTS[i][1] for i in idx] + [U_]
     Z, ACT = [zs[0]], []
-    for k, act in enumerate(acts):
-        if act is None:
+    for k in range(len(xs) - 1):
+        a_, b_ = xs[k], xs[k + 1]
+        if b_ - a_ <= 1e-13:
             continue
+        _, act = theta_at_f(tf, uf, (a_ + b_) / 2)
         if ACT and ACT[-1] == act:
             Z[-1] = zs[k + 1]
         else:
-            if ACT:
-                pass
             ACT.append(act)
             Z.append(zs[k + 1])
     return Z, ACT
+
+
+_VF = {}
+
+
+def VF(V):
+    k = id(V)
+    r = _VF.get(k)
+    if r is None or r[0] is not V:
+        r = (V, [(float(t), float(u)) for t, u in V])
+        _VF[k] = r
+    return r[1]
 
 
 class Fail(Exception):
@@ -158,6 +181,13 @@ class Fail(Exception):
 def check_nonneg(aff, V):
     """aff >= 0 at all vertices V (exact), else raise Fail(aff) if sign changes; return False if aff < 0 somewhere and
     <= 0 everywhere (certified nonpositive)."""
+    c0, c1, c2 = float(aff[0]), float(aff[1]), float(aff[2])
+    err = 1e-12 * (abs(c0) + abs(c1) + abs(c2) + 1)
+    fv = [c0 + c1 * tf + c2 * uf for tf, uf in VF(V)]
+    if min(fv) > err:
+        return True
+    if max(fv) < -err:
+        return False
     vals = [aval(aff, t, u) for t, u in V]
     if min(vals) >= 0:
         return True
@@ -210,6 +240,17 @@ def certify(Z, ACT, V):
                         break
                 except Fail as e:
                     cand = cand or e.aff
+            if not ok and thr2 is not None:
+                # gate certified off on the interval: some line L of the component is <= its threshold at both
+                # endpoints (then min <= thr; equality only on a null set of v, which does not affect the integral)
+                for L in lines2:
+                    ds = [asub(line_at(thr2, z), line_at(L, z)) for z in (Z[k], Z[k + 1])]
+                    try:
+                        if all(check_nonneg(d, V) for d in ds):
+                            ok = True
+                            break
+                    except Fail as e:
+                        cand = cand or e.aff
             if not ok:
                 raise Fail(cand if cand is not None else asub(line_at(Lk, Z[k]), line_at(lines2[0], Z[k])))
         # kind: s <= 2 at an endpoint z  <=>  e(z) = c + (beta - 3) z <= 0 (z > 0); e >= 0 forces c >= (3-beta) z > 0
@@ -217,13 +258,11 @@ def certify(Z, ACT, V):
         lin = True
         for z in (Z[k], Z[k + 1]):
             e = aadd(c, ascale(z, Lk[1] - 3))
-            vals = [aval(e, t, u) for t, u in V]
-            if max(vals) > 0 and min(vals) < 0:
-                raise Fail(e)
-            if max(vals) > 0:
+            if not check_nonneg(ascale(e, -1), V):     # e > 0 somewhere and e >= 0 everywhere
                 lin = False
-        if not lin and min(aval(c, t, u) for t, u in V) <= 0:
-            raise Fail(c)
+        if not lin:
+            if not check_nonneg(c, V) or min(aval(c, t, u) for t, u in V) <= 0:
+                raise Fail(c)
         kinds.append("lin" if lin else "phi")
     return kinds
 
@@ -410,8 +449,17 @@ def integrate(V0, PF, budget_density, min_area=Fr(1, 10 ** 22), log=None):
     stack = [V0]
     stats = dict(cert=0, cuts=0, bis=0, tiny=0)
     tiny_area = Fr(0)
+    done_area = Fr(0)
+    total_area = poly_moments(V0)[0]
+    it = 0
+    T0 = time.time()
     while stack:
+        it += 1
+        if it % PROG == 0:
+            print(f"  progress: it {it} done-area {float(done_area / total_area):.4f} stack {len(stack)} {stats} "
+                  f"rad {float(total.rad()):.2e} ({time.time() - T0:.0f}s)", flush=True)
         V = stack.pop()
+        _VF.clear()
         area, (ct, cu), Mtt, Muu = poly_moments(V)
         if area == 0:
             continue
@@ -448,6 +496,7 @@ def integrate(V0, PF, budget_density, min_area=Fr(1, 10 ** 22), log=None):
             stack += [W for W in (P, Q) if W]
             continue
         stats["cert"] += 1
+        done_area += area
         total += farb(area) * g0 + rem
     return total, stats, tiny_area
 
@@ -479,7 +528,19 @@ if __name__ == "__main__":
         fl = 0.016796739275150935
     else:
         raise SystemExit("R0 | Rmu | Rrhop")
+    K = int(sys.argv[4]) if len(sys.argv) > 4 else 1      # optional strip split in t: strip k of K
+    k = int(sys.argv[5]) if len(sys.argv) > 5 else 0
+    if K > 1:
+        ts = [p[0] for p in V0]
+        ta, tb = min(ts), max(ts)
+        a_, b_ = ta + (tb - ta) * Fr(k, K), ta + (tb - ta) * Fr(k + 1, K)
+        if k > 0:
+            V0 = cut(V0, A(-a_, 1, 0))[1]
+        if k < K - 1:
+            V0 = cut(V0, A(-b_, 1, 0))[0]
+        print(f"# strip {k}/{K}: t in [{float(a_)}, {float(b_)}], area {float(poly_moments(V0)[0]):.6e}", flush=True)
     t0 = time.time()
     tot, st, tiny = integrate(V0, PF, Fr(budget))
+    print(f"# RESULT {which} strip {k}/{K}: mid {tot.mid()} rad {tot.rad()}", flush=True)
     print(f"{which} in {tot.str(12, radius=True)}  rad {float(tot.rad()):.3e}  float(P1) {fl!r}  contained: "
           f"{tot.contains(arb(repr(fl)))}  stats {st} tiny-area {float(tiny):.2e}  ({time.time()-t0:.0f}s)", flush=True)
