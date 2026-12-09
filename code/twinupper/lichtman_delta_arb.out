@@ -7,7 +7,3 @@ Gamma_20 min sum tau2+4tau3 = [1.1922300000000000000000 +/- 3.88e-24] > 1: True 
 Gamma_16 max sum 4tau3 = [0.98356000000000000000000 +/- 7.73e-25] < 1: True
 delta_18 lower bound > printed I_18 = 2.69e-4: True
 sum delta_16..19 upper bound < printed sum I_16..19 = 8.794e-4: True
-
-real	1m30.628s
-user	1m28.342s
-sys	0m1.345s

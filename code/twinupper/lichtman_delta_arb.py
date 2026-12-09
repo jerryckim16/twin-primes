@@ -1,4 +1,5 @@
-"""Interval-certified enclosures of the m = 1 ('delta') terms of Lichtman's Gamma_16..Gamma_21
+"""Interval-certified enclosures of the m = 1 ('delta') terms of Lichtman's Gamma_16..Gamma_19 (Gamma_20, Gamma_21:
+exact emptiness check)
 (arXiv:2109.02851v2, Lemma 6.2, (6.17)-(6.20); see notes/twin-upper-lichtman-pilot.md section 3).
 
 delta_n = int dt du dv / (t u v w), w = 1 - t - u - v, over (t,u,v,w) in D_n (ordered as in the paper).
@@ -41,7 +42,8 @@ def _mx(xs):
     for x in xs[1:]:
         if x > m:
             m = x
-        elif not (x <= m):  # exact endpoints, comparable; arb.lower() returns exact point balls
+        elif not (x <= m):  # arb.lower()/upper() return exact (radius-0) balls, so endpoints are comparable
+                            # (python-flint 0.9.0 behaviour, checked by the S92 audit)
             raise ValueError("incomparable")
     return m
 
@@ -65,6 +67,7 @@ def imin2(xs):
 
 
 def pos(x):
+    assert x.is_finite(), "non-finite ball: a box would be dropped silently (audit S92, issue 1)"
     lo = x.lower() if x.lower() > 0 else ZERO
     hi = x.upper() if x.upper() > 0 else ZERO
     return arb(lo).union(arb(hi))
@@ -105,6 +108,7 @@ def delta_enclosure(n, tol=1e-9, maxboxes=MAXB):
     heap = []
     tot = ZERO
     first = box_enclosure(n, T0, T1, U0, U1)
+    assert first.is_finite()
     heapq.heappush(heap, (-float(first.rad()), 0, (T0, T1, U0, U1), first))
     cnt = 1
     total_rad = float(first.rad())

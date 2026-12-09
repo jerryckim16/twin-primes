@@ -170,3 +170,27 @@ from arxiv.org/src/2109.02851v1/anc/): LinearTwin.nb (481 093 bytes) and SieveFu
   2. Then the 2023 G's under Kim-Sarnak θ, to settle 3.2290 vs 3.2291.
 - **Novelty.** This is verification work, not a record. The best claimed constants (3.2290, 3.203) are unrefereed and
   use stronger inputs.
+
+## 8. Interval certificate for the four-prime terms (Session 92, 8 Dec paper run)
+- **Scripts.** `code/twinupper/lichtman_delta_arb.py` (2021 parameters (6.21)) and `lichtman_delta_arb_2023.py`
+  (2023 preprint arXiv:2309.08522v1, parameters (7.12): ρ = 0.275, τ₁ = 0.163, τ₂ = 0.211, τ₃ = 0.24589; regions (7.1),
+  read in the source this run, same shapes as 2021). Ball arithmetic (python-flint arb, 80 bits): v-integral in closed
+  form, (t,u) by adaptive box subdivision (3·10⁶ boxes, ~1.5 min each); outputs `*.out`.
+- **2021 (refereed).** δ₁₆ = 0, δ₁₇ ∈ [6.3196, 6.3937]·10⁻⁶, **δ₁₈ ∈ [4.6589, 4.7183]·10⁻⁴** (printed I₁₈ = 2.69·10⁻⁴),
+  δ₁₉ ∈ [1.0641, 1.0907]·10⁻⁴; Σ δ₁₆..₁₉ ∈ [5.786, 5.873]·10⁻⁴ < printed 8.794·10⁻⁴; Γ₂₀, Γ₂₁ empty (exact).
+  With the G's of §5 this lowers C by at least 1.97·10⁻⁴ (G(1/5) = 5.99233), i.e. the I-part of §3 is now certified;
+  the G-part is still float.
+- **2023 preprint.** δ₁₇ ∈ [1.4461, 1.4614]·10⁻⁵, **δ₁₈ ∈ [7.3002, 7.3833]·10⁻⁴** (printed 2.87·10⁻⁴),
+  δ₁₉ ∈ [3.3026, 3.3841]·10⁻⁴ (printed 2.31·10⁻⁴); Σ ∈ [1.0747, 1.0913]·10⁻³, which exceeds the printed I₁₆..I₂₁ total
+  (incl. the bounds for I₂₀, I₂₁) by **at least 1.7213·10⁻⁴** (certified). With the paper's own G(µ) = 5.90044 this adds
+  at least 1.1405·10⁻⁴ to (7.13): 3.22899 → 3.22910 > 3.2290. So the stated 3.2290 is **not established by the printed
+  computation**, conditional only on the printed G's (which we have not recomputed; in 2021 the G's carried errors of
+  order 10⁻⁴ in C, so the true value of the 2023 method remains open, about 3.2291 ± 10⁻³).
+- **Audit.** Fresh-context adversarial audit of the 2021 script: holds (notes/twin-upper-delta-arb-audit.md; 1 latent
+  gap, repaired: non-finite balls now raise; 1 slip, 2 style). Independent δ₁₈ checks (other quadrature order 4.68851e-4;
+  Monte Carlo 4.6951e-4 ± 3.2e-7) lie inside. The 2023 run reuses the audited engine; its region table was checked here
+  against (7.1) and its enclosures contain the S91 audit's independent float values (1.45372e-5, 7.34166e-4, 3.34320e-4).
+- **Labels.** Computed (interval, arb) for the δ's; the counting lemma (m = 1 forced) is Proved here (§3, audited S91).
+  Not a record; the parity barrier does not block upper bounds; needs outside expert review.
+- **Next (if the 14 Dec review adopts the line).** Interval versions of the G-integrals (linear sieve F, f via DDE
+  enclosures), first G₁ = 4G(ρ′) + G(τ₁) where the float discrepancy sits; then the 2023 G's under the Kim-Sarnak θ.

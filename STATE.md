@@ -5,12 +5,12 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 91, 11:34 AM CT research run of 8 Dec, started on time 17:34 UTC): PHASE B
+## POSITION (after Session 92, 7:34 PM CT paper run of 8 Dec, started on time 01:34 UTC 9 Dec): PHASE B
 - Bounds: established 246 (Polymath8b); claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, relative margin ~6e-8;
   Claimed; flag (f); our checks are data consistency only and the 176 check is STOPPED, handed to an expert); project 236
   CONDITIONAL (Song-Yue's equidistribution Thm 4.18 not verified by us; caveat everywhere), 240 conditional, 246 unconditional.
-- Papers: main paper v0.59 (7 Dec; first bump of the week Mon 7 - Sun 13 Dec; at most one more this week): claimed 176 in the
-  abstract, table (note ¶) and three numbers; Related results folds the parity cards of 30 Nov - 7 Dec into one paragraph.
+- Papers: main paper v0.60 (8 Dec; second and LAST bump of the week Mon 7 - Sun 13 Dec): Related results has D⁺ (one
+  sentence) and a short twin upper-bound item (Lichtman pilot + arb enclosure). v0.59 (7 Dec) put claimed 176 in.
   verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN. Paused: toolkit note (5), H_m,
   rung 182, k = 3 GEH.
 - Weekly review: notes/reviews/2026-12-07.md (S87; coordinator decisions in its section 8). NEXT REVIEW: the 3:34 AM CT run
@@ -29,13 +29,14 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   nothing about twins; it removes candidate minorant classes for density reasons. The 14 Dec review should judge whether
   this line is worth more runs or is busywork. S90 added D⁺ (scalar τ(n)τ(n+2) term; proved, audited); variable
   coefficients located. S90 recommends closing the line (notes/proposals-2026-12-14.md §1).
-- Twin upper-bound pilot (S91): notes/twin-upper-lichtman-pilot.md. Lichtman ANT 2025 §6.2 recomputed by two float
+- Twin upper-bound pilot (S91, S92): notes/twin-upper-lichtman-pilot.md (§8: S92 arb enclosures of the four-prime terms,
+  2021 and 2023 parameters; audit notes/twin-upper-delta-arb-audit.md: holds). The G's are still float only. Lichtman ANT 2025 §6.2 recomputed by two float
   programs (code/twinupper/, code/twinupper/indep/); slips found (I16-21 via omega := 1; G1 low by 7e-4), corrected
   3.299434 (theorem 3.29956 holds); 2023 preprint 3.2290 -> about 3.22911 from the I's alone. Flag (c) S91.
-- Flags open: (c) Lichtman twin upper-bound slips (S91); (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
+- Flags open: (c) Lichtman twin upper-bound slips (S91; updated S92: four-prime terms interval-certified); (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
   notes/flags-for-jerry.md). No new flag in S89-S90.
-- log/entries.json: 42 entries after S90 (41 after S89 (S89 merged Sessions 60-66 into daily summaries; next paper run merges Sessions
-  67-69 of 30 Nov, archive file log/archive-2026-11-30.json)).
+- log/entries.json: 42 entries after S92 (S92 merged Sessions 67-69 into log/archive-2026-11-30.json; the next paper run
+  merges Sessions 70-72 of 1 Dec into log/archive-2026-12-01.json).
 - Tools: Wolfram connector and mathbox skills NOT available in S86-S90 (fresh-context helpers used instead).
 
 ## Next steps (in order; set by the 7 Dec review, section 8; updated S90)
@@ -55,10 +56,14 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 6. regress_all.py: one full run in the week of 21-28 Dec (run as python3.13).
 7. Closed: (D1) k = 50 GEH, (A) H_m (restart only if a source gives explicit δ >= 0.0136). Dropped: k = 3 GEH window, Lean
    Maynard programme, mechanism surveys. Paused: (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
-8. Next paper run (8 Dec, 7:34 PM CT): records for S90-S91 (S90's D⁺ and S91's Lichtman pilot at most one sentence each in the main paper; status.json: S91 flag (c) and result); log merge of Sessions 67-69; main-paper bump only if the
-   mathematics changed (one bump left this week); site rebuild.
+8. Next paper run (9 Dec, 7:34 PM CT): records, log merge of Sessions 70-72, site. NO main-paper bump before Mon 14 Dec
+   (two bumps used this week: v0.59, v0.60).
+9. Twin upper-bound line (only refine before the review): if adopted, interval G's next (linear-sieve F, f by DDE
+   enclosures), first G₁ = 4G(ρ′) + G(τ₁); then the 2023 G's (Kim-Sarnak θ).
 
 ## Resume commands (current lines)
+- Four-prime arb enclosures (S92), from code/twinupper/: `python3 lichtman_delta_arb.py` and `python3 lichtman_delta_arb_2023.py`
+  (~1.5 min each, ~3 GB each; outputs *.out).
 - Lichtman pilot (S91), from code/twinupper/: `python3 lichtman_In.py` (~1 min); `python3 lichtman_delta.py` (<10 s);
   G's: `python3 lichtman_Gn_part.py "R(1/5)" "R(rho')" "R(tau1)" R0 R5 R7 R8 "Gbig(rho)" "Gbig(tau2)" "Gbig(tau3)" "GbigWu(rho)" J5 G6 J8`
   (appends to parts.jsonl, ~10-15 min; committed copy lichtman_Gn_parts.jsonl), then `python3 lichtman_assemble.py` (reads parts.jsonl).
@@ -81,6 +86,13 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Direct arxiv.org PDF downloads work by curl in recent sessions; ScienceDirect, Wiley, JSTOR, Springer full texts are
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
+
+## Session 92 (7:34 PM CT paper run of 8 Dec, started on time 01:34 UTC 9 Dec; no wait, no other run active)
+- Research: arb enclosures of Lichtman's four-prime terms (2021 and 2023 parameters); fresh-context audit holds (repairs
+  applied); flag (c) updated. 2023 PDF fetched from arXiv (SHA-256 665693af...), not committed.
+- Paper run: main paper v0.60; status.json (v0.60, session_count 92, two results, one idea); README (Small results line,
+  flag update, D⁺ sentence); connections.md; log merge of Sessions 67-69; site rebuilt.
+- No parity item (paused), no exploration, no news search. Wolfram and mathbox NOT available. Lean not touched.
 
 ## Session 91 (11:34 AM CT research run of 8 Dec, started on time 17:34 UTC; no wait, no other run active)
 - Twin upper-bound pilot (review §3 material): Lichtman §6.2 recomputed (two programs, helper audit); slips flagged (c).

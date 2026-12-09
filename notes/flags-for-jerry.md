@@ -1,5 +1,19 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-08 (update, Session 92) — (c) Lichtman slips: the four-prime terms are now interval-certified
+- **What changed.** The true four-prime (m = 1) terms are enclosed by interval arithmetic (python-flint arb;
+  `code/twinupper/lichtman_delta_arb.py`, `lichtman_delta_arb_2023.py`; notes/twin-upper-lichtman-pilot.md §8).
+  - 2021 (refereed): δ₁₈ ∈ [4.6589, 4.7183]·10⁻⁴ against the printed I₁₈ = 2.69·10⁻⁴; Σ δ₁₆..₁₉ ∈ [5.786, 5.873]·10⁻⁴
+    against the printed 8.79·10⁻⁴. Theorem 1.2 (3.29956) is unaffected.
+  - 2023 preprint: the true terms exceed the printed I₁₆..I₂₁ total by at least 1.7213·10⁻⁴ (certified); with the
+    paper's own G(µ) this gives (7.13) ≥ 3.22910 > 3.2290, conditional only on its printed G's.
+- **Checked.** Fresh-context adversarial audit of the 2021 script: holds (notes/twin-upper-delta-arb-audit.md; one latent
+  gap repaired, re-run identical); the 2023 regions and parameters read in arXiv:2309.08522v1 (7.1), (7.12); its
+  enclosures contain an independent float computation.
+- **Not checked.** The G-integrals are still float only (in neither paper interval-certified); so the true value of the
+  2023 method is open (about 3.2291 ± 10⁻³). Evidence label: Computed (interval) for the δ's; Proved here (audited)
+  for "m = 1 is forced". Needs outside expert review. Not a new bound; nothing about twin-prime existence.
+
 ## 2026-12-08 (Session 91) — (c) Numerical slips in Lichtman's twin-prime upper-bound computations: the refereed 3.29956 survives; the 2023 preprint's 3.2290 is not established by its printed computation (about 3.2291)
 - **What.** We recomputed every number in §6.2 of J. D. Lichtman, arXiv:2109.02851v2 (Algebra Number Theory 19 (2025)),
   π₂(x) ≤ 3.29956 Π(x), with two independent float programs. We also read his openly posted Mathematica notebook as text.

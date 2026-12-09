@@ -21,7 +21,7 @@
 \title[Toward the twin prime conjecture]{Toward the twin prime conjecture: certificates, limits of the sieve, and a working programme}
 \author{Jerry Kim}
 \thanks{Prepared with the assistance of Claude (Anthropic). The computations, certificates and Lean sources accompany this paper.}
-\date{Version 0.59, 7 December 2026}
+\date{Version 0.60, 8 December 2026}
 
 \begin{document}
 
@@ -2234,8 +2234,17 @@ obstruction; none breaks it. One model problem was settled (\lbl{Proved here}, e
 folklore): a minorant of the twin indicator of the form $P(n)+b\,\tau(n)+c\,\tau(n+2)$, $P$ a polynomial,
 that is $\le0$ off the twins has non-positive sum for large $x$, and the same holds when
 polynomials in $\sigma$ and $\varphi$ at $n$ and $n+2$ are added (given an earlier route card; audited). Such classes
-cannot give a positive lower bound for twins, for density reasons alone. On the way we found a sign misprint in
+cannot give a positive lower bound for twins, for density reasons alone. The same holds with a term
+$d\,\tau(n)\tau(n+2)$ added (\lbl{Proved here}, audited); with variable coefficients the question is open. On the way we found a sign misprint in
 Harcos's thesis (Theorem~1.3).
+\item \emph{The upper-bound constant for twins} (verification pilot, 8--9 December; notes:
+\texttt{notes/}\allowbreak\texttt{twin-upper-lichtman-pilot.md}). The parity barrier does not block upper bounds.
+Two independent floating-point programs recompute Lichtman's constant $3.29956$ (\cite{Li25}, Section~6.2) and find two
+numerical slips that pull in opposite directions; the corrected value is about $3.29943$, so the theorem stands
+(\lbl{Computed}, not interval-certified). One printed term, $I_{18}=2.69\cdot10^{-4}$, is too small: an
+interval-arithmetic enclosure gives $[4.658,4.719]\cdot10^{-4}$ for the true term (\lbl{Computed}, arb; audited).
+For the preprint constant $3.2290$ (arXiv:2309.08522v1) the corrected terms alone give about $3.22910$ with its printed $G_n$.
+This is a check, not a record, and it \emph{needs outside expert review}.
 \item \emph{The finite part of Maynard's reduction from a variational ratio to bounded gaps, checked in core Lean}
 (\texttt{papers/}\allowbreak\texttt{lean-reduction/}, version~1.3). Theorem~\ref{thm:lean}'s Maynard items written up, with
 the analytic statements and the finite glue that stay hypotheses listed one by one. Not a formalisation of bounded gaps.
@@ -2383,6 +2392,7 @@ $186$ companion; Section~\ref{sec:related}: LWW checks of 27 November, Lean note
 \item[0.57] (30 Nov 2026) Remark~\ref{rem:186-status} shortened (detail moved to \texttt{notes/drafts/186-check.md}); it now records the checked steps of the analytic chain of the $186$ paper; Section~\ref{sec:related}: the two-point Chowla and Ratios-route attempts.
 \item[0.58] (1 Dec 2026) Remark~\ref{rem:186-status}: Appendix~A of the $186$ paper checked with its Polymath8a, Stadlmann and Baker--Irving inputs; Shiu avoided in its own text; Stadlmann's Lemma~24 as printed. Section~\ref{sec:related}: three more parity attempts.
 \item[0.59] (7 Dec 2026) The claimed bound is now $176$ (Song--Yue, arXiv:2612.03693v1), with our spot checks; Section~\ref{sec:related}: the parity attempts of 30 November--8 December in one paragraph.
+\item[0.60] (8 Dec 2026) Section~\ref{sec:related}: the decoupling result with $\tau(n)\tau(n+2)$; the twin upper-bound pilot (Lichtman's constant).
 \end{itemize}
 
 \begin{thebibliography}{99}
@@ -2414,6 +2424,8 @@ preprint, 1 September 2026.
 conjecture}, Discrete Math., 1972.
 \bibitem{May15} J.~Maynard, \emph{Small gaps between primes}, Ann. of Math.
 181 (2015), 383--413.
+\bibitem{Li25} J.~D.~Lichtman, \emph{A modification of the linear sieve, and the count of twin primes},
+Algebra Number Theory \textbf{19} (2025), no.~1; arXiv:2109.02851v2 (the arXiv version was read).
 \bibitem{MW} E.~W.~Weisstein, \emph{Bounded gaps between primes}, MathWorld.
 \url{https://mathworld.wolfram.com/BoundedGapsBetweenPrimes.html}
 \bibitem{NM26} Nervous Machine, \emph{DEBRIEF-math-primegaps}, a re-run of
