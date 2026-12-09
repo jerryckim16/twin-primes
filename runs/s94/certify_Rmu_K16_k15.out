@@ -1,0 +1,17 @@
+# tables N=2000 in 1.5s; delta = [2.7568606115687972063499344670584595539e-12 +/- 1.65e-50]; budget density 0.001
+# strip 15/16: t in [0.197, 0.21], area 2.619500e-03
+  progress: it 5000 done-area 0.2998 stack 14 {'cert': 2493, 'cuts': 9, 'bis': 2497, 'tiny': 0} rad 4.91e-07 (19s)
+  progress: it 10000 done-area 0.3901 stack 18 {'cert': 4991, 'cuts': 14, 'bis': 4994, 'tiny': 0, 'exact': 3745} rad 6.33e-07 (193s)
+  progress: it 15000 done-area 0.4253 stack 16 {'cert': 7492, 'cuts': 14, 'bis': 7493, 'tiny': 0, 'exact': 8745} rad 6.98e-07 (396s)
+  progress: it 20000 done-area 0.4548 stack 16 {'cert': 9992, 'cuts': 14, 'bis': 9993, 'tiny': 0, 'exact': 13745} rad 7.51e-07 (578s)
+  progress: it 25000 done-area 0.4731 stack 14 {'cert': 12493, 'cuts': 14, 'bis': 12492, 'tiny': 0, 'exact': 15990} rad 7.82e-07 (682s)
+  progress: it 30000 done-area 0.4857 stack 14 {'cert': 14993, 'cuts': 14, 'bis': 14992, 'tiny': 0, 'exact': 15990} rad 8.00e-07 (708s)
+  progress: it 35000 done-area 0.5068 stack 14 {'cert': 17493, 'cuts': 19, 'bis': 17487, 'tiny': 0, 'exact': 19022} rad 8.34e-07 (835s)
+  progress: it 40000 done-area 0.5231 stack 14 {'cert': 19993, 'cuts': 20, 'bis': 19986, 'tiny': 0, 'exact': 19022} rad 8.58e-07 (859s)
+  progress: it 45000 done-area 0.5958 stack 12 {'cert': 22494, 'cuts': 27, 'bis': 22478, 'tiny': 0, 'exact': 21959} rad 9.65e-07 (980s)
+  progress: it 50000 done-area 0.6248 stack 12 {'cert': 24994, 'cuts': 27, 'bis': 24978, 'tiny': 0, 'exact': 25895} rad 1.01e-06 (1189s)
+  progress: it 55000 done-area 0.6817 stack 8 {'cert': 27496, 'cuts': 29, 'bis': 27474, 'tiny': 0, 'exact': 25895} rad 1.10e-06 (1216s)
+  progress: it 60000 done-area 0.7356 stack 8 {'cert': 29996, 'cuts': 32, 'bis': 29971, 'tiny': 0, 'exact': 27102} rad 1.17e-06 (1301s)
+  progress: it 65000 done-area 0.9227 stack 4 {'cert': 32498, 'cuts': 43, 'bis': 32458, 'tiny': 0, 'exact': 30751} rad 1.29e-06 (1514s)
+# RESULT Rmu strip 15/16: mid [0.33863764397033359381367028256491934051 +/- 4.61e-39] rad [1.3109276792988566739950329065322875977e-6 +/- 4.38e-44]
+Rmu in [0.33864 +/- 3.67e-6]  rad 1.311e-06  float(P1) 1.138752494639231  contained: False  stats {'cert': 32602, 'cuts': 45, 'bis': 32556, 'tiny': 0, 'exact': 30751} tiny-area 0.00e+00  (1515s)

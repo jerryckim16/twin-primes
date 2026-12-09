@@ -1,10 +1,11 @@
 """Sum the strip enclosures written by certify_R_2023.py (runs/s94/certify_*.out, '# RESULT' lines) and form
-G0 = -log(mu/rho')/rho' + R0 and G(mu) = 1/mu + R(mu) (Session 94). Strips (fractions of the t-range):
+G0 = -log(mu/rho')/rho' + R0 and G(mu) = 1/mu + R(mu) (Session 94; strips re-run after the audit fixes). Strips (fractions of the t-range):
 R0: [0,1/2] (2:0), [1/2,3/4] (4:2), [3/4,7/8] (8:6), [7/8,15/16] (16:14), [15/16,1] (16:15); R(mu) likewise."""
 import re, glob
 from flint import arb, ctx
 ctx.prec = 128
-FILES = {"R0": ["R0_0", "R0_q2", "R0_e6", "R0_s14", "R0_s15"], "Rmu": ["Rmu_0", "Rmu_q2", "Rmu_e6", "Rmu_s14", "Rmu_s15"]}
+SUF = ["K2_k0", "K4_k2", "K8_k6", "K16_k14", "K16_k15"]   # re-run after the S94 computation-audit fixes
+FILES = {w: [f"{w}_{x}" for x in SUF] for w in ("R0", "Rmu")}
 EXPECT = ["0/2", "2/4", "6/8", "14/16", "15/16"]
 out = {}
 for w, names in FILES.items():

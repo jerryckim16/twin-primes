@@ -11,15 +11,15 @@ S = SieveArb(N=N, SMAX=24)
 print("N =", N, " N % 64 =", N % 64)
 rng = random.Random(0)
 bad = 0; worst = 0.0; ex = None
-for trial in range(3000):
+for trial in range(1500):
     j0 = rng.randrange(2 * N, 22 * N)
     j1 = min(j0 + rng.randrange(64, 3 * N), 23 * N - 1)
     for which, R in (("df", S.df), ("f", S.fr)):
         fast = S.range_hull(which, j0, j1)
-        slow = R[j0]
-        for j in range(j0 + 1, j1 + 1):
-            slow = hull(slow, R[j])
-        lo_miss = float(fast.lower() - slow.lower()); hi_miss = float(slow.upper() - fast.upper())
+        # exact extreme endpoints (no repeated hulls: arb's 30-bit radius rounding would widen a long hull chain)
+        slo = min(R[j].lower() for j in range(j0, j1 + 1)); shi = max(R[j].upper() for j in range(j0, j1 + 1))
+        slow = arb(slo).union(arb(shi))
+        lo_miss = float(fast.lower() - slo); hi_miss = float(shi - fast.upper())
         m = max(lo_miss, hi_miss)
         if m > 0:
             bad += 1

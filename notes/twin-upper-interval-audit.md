@@ -97,3 +97,35 @@ be claimed until all ten strips are re-run with the fixes, about 3 core-hours.
 - `sieve_mp_check.py` and `sieve_arb_vs_indep.py` were not re-read.
 - G₁, G₅–G₈, H₂^Wu (still float only).
 - The paper-side transcription (already audited).
+
+## Re-check after fixes (same auditor, 9 Dec, ~12 core-minutes)
+
+**Verdict: findings 1 and 2 are repaired, and nothing new is broken. R0, G₀, R(µ), G(µ) now stand as interval
+enclosures, subject to "Not checked" above.**
+
+- **Fixes re-read** (commit 9c89cac):
+  - `certify` raises Fail unless Z[0] = ε and Z[−1] = u.
+  - `structure_at` extends a dropped last interval to u. That interval is then checked by `certify`, so this is safe.
+    In the degenerate case Z = [u] with no intervals, `certify` fails rather than accepting it.
+  - Blocks are keyed and looked up by (j − N)/64. The truncated last block is never used, because the lookup requires
+    j + 63 ≤ j1.
+  - The node guards are now "step down unless certified ≤".
+  - `_cells` raises on arguments outside [1, SMAX). The only callers are the G(c > µ) arguments, which are ≤ ~4.
+  - certify_Gbig now multiplies the float radius by (1 + 1e-9).
+- **audit_topgap.py:** certify now accepts 0 structures with Z[−1] ≠ u (was 3039).
+- **audit_R_coverage.py:**
+  - Rrhop (N 500, budget 1e-2): 0 non-spanning structures; 33/33 sampled centroids contain the float g.
+  - Rmu strip 15/16 (the strip that triggered finding 1): 0 non-spanning structures (was 1); total
+    0.3386 ± 5.14e-5, unchanged; 158/158 centroids contain the float g.
+- **audit_range_hull.py** (rewritten to compare with the exact min and max of the cell endpoints):
+  - Fixed code: 0 misses in 3000 queries × 2 tables.
+  - Old code (HEAD~1): 9 genuine misses in 300 × 2 queries, worst 9.9e-4 in f'.
+  - **Correction to finding 2:** my earlier count "4589 of 6000" was inflated. That test built the brute-force hull by
+    chaining `hull()` calls. arb stores the radius with 30 bits, so the chained hull widens by ~1e-5 over thousands of
+    cells. Genuine misses were about 1–2 % of wide queries, not 76 %. The error and its fix are unchanged.
+- **Production re-run:**
+  - All ten strips exist as `runs/s94/certify_R*_K*.out`. Every one started after the fixed code was saved (20:51).
+  - They use the same N = 2000, the same budgets (1e-4 for the first two strips, 1e-3 for the rest) and the same strip
+    fractions as before. `assemble_R_certified.py` reads exactly these files.
+  - Results: R0 ∈ [0.260965941, 0.260968971] and R(µ) ∈ [1.138747239, 1.138757911], within ~1e-8 of the pre-fix values.
+  - The margins are intact: notebook G₀ excluded by ~1.7e-4; G(µ) ≥ 5.900652001 > 5.90044.

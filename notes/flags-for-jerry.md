@@ -2,8 +2,8 @@
 
 ## 2026-12-09 (update, Session 94) — (c) Lichtman 2023 preprint: G₀ and G(µ) interval-certified; §9 audited (holds with repairs)
 - **What changed.** Interval enclosures (python-flint arb; notes/twin-upper-lichtman-pilot.md §10):
-  - G₀ ∈ [−4.074832184, −4.074829151]: the notebook's −4.074661793 is excluded; the float Programs 1/2 are inside.
-  - G(µ) ∈ [5.900652006, 5.900662665]: the printed bound G(µ) ≤ 5.90044 is **false**; the notebook value is excluded.
+  - G₀ ∈ [−4.074832182, −4.074829152]: the notebook's −4.074661793 is excluded; the float Programs 1/2 are inside.
+  - G(µ) ∈ [5.900652001, 5.900662673]: the printed bound G(µ) ≤ 5.90044 is **false**; the notebook value is excluded.
   - G(ρ), G(τ₂), G(τ₃) enclosed to ~1e-10 (agree with notebook and float programs), so the notebook's G₂-G₄ errors
     come entirely from G₀.
 - **Audit of §9** (fresh context, notes/twin-upper-2023-G-audit.md, with own code and own reading of the PDF and the
@@ -13,7 +13,9 @@
 - **Checked.** One rigorous program (sieve functions by the delay equations with exact trapezoid remainders; exact
   v-integration; polygons with certified v-structure; midpoint rule with interval Hessians); independent float
   programs (S93 Programs 1, 2; the audit's own code) inside the enclosures; F, f enclosures checked against two
-  independent float/mpmath programs. Computation audit (fresh context) of the interval code: notes/twin-upper-interval-audit.md.
+  independent float/mpmath programs. Computation audit (fresh context, notes/twin-upper-interval-audit.md): holds with
+  repairs: two real code errors (a v-coverage hole; a misaligned block hull) and small slips, all fixed; all strips re-run
+  (enclosures moved < 1e-8); the auditor's re-check confirms the repairs.
 - **Not checked.** G₁, G₅-G₈, H₂^Wu, I₉..I₁₅ are still float only, so C ≥ 3.229049 is not yet a fully interval lower
   bound. The paper's analytic inputs (Prop. 6.6, Kim-Sarnak, Wu's H) are not verified.
 - **Why it might matter.** Very little: a 5th-decimal correction to an unrefereed preprint's constant. Nothing about

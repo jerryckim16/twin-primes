@@ -1,10 +1,10 @@
-R0  complete=True: [0.26097 +/- 4.07e-6]  (float P1 0.26096742817298474)
+R0  complete=True: [0.26097 +/- 4.06e-6]  (float P1 0.26096742817298474)
 G0  = [-4.07483 +/- 2.19e-6]  (P1 -4.074830695, notebook -4.074661793)
-Rmu complete=True: [1.13875 +/- 7.91e-6]  (float P1 1.138752494639231)
+Rmu complete=True: [1.13875 +/- 7.92e-6]  (float P1 1.138752494639231)
 G(mu) = [5.90066 +/- 8.00e-6]  (P1 5.900657257, notebook 5.900436529, printed <= 5.90044)
 G(mu) > 5.90044 certified: True
 G0 < notebook - 1e-4 certified: True
-R0: mid 0.260967456 rad 1.52e-06  lower 0.260965939 upper 0.260968972  contains float P1/P2 0.26096742817298474: True
-G0: mid -4.074830668 rad 1.52e-06  lower -4.074832184 upper -4.074829151  contains float P1/P2 -4.074830695: True
-R(mu): mid 1.138752574 rad 5.33e-06  lower 1.138747244 upper 1.138757904  contains float P1/P2 1.138752494639231: True
-G(mu): mid 5.900657336 rad 5.33e-06  lower 5.900652006 upper 5.900662665  contains float P1/P2 5.900657257: True
+R0: mid 0.260967456 rad 1.52e-06  lower 0.260965941 upper 0.260968971  contains float P1/P2 0.26096742817298474: True
+G0: mid -4.074830667 rad 1.52e-06  lower -4.074832182 upper -4.074829152  contains float P1/P2 -4.074830695: True
+R(mu): mid 1.138752575 rad 5.34e-06  lower 1.138747239 upper 1.138757911  contains float P1/P2 1.138752494639231: True
+G(mu): mid 5.900657337 rad 5.34e-06  lower 5.900652001 upper 5.900662673  contains float P1/P2 5.900657257: True
