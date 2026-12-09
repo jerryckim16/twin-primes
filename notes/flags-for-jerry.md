@@ -1,5 +1,25 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-09 (update, Session 94) — (c) Lichtman 2023 preprint: G₀ and G(µ) interval-certified; §9 audited (holds with repairs)
+- **What changed.** Interval enclosures (python-flint arb; notes/twin-upper-lichtman-pilot.md §10):
+  - G₀ ∈ [−4.074832184, −4.074829151]: the notebook's −4.074661793 is excluded; the float Programs 1/2 are inside.
+  - G(µ) ∈ [5.900652006, 5.900662665]: the printed bound G(µ) ≤ 5.90044 is **false**; the notebook value is excluded.
+  - G(ρ), G(τ₂), G(τ₃) enclosed to ~1e-10 (agree with notebook and float programs), so the notebook's G₂-G₄ errors
+    come entirely from G₀.
+- **Audit of §9** (fresh context, notes/twin-upper-2023-G-audit.md, with own code and own reading of the PDF and the
+  notebook source): holds with repairs. (i) "C ≥ 3.229050" should read **C ≥ 3.229049** (certified excess added to
+  unrounded notebook values; re-derived here: 3.2290492). (ii) Framing: the G-corrections alone *lower* (7.13)
+  (3.2289991 → 3.2289359); the move above 3.2290 comes entirely from the four-prime terms (§8). Both applied in §9.
+- **Checked.** One rigorous program (sieve functions by the delay equations with exact trapezoid remainders; exact
+  v-integration; polygons with certified v-structure; midpoint rule with interval Hessians); independent float
+  programs (S93 Programs 1, 2; the audit's own code) inside the enclosures; F, f enclosures checked against two
+  independent float/mpmath programs. Computation audit (fresh context) of the interval code: notes/twin-upper-interval-audit.md.
+- **Not checked.** G₁, G₅-G₈, H₂^Wu, I₉..I₁₅ are still float only, so C ≥ 3.229049 is not yet a fully interval lower
+  bound. The paper's analytic inputs (Prop. 6.6, Kim-Sarnak, Wu's H) are not verified.
+- **Why it might matter.** Very little: a 5th-decimal correction to an unrefereed preprint's constant. Nothing about
+  twin-prime existence; the twin prime conjecture is open. Not a new bound. Evidence label: Computed (interval) for
+  G₀, G(µ); needs outside expert review (low priority).
+
 ## 2026-12-09 (update, Session 93) — (c) Lichtman 2023 preprint: G's recomputed; the method gives about 3.22905, not 3.2290
 - **What changed.** The G-integrals of arXiv:2309.08522v1 §7 (Kim-Sarnak θ = 7/32, parameters (7.12)) were recomputed
   by two independent float programs (Program 1: main session, `code/twinupper/lichtman2023_Gn.py`; Program 2:

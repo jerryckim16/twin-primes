@@ -283,3 +283,24 @@ the independent comparisons.
   by an interval Hessian (second-order jets) over the bounding box and the exact second moments of the polygon.
   Test: R(ρ') ∈ 0.01680 ± 5.5e-6 (N = 1000, budget 1e-3; 5 762 polygons, 13 structure cuts; contains the float
   0.0167967).
+- **Result (Computed, interval; `assemble_R_certified.py/.out`, strip outputs in runs/s94/).** Strips in t (fractions
+  [0,½], [½,¾], [¾,⅞], [⅞,15/16], [15/16,1]), N = 2000, remainder budget 1e-4 (first two strips) and 1e-3 (last three):
+  - R0 ∈ [0.260965939, 0.260968972] ⇒ **G₀ ∈ [−4.074832184, −4.074829151]** (radius 1.5e-6). Notebook −4.074661793
+    is excluded (by 1.67e-4); Programs 1/2 (−4.074830695) inside.
+  - R(µ) ∈ [1.138747244, 1.138757904] ⇒ **G(µ) ∈ [5.900652006, 5.900662665]** (radius 5.3e-6). So the printed
+    G(µ) ≤ 5.90044 is **false** (certified), and the notebook's 5.900436529 is excluded; Programs 1/2 inside.
+  - Cost: roughly 3 core-hours of Python including aborted attempts (~0.4 M certified polygons). Implementation notes: the structure proposal is
+    computed in floats, with an exact-rational fallback; the second fallback merges v-intervals by the full component
+    state (a fully unmerged fallback produced an arrangement of all event lines and was abandoned). A gated (ψ / w)
+    component may be certified "off" on an interval (some line ≤ its threshold at both endpoints). Earlier strips
+    (R0 [0,½], [½,¾]; R(µ) [0,½], [½,¾]) ran with a stricter version without these relaxations; their certificates
+    remain valid (every check they passed is also required by the later version).
+- **What is now interval-certified for (7.13).** G₀, G(µ), G(ρ), G(τ₂), G(τ₃) (so G₂, G₃, G₄ and G(µ)); the
+  four-prime terms (§8). **Still float only:** G₁, G₅-G₈, H₂^Wu, I₉..I₁₅ (two float programs for the G's). A fully
+  certified lower bound for (7.13) needs those too (same machinery; R-type terms R(ρ'), R(τ₁), R5, R7, R8 by
+  certify_R_2023.py after adding their regions, the 2D terms J5, G6, J8, H₂^Wu by a 2D variant).
+- **Audits.** §9 audit (fresh context, notes/twin-upper-2023-G-audit.md): holds with repairs (C ≥ 3.229049, framing;
+  applied in §9). Computation audit of this section: notes/twin-upper-interval-audit.md (fresh context).
+- **Labels.** F, f, Ψ, Φ enclosures, G(c > µ), G₀, G(µ): Computed (interval, one rigorous program; the float Programs
+  1/2 and the audit's own code agree). Invariance lemma: Proved here (elementary; possibly folklore, not searched).
+  Analytic inputs of the paper: Literature, not verified. Needs outside expert review (low priority). Not a new bound.

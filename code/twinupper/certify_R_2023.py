@@ -179,18 +179,32 @@ def structure_exact(t, u, merge=True):
     pts = sorted(((aval(z, t, u), i) for i, (_, z) in enumerate(EVENTS) if lo < aval(z, t, u) < hi))
     xs = [lo] + [p[0] for p in pts] + [hi]
     zs = [A(eps)] + [EVENTS[i][1] for _, i in pts] + [U_]
-    Z, ACT = [zs[0]], []
+    Z, ACT, KEYS = [zs[0]], [], []
     for k in range(len(xs) - 1):
         a_, b_ = xs[k], xs[k + 1]
         if b_ == a_:
             continue
-        _, act = theta_at(t, u, (a_ + b_) / 2)
-        if merge and ACT and ACT[-1] == act:
+        vm = (a_ + b_) / 2
+        _, act = theta_at(t, u, vm)
+        key = act if merge else (act, comp_state(t, u, vm))
+        if KEYS and KEYS[-1] == key:
             Z[-1] = zs[k + 1]
         else:
             ACT.append(act)
+            KEYS.append(key)
             Z.append(zs[k + 1])
     return Z, ACT
+
+
+def comp_state(t, u, v):
+    """per component: index of its active (minimal) line, or None if gated off (exact)."""
+    st = []
+    for lines, thr in COMP:
+        m, li = min((aval(a, t, u) + b * v, k) for k, (a, b) in enumerate(lines))
+        if thr is not None and m < aval(thr[0], t, u) + thr[1] * v:
+            li = None
+        st.append(li)
+    return tuple(st)
 
 
 class Fail(Exception):

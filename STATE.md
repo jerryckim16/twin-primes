@@ -5,7 +5,7 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 93, 3:34 AM CT research run of 9 Dec, started on time 09:34 UTC): PHASE B
+## POSITION (after Session 94, 11:34 AM CT research run of 9 Dec, started on time 17:34 UTC): PHASE B
 - Bounds: established 246 (Polymath8b); claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, relative margin ~6e-8;
   Claimed; flag (f); our checks are data consistency only and the 176 check is STOPPED, handed to an expert); project 236
   CONDITIONAL (Song-Yue's equidistribution Thm 4.18 not verified by us; caveat everywhere), 240 conditional, 246 unconditional.
@@ -34,9 +34,14 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   programs (code/twinupper/, code/twinupper/indep/); slips found (I16-21 via omega := 1; G1 low by 7e-4), corrected
   3.299434 (theorem 3.29956 holds); 2023 preprint 3.2290 -> about 3.22911 from the I's alone. Flag (c) S91.
 - Twin upper-bound S93: the 2023 G's recomputed by two independent float programs (pilot §9; code/twinupper/lichtman2023_*.py,
-  code/twinupper/indep2023/): G0 and G(mu) differ from the notebook by ~2e-4; the 2023 method gives C >= 3.229050
-  (four-prime part certified, G's float), not 3.2290. Not audited yet; not interval-certified.
-- Flags open: (c) Lichtman twin upper-bound slips (S91; updated S92: four-prime terms interval-certified; S93: 2023 G's -> 3.22905); (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
+  code/twinupper/indep2023/): G0 and G(mu) differ from the notebook by ~2e-4; the 2023 method gives C >= 3.229049 (S94 audit repair)
+  (four-prime part certified, G's float), not 3.2290. Audited S94 (holds with repairs).
+- Twin upper-bound S94 (pilot §10): interval (arb) machinery built: certified F, f, Psi, Phi (code/twinupper/sieve_arb.py),
+  G(rho), G(tau2), G(tau3) (certify_Gbig_2023.py, ~1e-10), and G0, G(mu) (certify_R_2023.py, polygon-certified v-structure;
+  G0 in [-4.0748322, -4.0748292], G(mu) in [5.9006520, 5.9006627]: printed G(mu) <= 5.90044 FALSE, certified). Still float:
+  G1, G5-G8, H2Wu, I9..I15. Computation audit: notes/twin-upper-interval-audit.md.
+- Flags open: (c) Lichtman twin upper-bound slips (S91; updated S92: four-prime terms interval-certified; S93: 2023 G's -> 3.22905;
+  S94: G0, G(mu) interval-certified, C >= 3.229049 after audit); (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
   notes/flags-for-jerry.md). No new flag in S89-S90.
 - log/entries.json: 42 entries after S92 (S92 merged Sessions 67-69 into log/archive-2026-11-30.json; the next paper run
   merges Sessions 70-72 of 1 Dec into log/archive-2026-12-01.json).
@@ -61,12 +66,16 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
    Maynard programme, mechanism surveys. Paused: (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
 8. Next paper run (9 Dec, 7:34 PM CT): records, log merge of Sessions 70-72, site. NO main-paper bump before Mon 14 Dec
    (two bumps used this week: v0.59, v0.60).
-9. Twin upper-bound line (only refine before the review): S93 settled 3.2290 vs 3.2291 in float (about 3.22905). If adopted:
-   fresh-context adversarial audit of pilot §9, then interval G's (first G0 and G(mu), where the notebook differs), then
-   possibly Pascadi's 3.203 G's. Older plan: if adopted, interval G's next (linear-sieve F, f by DDE
-   enclosures), first G₁ = 4G(ρ′) + G(τ₁); then the 2023 G's (Kim-Sarnak θ).
+9. Twin upper-bound line (the 14 Dec review decides): S94 built the interval machinery and certified G0, G(mu), G(c>mu).
+   If adopted: certify the remaining G's (R(rho'), R(tau1), R5, R7, R8 need only their regions added to certify_R_2023.py
+   plus a 2D variant for J5, G6, J8, H2Wu; ~1 run of compute) and I9..I15, giving a fully interval lower bound for (7.13);
+   then possibly Pascadi's 3.203. Speed-up if needed: port the polygon loop to C or vectorise the sign checks.
 
 ## Resume commands (current lines)
+- Interval G's (S94), from code/twinupper/: `python3 certify_Gbig_2023.py 4000 20000` (~6 s); R-terms by strips:
+  `python3 -u certify_R_2023.py <R0|Rmu|Rrhop> 2000 <budget> <K> <k>` (strip k of K in t; budgets 1e-4 / 1e-3 used; the
+  strips used are listed in assemble_R_certified.py; ~10-40 min each), then `python3 assemble_R_certified.py`.
+  F, f checks: `python3 sieve_arb_vs_indep.py` (~8 s), `python3 sieve_mp_check.py` (~9 s).
 - 2023 G's (S93), from code/twinupper/: `OMP_NUM_THREADS=1 python3 lichtman2023_Gn.py <names>` (names in JOBS; appends to
   parts2023.jsonl; R(mu) ~43 min, R5 ~16 min, R0/R8 ~10 min, others < 10 min; run 4 in parallel), `python3 lichtman2023_In.py`
   (~3 min), `python3 lichtman2023_assemble.py`. Program 2: see code/twinupper/indep2023/README.md (~25 min on 2 cores).
@@ -94,6 +103,13 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Direct arxiv.org PDF downloads work by curl in recent sessions; ScienceDirect, Wiley, JSTOR, Springer full texts are
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
+
+## Session 94 (11:34 AM CT research run of 9 Dec, started on time 17:34 UTC; no wait, no other run active)
+- Twin upper-bound: interval machinery and certificates for G0, G(mu), G(c>mu) (pilot §10); §9 audited by a fresh-context
+  helper (holds with repairs: C >= 3.229049; framing), repairs applied; computation audit of the interval code (helper).
+  Flag (c) updated. Pre-review feasibility work; the review decides whether the line continues.
+- No parity item (paused), no exploration (this week's last slot left unused), no news search (not the 3:34 AM run).
+  Wolfram and mathbox NOT available. Lean, papers and site not touched.
 
 ## Session 93 (3:34 AM CT research run of 9 Dec, started on time 09:34 UTC; no wait, no other run active)
 - News (helper): nothing new (notes/news-2026-12-09.md; Song-Yue still v1, LWW still v2, Lichtman/Pascadi unchanged).
