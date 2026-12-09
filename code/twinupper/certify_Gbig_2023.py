@@ -115,7 +115,7 @@ def I_enclosure(S, c, M):
             # tail T(t) / (t c): |.| <= (c/eps - 1 - SM) delta / (t c), bounded on [ta, tb]
             BT = cT / eps - 1 - SM
             tb_ = BT * delta / D
-            tail += L * arb(0, float(abs(tb_).upper()))
+            tail += L * arb(0, float(abs(tb_).upper()) * (1 + 1e-9))   # S94 audit slip 4: margin on the float radius
     return total + tail
 
 

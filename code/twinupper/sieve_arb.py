@@ -17,7 +17,7 @@ Method (python-flint arb, outward-rounded ball arithmetic; every quantity is an 
     f'' = (F'(s-1) - 2 f'(s))/s,  F'' = (f'(s-1) - 2F'(s))/s, with f' = 0 on (0,2).
 Output: node enclosures and cell-range enclosures; evaluation of F, f on a ball argument (hull over cells met).
 Tail: not needed here (SMAX = 20 covers every argument where |F-1|, |1-f| exceed the enclosure widths; beyond SMAX
-callers must supply their own bound).  NOT USED by any certificate yet; Session 94 feasibility piece.
+callers must supply their own bound).  Used by certify_Gbig_2023.py and certify_R_2023.py (Session 94).
 """
 import sys
 from flint import arb, ctx
@@ -159,8 +159,8 @@ class SieveArb:
             hf = fr[b0]; hd = df[b0]
             for j in range(b0 + 1, min(b0 + B, J)):
                 hf = hull(hf, fr[j]); hd = hull(hd, df[j])
-            self.fr_blk[b0 // B] = hf
-            self.df_blk[b0 // B] = hd
+            self.fr_blk[(b0 - N) // B] = hf
+            self.df_blk[(b0 - N) // B] = hd
         # Psi(s) = int_2^s (F(x) - 1) dx at the nodes s_j >= 2: trapezoid with exact remainder -h^3/12 F''(xi)
         Psi = [None] * (J + 1)
         Psi[2 * N] = arb(0)
@@ -174,6 +174,8 @@ class SieveArb:
         lo = float(x.lower()) * N
         hi = float(x.upper()) * N
         import math
+        if lo < N or hi >= self.SMAX * N:   # S94 audit fix 6: no silent clipping
+            raise ValueError("argument outside the table [1, SMAX)")
         a = max(N, math.floor(lo) - 1)
         b = min(self.SMAX * N - 1, math.floor(hi) + 1)
         return range(a, b + 1)
@@ -191,7 +193,7 @@ class SieveArb:
         import math
         N = self.N
         j = math.floor(float(x.lower()) * N)
-        while arb(j) / N > x:   # guard against float rounding of the floor
+        while not (arb(j) / N <= x.lower()):   # guard (S94 audit fix 5: step down unless certified <=)
             j -= 1
         k = math.floor(float(x.upper()) * N)
         if j < 2 * N or k >= self.SMAX * N:
@@ -210,8 +212,8 @@ class SieveArb:
         out = None
         j = j0
         while j <= j1:
-            if j % B == 0 and j + B - 1 <= j1 and (j // B) in Bk:
-                x = Bk[j // B]; j += B
+            if (j - self.N) % B == 0 and j + B - 1 <= j1 and ((j - self.N) // B) in Bk:   # S94 audit fix 2
+                x = Bk[(j - self.N) // B]; j += B
             else:
                 x = R[j]; j += 1
             out = x if out is None else hull(out, x)

@@ -14,7 +14,7 @@ Method.
     s = c/v + beta - 1 and int (1 - f(s)) dv/v^2 = [Phi(s(z_a)) - Phi(s(z_b))]/c, Phi(x) = int_2^x (1 - f);
     if s <= 2 on the interval (certified) this is 1/z_a - 1/z_b exactly (f = 0 there).
  2. (t,u) polygons on which the v-structure (breakpoints z_k: affine forms in (t,u); active line on each interval)
-    is CERTIFIED constant: the structure is read off exactly (Fractions) at the polygon's centroid and then verified
+    is CERTIFIED constant: the structure is PROPOSED at the polygon's centroid (floats; exact-rational fallbacks) and verified
     on the whole polygon by sign checks of affine forms at the vertices (exact): breakpoints ordered; on each interval
     the active line is <= the other lines of its component and >= its gate threshold, and every other component has a
     line <= the active line, at both endpoints (lines are affine in v, so this covers the interval); active line >= 0.
@@ -158,6 +158,8 @@ def structure_at(t, u):
         else:
             ACT.append(act)
             Z.append(zs[k + 1])
+    if Z[-1] != U_:   # a dropped last interval: extend the last one to u (certify checks it; S94 audit fix 1)
+        Z[-1] = U_
     return Z, ACT
 
 
@@ -237,6 +239,11 @@ def line_at(L, z):  # value of line L = (alpha, beta) at v = z (affine) -> affin
 def certify(Z, ACT, V):
     """verify the structure on polygon with vertices V; returns list of per-interval kinds ('phi' or 'lin')."""
     K = len(ACT)
+    # S94 audit fix 1: the structure must cover exactly v in [eps, u]
+    if Z[0] != A(eps):
+        raise Fail(asub(Z[0], A(eps)))
+    if Z[-1] != U_:
+        raise Fail(asub(U_, Z[-1]))
     for k in range(K):
         if not check_nonneg(asub(Z[k + 1], Z[k]), V):
             raise Fail(asub(Z[k + 1], Z[k]))
@@ -386,7 +393,7 @@ class PhiFun:
         """2 <= lo <= hi <= Smax (exact arb endpoints)."""
         S, N = self.S, self.N
         j = math.floor(float(lo) * N)
-        while arb(j) / N > lo:
+        while not (arb(j) / N <= lo):   # S94 audit fix 5
             j -= 1
         j = max(j, 2 * N)
         k = min(math.floor(float(hi) * N) + 1, S.SMAX * N - 1)
