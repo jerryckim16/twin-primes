@@ -7,3 +7,6 @@
 {"name": "Gbig(tau2)", "value": -0.03391597868876691, "NB": false}
 {"name": "Gbig(tau3)", "value": -1.0960013753256765, "NB": false}
 {"name": "R(tau1)", "value": 0.2333042434088167, "NB": false}
+{"name": "R5", "value": 0.6798242236806636, "NB": false}
+{"name": "R8", "value": 0.40655026098925345, "NB": false}
+{"name": "Gbig(rho)", "value": -1.7299928909947984, "NB": false}
