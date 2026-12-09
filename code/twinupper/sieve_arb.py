@@ -136,6 +136,37 @@ class SieveArb:
             else:
                 raise RuntimeError("scheduling")
         self.Fn, self.fn, self.Fr, self.fr, self.dF, self.df = Fn, fn, Fr, fr, dF, df
+        # F'' cell ranges (cells with s >= 2, so that f'(s-1) is defined by the table; f' = 0 below 2)
+        d2F = [None] * J
+        for j in range(2 * N, J):
+            d2F[j] = d2F_cell(j)
+        self.d2F = d2F
+        d2f = [None] * J
+        for j in range(2 * N, J):
+            d2f[j] = d2f_cell(j) if j >= 2 * N else arb(0)
+        self.d2f = d2f
+        # Phi(s) = int_2^s (1 - f(x)) dx at the nodes s_j >= 2 (trapezoid, exact remainder +h^3/12 f''(xi))
+        Phi = [None] * (J + 1)
+        Phi[2 * N] = arb(0)
+        for j in range(2 * N, J):
+            Phi[j + 1] = Phi[j] + h * (2 - fn[j] - fn[j + 1]) / 2 + h ** 3 / 12 * d2f[j]
+        self.Phi = Phi
+        # block hulls (64 cells) of f, f' cell ranges for fast range queries
+        B = 64
+        self.B = B
+        self.fr_blk, self.df_blk = {}, {}
+        for b0 in range(N, J, B):
+            hf = fr[b0]; hd = df[b0]
+            for j in range(b0 + 1, min(b0 + B, J)):
+                hf = hull(hf, fr[j]); hd = hull(hd, df[j])
+            self.fr_blk[b0 // B] = hf
+            self.df_blk[b0 // B] = hd
+        # Psi(s) = int_2^s (F(x) - 1) dx at the nodes s_j >= 2: trapezoid with exact remainder -h^3/12 F''(xi)
+        Psi = [None] * (J + 1)
+        Psi[2 * N] = arb(0)
+        for j in range(2 * N, J):
+            Psi[j + 1] = Psi[j] + h * (Fn[j] + Fn[j + 1] - 2) / 2 - h ** 3 / 12 * d2F[j]
+        self.Psi = Psi
 
     def _cells(self, x):
         """indices of cells meeting the ball x (x within [1, SMAX])."""
@@ -146,6 +177,45 @@ class SieveArb:
         a = max(N, math.floor(lo) - 1)
         b = min(self.SMAX * N - 1, math.floor(hi) + 1)
         return range(a, b + 1)
+
+    def dF_ball(self, x):
+        """enclosure of F'(x) for a ball x in [2, SMAX] (hull of cell ranges met)."""
+        out = None
+        for j in self._cells(x):
+            out = self.dF[j] if out is None else hull(out, self.dF[j])
+        return out
+
+    def Psi_ball(self, x):
+        """enclosure of Psi(x) = int_2^x (F-1) for a ball x in [2, SMAX): Taylor at the node s_j <= x.lower()
+        with Lagrange remainder (x-s_j)^2/2 * F'(xi), F' enclosed on the cells between s_j and x.upper()."""
+        import math
+        N = self.N
+        j = math.floor(float(x.lower()) * N)
+        while arb(j) / N > x:   # guard against float rounding of the floor
+            j -= 1
+        k = math.floor(float(x.upper()) * N)
+        if j < 2 * N or k >= self.SMAX * N:
+            raise ValueError("Psi_ball: argument outside [2, SMAX)")
+        dFr = self.dF[j]
+        for i in range(j + 1, k + 1):
+            dFr = hull(dFr, self.dF[i])
+        d = x - arb(j) / N
+        return self.Psi[j] + d * (self.Fn[j] - 1) + d * d / 2 * dFr
+
+    def range_hull(self, which, j0, j1):
+        """hull of the cell ranges of f ('f') or f' ('df') over cells j0..j1 (inclusive)."""
+        R = self.fr if which == "f" else self.df
+        Bk = self.fr_blk if which == "f" else self.df_blk
+        B = self.B
+        out = None
+        j = j0
+        while j <= j1:
+            if j % B == 0 and j + B - 1 <= j1 and (j // B) in Bk:
+                x = Bk[j // B]; j += B
+            else:
+                x = R[j]; j += 1
+            out = x if out is None else hull(out, x)
+        return out
 
     def eval(self, which, x):
         """enclosure of F(x) or f(x) for a ball x in [1, SMAX] (hull of the cell ranges met; conservative)."""
