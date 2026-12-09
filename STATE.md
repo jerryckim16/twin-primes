@@ -5,7 +5,7 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 92, 7:34 PM CT paper run of 8 Dec, started on time 01:34 UTC 9 Dec): PHASE B
+## POSITION (after Session 93, 3:34 AM CT research run of 9 Dec, started on time 09:34 UTC): PHASE B
 - Bounds: established 246 (Polymath8b); claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, relative margin ~6e-8;
   Claimed; flag (f); our checks are data consistency only and the 176 check is STOPPED, handed to an expert); project 236
   CONDITIONAL (Song-Yue's equidistribution Thm 4.18 not verified by us; caveat everywhere), 240 conditional, 246 unconditional.
@@ -33,7 +33,10 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   2021 and 2023 parameters; audit notes/twin-upper-delta-arb-audit.md: holds). The G's are still float only. Lichtman ANT 2025 §6.2 recomputed by two float
   programs (code/twinupper/, code/twinupper/indep/); slips found (I16-21 via omega := 1; G1 low by 7e-4), corrected
   3.299434 (theorem 3.29956 holds); 2023 preprint 3.2290 -> about 3.22911 from the I's alone. Flag (c) S91.
-- Flags open: (c) Lichtman twin upper-bound slips (S91; updated S92: four-prime terms interval-certified); (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
+- Twin upper-bound S93: the 2023 G's recomputed by two independent float programs (pilot §9; code/twinupper/lichtman2023_*.py,
+  code/twinupper/indep2023/): G0 and G(mu) differ from the notebook by ~2e-4; the 2023 method gives C >= 3.229050
+  (four-prime part certified, G's float), not 3.2290. Not audited yet; not interval-certified.
+- Flags open: (c) Lichtman twin upper-bound slips (S91; updated S92: four-prime terms interval-certified; S93: 2023 G's -> 3.22905); (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
   notes/flags-for-jerry.md). No new flag in S89-S90.
 - log/entries.json: 42 entries after S92 (S92 merged Sessions 67-69 into log/archive-2026-11-30.json; the next paper run
   merges Sessions 70-72 of 1 Dec into log/archive-2026-12-01.json).
@@ -58,10 +61,15 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
    Maynard programme, mechanism surveys. Paused: (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
 8. Next paper run (9 Dec, 7:34 PM CT): records, log merge of Sessions 70-72, site. NO main-paper bump before Mon 14 Dec
    (two bumps used this week: v0.59, v0.60).
-9. Twin upper-bound line (only refine before the review): if adopted, interval G's next (linear-sieve F, f by DDE
+9. Twin upper-bound line (only refine before the review): S93 settled 3.2290 vs 3.2291 in float (about 3.22905). If adopted:
+   fresh-context adversarial audit of pilot §9, then interval G's (first G0 and G(mu), where the notebook differs), then
+   possibly Pascadi's 3.203 G's. Older plan: if adopted, interval G's next (linear-sieve F, f by DDE
    enclosures), first G₁ = 4G(ρ′) + G(τ₁); then the 2023 G's (Kim-Sarnak θ).
 
 ## Resume commands (current lines)
+- 2023 G's (S93), from code/twinupper/: `OMP_NUM_THREADS=1 python3 lichtman2023_Gn.py <names>` (names in JOBS; appends to
+  parts2023.jsonl; R(mu) ~43 min, R5 ~16 min, R0/R8 ~10 min, others < 10 min; run 4 in parallel), `python3 lichtman2023_In.py`
+  (~3 min), `python3 lichtman2023_assemble.py`. Program 2: see code/twinupper/indep2023/README.md (~25 min on 2 cores).
 - Four-prime arb enclosures (S92), from code/twinupper/: `python3 lichtman_delta_arb.py` and `python3 lichtman_delta_arb_2023.py`
   (~1.5 min each, ~3 GB each; outputs *.out).
 - Lichtman pilot (S91), from code/twinupper/: `python3 lichtman_In.py` (~1 min); `python3 lichtman_delta.py` (<10 s);
@@ -86,6 +94,12 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Direct arxiv.org PDF downloads work by curl in recent sessions; ScienceDirect, Wiley, JSTOR, Springer full texts are
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
+
+## Session 93 (3:34 AM CT research run of 9 Dec, started on time 09:34 UTC; no wait, no other run active)
+- News (helper): nothing new (notes/news-2026-12-09.md; Song-Yue still v1, LWW still v2, Lichtman/Pascadi unchanged).
+- Twin upper-bound: the 2023 G's (pilot §9; two programs) -> C about 3.22905 > stated 3.2290; flag (c) updated. 2023 notebook
+  PrimeAPTwinTheta.nb read as text from arXiv anc (not run, not committed).
+- No parity item (paused), no exploration. Wolfram and mathbox NOT available. Lean, papers and site not touched.
 
 ## Session 92 (7:34 PM CT paper run of 8 Dec, started on time 01:34 UTC 9 Dec; no wait, no other run active)
 - Research: arb enclosures of Lichtman's four-prime terms (2021 and 2023 parameters); fresh-context audit holds (repairs

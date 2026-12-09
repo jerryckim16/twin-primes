@@ -1,5 +1,22 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-09 (update, Session 93) — (c) Lichtman 2023 preprint: G's recomputed; the method gives about 3.22905, not 3.2290
+- **What changed.** The G-integrals of arXiv:2309.08522v1 §7 (Kim-Sarnak θ = 7/32, parameters (7.12)) were recomputed
+  by two independent float programs (Program 1: main session, `code/twinupper/lichtman2023_Gn.py`; Program 2:
+  fresh-context helper written from the paper alone, `code/twinupper/indep2023/`). They agree on every G to ~1e-9.
+  - G₁, G₅-G₈, H₂^Wu match the notebook and the table. G₀ (shared by G₂-G₄) is lower by 1.69e-4, and G(µ) higher by
+    2.21e-4, so the printed bound G(µ) ≤ 5.90044 fails (5.900657). ΣG = 27.708045 (the printed ≤ 27.7086 holds).
+  - Constant (7.13): our G's + our I₉..I₁₅ + the certified lower bound on the true four-prime terms (S92) give
+    C ≥ 3.229050, i.e. 5.0e-5 above the stated 3.2290 (float midpoint 3.2290547).
+- **Checked.** Two independent programs for the G's; level-function readings (paper vs notebook; Program 2 also tried
+  three readings of the second w term): no effect. I₉..I₁₅ by one program (notebook differs by ≤ 2.4e-7).
+- **Not checked.** No interval certificate for the G's or I₉..I₁₅; no adversarial audit of §9 yet; the analytic inputs
+  are not verified. Pascadi's 3.203 G's not recomputed.
+- **Why it might matter.** Very little: Theorem 1.1's constant should read about 3.2291 instead of 3.2290 under the
+  stated inputs. Nothing about twin-prime existence; the twin prime conjecture is open. Not a new bound.
+- **Evidence label.** Computed (float64, two programs; four-prime part interval). Needs outside expert review (low
+  priority). Files: notes/twin-upper-lichtman-pilot.md §9.
+
 ## 2026-12-08 (update, Session 92) — (c) Lichtman slips: the four-prime terms are now interval-certified
 - **What changed.** The true four-prime (m = 1) terms are enclosed by interval arithmetic (python-flint arb;
   `code/twinupper/lichtman_delta_arb.py`, `lichtman_delta_arb_2023.py`; notes/twin-upper-lichtman-pilot.md §8).

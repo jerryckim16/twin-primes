@@ -1,0 +1,15 @@
+{"name": "T0", "variant": "drop1", "value": -0.26096742692337965, "m": 5, "n_tbreaks": 338, "inner_calls": 256855, "t_break_secs": 3.5, "secs": 49.6, "n_triple_raw": 145045, "n_triple_kept": 4987}
+{"name": "TD", "variant": "drop1", "value": -0.31726814409402576, "m": 5, "n_tbreaks": 153, "inner_calls": 50600, "t_break_secs": 3.4, "secs": 16.6, "n_triple_raw": 50251, "n_triple_kept": 2161}
+{"name": "TB", "variant": "drop1", "value": -0.21650750399445104, "m": 5, "n_tbreaks": 151, "inner_calls": 141600, "t_break_secs": 3.9, "secs": 28.1, "n_triple_raw": 117605, "n_triple_kept": 2300}
+{"name": "T0", "variant": "drop2", "value": -0.262346112039783, "m": 5, "n_tbreaks": 142, "inner_calls": 65450, "t_break_secs": 4.2, "secs": 16.4, "n_triple_raw": 79470, "n_triple_kept": 1644}
+{"name": "TD", "variant": "drop2", "value": -0.317268144094019, "m": 5, "n_tbreaks": 221, "inner_calls": 83825, "t_break_secs": 2.6, "secs": 20.3, "n_triple_raw": 42060, "n_triple_kept": 3561}
+{"name": "TB", "variant": "drop2", "value": -0.21789115487116578, "m": 5, "n_tbreaks": 86, "inner_calls": 53875, "t_break_secs": 3.7, "secs": 13.9, "n_triple_raw": 66233, "n_triple_kept": 853}
+{"name": "T0", "variant": "drop3", "value": -0.26096829903475866, "m": 5, "n_tbreaks": 304, "inner_calls": 208570, "t_break_secs": 4.2, "secs": 36.1, "n_triple_raw": 117623, "n_triple_kept": 4239}
+{"name": "TD", "variant": "drop3", "value": -0.3172681440940247, "m": 5, "n_tbreaks": 245, "inner_calls": 98375, "t_break_secs": 3.4, "secs": 24.5, "n_triple_raw": 58061, "n_triple_kept": 4226}
+{"name": "TB", "variant": "drop3", "value": -0.21650837610050774, "m": 5, "n_tbreaks": 141, "inner_calls": 108955, "t_break_secs": 3.5, "secs": 20.2, "n_triple_raw": 108029, "n_triple_kept": 2153}
+{"name": "T0", "variant": "drop6", "value": -0.27247593841861834, "m": 5, "n_tbreaks": 150, "inner_calls": 105825, "t_break_secs": 3.3, "secs": 17.5, "n_triple_raw": 93069, "n_triple_kept": 1532}
+{"name": "TD", "variant": "drop6", "value": -0.31766028865843615, "m": 5, "n_tbreaks": 87, "inner_calls": 18950, "t_break_secs": 3.1, "secs": 7.3, "n_triple_raw": 32749, "n_triple_kept": 1789}
+{"name": "TB", "variant": "drop6", "value": -0.22588988204955346, "m": 5, "n_tbreaks": 52, "inner_calls": 44975, "t_break_secs": 3.9, "secs": 10.1, "n_triple_raw": 82718, "n_triple_kept": 408}
+{"name": "T0", "variant": "drop7", "value": -0.276005627467102, "m": 5, "n_tbreaks": 328, "inner_calls": 243450, "t_break_secs": 2.9, "secs": 36.4, "n_triple_raw": 110916, "n_triple_kept": 4272}
+{"name": "TD", "variant": "drop7", "value": -0.3192357612173182, "m": 5, "n_tbreaks": 95, "inner_calls": 34500, "t_break_secs": 2.6, "secs": 8.1, "n_triple_raw": 33126, "n_triple_kept": 1873}
+{"name": "TB", "variant": "drop7", "value": -0.2273012851815299, "m": 5, "n_tbreaks": 92, "inner_calls": 82855, "t_break_secs": 2.9, "secs": 15.0, "n_triple_raw": 76253, "n_triple_kept": 925}
