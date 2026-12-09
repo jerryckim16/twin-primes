@@ -234,7 +234,12 @@ from arxiv.org/src/2109.02851v1/anc/): LinearTwin.nb (481 093 bytes) and SieveFu
   - notebook inputs: 3.2289991 (reproduced);
   - our G's with the notebook's I's: 3.228936 (the G-corrections alone lower C by 6.3e-5);
   - our G's + our I₉..I₁₅ + the certified lower bound on the true four-prime terms (§8, +1.7213e-4):
-    **C ≥ 3.229050**, i.e. 5.0e-5 above the stated 3.2290; with the float midpoints of the four-prime terms, 3.2290547.
+    **C ≥ 3.229049** (corrected S94 from "3.229050": the audit found that the certified excess had been added to the
+    notebook's unrounded I₁₆..I₂₁; with the certified lower bound Σδ ≥ 1.074740e-3 one gets 3.2290492, re-derived in the
+    main session), i.e. 4.9e-5 above the stated 3.2290; with the float midpoints of the four-prime terms, 3.2290547.
+  - **Framing (S94 audit, F1).** The G-corrections alone *lower* (7.13) (3.2289991 → 3.2289359); the only failing printed
+    G-inequality is G(µ) ≤ 5.90044 (effect on C +4.5e-6). The move above 3.2290 comes entirely from the four-prime
+    terms of §8.
 - **Conclusion.** The preprint's Theorem 1.1 constant 3.2290 is not reached by its own method with its stated inputs;
   the method gives about **3.22905** (so "3.2291" after rounding up). This is a 4th-5th decimal correction to an
   unrefereed preprint, not a new bound. Labels: Computed (G's and I₉..I₁₅: float64, two independent programs for the
@@ -243,3 +248,65 @@ from arxiv.org/src/2109.02851v1/anc/): LinearTwin.nb (481 093 bytes) and SieveFu
   but the G's are not interval-certified.
 - **Next (only if the 14 Dec review adopts the line).** A fresh-context audit of this section. Then interval G's,
   starting with G₀ and G(µ) where the notebook differs. Possibly Pascadi's 3.203 (G's not yet recomputed).
+
+## 10. Interval enclosures: sieve functions, G(c > µ), and the disputed R-terms (Session 94, 9 Dec, 11:34 AM CT research run)
+Pre-review feasibility work for the 14 Dec review (the review decides whether the line continues). Everything here is
+Program A (main session, python-flint arb, outward-rounded ball arithmetic); the float Programs 1 and 2 of §9 serve as
+the independent comparisons.
+- **Certified F, f** (`code/twinupper/sieve_arb.py`). Grid s_j = j/N aligned with the integers; node values of
+  sF(s) = 3F(3) + ∫₃ˢ f(t−1)dt and sf(s) = 4f(4) + ∫₄ˢ F(t−1)dt accumulated by the trapezoid rule with its exact
+  remainder −h³/12·g''(ξ), g'' enclosed on each cell from the delay equations (f' = (F(s−1)−f)/s,
+  F' = (f(s−1)−F)/s, f'' = (F'(s−1)−2f')/s, F'' = (f'(s−1)−2F')/s; all kinks at integers are cell boundaries).
+  Cell ranges by the integral form, tightened by the mean-value form. Also Ψ(x) = ∫₂ˣ(F−1), Φ(x) = ∫₂ˣ(1−f) at nodes.
+  - N = 4000, s ≤ 24: node radius ≤ 5.2e-13. Certified on the grid: F' < 0 on [1, 11.94], f' > 0 on [2, 11.94],
+    f < 1 < F on [1, 11.1] (beyond, |F−1| is below the enclosure width).
+  - Checks: all 26 286 checked nodes overlap the independent float program `indep2023/sieve2.py` (S93 helper's,
+    Chebyshev, deviation form) with 1e-14 slack (`sieve_arb_vs_indep.py`); mpmath ODE check `sieve_mp_check.py`
+    (Taylor-series odefun, method of steps, s ≤ 8): see below.
+- **Invariance lemma (Proved here, elementary; possibly folklore).** If a ≤ F, f ≤ b on [S−1, S] with S ≥ 5, then
+  a ≤ F, f ≤ b on [S−1, ∞). *Proof.* F, f are C¹ on (4, ∞). Fix ε > 0 and let x* be the first x ≥ S where one of
+  F(x), f(x) leaves (a−ε, b+ε); suppose x* < ∞. Say F(x*) = b+ε (the other cases are symmetric). Then F'(x*) ≥ 0, but
+  F'(x*) = (f(x*−1) − b − ε)/x* < 0 because x*−1 ∈ [S−1, x*) gives f(x*−1) < b+ε. Contradiction; let ε → 0. ∎
+  Used as the tail: |F−1|, |f−1| ≤ δ beyond SMAX−2 = 22, δ read off the certified ranges on [22, 23]
+  (δ = 2.76e-12 at N = 2000, 1.3e-13 at N = 4000).
+- **G(ρ), G(τ₂), G(τ₃)** (`certify_Gbig_2023.py`, output `.out`). The u-integral is exact
+  (s = c(t)/u − 1 with c = θ(t)−t gives (1/c)[Ψ(c/ε−1) − Ψ(c/ρ'−1)]); the t-integral is the composite midpoint
+  rule with remainder (b−a)³/24·g''(ξ), g'' enclosed by interval arithmetic, kinks of θ split off exactly. Result
+  (N = 4000, 20 000 cells per smooth piece, ~6 s):
+  - G(ρ) ∈ −1.7299928910 ± 5.2e-11, G(τ₂) ∈ −0.03391597869 ± 2.1e-12, G(τ₃) ∈ −1.0960013753 ± 7.4e-11;
+    each contains the float value of Programs 1/2. These enter G₂, G₃, G₄ as G₀ + G(c); the notebook agrees with
+    them, so the notebook's G₂-G₄ discrepancies come entirely from G₀ (i.e. R0).
+- **R-terms (G₀ = −A/ρ' + R0, G(µ) = 1/µ + R(µ))** (`certify_R_2023.py`). The v-integral is exact in Φ on each
+  v-interval where θ is one line; the (t,u) domain is cut into convex polygons on which the v-structure is
+  *certified* constant (structure read exactly at the centroid, verified by exact sign checks of affine forms at the
+  vertices; a failing affine form becomes a cut). On each polygon: midpoint rule at the centroid with remainder bounded
+  by an interval Hessian (second-order jets) over the bounding box and the exact second moments of the polygon.
+  Test: R(ρ') ∈ 0.01680 ± 5.5e-6 (N = 1000, budget 1e-3; 5 762 polygons, 13 structure cuts; contains the float
+  0.0167967).
+- **Result (Computed, interval; `assemble_R_certified.py/.out`, strip outputs runs/s94/certify_R*_K*.out).** Strips in
+  t (fractions [0,½], [½,¾], [¾,⅞], [⅞,15/16], [15/16,1]), N = 2000, remainder budget 1e-4 (first two strips) and
+  1e-3 (last three). Final numbers are from the re-run after the computation audit's fixes (below):
+  - R0 ∈ [0.260965941, 0.260968971] ⇒ **G₀ ∈ [−4.074832182, −4.074829152]** (radius 1.5e-6). Notebook −4.074661793
+    is excluded (by 1.67e-4); Programs 1/2 (−4.074830695) inside.
+  - R(µ) ∈ [1.138747239, 1.138757911] ⇒ **G(µ) ∈ [5.900652001, 5.900662673]** (radius 5.3e-6). So the printed
+    G(µ) ≤ 5.90044 is false and the notebook's 5.900436529 is excluded; Programs 1/2 inside.
+  - Cost: about 1.5 core-hours for the final strips (Python; ~0.4 M polygons), plus earlier aborted/superseded runs.
+  - Implementation notes: the structure proposal is computed in floats, with exact-rational fallbacks (merge by the
+    active line, then by the full component state; a fully unmerged fallback produced an arrangement of all event lines
+    and was dropped). A gated (ψ / w) component may be certified "off" on an interval (some line ≤ its threshold at
+    both endpoints; equality only on a null set).
+- **Computation audit** (fresh context, notes/twin-upper-interval-audit.md): holds with repairs. Two real code errors
+  in the first version: (1) a v-coverage hole (a dropped last v-interval could leave the structure ending before u;
+  it occurred in a test run) and (2) a misaligned block hull in `range_hull` (up to 16 cells missing from hulls, so Φ,
+  1−f, −f' under-enclosed). Plus float-margin and guard slips. All repaired (grep "S94 audit"); after the fix every one
+  of 8.96 M sampled cell ranges is contained in the block hull. All ten strips were re-run; the enclosures moved by
+  < 1e-9 in the midpoints. The first-run numbers are superseded and not used.
+- **What is now interval-certified for (7.13).** G₀, G(µ), G(ρ), G(τ₂), G(τ₃) (so G₂, G₃, G₄ and G(µ)); the
+  four-prime terms (§8). **Still float only:** G₁, G₅-G₈, H₂^Wu, I₉..I₁₅ (two float programs for the G's). A fully
+  certified lower bound for (7.13) needs those too (same machinery; R-type terms R(ρ'), R(τ₁), R5, R7, R8 by
+  certify_R_2023.py after adding their regions, the 2D terms J5, G6, J8, H₂^Wu by a 2D variant).
+- **Audits.** §9 audit (fresh context, notes/twin-upper-2023-G-audit.md): holds with repairs (C ≥ 3.229049, framing;
+  applied in §9). Computation audit of this section: above (holds with repairs; re-check after fixes in the audit file).
+- **Labels.** F, f, Ψ, Φ enclosures, G(c > µ), G₀, G(µ): Computed (interval, one rigorous program; the float Programs
+  1/2 and the audit's own code agree). Invariance lemma: Proved here (elementary; possibly folklore, not searched).
+  Analytic inputs of the paper: Literature, not verified. Needs outside expert review (low priority). Not a new bound.

@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-09",
+  "slot": "Session 94 (11:34 AM CT research run of 9 Dec, started on time 17:34 UTC; no wait, no other run active)",
+  "title": "Research run: interval certificates for the disputed G-integrals of Lichtman's 2023 twin upper-bound preprint (G0, G(mu)); audit of Session 93",
+  "did": "Built interval (python-flint arb) machinery: certified linear-sieve functions F, f and their integrals (node radius 5e-13; checked against two independent programs), an elementary invariance lemma for the tail, and a 2D quadrature on polygons where the level-function structure is certified exactly. Results: G0 in [-4.0748322, -4.0748292] and G(mu) in [5.9006520, 5.9006627], so the preprint's printed bound G(mu) <= 5.90044 is false and the notebook values are excluded; G(rho), G(tau2), G(tau3) certified to 1e-10. A fresh-context computation audit of the interval code found two real code errors (a v-coverage hole and a misaligned range table); both were fixed, every strip was re-run (enclosures moved by under 1e-8) and the auditor's re-check passed. A fresh-context audit of Session 93 held with repairs: the float-based lower bound reads C >= 3.229049 (not 3.229050), and the move above 3.2290 comes from the four-prime terms, not the G's. Bounds unchanged: established 246; claimed 176 (preprint, not verified); project 236 conditional (its analytic inputs are not verified by us).",
+  "parity": "none this run (parity share paused until the 14 Dec review)",
+  "explored": "none this run (this week's remaining exploration slot left unused)",
+  "failed": "Wolfram connector and mathbox skills not available (fresh-context helpers used for both audits). An mpmath odefun check of F, f was too slow (timed out twice, no output) and was replaced by a quadrature check (34/34 contained). The first R-term runs stalled at degenerate points (fixed: gate-off rule, exact fallback, merge by component state); a fully unmerged fallback blew up and was dropped. G1, G5-G8, H2Wu, I9..I15 remain float only.",
+  "next": "14 Dec review: decide the twin upper-bound line with S91-S94 as evidence (remaining interval G's are about one run of compute). Paper run of 9 Dec: records, log merge of Sessions 70-72, site; no main-paper bump this week.",
+  "flag": "(c) updated: Lichtman 2023 preprint's G0 and G(mu) now interval-certified (printed G(mu) <= 5.90044 false); C >= 3.229049 after audit; needs outside expert review (low priority)"
+ },
+ {
+  "date": "2026-12-09",
   "slot": "Session 93 (3:34 AM CT research run of 9 Dec, started on time 09:34 UTC; no wait, no other run active)",
   "title": "Research run: the G-integrals of Lichtman's 2023 twin upper-bound preprint recomputed by two independent programs; the method gives about 3.22905, not the stated 3.2290; news",
   "did": "The G-integrals of arXiv:2309.08522v1 Sec. 7 (Kim-Sarnak theta = 7/32) were recomputed by two independent float programs (main session; fresh-context helper writing from the paper alone), agreeing to about 1e-9. G1, G5-G8 and H2Wu match the notebook; G0 is lower by 1.69e-4 and G(mu) higher by 2.21e-4, so the printed bound G(mu) <= 5.90044 fails (5.900657). With the certified four-prime terms of Session 92 the constant (7.13) is at least 3.229050, i.e. 5e-5 above the stated 3.2290 (about 3.2291 after rounding). I9..I15 recomputed too (notebook low by at most 2.4e-7). News: nothing new (notes/news-2026-12-09.md). Bounds unchanged: established 246; claimed 176 (preprint, not verified); project 236 conditional (its analytic inputs are not verified by us).",
