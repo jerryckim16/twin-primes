@@ -1,0 +1,16 @@
+G1 38.921450942  notebook 38.921538793  diff -8.79e-05  printed 38.9215
+G2 -5.804823586  notebook -5.804650409  diff -1.73e-04  printed -5.80465
+G3 -4.108746674  notebook -4.108577705  diff -1.69e-04  printed -4.10858
+G4 -5.170832070  notebook -5.170660107  diff -1.72e-04  printed -5.17066
+G5 1.876819247  notebook 1.876818498  diff +7.49e-07  printed 1.87682
+G6 0.636696129  notebook 0.636696137  diff -8.22e-09  printed 0.636696
+G7 0.428798818  notebook 0.428799120  diff -3.02e-07  printed 0.428799
+G8 0.928681921  notebook 0.928682427  diff -5.07e-07  printed 0.928682
+G0 -4.074830695 notebook -4.074661793  diff -1.69e-04
+G(mu) 5.900657257 notebook 5.900436529 diff +2.21e-04 (printed <= 5.90044)
+H2Wu 0.0193098469 notebook 0.0193098474 (printed >= 0.019309)
+sum G 27.70804473 notebook 27.70864675 diff -6.02e-04 (printed <= 27.7086)
+notebook inputs only: 3.2289991 (nb 3.2289991)
+our G's, notebook I's: 3.2289359
+sum I9..I15 ours 0.1797725427 nb 0.1797721425
+our G's + our I9..I15 + true m=1 terms: 3.2290547

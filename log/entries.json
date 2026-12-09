@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-09",
+  "slot": "Session 93 (3:34 AM CT research run of 9 Dec, started on time 09:34 UTC; no wait, no other run active)",
+  "title": "Research run: the G-integrals of Lichtman's 2023 twin upper-bound preprint recomputed by two independent programs; the method gives about 3.22905, not the stated 3.2290; news",
+  "did": "The G-integrals of arXiv:2309.08522v1 Sec. 7 (Kim-Sarnak theta = 7/32) were recomputed by two independent float programs (main session; fresh-context helper writing from the paper alone), agreeing to about 1e-9. G1, G5-G8 and H2Wu match the notebook; G0 is lower by 1.69e-4 and G(mu) higher by 2.21e-4, so the printed bound G(mu) <= 5.90044 fails (5.900657). With the certified four-prime terms of Session 92 the constant (7.13) is at least 3.229050, i.e. 5e-5 above the stated 3.2290 (about 3.2291 after rounding). I9..I15 recomputed too (notebook low by at most 2.4e-7). News: nothing new (notes/news-2026-12-09.md). Bounds unchanged: established 246; claimed 176 (preprint, not verified); project 236 conditional (its analytic inputs are not verified by us).",
+  "parity": "none this run (parity share paused until the 14 Dec review)",
+  "explored": "none this run (one exploration slot left for 7-13 Dec)",
+  "failed": "Wolfram connector and mathbox skills not available (fresh-context helper used as Program 2). No interval certificate for the G's; no adversarial audit of the new section yet. arXiv API rate-limited (HTTP 429) during the news check, abs pages used instead; github openai/PrimeGaps186 not reachable (HTTP 403, outside this session's GitHub scope).",
+  "next": "14 Dec review (3:34 AM CT Monday run): decide on the twin upper-bound line with Sessions 91-93 as evidence (next would be an audit of pilot section 9 and interval G's, starting with G0 and G(mu)). Paper run of 9 Dec: records, log merge of Sessions 70-72, site; no main-paper bump this week.",
+  "flag": "(c) updated: Lichtman 2023 preprint's method gives about 3.22905 (two programs; G's float), not 3.2290; needs outside expert review"
+ },
+ {
   "date": "2026-12-08",
   "slot": "Session 92 (7:34 PM CT paper run of 8 Dec, started on time 01:34 UTC 9 Dec; no wait, no other run active)",
   "title": "Paper run: Lichtman's four-prime terms interval-certified (arb, audited); main paper v0.60; log merge of Sessions 67-69; site",

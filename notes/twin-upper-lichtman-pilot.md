@@ -194,3 +194,52 @@ from arxiv.org/src/2109.02851v1/anc/): LinearTwin.nb (481 093 bytes) and SieveFu
   Not a record; the parity barrier does not block upper bounds; needs outside expert review.
 - **Next (if the 14 Dec review adopts the line).** Interval versions of the G-integrals (linear sieve F, f via DDE
   enclosures), first G₁ = 4G(ρ′) + G(τ₁) where the float discrepancy sits; then the 2023 G's under the Kim-Sarnak θ.
+
+## 9. The 2023 G's under Kim-Sarnak θ (Session 93, 9 Dec, 3:34 AM CT research run)
+- **Question (from §5, §8).** Does the 2023 preprint's method (arXiv:2309.08522v1 §7, (7.2)-(7.13), parameters (7.12),
+  θ = 7/32, α = 0) give ≤ 3.2290 once the G's are recomputed? Until now its G's were printed values only.
+- **Sources read.** The paper §6 ((6.2), (6.4)) and §7 (arXiv PDF, SHA-256 665693af…); its notebook
+  PrimeAPTwinTheta.nb from arXiv v1 anc, read as text, not run, not committed.
+- **Program 1** (main session): `code/twinupper/lichtman2023_Gn.py` (G-parts, ~45 min on 4 cores; parts in
+  `parts2023.jsonl`), `lichtman2023_In.py` (I₉..I₁₅, reuses the audited 2021 engine), `lichtman2023_assemble.py/.out`.
+  Exact reductions as in 2021 with 1/5 → µ = 0.210 (module docstring); every eps-weighted F, f argument is ≥ 92 on its
+  domain (checked), so those terms are exactly 1 to < 1e-14.
+- **Program 2** (fresh-context helper, written from the paper alone, without Program 1 or the notebook):
+  `code/twinupper/indep2023/` (own F, f; exact breakpoints at all kinks and ψ jumps; quadrature-order error ≤ 3e-12).
+- **Level function.** The notebook omits the third term 1 − 3t/2 of (6.2) and the term (5 − 3t₃)/8 of w; neither
+  binds on the integration domains (checked on 20 000 random points: max difference 0; Program 2 agrees). Program 2
+  notes that (6.4)/(7.3) print w(t₁,t₃,t₂) while the proof (case (iv), Lemma 6.4) suggests w(t₂,t₁,t₃); all three
+  readings give the same G's to 1e-12. Recorded as a possible misprint only.
+
+| | Program 1 | Program 2 | notebook | printed |
+|---|---|---|---|---|
+| G₁ | 38.921450942 | 38.921450942 | 38.921538793 | 38.9215 |
+| G₀ | −4.074830695 | −4.074830695 | −4.074661793 | |
+| G₂ | −5.804823586 | −5.804823586 | −5.804650409 | −5.80465 |
+| G₃ | −4.108746674 | −4.108746674 | −4.108577705 | −4.10858 |
+| G₄ | −5.170832070 | −5.170832070 | −5.170660107 | −5.17066 |
+| G₅ | 1.876819247 | 1.876819247 | 1.876818498 | 1.87682 |
+| G₆ | 0.636696129 | 0.636696129 | 0.636696137 | 0.636696 |
+| G₇ | 0.428798818 | 0.428798818 | 0.428799120 | 0.428799 |
+| G₈ | 0.928681921 | 0.928681921 | 0.928682427 | 0.928682 |
+| Σ G₁..G₈ | 27.70804473 | 27.70804473 | 27.70864675 | ≤ 27.7086 |
+| G(µ) | 5.900657257 | 5.900657257 | 5.900436529 | **≤ 5.90044 (fails by 2.2e-4)** |
+| H₂^Wu | 0.0193098469 | 0.0193098469 | 0.0193098474 | ≥ 0.019309 |
+
+- **I₉..I₁₅ (Program 1 only).** Sum 0.1797725427 against the notebook's 0.1797721425 (I₁₀ notebook low by 2.4e-7,
+  I₉ by 9e-8, as in 2021). Effect on C: about 3e-7.
+- **Where the differences sit.** G₀ (shared by G₂-G₄) and G(µ), the triple integrals with t ∈ (τ₁, µ); they have
+  opposite signs. Probable cause: NIntegrate error across the ψ jump discontinuities (hypothesis; notebook not run).
+- **The constant (7.13).**
+  - notebook inputs: 3.2289991 (reproduced);
+  - our G's with the notebook's I's: 3.228936 (the G-corrections alone lower C by 6.3e-5);
+  - our G's + our I₉..I₁₅ + the certified lower bound on the true four-prime terms (§8, +1.7213e-4):
+    **C ≥ 3.229050**, i.e. 5.0e-5 above the stated 3.2290; with the float midpoints of the four-prime terms, 3.2290547.
+- **Conclusion.** The preprint's Theorem 1.1 constant 3.2290 is not reached by its own method with its stated inputs;
+  the method gives about **3.22905** (so "3.2291" after rounding up). This is a 4th-5th decimal correction to an
+  unrefereed preprint, not a new bound. Labels: Computed (G's and I₉..I₁₅: float64, two independent programs for the
+  G's agreeing to ~1e-9; four-prime terms: interval, §8). The analytic inputs (Prop. 6.6, Kim-Sarnak, Wu's H) are
+  Literature, not verified. Needs outside expert review. The 5e-5 margin is far above the float uncertainty (~1e-8),
+  but the G's are not interval-certified.
+- **Next (only if the 14 Dec review adopts the line).** A fresh-context audit of this section. Then interval G's,
+  starting with G₀ and G(µ) where the notebook differs. Possibly Pascadi's 3.203 (G's not yet recomputed).
