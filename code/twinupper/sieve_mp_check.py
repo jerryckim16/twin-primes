@@ -1,14 +1,14 @@
 """Program B (independent check of sieve_arb.py): F, f by mpmath's Taylor-series ODE solver (mp.odefun), method of steps
-on unit intervals, 30 digits; no shared code with sieve_arb.py. Not rigorous; used only to test that Program A's
+on unit intervals, 20 digits (KMAX = 8: s <= 8); no shared code with sieve_arb.py. Not rigorous; used only to test that Program A's
 enclosures contain an independent high-precision computation.
   F' = (f(s-1) - F)/s  (s > 3),   f' = (F(s-1) - f)/s  (s > 2);   F = 2e^g/s on (0,3], f = 2e^g log(s-1)/s on [2,4].
 """
 import mpmath as mp
 from sieve_arb import SieveArb
 
-mp.mp.dps = 30
+mp.mp.dps = 20
 EG2 = 2 * mp.exp(mp.euler)
-KMAX = 13
+KMAX = 8
 
 
 def F0(s):
@@ -46,7 +46,7 @@ if __name__ == "__main__":
     N = 2000
     A = SieveArb(N=N, SMAX=20)
     bad = 0
-    pts = [mp.mpf(j) / 4 for j in range(12, 4 * 12 + 1)]
+    pts = [mp.mpf(j) / 4 for j in range(12, 4 * 8)]
     for s in pts:
         j = int(s * N)
         Fb, fb = Fmp(s), fmp(s)

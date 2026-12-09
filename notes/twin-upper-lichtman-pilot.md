@@ -243,3 +243,38 @@ from arxiv.org/src/2109.02851v1/anc/): LinearTwin.nb (481 093 bytes) and SieveFu
   but the G's are not interval-certified.
 - **Next (only if the 14 Dec review adopts the line).** A fresh-context audit of this section. Then interval G's,
   starting with G₀ and G(µ) where the notebook differs. Possibly Pascadi's 3.203 (G's not yet recomputed).
+
+## 10. Interval enclosures: sieve functions, G(c > µ), and the disputed R-terms (Session 94, 9 Dec, 11:34 AM CT research run)
+Pre-review feasibility work for the 14 Dec review (the review decides whether the line continues). Everything here is
+Program A (main session, python-flint arb, outward-rounded ball arithmetic); the float Programs 1 and 2 of §9 serve as
+the independent comparisons.
+- **Certified F, f** (`code/twinupper/sieve_arb.py`). Grid s_j = j/N aligned with the integers; node values of
+  sF(s) = 3F(3) + ∫₃ˢ f(t−1)dt and sf(s) = 4f(4) + ∫₄ˢ F(t−1)dt accumulated by the trapezoid rule with its exact
+  remainder −h³/12·g''(ξ), g'' enclosed on each cell from the delay equations (f' = (F(s−1)−f)/s,
+  F' = (f(s−1)−F)/s, f'' = (F'(s−1)−2f')/s, F'' = (f'(s−1)−2F')/s; all kinks at integers are cell boundaries).
+  Cell ranges by the integral form, tightened by the mean-value form. Also Ψ(x) = ∫₂ˣ(F−1), Φ(x) = ∫₂ˣ(1−f) at nodes.
+  - N = 4000, s ≤ 24: node radius ≤ 5.2e-13. Certified on the grid: F' < 0 on [1, 11.94], f' > 0 on [2, 11.94],
+    f < 1 < F on [1, 11.1] (beyond, |F−1| is below the enclosure width).
+  - Checks: all 26 286 checked nodes overlap the independent float program `indep2023/sieve2.py` (S93 helper's,
+    Chebyshev, deviation form) with 1e-14 slack (`sieve_arb_vs_indep.py`); mpmath ODE check `sieve_mp_check.py`
+    (Taylor-series odefun, method of steps, s ≤ 8): see below.
+- **Invariance lemma (Proved here, elementary; possibly folklore).** If a ≤ F, f ≤ b on [S−1, S] with S ≥ 5, then
+  a ≤ F, f ≤ b on [S−1, ∞). *Proof.* F, f are C¹ on (4, ∞). Fix ε > 0 and let x* be the first x ≥ S where one of
+  F(x), f(x) leaves (a−ε, b+ε); suppose x* < ∞. Say F(x*) = b+ε (the other cases are symmetric). Then F'(x*) ≥ 0, but
+  F'(x*) = (f(x*−1) − b − ε)/x* < 0 because x*−1 ∈ [S−1, x*) gives f(x*−1) < b+ε. Contradiction; let ε → 0. ∎
+  Used as the tail: |F−1|, |f−1| ≤ δ beyond SMAX−2 = 22, δ read off the certified ranges on [22, 23]
+  (δ = 2.76e-12 at N = 2000, 1.3e-13 at N = 4000).
+- **G(ρ), G(τ₂), G(τ₃)** (`certify_Gbig_2023.py`, output `.out`). The u-integral is exact
+  (s = c(t)/u − 1 with c = θ(t)−t gives (1/c)[Ψ(c/ε−1) − Ψ(c/ρ'−1)]); the t-integral is the composite midpoint
+  rule with remainder (b−a)³/24·g''(ξ), g'' enclosed by interval arithmetic, kinks of θ split off exactly. Result
+  (N = 4000, 20 000 cells per smooth piece, ~6 s):
+  - G(ρ) ∈ −1.7299928910 ± 5.2e-11, G(τ₂) ∈ −0.03391597869 ± 2.1e-12, G(τ₃) ∈ −1.0960013753 ± 7.4e-11;
+    each contains the float value of Programs 1/2. These enter G₂, G₃, G₄ as G₀ + G(c); the notebook agrees with
+    them, so the notebook's G₂-G₄ discrepancies come entirely from G₀ (i.e. R0).
+- **R-terms (G₀ = −A/ρ' + R0, G(µ) = 1/µ + R(µ))** (`certify_R_2023.py`). The v-integral is exact in Φ on each
+  v-interval where θ is one line; the (t,u) domain is cut into convex polygons on which the v-structure is
+  *certified* constant (structure read exactly at the centroid, verified by exact sign checks of affine forms at the
+  vertices; a failing affine form becomes a cut). On each polygon: midpoint rule at the centroid with remainder bounded
+  by an interval Hessian (second-order jets) over the bounding box and the exact second moments of the polygon.
+  Test: R(ρ') ∈ 0.01680 ± 5.5e-6 (N = 1000, budget 1e-3; 5 762 polygons, 13 structure cuts; contains the float
+  0.0167967).
