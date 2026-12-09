@@ -1,7 +1,7 @@
 {
- "version": "0.59",
- "updated": "2026-12-07",
- "session_count": 89,
+ "version": "0.60",
+ "updated": "2026-12-08",
+ "session_count": 92,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
@@ -12,6 +12,16 @@
   "claimed_note": "176 claimed by Song-Yue, arXiv:2612.03693v1 (2 Dec 2026, k = 38, relative margin ~6e-8); Claimed, not verified by us (only the 38-tuple, the Thm 4.1 arithmetic and Lemma 6.3 spot-checked, the printed coefficients parsed, and eq. (66) reproduced from them to about 18.7 digits: data consistency only); needs outside expert review (flag of 3 Dec). Previously claimed: 182 (GPT-6 Astra / R. Sharifi), 186 (OpenAI)."
  },
  "results": [
+  {
+   "label": "Computed",
+   "text": "Lichtman's twin-prime upper-bound constant 3.29956 (ANT 2025, arXiv:2109.02851v2 Section 6.2) recomputed by two independent float programs (Session 91): two numerical slips that cancel in sign (four-prime terms I_16..I_21 computed with omega := 1 below 1; G_1 low by 7e-4); corrected value about 3.299434, so the theorem holds. Session 92: interval (arb) enclosure of the true four-prime (m = 1) terms: delta_18 in [4.6589e-4, 4.7183e-4] against the printed I_18 = 2.69e-4; sum delta_16..19 in [5.786e-4, 5.873e-4] against the printed 8.79e-4. The G's are not yet interval-certified. A check, not a record; needs outside expert review (flag (c), Session 91).",
+   "where": "code/twinupper/ (lichtman_delta_arb.py for the enclosure); notes/twin-upper-lichtman-pilot.md; main paper sec:related"
+  },
+  {
+   "label": "Proved here",
+   "text": "Decoupling (D+) (model problem; Session 90): every M = (polynomial in n, sigma, phi at n and n+2) + b tau(n) + c tau(n+2) + d tau(n)tau(n+2) that is <= 0 off the twins has non-positive sum for large x (given card P's P4 (b)-(d)); variable coefficients located. Elementary, possibly folklore; fresh-context audit: holds with repairs. Says nothing about twins.",
+   "where": "notes/parity-attempts/2026-12-08-decoupling-Dplus.md; code/parity/decoupling_Dplus_check.py; main paper sec:related"
+  },
   {
    "label": "Lean-checked",
    "text": "The finite part of Maynard's S2 (Lemma 5.2) up to primes in progressions (Sessions 57-58): exact expansion of the square; only pairs with d_m = e_m = 1 contribute when d_m < N0 + h_m on the support; under ShiftsCop and entries coprime to W, pairs with non-coprime remaining moduli contribute 0; each remaining count is a prime count in one class mod W prod_{i!=m}[d_i,e_i] (maynard_S2_good_reduced, maynard_S2_count_residue). Not formalised: the prime counts, Bombieri-Vinogradov, the y^(m) change of variables.",
@@ -1592,7 +1602,13 @@
    "idea": "Decoupling (D): a fixed-prime divisibility test separating tau from the sigma/phi class (Session 89)",
    "origin": "own",
    "status": "works",
-   "note": "Proves (D) for U_k + linear tau terms; removes one minorant class for density reasons; says nothing about twins."
+   "note": "Proves (D) for U_k + linear tau terms; removes one minorant class for density reasons; says nothing about twins. Session 90: extended to a scalar tau(n)tau(n+2) term (D+); variable coefficients open; S90 recommends closing the line at the 14 Dec review."
+  },
+  {
+   "idea": "Certified reproduction of the twin-prime upper-bound constant (Lichtman 3.29956; 2023 preprint 3.2290) (Sessions 90-92)",
+   "origin": "own",
+   "status": "partial",
+   "note": "Float pilot by two programs found two cancelling slips; the four-prime terms are now interval-certified; the G's (linear-sieve integrals) are not. The 14 Dec review decides whether to continue."
   }
  ],
  "phase": "B",

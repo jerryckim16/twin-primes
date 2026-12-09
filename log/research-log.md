@@ -1,5 +1,3614 @@
 # Research log
 
+## 2026-12-08 - Session 92 (7:34 PM CT paper run of 8 Dec, started on time 01:34 UTC 9 Dec; no wait, no other run active): Paper run: Lichtman's four-prime terms interval-certified (arb, audited); main paper v0.60; log merge of Sessions 67-69; site
+
+- R
+- e
+- s
+- e
+- a
+- r
+- c
+- h
+-  
+- b
+- l
+- o
+- c
+- k
+- :
+-  
+- t
+- h
+- e
+-  
+- t
+- r
+- u
+- e
+-  
+- f
+- o
+- u
+- r
+- -
+- p
+- r
+- i
+- m
+- e
+-  
+- (
+- m
+-  
+- =
+-  
+- 1
+- )
+-  
+- t
+- e
+- r
+- m
+- s
+-  
+- o
+- f
+-  
+- L
+- i
+- c
+- h
+- t
+- m
+- a
+- n
+- '
+- s
+-  
+- t
+- w
+- i
+- n
+-  
+- u
+- p
+- p
+- e
+- r
+- -
+- b
+- o
+- u
+- n
+- d
+-  
+- c
+- o
+- m
+- p
+- u
+- t
+- a
+- t
+- i
+- o
+- n
+-  
+- w
+- e
+- r
+- e
+-  
+- e
+- n
+- c
+- l
+- o
+- s
+- e
+- d
+-  
+- b
+- y
+-  
+- i
+- n
+- t
+- e
+- r
+- v
+- a
+- l
+-  
+- a
+- r
+- i
+- t
+- h
+- m
+- e
+- t
+- i
+- c
+-  
+- (
+- p
+- y
+- t
+- h
+- o
+- n
+- -
+- f
+- l
+- i
+- n
+- t
+-  
+- a
+- r
+- b
+- ,
+-  
+- a
+- d
+- a
+- p
+- t
+- i
+- v
+- e
+-  
+- b
+- o
+- x
+- e
+- s
+- ;
+-  
+- c
+- o
+- d
+- e
+- /
+- t
+- w
+- i
+- n
+- u
+- p
+- p
+- e
+- r
+- /
+- l
+- i
+- c
+- h
+- t
+- m
+- a
+- n
+- _
+- d
+- e
+- l
+- t
+- a
+- _
+- a
+- r
+- b
+- .
+- p
+- y
+- )
+- .
+-  
+- R
+- e
+- f
+- e
+- r
+- e
+- e
+- d
+-  
+- p
+- a
+- p
+- e
+- r
+- :
+-  
+- d
+- e
+- l
+- t
+- a
+- _
+- 1
+- 8
+-  
+- i
+- n
+-  
+- [
+- 4
+- .
+- 6
+- 5
+- 8
+- 9
+- e
+- -
+- 4
+- ,
+-  
+- 4
+- .
+- 7
+- 1
+- 8
+- 3
+- e
+- -
+- 4
+- ]
+-  
+- a
+- g
+- a
+- i
+- n
+- s
+- t
+-  
+- t
+- h
+- e
+-  
+- p
+- r
+- i
+- n
+- t
+- e
+- d
+-  
+- I
+- _
+- 1
+- 8
+-  
+- =
+-  
+- 2
+- .
+- 6
+- 9
+- e
+- -
+- 4
+- ;
+-  
+- s
+- u
+- m
+-  
+- d
+- e
+- l
+- t
+- a
+- _
+- 1
+- 6
+- .
+- .
+- 1
+- 9
+-  
+- i
+- n
+-  
+- [
+- 5
+- .
+- 7
+- 8
+- 6
+- e
+- -
+- 4
+- ,
+-  
+- 5
+- .
+- 8
+- 7
+- 3
+- e
+- -
+- 4
+- ]
+-  
+- a
+- g
+- a
+- i
+- n
+- s
+- t
+-  
+- t
+- h
+- e
+-  
+- p
+- r
+- i
+- n
+- t
+- e
+- d
+-  
+- 8
+- .
+- 7
+- 9
+- e
+- -
+- 4
+- ,
+-  
+- s
+- o
+-  
+- h
+- i
+- s
+-  
+- 3
+- .
+- 2
+- 9
+- 9
+- 5
+- 6
+-  
+- s
+- t
+- a
+- n
+- d
+- s
+- .
+-  
+- 2
+- 0
+- 2
+- 3
+-  
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+-  
+- (
+- p
+- a
+- r
+- a
+- m
+- e
+- t
+- e
+- r
+- s
+-  
+- (
+- 7
+- .
+- 1
+- 2
+- )
+- ,
+-  
+- r
+- e
+- a
+- d
+-  
+- i
+- n
+-  
+- t
+- h
+- e
+-  
+- s
+- o
+- u
+- r
+- c
+- e
+- )
+- :
+-  
+- t
+- h
+- e
+-  
+- t
+- r
+- u
+- e
+-  
+- t
+- e
+- r
+- m
+- s
+-  
+- e
+- x
+- c
+- e
+- e
+- d
+-  
+- t
+- h
+- e
+-  
+- p
+- r
+- i
+- n
+- t
+- e
+- d
+-  
+- o
+- n
+- e
+- s
+-  
+- b
+- y
+-  
+- a
+- t
+-  
+- l
+- e
+- a
+- s
+- t
+-  
+- 1
+- .
+- 7
+- 2
+- 1
+- 3
+- e
+- -
+- 4
+- ,
+-  
+- g
+- i
+- v
+- i
+- n
+- g
+-  
+- (
+- 7
+- .
+- 1
+- 3
+- )
+-  
+- >
+- =
+-  
+- 3
+- .
+- 2
+- 2
+- 9
+- 1
+- 0
+-  
+- >
+-  
+- 3
+- .
+- 2
+- 2
+- 9
+- 0
+-  
+- w
+- i
+- t
+- h
+-  
+- i
+- t
+- s
+-  
+- o
+- w
+- n
+-  
+- p
+- r
+- i
+- n
+- t
+- e
+- d
+-  
+- G
+- '
+- s
+- .
+-  
+- P
+- a
+- p
+- e
+- r
+-  
+- r
+- u
+- n
+- :
+-  
+- m
+- a
+- i
+- n
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- v
+- 0
+- .
+- 6
+- 0
+-  
+- (
+- R
+- e
+- l
+- a
+- t
+- e
+- d
+-  
+- r
+- e
+- s
+- u
+- l
+- t
+- s
+- :
+-  
+- D
+- +
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- t
+- w
+- i
+- n
+-  
+- u
+- p
+- p
+- e
+- r
+- -
+- b
+- o
+- u
+- n
+- d
+-  
+- p
+- i
+- l
+- o
+- t
+- ,
+-  
+- t
+- w
+- o
+-  
+- s
+- h
+- o
+- r
+- t
+-  
+- i
+- t
+- e
+- m
+- s
+- )
+- ,
+-  
+- s
+- t
+- a
+- t
+- u
+- s
+- .
+- j
+- s
+- o
+- n
+- ,
+-  
+- R
+- E
+- A
+- D
+- M
+- E
+- ,
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- i
+- o
+- n
+- s
+- ,
+-  
+- l
+- o
+- g
+-  
+- m
+- e
+- r
+- g
+- e
+-  
+- o
+- f
+-  
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+- s
+-  
+- 6
+- 7
+- -
+- 6
+- 9
+- ,
+-  
+- s
+- i
+- t
+- e
+-  
+- r
+- e
+- b
+- u
+- i
+- l
+- t
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ;
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 7
+- 6
+-  
+- (
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- ,
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+- )
+- ;
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- i
+- t
+- s
+-  
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- a
+- r
+- e
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- b
+- y
+-  
+- u
+- s
+- )
+- .
+
+Flag for Jerry: (c) updated: Lichtman four-prime terms now interval-certified; 2023 preprint's 3.2290 not established by its printed computation (>= 3.22910 with its printed G's); needs outside expert review
+
+Parity attempt: none this run (parity share paused until the 14 Dec review)
+
+Explored: none this run (one exploration slot left for 7-13 Dec)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- a
+- n
+- d
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- u
+- s
+- e
+- d
+-  
+- f
+- o
+- r
+-  
+- t
+- h
+- e
+-  
+- c
+- o
+- m
+- p
+- u
+- t
+- a
+- t
+- i
+- o
+- n
+-  
+- a
+- u
+- d
+- i
+- t
+- :
+-  
+- h
+- o
+- l
+- d
+- s
+- ;
+-  
+- o
+- n
+- e
+-  
+- l
+- a
+- t
+- e
+- n
+- t
+-  
+- g
+- a
+- p
+-  
+- (
+- n
+- o
+- n
+- -
+- f
+- i
+- n
+- i
+- t
+- e
+-  
+- b
+- a
+- l
+- l
+- s
+-  
+- s
+- i
+- l
+- e
+- n
+- t
+- l
+- y
+-  
+- d
+- r
+- o
+- p
+- p
+- e
+- d
+- )
+-  
+- r
+- e
+- p
+- a
+- i
+- r
+- e
+- d
+- ,
+-  
+- r
+- e
+- -
+- r
+- u
+- n
+-  
+- i
+- d
+- e
+- n
+- t
+- i
+- c
+- a
+- l
+- )
+- .
+-  
+- T
+- h
+- e
+-  
+- d
+- e
+- f
+- a
+- u
+- l
+- t
+-  
+- r
+- u
+- n
+-  
+- s
+- t
+- o
+- p
+- s
+-  
+- a
+- t
+-  
+- t
+- h
+- e
+-  
+- 3
+- e
+- 6
+- -
+- b
+- o
+- x
+-  
+- c
+- a
+- p
+-  
+- b
+- e
+- f
+- o
+- r
+- e
+-  
+- i
+- t
+- s
+-  
+- t
+- o
+- l
+- e
+- r
+- a
+- n
+- c
+- e
+-  
+- (
+- e
+- n
+- c
+- l
+- o
+- s
+- u
+- r
+- e
+- s
+-  
+- v
+- a
+- l
+- i
+- d
+- ,
+-  
+- a
+- b
+- o
+- u
+- t
+-  
+- 1
+- %
+-  
+- w
+- i
+- d
+- e
+- )
+- .
+-  
+- T
+- h
+- e
+-  
+- G
+- -
+- i
+- n
+- t
+- e
+- g
+- r
+- a
+- l
+- s
+-  
+- a
+- r
+- e
+-  
+- s
+- t
+- i
+- l
+- l
+-  
+- f
+- l
+- o
+- a
+- t
+-  
+- o
+- n
+- l
+- y
+- ;
+-  
+- t
+- h
+- e
+-  
+- 2
+- 0
+- 2
+- 3
+-  
+- e
+- x
+- t
+- e
+- n
+- s
+- i
+- o
+- n
+-  
+- r
+- e
+- u
+- s
+- e
+- s
+-  
+- t
+- h
+- e
+-  
+- a
+- u
+- d
+- i
+- t
+- e
+- d
+-  
+- e
+- n
+- g
+- i
+- n
+- e
+-  
+- b
+- u
+- t
+-  
+- w
+- a
+- s
+-  
+- n
+- o
+- t
+-  
+- s
+- e
+- p
+- a
+- r
+- a
+- t
+- e
+- l
+- y
+-  
+- a
+- u
+- d
+- i
+- t
+- e
+- d
+- .
+
+Next: 14 Dec review (3:34 AM CT Monday run): decide on the twin upper-bound line (next would be interval G's, starting with G_1) and on closing the model-problem line. News in the 3:34 AM run of 9 Dec.
+
+## 2026-12-08 - Session 91 (11:34 AM CT research run of 8 Dec, started on time 17:34 UTC; no wait, no other run active): Research run: pilot recomputation of Lichtman's twin-prime upper-bound constant 3.29956; two numerical slips found (they cancel); the 2023 preprint's 3.2290 is not established by its printed computation
+
+- T
+- w
+- o
+-  
+- i
+- n
+- d
+- e
+- p
+- e
+- n
+- d
+- e
+- n
+- t
+-  
+- f
+- l
+- o
+- a
+- t
+-  
+- p
+- r
+- o
+- g
+- r
+- a
+- m
+- s
+-  
+- (
+- m
+- a
+- i
+- n
+-  
+- s
+- e
+- s
+- s
+- i
+- o
+- n
+- ;
+-  
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+- )
+-  
+- r
+- e
+- c
+- o
+- m
+- p
+- u
+- t
+- e
+- d
+-  
+- e
+- v
+- e
+- r
+- y
+-  
+- n
+- u
+- m
+- b
+- e
+- r
+-  
+- o
+- f
+-  
+- L
+- i
+- c
+- h
+- t
+- m
+- a
+- n
+-  
+- a
+- r
+- X
+- i
+- v
+- :
+- 2
+- 1
+- 0
+- 9
+- .
+- 0
+- 2
+- 8
+- 5
+- 1
+- v
+- 2
+-  
+- §
+- 6
+- .
+- 2
+-  
+- (
+- A
+- N
+- T
+-  
+- 2
+- 0
+- 2
+- 5
+- )
+- .
+-  
+- T
+- h
+- e
+- y
+-  
+- a
+- g
+- r
+- e
+- e
+-  
+- t
+- o
+-  
+- <
+- =
+-  
+- 3
+- e
+- -
+- 1
+- 1
+- .
+-  
+- I
+- _
+- 9
+- .
+- .
+- I
+- _
+- 1
+- 5
+-  
+- m
+- a
+- t
+- c
+- h
+-  
+- t
+- h
+- e
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- (
+- I
+- _
+- 1
+- 0
+- ,
+-  
+- I
+- _
+- 1
+- 4
+-  
+- n
+- o
+- t
+- e
+- b
+- o
+- o
+- k
+-  
+- v
+- a
+- l
+- u
+- e
+- s
+-  
+- l
+- o
+- w
+-  
+- b
+- y
+-  
+- 5
+- e
+- -
+- 7
+- )
+- .
+-  
+- G
+- _
+- 1
+-  
+- i
+- s
+-  
+- 7
+- .
+- 0
+- e
+- -
+- 4
+-  
+- t
+- o
+- o
+-  
+- l
+- a
+- r
+- g
+- e
+-  
+- i
+- n
+-  
+- o
+- u
+- r
+-  
+- c
+- o
+- m
+- p
+- u
+- t
+- a
+- t
+- i
+- o
+- n
+- ,
+-  
+- i
+- .
+- e
+- .
+-  
+- t
+- h
+- e
+-  
+- p
+- a
+- p
+- e
+- r
+- '
+- s
+-  
+- i
+- s
+-  
+- l
+- o
+- w
+- ,
+-  
+- p
+- r
+- o
+- b
+- a
+- b
+- l
+- y
+-  
+- f
+- r
+- o
+- m
+-  
+- q
+- u
+- a
+- d
+- r
+- a
+- t
+- u
+- r
+- e
+-  
+- c
+- a
+- n
+- c
+- e
+- l
+- l
+- a
+- t
+- i
+- o
+- n
+- .
+-  
+- I
+- _
+- 1
+- 6
+- .
+- .
+- I
+- _
+- 2
+- 1
+-  
+- w
+- e
+- r
+- e
+-  
+- c
+- o
+- m
+- p
+- u
+- t
+- e
+- d
+-  
+- i
+- n
+-  
+- h
+- i
+- s
+-  
+- p
+- u
+- b
+- l
+- i
+- c
+-  
+- n
+- o
+- t
+- e
+- b
+- o
+- o
+- k
+-  
+- w
+- i
+- t
+- h
+-  
+- o
+- m
+- e
+- g
+- a
+-  
+- :
+- =
+-  
+- 1
+-  
+- b
+- e
+- l
+- o
+- w
+-  
+- 1
+- ;
+-  
+- t
+- h
+- e
+-  
+- t
+- r
+- u
+- e
+-  
+- t
+- e
+- r
+- m
+- s
+-  
+- a
+- r
+- e
+-  
+- m
+-  
+- =
+-  
+- 1
+-  
+- p
+- r
+- i
+- m
+- e
+- -
+- p
+- r
+- o
+- d
+- u
+- c
+- t
+-  
+- c
+- o
+- u
+- n
+- t
+- s
+-  
+- (
+- t
+- r
+- u
+- e
+-  
+- 0
+- ,
+-  
+- 6
+- .
+- 3
+- 6
+- e
+- -
+- 6
+- ,
+-  
+- 4
+- .
+- 6
+- 9
+- e
+- -
+- 4
+- ,
+-  
+- 1
+- .
+- 0
+- 8
+- e
+- -
+- 4
+- ,
+-  
+- 0
+- ,
+-  
+- 0
+-  
+- a
+- g
+- a
+- i
+- n
+- s
+- t
+-  
+- p
+- r
+- i
+- n
+- t
+- e
+- d
+-  
+- 1
+- .
+- 3
+- 1
+- e
+- -
+- 4
+- ,
+-  
+- 3
+- .
+- 1
+- 5
+- e
+- -
+- 4
+- ,
+-  
+- 2
+- .
+- 6
+- 9
+- e
+- -
+- 4
+- ,
+-  
+- 1
+- .
+- 6
+- 4
+- e
+- -
+- 4
+- )
+- .
+-  
+- N
+- e
+- t
+-  
+- c
+- o
+- r
+- r
+- e
+- c
+- t
+- e
+- d
+-  
+- c
+- o
+- n
+- s
+- t
+- a
+- n
+- t
+-  
+- 3
+- .
+- 2
+- 9
+- 9
+- 4
+- 3
+- 4
+- ,
+-  
+- s
+- o
+-  
+- t
+- h
+- e
+-  
+- t
+- h
+- e
+- o
+- r
+- e
+- m
+- '
+- s
+-  
+- 3
+- .
+- 2
+- 9
+- 9
+- 5
+- 6
+-  
+- h
+- o
+- l
+- d
+- s
+- ;
+-  
+- i
+- n
+-  
+- t
+- h
+- e
+-  
+- 2
+- 0
+- 2
+- 3
+-  
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+-  
+- t
+- h
+- e
+-  
+- I
+- -
+- c
+- o
+- r
+- r
+- e
+- c
+- t
+- i
+- o
+- n
+-  
+- a
+- l
+- o
+- n
+- e
+-  
+- g
+- i
+- v
+- e
+- s
+-  
+- 3
+- .
+- 2
+- 2
+- 9
+- 1
+- 1
+-  
+- >
+-  
+- s
+- t
+- a
+- t
+- e
+- d
+-  
+- 3
+- .
+- 2
+- 2
+- 9
+- 0
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ;
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 7
+- 6
+-  
+- (
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- ,
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+- )
+- ;
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- i
+- t
+- s
+-  
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- a
+- r
+- e
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- b
+- y
+-  
+- u
+- s
+- )
+- .
+
+Flag for Jerry: (c) new: Lichtman twin upper-bound slips (refereed 3.29956 survives; 2023 preprint 3.2290 not established by its printed computation, about 3.2291); needs outside expert review
+
+Parity attempt: none this run (parity share paused until the 14 Dec review)
+
+Explored: none this run (one exploration slot left for 7-13 Dec)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- a
+- n
+- d
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+- s
+-  
+- u
+- s
+- e
+- d
+-  
+- f
+- o
+- r
+-  
+- P
+- r
+- o
+- g
+- r
+- a
+- m
+-  
+- 2
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- a
+- d
+- v
+- e
+- r
+- s
+- a
+- r
+- i
+- a
+- l
+-  
+- a
+- u
+- d
+- i
+- t
+- )
+- .
+-  
+- T
+- h
+- e
+-  
+- f
+- i
+- r
+- s
+- t
+-  
+- G
+- _
+- n
+-  
+- r
+- u
+- n
+- s
+-  
+- a
+- t
+-  
+- t
+- o
+- l
+- e
+- r
+- a
+- n
+- c
+- e
+-  
+- 1
+- e
+- -
+- 1
+- 2
+-  
+- w
+- e
+- r
+- e
+-  
+- t
+- o
+- o
+-  
+- s
+- l
+- o
+- w
+-  
+- a
+- n
+- d
+-  
+- w
+- e
+- r
+- e
+-  
+- r
+- e
+- s
+- t
+- a
+- r
+- t
+- e
+- d
+-  
+- a
+- f
+- t
+- e
+- r
+-  
+- a
+-  
+- 2
+- 0
+- x
+-  
+- s
+- p
+- e
+- e
+- d
+- -
+- u
+- p
+-  
+- (
+- H
+- e
+- r
+- m
+- i
+- t
+- e
+-  
+- t
+- a
+- b
+- l
+- e
+- s
+-  
+- f
+- o
+- r
+-  
+- f
+- )
+- .
+-  
+- N
+- o
+-  
+- i
+- n
+- t
+- e
+- r
+- v
+- a
+- l
+-  
+- c
+- e
+- r
+- t
+- i
+- f
+- i
+- c
+- a
+- t
+- i
+- o
+- n
+-  
+- y
+- e
+- t
+- .
+-  
+- T
+- h
+- e
+-  
+- 2
+- 0
+- 2
+- 3
+-  
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- '
+- s
+-  
+- G
+- _
+- n
+-  
+- (
+- K
+- i
+- m
+- -
+- S
+- a
+- r
+- n
+- a
+- k
+-  
+- t
+- h
+- e
+- t
+- a
+- )
+-  
+- w
+- e
+- r
+- e
+-  
+- n
+- o
+- t
+-  
+- r
+- e
+- c
+- o
+- m
+- p
+- u
+- t
+- e
+- d
+- .
+
+Next: Paper run of 8 Dec: records, site, one main-paper sentence at most (pilot is verification material, flag (c)). 14 Dec review: decide on the twin upper-bound programme with this pilot as evidence (next: interval versions of both programs, then the 2023 G's). News in the 3:34 AM run.
+
+## 2026-12-08 - Session 90 (3:34 AM CT research run of 8 Dec, started on time 09:34 UTC; no wait, no other run active): Research run: decoupling (D+) with tau(n)tau(n+2) proved for the model class (audited); news; proposals and twin upper-bound scoping for the 14 Dec review
+
+- T
+- h
+- e
+- o
+- r
+- e
+- m
+-  
+- D
+- +
+-  
+- (
+- m
+- o
+- d
+- e
+- l
+-  
+- p
+- r
+- o
+- b
+- l
+- e
+- m
+- )
+- :
+-  
+- e
+- v
+- e
+- r
+- y
+-  
+- M
+-  
+- =
+-  
+- (
+- p
+- o
+- l
+- y
+- n
+- o
+- m
+- i
+- a
+- l
+-  
+- i
+- n
+-  
+- n
+- ,
+-  
+- s
+- i
+- g
+- m
+- a
+- ,
+-  
+- p
+- h
+- i
+-  
+- a
+- t
+-  
+- n
+-  
+- a
+- n
+- d
+-  
+- n
+- +
+- 2
+- )
+-  
+- +
+-  
+- b
+-  
+- t
+- a
+- u
+- (
+- n
+- )
+-  
+- +
+-  
+- c
+-  
+- t
+- a
+- u
+- (
+- n
+- +
+- 2
+- )
+-  
+- +
+-  
+- d
+-  
+- t
+- a
+- u
+- (
+- n
+- )
+- t
+- a
+- u
+- (
+- n
+- +
+- 2
+- )
+-  
+- t
+- h
+- a
+- t
+-  
+- i
+- s
+-  
+- <
+- =
+-  
+- 0
+-  
+- o
+- f
+- f
+-  
+- t
+- h
+- e
+-  
+- t
+- w
+- i
+- n
+- s
+-  
+- h
+- a
+- s
+-  
+- n
+- o
+- n
+- -
+- p
+- o
+- s
+- i
+- t
+- i
+- v
+- e
+-  
+- s
+- u
+- m
+-  
+- f
+- o
+- r
+-  
+- l
+- a
+- r
+- g
+- e
+-  
+- x
+- .
+-  
+- N
+- e
+- w
+-  
+- t
+- o
+- o
+- l
+- s
+- :
+-  
+- a
+- n
+-  
+- e
+- l
+- e
+- m
+- e
+- n
+- t
+- a
+- r
+- y
+-  
+- r
+- e
+- -
+- p
+- r
+- o
+- o
+- f
+-  
+- o
+- f
+-  
+- I
+- n
+- g
+- h
+- a
+- m
+- '
+- s
+-  
+- a
+- s
+- y
+- m
+- p
+- t
+- o
+- t
+- i
+- c
+-  
+- f
+- o
+- r
+-  
+- s
+- u
+- m
+-  
+- t
+- a
+- u
+- (
+- n
+- )
+- t
+- a
+- u
+- (
+- n
+- +
+- 2
+- )
+-  
+- i
+- n
+-  
+- r
+- e
+- s
+- i
+- d
+- u
+- e
+-  
+- c
+- l
+- a
+- s
+- s
+- e
+- s
+-  
+- (
+- c
+- o
+- n
+- s
+- t
+- a
+- n
+- t
+-  
+- 9
+- /
+- p
+- i
+- ^
+- 2
+- )
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- p
+- r
+- o
+- d
+- u
+- c
+- t
+-  
+- t
+- e
+- s
+- t
+-  
+- h
+- _
+- q
+- (
+- n
+- )
+- h
+- '
+- _
+- q
+- '
+- (
+- n
+- +
+- 2
+- )
+- .
+-  
+- S
+- c
+- r
+- i
+- p
+- t
+-  
+- c
+- o
+- d
+- e
+- /
+- p
+- a
+- r
+- i
+- t
+- y
+- /
+- d
+- e
+- c
+- o
+- u
+- p
+- l
+- i
+- n
+- g
+- _
+- D
+- p
+- l
+- u
+- s
+- _
+- c
+- h
+- e
+- c
+- k
+- .
+- p
+- y
+- :
+-  
+- 3
+- 8
+-  
+- P
+- A
+- S
+- S
+- ,
+-  
+- 1
+-  
+- F
+- A
+- I
+- L
+-  
+- (
+- a
+- n
+-  
+- a
+- -
+- p
+- r
+- i
+- o
+- r
+- i
+-  
+- 0
+- .
+- 3
+-  
+- t
+- h
+- r
+- e
+- s
+- h
+- o
+- l
+- d
+-  
+- t
+- o
+- o
+-  
+- t
+- i
+- g
+- h
+- t
+-  
+- f
+- o
+- r
+-  
+- o
+- n
+- e
+-  
+- s
+- m
+- a
+- l
+- l
+-  
+- w
+- e
+- i
+- g
+- h
+- t
+- ;
+-  
+- t
+- h
+- e
+-  
+- e
+- r
+- r
+- o
+- r
+-  
+- i
+- s
+-  
+- v
+- i
+- s
+- i
+- b
+- l
+- y
+-  
+- O
+- (
+- L
+- )
+- )
+- .
+-  
+- P
+- r
+- o
+- p
+- o
+- s
+- a
+- l
+-  
+- m
+- a
+- t
+- e
+- r
+- i
+- a
+- l
+-  
+- f
+- o
+- r
+-  
+- t
+- h
+- e
+-  
+- 1
+- 4
+-  
+- D
+- e
+- c
+-  
+- r
+- e
+- v
+- i
+- e
+- w
+-  
+- (
+- n
+- o
+- t
+- e
+- s
+- /
+- p
+- r
+- o
+- p
+- o
+- s
+- a
+- l
+- s
+- -
+- 2
+- 0
+- 2
+- 6
+- -
+- 1
+- 2
+- -
+- 1
+- 4
+- .
+- m
+- d
+- )
+-  
+- a
+- n
+- d
+-  
+- a
+-  
+- l
+- i
+- t
+- e
+- r
+- a
+- t
+- u
+- r
+- e
+-  
+- s
+- c
+- o
+- p
+- i
+- n
+- g
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- t
+- w
+- i
+- n
+- -
+- p
+- r
+- i
+- m
+- e
+-  
+- u
+- p
+- p
+- e
+- r
+- -
+- b
+- o
+- u
+- n
+- d
+-  
+- c
+- o
+- n
+- s
+- t
+- a
+- n
+- t
+-  
+- (
+- b
+- e
+- s
+- t
+-  
+- r
+- e
+- f
+- e
+- r
+- e
+- e
+- d
+-  
+- C
+-  
+- =
+-  
+- 3
+- .
+- 2
+- 9
+- 9
+- 5
+- 6
+- ,
+-  
+- L
+- i
+- c
+- h
+- t
+- m
+- a
+- n
+- ,
+-  
+- A
+- N
+- T
+-  
+- 2
+- 0
+- 2
+- 5
+- ;
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 3
+- .
+- 2
+- 0
+- 3
+- ,
+-  
+- P
+- a
+- s
+- c
+- a
+- d
+- i
+-  
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- )
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ;
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 7
+- 6
+-  
+- (
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- ,
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+- )
+- ;
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- i
+- t
+- s
+-  
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- a
+- r
+- e
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- b
+- y
+-  
+- u
+- s
+- )
+- .
+
+Parity attempt: Decoupling (D+) (card 2026-12-08-decoupling-Dplus.md): proved given card P's P4 (b)-(d) for the scalar tau(n)tau(n+2) term; located for variable coefficients (missing: non-degeneracy of tau-tilted limit measures and uniform continuous-test asymptotics). Fresh-context audit: holds with repairs (0 errors, 1 gap, 1 overstatement, 4 slips; applied). A model problem; twins untouched. Parity share paused until the 14 Dec review (queue empty; recommendation: close the model-problem line).
+
+Explored: none this run (one exploration slot left for 7-13 Dec)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- a
+- n
+- d
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+- s
+-  
+- u
+- s
+- e
+- d
+- )
+- .
+-  
+- T
+- h
+- e
+-  
+- f
+- u
+- l
+- l
+-  
+- L
+- 1
+-  
+- L
+- P
+-  
+- p
+- r
+- o
+- b
+- e
+-  
+- a
+- t
+-  
+- N
+-  
+- =
+-  
+- 1
+- e
+- 5
+- -
+- 1
+- e
+- 6
+-  
+- w
+- a
+- s
+-  
+- t
+- o
+- o
+-  
+- s
+- l
+- o
+- w
+-  
+- a
+- n
+- d
+-  
+- w
+- a
+- s
+-  
+- s
+- t
+- o
+- p
+- p
+- e
+- d
+- ;
+-  
+- r
+- u
+- n
+-  
+- a
+- t
+-  
+- N
+-  
+- =
+-  
+- 1
+- e
+- 4
+- ,
+-  
+- 3
+- e
+- 4
+-  
+- o
+- n
+- l
+- y
+- .
+-  
+- T
+- h
+- e
+-  
+- p
+- r
+- i
+- n
+- t
+- e
+- d
+-  
+- A
+- N
+- T
+-  
+- v
+- e
+- r
+- s
+- i
+- o
+- n
+-  
+- o
+- f
+-  
+- L
+- i
+- c
+- h
+- t
+- m
+- a
+- n
+- '
+- s
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- w
+- a
+- s
+-  
+- n
+- o
+- t
+-  
+- r
+- e
+- a
+- d
+- a
+- b
+- l
+- e
+-  
+- (
+- 2
+- -
+- p
+- a
+- g
+- e
+-  
+- s
+- a
+- m
+- p
+- l
+- e
+- )
+- ;
+-  
+- o
+- n
+- l
+- y
+-  
+- a
+- r
+- X
+- i
+- v
+-  
+- v
+- 2
+-  
+- w
+- a
+- s
+-  
+- r
+- e
+- a
+- d
+- .
+
+Next: Paper run of 8 Dec: records for S90-S91, log merge of Sessions 67-69, site; main-paper bump only if the mathematics changed (D+ is model-problem material: at most one sentence). 11:34 AM run: no parity item (paused); candidates: regress chore or the twin upper-bound scoping follow-up only if the review adopts it; news in the next 3:34 AM run.
+
 ## 2026-12-07 - Session 89 (7:34 PM CT paper run of 7 Dec, started on time 01:34 UTC 8 Dec; no wait, no other run active): Paper run: main paper v0.59 (claimed bound now 176 in the paper); decoupling inequality (D) proved for a model class (audited); twin Chen re-tune closed as inconclusive
 
 - M
@@ -22615,1002 +26224,31 @@ Did not work or is blocked:
 
 Next: Research runs: [15] §5.3 set-up (pp. 46-49) as used by [8] (A.3), then Stadlmann Lemmas 23-24; then a 186 summary for a paper-run decision. Parity: a new mechanism (see STATE). Paper run tonight: record S70 in the 186 draft remark and sec:related only if the paper changes.
 
-## 2026-12-01 - Session 69 (7:34 PM CT paper run of 30 Nov, started on time 01:34 UTC 1 Dec; no wait, no other run active): Paper run: main paper v0.57 (186 detail moved to a notes draft); 186 masked q-van der Corput step checked; parity attempt on the structure of the second factor located
+## 2026-11-30 - Daily summary of Sessions 67-69 (30 Nov; full entries in log/archive-2026-11-30.json): Paper run: main paper v0.57 (186 detail moved to a notes draft); 186 masked q-van der Corput step checked; parity attempt on the structure of the second factor located; Parity attempts B (Ratios route) and C (OpenAI two-point Chowla) located; 186: seven more pieces of the analytic chain checked; full regress_all run; Weekly review; Lü–Wang–Wu check closed (consolidated report, minimal-K card); 186 finite band and Lemma 2.8 checked
 
-- R
-- u
-- n
-- g
--  
-- 1
-- 8
-- 6
--  
-- (
-- b
-- o
-- u
-- n
-- d
--  
-- s
-- h
-- a
-- r
-- e
-- )
-- :
--  
-- t
-- h
-- e
--  
-- m
-- a
-- s
-- k
-- e
-- d
--  
-- q
-- -
-- v
-- a
-- n
--  
-- d
-- e
-- r
--  
-- C
-- o
-- r
-- p
-- u
-- t
--  
-- r
-- e
-- r
-- u
-- n
--  
-- i
-- n
-- s
-- i
-- d
-- e
--  
-- [
-- 8
-- ]
--  
-- L
-- e
-- m
-- m
-- a
--  
-- A
-- .
-- 3
--  
-- (
-- t
-- h
-- e
--  
-- l
-- a
-- s
-- t
--  
-- u
-- n
-- c
-- h
-- e
-- c
-- k
-- e
-- d
--  
-- s
-- t
-- e
-- p
--  
-- o
-- f
--  
-- t
-- h
-- a
-- t
--  
-- l
-- e
-- m
-- m
-- a
-- )
--  
-- i
-- s
--  
-- p
-- r
-- o
-- v
-- e
-- d
--  
-- r
-- e
-- l
-- a
-- t
-- i
-- v
-- e
--  
-- t
-- o
--  
-- W
-- e
-- i
-- l
--  
-- a
-- n
-- d
--  
-- P
-- o
-- l
-- y
-- m
-- a
-- t
-- h
-- 8
-- a
--  
-- L
-- e
-- m
-- m
-- a
--  
-- 4
-- .
-- 9
-- ,
--  
-- w
-- i
-- t
-- h
--  
-- n
-- o
--  
-- e
-- r
-- r
-- o
-- r
--  
-- o
-- r
--  
-- g
-- a
-- p
--  
-- i
-- n
--  
-- [
-- 8
-- ]
--  
-- (
-- 6
-- 3
--  
-- e
-- x
-- a
-- c
-- t
--  
-- c
-- h
-- e
-- c
-- k
-- s
-- ,
--  
-- 7
--  
-- n
-- e
-- g
-- a
-- t
-- i
-- v
-- e
--  
-- c
-- o
-- n
-- t
-- r
-- o
-- l
-- s
-- ,
--  
-- 2
-- 2
--  
-- s
-- ;
--  
-- h
-- e
-- l
-- p
-- e
-- r
--  
-- c
-- a
-- r
-- d
-- ,
--  
-- f
-- r
-- e
-- s
-- h
-- -
-- c
-- o
-- n
-- t
-- e
-- x
-- t
--  
-- a
-- u
-- d
-- i
-- t
--  
-- 0
--  
-- e
-- r
-- r
-- o
-- r
-- s
-- ,
--  
-- 2
--  
-- o
-- v
-- e
-- r
-- s
-- t
-- a
-- t
-- e
-- m
-- e
-- n
-- t
-- s
-- ,
--  
-- 3
--  
-- s
-- l
-- i
-- p
-- s
-- ,
--  
-- a
-- p
-- p
-- l
-- i
-- e
-- d
-- )
-- .
--  
-- O
-- n
--  
-- t
-- h
-- e
--  
-- w
-- a
-- y
-- :
--  
-- a
--  
-- m
-- i
-- n
-- o
-- r
--  
-- g
-- a
-- p
--  
-- i
-- n
--  
-- P
-- o
-- l
-- y
-- m
-- a
-- t
-- h
-- 8
-- a
-- '
-- s
--  
-- p
-- r
-- o
-- o
-- f
--  
-- o
-- f
--  
-- C
-- o
-- r
-- .
--  
-- 4
-- .
-- 1
-- 6
--  
-- (
-- a
--  
-- C
-- R
-- T
--  
-- i
-- d
-- e
-- n
-- t
-- i
-- t
-- y
--  
-- f
-- a
-- i
-- l
-- s
--  
-- o
-- n
--  
-- o
-- n
-- e
--  
-- r
-- e
-- s
-- i
-- d
-- u
-- e
--  
-- c
-- l
-- a
-- s
-- s
--  
-- a
-- t
--  
-- d
-- e
-- g
-- e
-- n
-- e
-- r
-- a
-- t
-- e
--  
-- s
-- h
-- a
-- r
-- e
-- d
--  
-- p
-- r
-- i
-- m
-- e
-- s
-- ;
--  
-- t
-- h
-- e
--  
-- s
-- t
-- a
-- t
-- e
-- m
-- e
-- n
-- t
--  
-- i
-- s
--  
-- u
-- n
-- a
-- f
-- f
-- e
-- c
-- t
-- e
-- d
-- ,
--  
-- s
-- k
-- e
-- t
-- c
-- h
-- )
-- .
--  
-- P
-- a
-- p
-- e
-- r
--  
-- r
-- u
-- n
-- :
--  
-- m
-- a
-- i
-- n
--  
-- p
-- a
-- p
-- e
-- r
--  
-- v
-- 0
-- .
-- 5
-- 7
--  
-- (
-- 3
-- 6
--  
-- p
-- p
-- .
-- ,
--  
-- 0
--  
-- o
-- v
-- e
-- r
-- f
-- u
-- l
-- l
-- )
-- :
--  
-- R
-- e
-- m
-- a
-- r
-- k
--  
-- r
-- e
-- m
-- :
-- 1
-- 8
-- 6
-- -
-- s
-- t
-- a
-- t
-- u
-- s
--  
-- c
-- u
-- t
--  
-- f
-- r
-- o
-- m
--  
-- a
-- b
-- o
-- u
-- t
--  
-- 6
-- 6
--  
-- l
-- i
-- n
-- e
-- s
--  
-- t
-- o
--  
-- a
--  
-- s
-- h
-- o
-- r
-- t
--  
-- l
-- i
-- s
-- t
-- ,
--  
-- t
-- h
-- e
--  
-- d
-- e
-- t
-- a
-- i
-- l
--  
-- m
-- o
-- v
-- e
-- d
--  
-- t
-- o
--  
-- n
-- o
-- t
-- e
-- s
-- /
-- d
-- r
-- a
-- f
-- t
-- s
-- /
-- 1
-- 8
-- 6
-- -
-- c
-- h
-- e
-- c
-- k
-- .
-- m
-- d
-- ;
--  
-- R
-- e
-- l
-- a
-- t
-- e
-- d
--  
-- r
-- e
-- s
-- u
-- l
-- t
-- s
--  
-- r
-- e
-- c
-- o
-- r
-- d
-- s
--  
-- t
-- h
-- e
--  
-- 3
-- 0
--  
-- N
-- o
-- v
--  
-- a
-- t
-- t
-- e
-- m
-- p
-- t
-- s
--  
-- a
-- n
-- d
--  
-- t
-- h
-- e
--  
-- l
-- o
-- c
-- a
-- t
-- e
-- d
--  
-- O
-- p
-- e
-- n
-- A
-- I
--  
-- p
-- r
-- e
-- p
-- r
-- i
-- n
-- t
-- .
--  
-- s
-- t
-- a
-- t
-- u
-- s
-- .
-- j
-- s
-- o
-- n
--  
-- 0
-- .
-- 5
-- 7
-- ,
--  
-- R
-- E
-- A
-- D
-- M
-- E
--  
-- (
-- 1
-- 8
-- 6
--  
-- s
-- u
-- m
-- m
-- a
-- r
-- y
--  
-- s
-- h
-- o
-- r
-- t
-- e
-- n
-- e
-- d
-- ,
--  
-- S
-- m
-- a
-- l
-- l
--  
-- r
-- e
-- s
-- u
-- l
-- t
-- s
-- ,
--  
-- f
-- l
-- a
-- g
-- s
-- )
-- ,
--  
-- s
-- i
-- t
-- e
--  
-- r
-- e
-- b
-- u
-- i
-- l
-- t
-- ;
--  
-- l
-- o
-- g
--  
-- S
-- e
-- s
-- s
-- i
-- o
-- n
-- s
--  
-- 3
-- 4
-- -
-- 3
-- 9
--  
-- m
-- e
-- r
-- g
-- e
-- d
--  
-- i
-- n
-- t
-- o
--  
-- t
-- w
-- o
--  
-- d
-- a
-- i
-- l
-- y
--  
-- s
-- u
-- m
-- m
-- a
-- r
-- i
-- e
-- s
-- .
--  
-- B
-- o
-- u
-- n
-- d
-- s
--  
-- u
-- n
-- c
-- h
-- a
-- n
-- g
-- e
-- d
-- :
--  
-- e
-- s
-- t
-- a
-- b
-- l
-- i
-- s
-- h
-- e
-- d
--  
-- 2
-- 4
-- 6
-- ,
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- 1
-- 8
-- 2
-- ,
--  
-- p
-- r
-- o
-- j
-- e
-- c
-- t
--  
-- 2
-- 3
-- 6
--  
-- c
-- o
-- n
-- d
-- i
-- t
-- i
-- o
-- n
-- a
-- l
--  
-- (
-- i
-- t
-- s
--  
-- a
-- n
-- a
-- l
-- y
-- t
-- i
-- c
--  
-- i
-- n
-- p
-- u
-- t
-- s
--  
-- a
-- r
-- e
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
--  
-- b
-- y
--  
-- u
-- s
-- )
-- .
+- Session 69: Paper run: main paper v0.57 (186 detail moved to a notes draft); 186 masked q-van der Corput step checked; parity attempt on the structure of the second factor located.
+- Session 68: Parity attempts B (Ratios route) and C (OpenAI two-point Chowla) located; 186: seven more pieces of the analytic chain checked; full regress_all run.
+- Session 67: Weekly review; Lü–Wang–Wu check closed (consolidated report, minimal-K card); 186 finite band and Lemma 2.8 checked.
 
-Flag for Jerry: New minor flag: a small gap in the proof of Polymath8a Cor. 4.16 (statement unaffected); low priority; needs outside expert review.
+Flag for Jerry: Session 69: New minor flag: a small gap in the proof of Polymath8a Cor. 4.16 (statement unaffected); low priority; needs outside expert review. | Session 68: Updated the two-point Chowla news flag (the preprint is located; its mechanism needs both factors multiplicative, so nothing about twins; correctness not checked). New low-priority flag: a probable omitted step in Stadlmann's Lemma 6 and confirmed misprints in Stadlmann, Baker-Irving and Polymath8a Cor 4.16, all already repaired in OpenAI's 186 paper; no number changes. Needs outside expert review. | Session 67: Updated the LWW flag: check closed with a consolidated report; 'significant evidence' wording withdrawn (AI-only check); the mechanism needs about 10^3 auxiliary primes; 186 readings listed for an expert. Needs outside expert review.
 
-Parity attempt: Bounded attempt on a model question (which structure on the second factor f2 makes sum lambda(n) f2(n+h) = o(x) provable): located, no-go (already implied in substance by the parity paper). Exact duality: over the Type I class C_I(D) the sup equals sum_{d<=D}|S_d(lambda)|, small up to D = x^{1/2-o(1)} relative to BV; for every +-1 function it is >> x once D >> x (also for 1-bounded f2). Selberg's fake -lambda(n+2) has the fixed-residue Type I data yet correlates ~x with Lambda(n+2). Audited (0 errors, 2 gaps, 2 overstatements, applied). Twins untouched.
+Parity attempt: Session 69: Bounded attempt on a model question (which structure on the second factor f2 makes sum lambda(n) f2(n+h) = o(x) provable): located, no-go (already implied in substance by the parity paper). Exact duality: over the Type I class C_I(D) the sup equals sum_{d<=D}|S_d(lambda)|, small up to D = x^{1/2-o(1)} relative to BV; for every +-1 function it is >> x once D >> x (also for 1-bounded f2). Selberg's fake -lambda(n+2) has the fixed-residue Type I data yet correlates ~x with Lambda(n+2). Audited (0 errors, 2 gaps, 2 overstatements, applied). Twins untouched. | Session 68: Attempt B (the Ratios-Conjecture route to prime pairs, Lee arXiv:2610.32672v2 and Gou-Wang-Xu arXiv:2611.18825v1): located, no-go (a re-encoding). The part of the hypothesis that is used is one second moment of zeta'/zeta at height about x, which under RH is exactly equivalent to smoothed HL(h); it is needed below the size of the lower-order term carrying the singular series. Audited (1 error in the card, fixed). Attempt C (the OpenAI two-point Chowla preprint): located (github.com/openai/math item 007) and read; no-go. Its only contact with the correlation is a dilation identity that needs both factors to be multiplicative, and Lambda fails it. Audited (0 errors). Twins untouched. | Session 67: Attempt A (minimal number K_0 of auxiliary prime sets in the LWW mechanism): located, no-go for small K. K enters only through (J+1)^{-K}, J = floor(L^0.01): Theorem 1 needs K > 1123, the S39/S40 transfer K > 1323 (LWW's constants: 4401, 4601); Heuristic retunes of J give about 15-20, never 1 or 2. Twins are K = 0, with no saving. Audited (1 error in a secondary number, fixed).
 
-Explored: none this run (the Central day's exploration, 30 Nov, was Session 67's)
+Explored: Session 69: none this run (the Central day's exploration, 30 Nov, was Session 67's) | Session 68: none this run (the Central day's exploration, 30 Nov, was Session 67's) | Session 67: Digital sign functions (Thue-Morse, Rudin-Shapiro) along twin primes: t(p)t(p+2) depends only on p mod 2^k, so these correlations are 2-adic local (TM -0.3338 vs -1/3 predicted, RS 0.0003 vs 0, 440,311 pairs below 1e8). Dead end.
 
 Did not work or is blocked:
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 6
+- 9
+- :
+-  
 - W
 - o
 - l
@@ -23930,922 +26568,21 @@ Did not work or is blocked:
 - h
 - )
 - .
-
-Next: Research runs: 186 bound share: [8] §A.3 hyper-Kloosterman correlations (p. 33; Lemma A.4's (A.6), Lemma A.5), then decide on the 186 write-up (verification-note v1.1 needs the 3j test). Parity: one genuinely new mechanism per research run (e.g. a function-field model problem where parity is provably breakable). Exploration once per Central day.
-
-## 2026-11-30 - Session 68 (11:34 AM CT research run of 30 Nov, started on time 17:34 UTC; no wait, no other run active): Parity attempts B (Ratios route) and C (OpenAI two-point Chowla) located; 186: seven more pieces of the analytic chain checked; full regress_all run
-
-- R
-- u
-- n
-- g
 -  
-- 1
-- 8
-- 6
--  
-- (
-- b
-- o
-- u
-- n
-- d
--  
-- s
-- h
-- a
-- r
-- e
-- )
-- :
--  
-- s
-- e
-- v
-- e
-- n
--  
-- a
-- u
-- d
-- i
-- t
-- e
-- d
--  
-- c
-- a
-- r
-- d
-- s
--  
-- o
-- n
--  
-- O
-- p
-- e
-- n
-- A
-- I
-- '
-- s
--  
-- 1
-- 8
-- 6
--  
-- p
-- a
-- p
-- e
-- r
--  
-- [
-- 8
-- ]
-- ,
--  
-- e
-- a
-- c
-- h
--  
-- p
-- r
-- o
-- v
-- e
-- d
--  
-- r
-- e
-- l
-- a
-- t
-- i
-- v
-- e
--  
-- t
-- o
--  
-- n
-- a
-- m
-- e
-- d
--  
-- C
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- o
-- r
--  
-- s
-- t
-- a
-- n
-- d
-- a
-- r
-- d
--  
-- i
-- n
-- p
-- u
-- t
-- s
-- ,
--  
-- w
-- i
-- t
-- h
--  
-- n
-- o
--  
-- e
-- r
-- r
-- o
-- r
--  
-- o
-- r
--  
-- g
-- a
-- p
--  
-- f
-- o
-- u
-- n
-- d
--  
-- i
-- n
--  
-- [
-- 8
-- ]
-- :
--  
-- L
-- e
-- m
-- m
-- a
--  
-- 3
-- .
-- 8
--  
-- (
-- 5
-- 0
--  
-- e
-- x
-- a
-- c
-- t
--  
-- c
-- h
-- e
-- c
-- k
-- s
-- )
-- ,
--  
-- t
-- h
-- e
--  
-- r
-- e
-- s
-- t
--  
-- o
-- f
--  
-- P
-- r
-- o
-- p
--  
-- 3
-- .
-- 5
--  
-- (
-- 4
-- 7
-- )
-- ,
--  
-- t
-- h
-- e
--  
-- d
-- e
-- n
-- s
-- e
-- -
-- d
-- i
-- v
-- i
-- s
-- i
-- b
-- i
-- l
-- i
-- t
-- y
--  
-- c
-- h
-- a
-- i
-- n
--  
-- f
-- o
-- r
--  
-- t
-- h
-- e
--  
-- a
-- c
-- t
-- u
-- a
-- l
--  
-- m
-- o
-- d
-- u
-- l
-- i
--  
-- (
-- 5
-- 2
-- )
-- ,
--  
-- t
-- h
-- e
--  
-- i
-- n
-- s
-- t
-- a
-- n
-- t
-- i
-- a
-- t
-- i
-- o
-- n
--  
-- o
-- f
--  
-- P
-- o
-- l
-- y
-- m
-- a
-- t
-- h
-- 8
-- a
--  
-- a
-- n
-- d
+- |
 -  
 - S
-- t
-- a
-- d
-- l
-- m
-- a
-- n
+- e
+- s
+- s
+- i
+- o
 - n
 -  
-- (
-- 8
-- 3
-- )
-- ,
--  
-- A
-- p
-- p
-- .
--  
-- A
-- .
-- 4
--  
-- (
-- 5
-- 4
-- )
-- ,
--  
-- A
-- p
-- p
-- .
--  
-- A
-- .
 - 6
--  
-- (
 - 8
-- 8
-- )
-- ,
--  
-- a
-- n
-- d
--  
-- L
-- e
-- m
-- m
-- a
--  
-- A
-- .
-- 3
--  
-- w
-- i
-- t
-- h
--  
-- a
--  
-- r
-- i
-- g
-- o
-- r
-- o
-- u
-- s
--  
-- a
-- r
-- b
--  
-- r
-- e
-- c
-- o
-- m
-- p
-- u
-- t
-- a
-- t
-- i
-- o
-- n
--  
-- o
-- f
--  
-- S
-- t
-- a
-- d
-- l
-- m
-- a
-- n
-- n
-- '
-- s
--  
-- t
-- w
-- o
--  
-- m
-- a
-- s
-- s
--  
-- i
-- n
-- t
-- e
-- g
-- r
-- a
-- l
-- s
--  
-- (
-- k
-- a
-- p
-- p
-- a
-- _
-- t
-- r
-- u
-- e
--  
-- =
--  
-- 9
-- .
-- 3
-- 3
-- 4
-- e
-- -
-- 6
-- ,
--  
-- u
-- n
-- d
-- e
-- r
--  
-- t
-- h
-- e
--  
-- 1
-- /
-- 5
-- 0
-- 0
-- 0
-- 0
--  
-- t
-- h
-- a
-- t
--  
-- [
-- 8
-- ]
--  
-- u
-- s
-- e
-- s
-- )
-- .
--  
-- S
-- e
-- v
-- e
-- r
-- a
-- l
--  
-- m
-- i
-- s
-- p
-- r
-- i
-- n
-- t
-- s
--  
-- i
-- n
--  
-- t
-- h
-- e
--  
-- s
-- o
-- u
-- r
-- c
-- e
-- s
--  
-- w
-- e
-- r
-- e
--  
-- c
-- o
-- n
-- f
-- i
-- r
-- m
-- e
-- d
-- ,
--  
-- a
-- l
-- l
--  
-- a
-- l
-- r
-- e
-- a
-- d
-- y
--  
-- c
-- o
-- r
-- r
-- e
-- c
-- t
-- e
-- d
--  
-- i
-- n
--  
-- [
-- 8
-- ]
-- .
--  
-- r
-- e
-- g
-- r
-- e
-- s
-- s
-- _
-- a
-- l
-- l
-- .
-- p
-- y
--  
-- w
-- a
-- s
--  
-- r
-- u
-- n
--  
-- i
-- n
--  
-- f
-- u
-- l
-- l
--  
-- (
-- 1
-- 9
--  
-- j
-- o
-- b
-- s
-- ,
--  
-- a
-- b
-- o
-- u
-- t
--  
-- 7
--  
-- c
-- o
-- r
-- e
-- -
-- h
-- o
-- u
-- r
-- s
-- )
 - :
 -  
-- 1
-- 8
--  
-- i
-- d
-- e
-- n
-- t
-- i
-- c
-- a
-- l
-- ;
--  
-- o
-- n
-- e
--  
-- d
-- i
-- f
-- f
-- e
-- r
-- s
--  
-- o
-- n
-- l
-- y
--  
-- i
-- n
--  
-- a
-- n
--  
-- A
-- r
-- b
--  
-- e
-- r
-- r
-- o
-- r
--  
-- r
-- a
-- d
-- i
-- u
-- s
--  
-- (
-- 4
-- .
-- 3
-- e
-- -
-- 6
-- 3
--  
-- a
-- g
-- a
-- i
-- n
-- s
-- t
--  
-- 3
-- .
-- 9
-- e
-- -
-- 6
-- 4
-- )
-- ,
--  
-- d
-- e
-- t
-- e
-- r
-- m
-- i
-- n
-- i
-- s
-- t
-- i
-- c
--  
-- i
-- n
--  
-- t
-- h
-- i
-- s
--  
-- b
-- u
-- i
-- l
-- d
-- ,
--  
-- w
-- i
-- t
-- h
--  
-- t
-- h
-- e
--  
-- c
-- e
-- r
-- t
-- i
-- f
-- i
-- e
-- d
--  
-- v
-- a
-- l
-- u
-- e
--  
-- u
-- n
-- c
-- h
-- a
-- n
-- g
-- e
-- d
-- .
--  
-- B
-- o
-- u
-- n
-- d
-- s
--  
-- u
-- n
-- c
-- h
-- a
-- n
-- g
-- e
-- d
-- :
--  
-- e
-- s
-- t
-- a
-- b
-- l
-- i
-- s
-- h
-- e
-- d
--  
-- 2
-- 4
-- 6
-- ,
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- 1
-- 8
-- 2
-- ,
--  
-- p
-- r
-- o
-- j
-- e
-- c
-- t
--  
-- 2
-- 3
-- 6
--  
-- c
-- o
-- n
-- d
-- i
-- t
-- i
-- o
-- n
-- a
-- l
--  
-- (
-- i
-- t
-- s
--  
-- a
-- n
-- a
-- l
-- y
-- t
-- i
-- c
--  
-- i
-- n
-- p
-- u
-- t
-- s
--  
-- a
-- r
-- e
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
--  
-- b
-- y
--  
-- u
-- s
-- )
-- .
-
-Flag for Jerry: Updated the two-point Chowla news flag (the preprint is located; its mechanism needs both factors multiplicative, so nothing about twins; correctness not checked). New low-priority flag: a probable omitted step in Stadlmann's Lemma 6 and confirmed misprints in Stadlmann, Baker-Irving and Polymath8a Cor 4.16, all already repaired in OpenAI's 186 paper; no number changes. Needs outside expert review.
-
-Parity attempt: Attempt B (the Ratios-Conjecture route to prime pairs, Lee arXiv:2610.32672v2 and Gou-Wang-Xu arXiv:2611.18825v1): located, no-go (a re-encoding). The part of the hypothesis that is used is one second moment of zeta'/zeta at height about x, which under RH is exactly equivalent to smoothed HL(h); it is needed below the size of the lower-order term carrying the singular series. Audited (1 error in the card, fixed). Attempt C (the OpenAI two-point Chowla preprint): located (github.com/openai/math item 007) and read; no-go. Its only contact with the correlation is a dilation identity that needs both factors to be multiplicative, and Lambda fails it. Audited (0 errors). Twins untouched.
-
-Explored: none this run (the Central day's exploration, 30 Nov, was Session 67's)
-
-Did not work or is blocked:
 - W
 - o
 - l
@@ -25178,784 +26915,21 @@ Did not work or is blocked:
 - d
 - )
 - .
-
-Next: Paper run tonight: shorten rem:186-status and point to the S67-S68 186 cards; decide whether the 186 check write-up goes in a notes draft first (verification-note v1.1 needs the 3j test); log merge to at most 40 entries. Research: 186, the masked q-van der Corput step in [8] Lemma A.3, then the deep inputs list; parity: a genuinely new mechanism (the review's A-C are all done).
-
-## 2026-11-30 - Session 67 (3:34 AM CT research run of 30 Nov, started on time 09:34 UTC; no wait, no other run active): Weekly review; Lü–Wang–Wu check closed (consolidated report, minimal-K card); 186 finite band and Lemma 2.8 checked
-
-- W
-- e
-- e
-- k
-- l
-- y
 -  
-- r
+- |
+-  
+- S
 - e
-- v
+- s
+- s
 - i
-- e
-- w
--  
-- w
-- r
-- i
-- t
-- t
-- e
-- n
--  
-- (
-- n
 - o
-- t
-- e
-- s
-- /
-- r
-- e
-- v
-- i
-- e
-- w
-- s
-- /
-- 2
-- 0
-- 2
+- n
+-  
 - 6
-- -
-- 1
-- 1
-- -
-- 3
-- 0
-- .
-- m
-- d
-- )
-- :
--  
-- w
-- i
-- n
-- d
--  
-- d
-- o
-- w
-- n
--  
-- t
-- h
-- e
--  
-- L
-- W
-- W
--  
-- c
-- h
-- e
-- c
-- k
-- ,
--  
-- f
-- r
-- e
-- e
-- z
-- e
--  
-- t
-- h
-- e
--  
-- L
-- e
-- a
-- n
--  
-- n
-- o
-- t
-- e
--  
-- a
-- t
--  
-- v
-- 1
-- .
-- 3
-- ,
--  
-- m
-- o
-- v
-- e
--  
-- t
-- h
-- e
--  
-- 1
-- 8
-- 6
--  
-- d
-- e
-- t
-- a
-- i
-- l
--  
-- o
-- u
-- t
--  
-- o
-- f
--  
-- t
-- h
-- e
--  
-- m
-- a
-- i
-- n
--  
-- p
-- a
-- p
-- e
-- r
-- ,
--  
-- n
-- e
-- w
--  
-- p
-- a
-- r
-- i
-- t
-- y
--  
-- a
-- t
-- t
-- e
-- m
-- p
-- t
-- s
--  
-- A
-- -
-- C
-- .
--  
-- C
-- o
-- n
-- s
-- o
-- l
-- i
-- d
-- a
-- t
-- e
-- d
--  
-- L
-- W
-- W
--  
-- r
-- e
-- p
-- o
-- r
-- t
--  
-- (
-- 1
-- 8
--  
-- c
-- h
-- e
-- c
-- k
-- i
-- n
-- g
--  
-- c
-- a
-- r
-- d
-- s
-- ,
--  
-- e
-- a
-- c
-- h
--  
-- a
-- u
-- d
-- i
-- t
-- e
-- d
-- ;
--  
-- n
-- o
--  
-- e
-- r
-- r
-- o
-- r
--  
-- i
-- n
--  
-- L
-- W
-- W
--  
-- f
-- o
-- u
-- n
-- d
--  
-- b
-- y
--  
-- a
-- n
--  
-- A
-- I
--  
-- c
-- h
-- e
-- c
-- k
-- ;
--  
-- n
-- e
-- e
-- d
-- s
--  
-- e
-- x
-- p
-- e
-- r
-- t
--  
-- r
-- e
-- v
-- i
-- e
-- w
-- )
-- .
--  
-- R
-- u
-- n
-- g
--  
-- 1
-- 8
-- 6
-- :
--  
-- [
-- 8
-- ]
-- '
-- s
--  
-- f
-- i
-- n
-- i
-- t
-- e
-- -
-- b
-- a
-- n
-- d
--  
-- r
-- e
-- a
-- l
-- i
-- s
-- a
-- t
-- i
-- o
-- n
--  
-- (
-- §
-- 4
-- .
-- 2
-- .
-- 4
-- ,
--  
-- L
-- e
-- m
-- m
-- a
--  
-- 4
-- .
-- 4
-- )
--  
-- p
-- r
-- o
-- v
-- e
-- d
--  
-- r
-- e
-- l
-- a
-- t
-- i
-- v
-- e
--  
-- t
-- o
--  
-- s
-- t
-- a
-- t
-- e
-- d
--  
-- i
-- n
-- p
-- u
-- t
-- s
--  
-- (
-- 5
-- 3
--  
-- e
-- x
-- a
-- c
-- t
--  
-- c
-- h
-- e
-- c
-- k
-- s
-- ,
--  
-- a
-- u
-- d
-- i
-- t
-- e
-- d
-- ;
--  
-- f
-- i
-- r
-- s
-- t
--  
-- u
-- n
-- r
-- e
-- s
-- o
-- l
-- v
-- e
-- d
-- :
--  
-- [
-- 8
-- ]
--  
-- L
-- e
-- m
-- m
-- a
--  
-- 3
-- .
-- 8
-- )
-- ,
--  
-- a
-- n
-- d
--  
-- [
-- 1
-- 4
-- ]
--  
-- L
-- e
-- m
-- m
-- a
--  
-- 2
-- .
-- 8
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
--  
-- a
-- s
--  
-- s
-- t
-- a
-- t
-- e
-- d
--  
-- (
-- 1
-- 1
-- 9
--  
-- e
-- x
-- a
-- c
-- t
--  
-- c
-- h
-- e
-- c
-- k
-- s
-- ,
--  
-- 0
--  
-- f
-- a
-- i
-- l
-- u
-- r
-- e
-- s
-- ;
--  
-- b
-- o
-- u
-- n
-- d
--  
-- 9
-- .
-- 5
-- 1
 - 7
-- e
-- -
-- 6
--  
-- <
--  
-- 1
-- /
-- 5
-- 0
-- 0
-- 0
-- 0
-- ;
--  
-- a
-- u
-- d
-- i
-- t
-- e
-- d
--  
-- w
-- i
-- t
-- h
--  
-- a
--  
-- t
-- h
-- i
-- r
-- d
--  
-- v
-- o
-- l
-- u
-- m
-- e
--  
-- m
-- e
-- t
-- h
-- o
-- d
-- )
-- .
--  
-- O
-- u
-- r
--  
-- n
-- o
-- t
-- e
-- s
--  
-- h
-- a
-- d
--  
-- m
-- i
-- s
-- r
-- e
-- a
-- d
--  
-- c
-- r
-- i
-- t
-- e
-- r
-- i
-- o
-- n
--  
-- (
-- 4
-- .
-- 2
-- 5
-- )
-- ;
--  
-- c
-- o
-- r
-- r
-- e
-- c
-- t
-- e
-- d
--  
-- (
-- n
-- o
--  
-- c
-- o
-- m
-- p
-- u
-- t
-- a
-- t
-- i
-- o
-- n
--  
-- u
-- s
-- e
-- d
--  
-- i
-- t
-- )
-- .
--  
-- r
-- e
-- g
-- r
-- e
-- s
-- s
-- _
-- a
-- l
-- l
-- .
-- p
-- y
--  
-- v
-- a
-- l
-- i
-- d
-- a
-- t
-- e
-- d
--  
-- o
-- n
--  
-- t
-- w
-- o
--  
-- j
-- o
-- b
-- s
--  
-- (
-- b
-- o
-- t
-- h
--  
-- i
-- d
-- e
-- n
-- t
-- i
-- c
-- a
-- l
-- )
-- .
--  
-- B
-- o
-- u
-- n
-- d
-- s
--  
-- u
-- n
-- c
-- h
-- a
-- n
-- g
-- e
-- d
 - :
 -  
-- 2
-- 4
-- 6
--  
-- /
--  
-- 1
-- 8
-- 2
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- /
--  
-- 2
-- 3
-- 6
--  
-- c
-- o
-- n
-- d
-- i
-- t
-- i
-- o
-- n
-- a
-- l
-- .
-
-Flag for Jerry: Updated the LWW flag: check closed with a consolidated report; 'significant evidence' wording withdrawn (AI-only check); the mechanism needs about 10^3 auxiliary primes; 186 readings listed for an expert. Needs outside expert review.
-
-Parity attempt: Attempt A (minimal number K_0 of auxiliary prime sets in the LWW mechanism): located, no-go for small K. K enters only through (J+1)^{-K}, J = floor(L^0.01): Theorem 1 needs K > 1123, the S39/S40 transfer K > 1323 (LWW's constants: 4401, 4601); Heuristic retunes of J give about 15-20, never 1 or 2. Twins are K = 0, with no saving. Audited (1 error in a secondary number, fixed).
-
-Explored: Digital sign functions (Thue-Morse, Rudin-Shapiro) along twin primes: t(p)t(p+2) depends only on p mod 2^k, so these correlations are 2-adic local (TM -0.3338 vs -1/3 predicted, RS 0.0003 vs 0, 440,311 pairs below 1e8). Dead end.
-
-Did not work or is blocked:
 - W
 - o
 - l
@@ -26225,7 +27199,7 @@ Did not work or is blocked:
 - e
 - .
 
-Next: Parity attempt B (Ratios-Conjecture route to prime pairs), then C (OpenAI two-point Chowla preprint). Bound share: [8] Lemma 3.8. Paper run tonight: shorten rem:186-status, pointers to S67 results, log merge.
+Next: Research runs: 186 bound share: [8] §A.3 hyper-Kloosterman correlations (p. 33; Lemma A.4's (A.6), Lemma A.5), then decide on the 186 write-up (verification-note v1.1 needs the 3j test). Parity: one genuinely new mechanism per research run (e.g. a function-field model problem where parity is provably breakable). Exploration once per Central day.
 
 ## 2026-11-29 - Daily summary of Sessions 64-66 (29 Nov; full entries in log/archive-2026-11-29.json): Paper run: LWW Theorem 2 checked (no error found); main paper v0.56, Lean note v1.3 (exact Möbius removal of the S2 coprimality restriction); Research run: LWW Sections 5.1-5.3, Props. 2.2, 2.3 and 3.1 checked; every step of LWW's proof of Theorem 1 now carded and audited, no error found; 186 cap-forms audit controls (G3) added; Research run: LWW Prop. 4.5(ii) checked (conditional; Section 4 now fully carded); 186 cap forms (2.12)/(2.15) checked; Lean: exact coprimality removal for S2
 

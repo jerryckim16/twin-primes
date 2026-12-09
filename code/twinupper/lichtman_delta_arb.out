@@ -1,0 +1,9 @@
+delta_16 in [0.000000000e+00, 0.000000000e+00]  boxes=1  printed I_16=1.314e-4
+delta_17 in [6.319597504e-06, 6.393706515e-06]  boxes=3000001  printed I_17=3.15e-4
+delta_18 in [4.658859696e-04, 4.718279172e-04]  boxes=3000001  printed I_18=2.69e-4
+delta_19 in [1.064053814e-04, 1.090667211e-04]  boxes=3000001  printed I_19=1.64e-4
+sum delta_16..19 in [5.786109485e-04, 5.872883448e-04]
+Gamma_20 min sum tau2+4tau3 = [1.1922300000000000000000 +/- 3.88e-24] > 1: True ; Gamma_21 min sum 6tau3 = [1.4753400000000000000000 +/- 3.65e-24] > 1: True
+Gamma_16 max sum 4tau3 = [0.98356000000000000000000 +/- 7.73e-25] < 1: True
+delta_18 lower bound > printed I_18 = 2.69e-4: True
+sum delta_16..19 upper bound < printed sum I_16..19 = 8.794e-4: True
