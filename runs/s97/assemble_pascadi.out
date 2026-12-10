@@ -1,0 +1,20 @@
+Program 2 (indep_pascadi, variant derived): max |m=10 - m=7| over triple integrals = 4.5e-13
+G1: P2 38.899520441  P1 38.899520441  |P1-P2| 7.9e-13  Pascadi 38.8989  P2-Pascadi +6.20e-04
+G2: P2 -5.886227834  P1 -5.886227834  |P1-P2| 1.6e-10  Pascadi -5.88606  P2-Pascadi -1.68e-04
+G3: P2 -4.131217726  P1 -4.131217726  |P1-P2| 1.6e-10  Pascadi -4.13106  P2-Pascadi -1.58e-04
+G4: P2 -5.201810661  P1 -5.201810661  |P1-P2| 1.6e-10  Pascadi -5.20164  P2-Pascadi -1.71e-04
+G5: P2 1.840269305  P1 1.840269305  |P1-P2| 6.3e-12  Pascadi 1.84027  P2-Pascadi -6.95e-07
+G6: P2 0.628687878  P1 0.628687878  |P1-P2| 0.0e+00  Pascadi 0.628688  P2-Pascadi -1.22e-07
+G7: P2 0.420002591  P1 0.420002591  |P1-P2| 1.0e-11  Pascadi 0.420003  P2-Pascadi -4.09e-07
+G8: P2 0.913625215  P1 0.913625215  |P1-P2| 2.5e-12  Pascadi 0.913626  P2-Pascadi -7.85e-07
+G0: P2 -4.097301747  P1 -4.097301747
+G(mu): P2 5.841065801  P1 5.841065801  (not printed by Pascadi)
+H2Wu: P2 0.018298285685  P1 0.018298285698  (not printed by Pascadi)
+sum G1..G8: P2 27.48284921  P1 27.48284921  Pascadi table 27.482727
+
+C, our G's + notebook I's (Pascadi's inputs): 3.2025529   (Pascadi: 3.20254, stated 3.203)
+C, our G's + S96 interval I9..I15 + true four-prime terms: [3.2026650, 3.2026759]  (G's float)
+   same with Program 1's G's: [3.2026650, 3.2026759]
+G(mu) that gives C = 3.20254 from Pascadi's printed G's, our H2Wu and notebook I's: 5.84111
+G(mu) that gives C = 3.203 from Pascadi's printed G's, our H2Wu and notebook I's: 5.86378
+C from Pascadi's printed G's, our H2Wu and G(mu), notebook I's: 3.2025392

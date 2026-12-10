@@ -388,3 +388,55 @@ the independent comparisons.
   preprint, not a new bound, nothing about twin-prime existence; needs outside expert review (low priority).
   The pilot's feasibility question for the 14 Dec review is answered: certified reproduction of a published
   twin upper-bound constant is doable in this project at modest cost.
+
+## 13. Pascadi's θ = 0 constant 3.20254 recomputed (Session 97, 10 Dec, 11:34 AM CT research run)
+- **Source (read).** Pascadi, arXiv:2505.00653v2 (PDF SHA-256 2d0ba499…), proof of Cor. 1.4, p. 32: Lichtman's 2023
+  sieve (§7 of arXiv:2309.08522v1, parameters (7.12) unchanged) with θ = 0 instead of 7/32 and the second w-term of
+  (6.4) corrected from w(t₁,t₃,t₂) to w(t₂,t₁,t₃) (this is our Program 2 variant 'derived', = w(u,t,v); S93 had
+  already noted this misprint). He prints G₁..G₈ = 38.8989, −5.88606, −4.13106, −5.20164, 1.84027, 0.628688,
+  0.420003, 0.913626 and "≤ 3.20254 Π₂(x)" (Cor. 1.4 states 3.203). G(µ), H₂^Wu and the I's are not printed; the
+  I's (7.1) do not depend on θ.
+- **Programs.** Program 1: `code/twinupper/lichtman2023_Gn.py` with `LICHTMAN_TH=0 LICHTMAN_W=derived` (new env
+  switches; defaults reproduce S93), parts in `parts_pascadi*.jsonl`. Program 2: `code/twinupper/indep_pascadi/`
+  (copy of `indep2023/` with TH = 0 and a guard for the coincident kinks; runs m = 7 and m = 10 agree to 5e-13;
+  the 'printed' w-variant gives the same triple integrals to 1e-15, so the typo is numerically immaterial, as at 7/32).
+  Assembly: `assemble_pascadi.py` → `runs/s97/assemble_pascadi.out`. The I's and true four-prime terms are the S96
+  interval enclosures (θ-independent).
+
+| | Program 1 | Program 2 | Pascadi printed |
+|---|---|---|---|
+| G₁ | 38.899520441 | 38.899520441 | 38.8989 (**low by 6.2e-4**) |
+| G₂ | −5.886227834 | −5.886227834 | −5.88606 (high by 1.7e-4) |
+| G₃ | −4.131217726 | −4.131217726 | −4.13106 (high by 1.6e-4) |
+| G₄ | −5.201810661 | −5.201810661 | −5.20164 (high by 1.7e-4) |
+| G₅ | 1.840269305 | 1.840269305 | 1.84027 |
+| G₆ | 0.628687878 | 0.628687878 | 0.628688 |
+| G₇ | 0.420002591 | 0.420002591 | 0.420003 |
+| G₈ | 0.913625215 | 0.913625215 | 0.913626 |
+| G(µ) | 5.841065801 | 5.841065801 | (not printed) |
+| H₂^Wu | 0.0182982857 | 0.0182982857 | (not printed) |
+
+  Max |P1 − P2| = 1.6e-10. G₂-G₄ share the G₀ offset seen in Lichtman's notebook at θ = 7/32 (S93: 1.7e-4);
+  G₁'s offset is new in size and sign (2023 notebook: high by 8.8e-5). A fresh-context auditor's separate Sobol
+  quasi-Monte Carlo code gives G₁ ∈ [38.89951, 38.89954] (and 38.92146-7 at θ = 7/32, against the certified
+  38.9214509), so 38.8989 is excluded by an independent method too.
+- **The constant.** Pascadi's printed G's with our H₂^Wu, our G(µ) and the notebook I's give 3.2025392 → his 3.20254
+  is reproduced arithmetically. With our G's and the same I's: **3.2025529**. With our G's, the S96 interval
+  I₉..I₁₅ and the certified true four-prime terms (Lichtman's notebook uses ω := 1 there, §3, §8):
+  **C ∈ [3.2026650, 3.2026759]** (G's float, two programs). So the proof's "3.20254" should read about 3.20267;
+  **Corollary 1.4's 3.203 is unaffected** (margin 3.2e-4 ≫ float error). Most of the shift (+1.1e-4) is the inherited
+  four-prime slip; the G-corrections add +1.4e-5.
+- **Audit** (fresh context, adversarial; `notes/twin-upper-pascadi-audit.md`): **holds**; no errors. Checked:
+  Pascadi's (5.7)/(5.8) coincide term by term with Lichtman's (6.2)/(6.4) at α = θ = 0 (µ₀ = 1/4); 'derived' =
+  his corrected w; no exact reduction depends on θ = 7/32 (all 1/ε-weighted arguments ≥ 87; µ = 0.21 ≤ 1/4; the level
+  on (µ, ρ) ≥ 0.5875 ≥ 4/7, so Wu's H_{4/7} applies); C formula = (7.10)/(7.13). Gap at audit time (Program 1's
+  triple integrals still running) is now closed (table above). Stale comments it found were fixed.
+- **Labels.** Computed (float64, two independent programs, ≤ 1.6e-10 apart; not interval-certified; the I's and
+  four-prime terms are interval). Analytic inputs (Pascadi's Thm 5.4, Wu's H) are Literature/Claimed, not verified.
+  A 4th-decimal correction to an unrefereed preprint's proof value; its stated 3.203 holds; not a new bound;
+  nothing about twin-prime existence. Low priority for an expert.
+- **Exploration (same session; Heuristic / exploratory; notes/explorations.md).** Pascadi writes that he "omitted
+  various parameter optimizations". A finite-difference gradient of C in the six parameters (Program 2 G's, Program 1
+  I-engine, m = 1 four-prime terms; `explore_pascadi_params.py`, `runs/s97/explore.jsonl`) and one line search
+  gave C ≈ 3.1955 at (ρ, τ₃, τ₂, µ, τ₁, ρ′) = (0.275, 0.25193, 0.20994, 0.20894, 0.16889, 0.12955), inside Prop. 7.1's
+  stated hypotheses. See the exploration entry and flag for what was and was not checked.
