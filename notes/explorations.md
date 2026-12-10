@@ -3,6 +3,25 @@
 Each entry: date, session, idea, what was tried, outcome (dead end / inconclusive / promising), why.
 "Promising" is not a result: it goes to the ideas ledger (origin "exploration") and needs the usual checks.
 
+## 2026-12-10, Session 97 -- re-tuning the parameters of the θ = 0 twin upper-bound sieve (Pascadi 2025 / Lichtman 2023)
+- Idea (cheap, tied to the active twin upper-bound question; not tried before: grep "Pascadi"/"parameter" in this file
+  and the ideas ledger): Pascadi (arXiv:2505.00653v2, p. 32) reran Lichtman's 2023 sieve with θ = 0 but kept the
+  parameters (7.12) tuned for θ = 7/32 and says he "omitted various parameter optimizations". How much room is there?
+- Tried: `code/twinupper/explore_pascadi_params.py` (Program 2 G's at m = 7, Program 1 I-engine, m = 1 four-prime
+  terms; ~2-4 min per point): baseline 3.2026705 (= the §13 recomputation); central differences h = 0.002 (∂C/∂τ₃ ≈
+  −0.60, ∂C/∂τ₁ ≈ −0.59, ∂C/∂ρ′ ≈ −0.64, ∂C/∂µ ≈ +0.11 (one-sided), ρ stationary, τ₂ blocked by µ ≤ τ₂); one line
+  search (s = 0.005, 0.01, 0.02, 0.03 → 3.19802, 3.19551, 3.19749, 3.20876). Best point X = (ρ, τ₃, τ₂, µ, τ₁, ρ′) =
+  (0.275, 0.25193, 0.20994, 0.20894, 0.16889, 0.12955): C = 3.1955078, re-checked by Program 1 (G's, 5e-10) and
+  Program 2's I-engine (8e-8). Data: runs/s97/explore.jsonl, grad_*.log, line_*.log, assemble_pascadi_X.out.
+- Hidden constraints: fresh-context helper (notes/twin-upper-pascadi-params-constraints.md): none violated at X in the
+  parts read; Lemma 6.2 checked pointwise; three gaps shared with (7.12) (pilot §13).
+- Outcome: **promising (pointer only; Heuristic / exploratory).** About 0.007 below the method's value at (7.12) and
+  below the claimed 3.203; not optimised further (one line search). Presumed wrong until it survives the full checks
+  (interval G's, the gaps (a)-(c), an expert's look at the analytic inputs). Flag (b) raised; ideas ledger in the
+  paper run (origin "exploration", status partial).
+- Why it matters (honestly): a routine re-optimisation that the author himself left out; it adds no new mechanism.
+  It concerns an upper bound for the twin-prime count and says nothing about whether infinitely many twins exist.
+
 ## 2026-12-07, Session 87 -- Sato-Tate angles of elliptic curves at twin primes (automorphic forms / Galois representations)
 - Idea (risky, cheap; a field not used in explorations before): if the Hecke eigenvalues a_p(E) at the two members of a
   twin pair were correlated beyond the independent Sato-Tate prediction, a GL2 twist of the twin sum would carry

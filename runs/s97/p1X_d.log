@@ -3,3 +3,7 @@
   underestimated.
   return quad(lambda u: inner_v(eps, vhi_fn(t, u), t, u) / u, ulo, uhi_fn(t), **TOL)[0] / t
 R0 0.3036503444332385 573.8
+R5 0.5933273973765806 788.1
+R8 0.351026303479966 364.5
+R(tau1) 0.275608985248236 338.6
+R7 0.14046298901294751 17.1

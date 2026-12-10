@@ -1,5 +1,30 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-10 (Session 97) — (b) re-tuned parameters seem to give a twin upper-bound constant 3.1955 < 3.203 (float; presumed wrong until checked); plus (c) Pascadi's proof value 3.20254 should read ≈ 3.20267
+- **What.** (1) Pascadi (arXiv:2505.00653v2, Cor. 1.4, proof p. 32) claims π₂(x) ≤ (3.203 + o(1)) Π₂(x) by rerunning
+  Lichtman's 2023 sieve with θ = 0. Recomputed by two independent float programs (≤ 1.6e-10 apart): his printed G₁ is
+  low by 6.2e-4, G₂-G₄ high by ~1.7e-4; with the true four-prime terms the method gives C ∈ [3.2026650, 3.2026759],
+  not 3.20254; **his stated 3.203 still holds.** (2) Exploration: re-tuning the six parameters (he says he skipped
+  this) gives C(X) = 3.1955078 at X = (0.275, 0.25193, 0.20994, 0.20894, 0.16889, 0.12955), inside the stated
+  hypotheses of Lichtman's Prop. 7.1.
+- **Why it might matter.** 3.1955 would be below the best claimed constant 3.203 (preprint) and well below the best
+  refereed one 3.29956 (Lichtman, ANT 2025). It is an upper bound on the twin-prime count; it says nothing about
+  infinitely many twin primes.
+- **Evidence label.** Computed (float64, two programs for the G's and the I's at X; four-prime m = 1 terms one program),
+  Heuristic / exploratory for (2). Analytic inputs: Claimed (Pascadi Thm 5.4), Literature (Wu's H), not verified.
+- **Checked.** Two programs at both points; fresh-context audit of the θ = 0 setup (notes/twin-upper-pascadi-audit.md:
+  holds, incl. a separate quasi-Monte Carlo G₁); fresh-context hidden-constraint check
+  (notes/twin-upper-pascadi-params-constraints.md: no violated constraint found at X in the parts read; Lemma 6.2
+  verified pointwise).
+- **Not checked.** Interval certificates at θ = 0; Wu 2004, Fouvry-Grupp, Maynard, Iwaniec §12.4 and the proof of
+  Pascadi's Lemma 5.6 (not opened); three gaps shared by X and (7.12): a small G₅ corner vs Thm 5.4's size conditions,
+  H₂^Wu at levels > 7/12 (we think Prop. 6.6 covers it), and the unstated level for switched sets. If the H₂^Wu use
+  below t = 1/4 were not justified, even (7.12) would give ≈ 3.2037 > 3.203.
+- **Files.** notes/twin-upper-lichtman-pilot.md §13; notes/explorations.md (10 Dec); code/twinupper/assemble_pascadi.py,
+  assemble_pascadi_X.py, explore_pascadi_params.py, indep_pascadi/, indep_In_params.py; runs/s97/.
+- **Status.** Most likely a routine re-optimisation that the author left out deliberately; presumed wrong until fully
+  checked; **needs outside expert review**. Not a new bound of this project; the three H₁ numbers are unchanged.
+
 ## 2026-12-10 (update, Session 96) — (c) Lichtman 2023 preprint: every input of (7.13) now interval-certified; C ∈ [3.2290484, 3.2290611]
 - **What changed.** The last float inputs are now enclosed (notes/twin-upper-lichtman-pilot.md §12): the 2D terms
   J5, G6, J8, H₂^Wu (exact reduction to elementary 1D integrals, Arb's rigorous integrator; radii < 1e-18) and

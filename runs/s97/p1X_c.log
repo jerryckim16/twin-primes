@@ -2,3 +2,12 @@
   the requested tolerance from being achieved.  The error may be 
   underestimated.
   return quad(lambda u: inner_v(eps, vhi_fn(t, u), t, u) / u, ulo, uhi_fn(t), **TOL)[0] / t
+R(mu) 1.049633898729157 1440.3
+R(rho') 0.027470016793133743 153.5
+H2Wu 0.021327840168338184 17.2
+J5 0.03605561070433161 0.0
+G6 0.7307063244242294 0.8
+J8 0.018304064990788946 0.1
+Gbig(rho) -1.6199930137674494 9.9
+Gbig(tau2) -0.030911686990669082 0.3
+Gbig(tau3) -1.1745915557921363 9.0

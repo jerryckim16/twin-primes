@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-10",
+  "slot": "Session 97 (11:34 AM CT research run of 10 Dec, started on time 17:34 UTC; no wait, no other run active)",
+  "title": "Research run: Pascadi's θ = 0 twin upper-bound constant recomputed (3.20254 → ≈ 3.20267, stated 3.203 holds); re-tuned parameters seem to give ≈ 3.1955 (exploration, flagged, presumed wrong until checked)",
+  "did": "Recomputed the G-integrals of Pascadi's Corollary 1.4 (arXiv:2505.00653v2: Lichtman's 2023 twin sieve with θ = 0 and a corrected w-term) with the project's two independent float programs, which agree to 1.6e-10. His printed G₁ = 38.8989 is low by 6.2e-4 (ours 38.8995204; an auditor's separate quasi-Monte Carlo code agrees with us) and G₂-G₄ are high by about 1.7e-4. With the S96 interval I's and the true four-prime terms the method gives C in [3.2026650, 3.2026759] instead of the proof's 3.20254; the stated 3.203 holds. A fresh-context audit of the θ = 0 setup holds (no errors).",
+  "parity": "none this run (parity share paused until the 14 Dec review)",
+  "explored": "Re-tuning Lichtman's parameters (7.12) at θ = 0 (Pascadi says he skipped it): finite-difference gradient plus one line search gave C = 3.1955078 at (0.275, 0.25193, 0.20994, 0.20894, 0.16889, 0.12955), confirmed by both programs; a fresh-context check found no violated proof constraint in the parts read (three gaps shared with the original parameters). Outcome: promising as a pointer only; Heuristic / exploratory; presumed wrong until fully checked.",
+  "failed": "Wolfram connector and mathbox skills not available (fresh-context helpers used). Not checked: interval certificates at θ = 0; Wu 2004, Fouvry-Grupp, Maynard, Iwaniec §12.4 and Pascadi's Lemma 5.6 not opened; four-prime m = 1 terms at the new point from one program only.",
+  "next": "The 14 Dec review decides the twin upper-bound line. If adopted: interval G's at θ = 0 for (7.12) and X (the S94-S96 certifiers with θ as a parameter), settle gap (b) (Wu's H above level 7/12), and a proper constrained optimisation only after an expert's look.",
+  "flag": "(b) re-tuned parameters seem to give a twin upper-bound constant ≈ 3.1955 < claimed 3.203 (float, presumed wrong until checked, needs outside expert review); (c) Pascadi's proof value 3.20254 should read ≈ 3.20267 (stated 3.203 holds)."
+ },
+ {
+  "date": "2026-12-10",
   "slot": "Session 96 (3:34 AM CT research run of 10 Dec, started on time 09:34 UTC; no wait, no other run active)",
   "title": "Research run: Lichtman's 2023 twin upper-bound constant now fully interval-certified by its own method: C in [3.2290484, 3.2290611]",
   "did": "Certified the last float inputs of (7.13) in Lichtman's 2023 preprint. The 2D terms J5, G6, J8, H2Wu reduce exactly to elementary one-dimensional integrals (the F-argument stays below 2.21, where F = 2e^gamma/s) and were enclosed by Arb's rigorous integrator to radius < 1e-18. I9..I15 were enclosed (radius < 2.5e-9) by a new program: a rigorous Buchstab table, exact u-integration, and the audited polygon midpoint rule; five of the notebook's seven I's are excluded and its sum is low by 4e-7. With every input an interval, the method gives C in [3.2290484, 3.2290611] (> 3.2290 certified; the earlier float-based lower bound 3.229049 becomes 3.229048). Bounds unchanged: established 246; claimed 176 (preprint, not verified); project 236 conditional (its analytic inputs are not verified by us).",

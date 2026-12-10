@@ -439,4 +439,23 @@ the independent comparisons.
   various parameter optimizations". A finite-difference gradient of C in the six parameters (Program 2 G's, Program 1
   I-engine, m = 1 four-prime terms; `explore_pascadi_params.py`, `runs/s97/explore.jsonl`) and one line search
   gave C ≈ 3.1955 at (ρ, τ₃, τ₂, µ, τ₁, ρ′) = (0.275, 0.25193, 0.20994, 0.20894, 0.16889, 0.12955), inside Prop. 7.1's
-  stated hypotheses. See the exploration entry and flag for what was and was not checked.
+  stated hypotheses. Re-checked at X by Program 1 (all G's; Σ G agrees with Program 2 to 5e-10, G(µ) to 7e-11) and
+  by Program 2's own I-engine (`indep_In_params.py`; Σ I₉..I₁₅ agrees to 8e-8): **C(X) = 3.1955078** (float;
+  `assemble_pascadi_X.py/.out`). Four-prime m = 1 terms at X from one program only (lichtman_delta; ω-arguments < 1
+  and Γ₂₀, Γ₂₁ empty checked at X by both engines).
+- **Hidden-constraint check** (fresh-context helper; `notes/twin-upper-pascadi-params-constraints.md`): no proof
+  constraint violated at X in the parts read (2021 §5.1-5.2, §6.1-6.3; 2023 §6, §7.1-7.2; Pascadi §5.2 and proof of
+  Cor. 1.4). Lemma 6.2 checked pointwise over every factorisation pattern of n with ≤ 7 primes: 0 violations at X,
+  at (7.12) and at (6.21) (control: deleting Γ₉ gives 13). New at X: τ₃ = 0.25193 > 1/4 (enters only G₄, G₆ and
+  switched integrals; no level condition found). Gaps shared equally by X and (7.12): (a) a small corner of G₅ where
+  the well-factorable size conditions of Pascadi's Thm 5.4 are not visibly met; (b) H₂^Wu is used for t ∈ [µ, 1/4),
+  where the level is up to 0.605 > 7/12 — the 2021 paper restricted Lemma 6.4 to t ≥ 1/4 only because level 7/12 was
+  then the limit; Lemma 6.4 itself allows any θ given the level for all extending and switched sets, so this reduces
+  to (c); our reading, not checked by the helper. If (b) were not justified, C would rise by ~0.0012 at (7.12) (to
+  ~3.2037, above 3.203) and by ~0.0015 at X (~3.197); (c) neither 2023 nor Pascadi states the level result for the
+  switched sets (products of primes). Not opened: Wu 2004, Fouvry-Grupp, Maynard, Iwaniec §12.4, proof of Pascadi's
+  Lemma 5.6.
+- **Classification of the exploration: promising (as a pointer only).** Re-tuning (7.12) at θ = 0 lowers the
+  method's constant by ~0.007 (3.20267 → 3.1955), below the claimed 3.203. Expected: Pascadi says he skipped the
+  optimisation; nothing new in the method. Presumed wrong until checked further; needs outside expert review; flag (b)
+  raised. Not a twin-prime result; the analytic inputs are Claimed (Pascadi) and Literature (Wu), not verified.

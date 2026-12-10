@@ -5,7 +5,7 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 96, 3:34 AM CT research run of 10 Dec, started on time 09:34 UTC): PHASE B
+## POSITION (after Session 97, 11:34 AM CT research run of 10 Dec, started on time 17:34 UTC): PHASE B
 - Bounds: established 246 (Polymath8b); claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, relative margin ~6e-8;
   Claimed; flag (f); our checks are data consistency only and the 176 check is STOPPED, handed to an expert); project 236
   CONDITIONAL (Song-Yue's equidistribution Thm 4.18 not verified by us; caveat everywhere), 240 conditional, 246 unconditional.
@@ -47,10 +47,17 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   and I9..I15 (certify_I_2023.py; Buchstab table + polygons) interval-certified; assemble_full_2023.py: (7.13) by the
   2023 method, every input an interval: C in [3.2290484, 3.2290611] (> 3.2290 certified; S94's float-based 3.229049 ->
   3.229048). Audit notes/twin-upper-interval-audit-s96.md: holds (slips repaired). THE 2023 PILOT IS COMPLETE.
-- Flags open: (c) Lichtman twin upper-bound slips (S91; updated S92: four-prime terms interval-certified; S93: 2023 G's -> 3.22905;
+- Twin upper-bound S97 (pilot §13): Pascadi's θ = 0 constant (arXiv:2505.00653v2, Cor. 1.4) recomputed by both float
+  programs (Program 1 with LICHTMAN_TH=0 LICHTMAN_W=derived; Program 2 = code/twinupper/indep_pascadi/; ≤ 1.6e-10):
+  printed G₁ low by 6.2e-4, G₂-G₄ high by 1.7e-4; C in [3.2026650, 3.2026759] (proof says 3.20254; stated 3.203 holds).
+  Audit notes/twin-upper-pascadi-audit.md: holds. EXPLORATION (this week's second and last slot): re-tuned parameters
+  give C(X) = 3.1955078 at X = (0.275, 0.25193, 0.20994, 0.20894, 0.16889, 0.12955) (both programs); hidden-constraint
+  check notes/twin-upper-pascadi-params-constraints.md: none violated in parts read; gaps (a) G₅ corner, (b) H₂^Wu at
+  level > 7/12 (we think Prop. 6.6 covers it), (c) switched-set level unstated. FLAG (b) raised + (c) Pascadi slip.
+- Flags open: (b) S97 re-tuned θ = 0 constant ≈ 3.1955 (presumed wrong until checked); (c) Lichtman twin upper-bound slips (S91; updated S92: four-prime terms interval-certified; S93: 2023 G's -> 3.22905;
   S94: G0, G(mu) interval-certified, C >= 3.229049 after audit; S96: fully interval, C in [3.2290484, 3.2290611]); (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
   notes/flags-for-jerry.md). No new flag in S89-S90.
-- log/entries.json: 42 entries after S96 (41 after S95 (S95 merged Sessions 70-72 and 73-75 into log/archive-2026-12-01.json and
+- log/entries.json: 43 entries after S97 (41 after S95 (S95 merged Sessions 70-72 and 73-75 into log/archive-2026-12-01.json and
   log/archive-2026-12-02.json); the next paper run merges Sessions 76-78 into log/archive-2026-12-03.json).
 - Tools: Wolfram connector and mathbox skills NOT available in S86-S90 (fresh-context helpers used instead).
 
@@ -59,8 +66,8 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 2. Parity queue: EMPTY and the parity share is PAUSED until the 14 Dec review (S90: D⁺ proved for the scalar τ(n)τ(n+2)
    term, variable coefficients located; recommendation to close the model-problem line). Do not start a new parity item
    before the review.
-3. Exploration: at most 2 per week, tied to an active question (S87's Sato-Tate exploration counts as one for 7-13 Dec; one
-   slot left this week).
+3. Exploration: at most 2 per week, tied to an active question (7-13 Dec: S87 Sato-Tate and S97 parameter re-tuning;
+   NO slot left this week).
 4. News search in each 3:34 AM CT run (arXiv math.NT; LWW, Song-Yue 176, Lichtman, new H_1 / H_m claims).
 5. Proposal material for the 14 Dec review: WRITTEN in notes/proposals-2026-12-14.md (S90), plus the S91 pilot
    (notes/twin-upper-lichtman-pilot.md: feasibility shown, two slips found; next would be interval versions of both
@@ -73,11 +80,20 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
    Maynard programme, mechanism surveys. Paused: (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
 8. Next paper run (10 Dec, 7:34 PM CT): records, log merge of Sessions 76-78, site. NO main-paper bump before Mon 14 Dec
    (two bumps used this week: v0.59, v0.60).
-9. Twin upper-bound line (the 14 Dec review decides): the 2023 pilot is COMPLETE (S96: (7.13) fully interval,
+9. Twin upper-bound line (the 14 Dec review decides; S97 added Pascadi θ = 0 and the re-tuning flag): if adopted, first
+   interval G's at θ = 0 for (7.12) and X (make θ and the w-variant parameters of certify_*_2023.py), settle gap (b),
+   second program for the four-prime terms at X; a constrained optimisation only after an expert's look. Earlier: the 2023 pilot is COMPLETE (S96: (7.13) fully interval,
    C in [3.2290484, 3.2290611]). If adopted: Pascadi's 3.203 (G's not yet recomputed) or a short write-up (small-results
    paper or a note); optional: a second-order delta engine to narrow C (width now from the S92 four-prime boxes). Speed-up if needed: port the polygon loop to C or vectorise the sign checks.
 
 ## Resume commands (current lines)
+- S97, from code/twinupper/: Program 1 at θ = 0: `LICHTMAN_TH=0 LICHTMAN_W=derived OMP_NUM_THREADS=1 python3 lichtman2023_Gn.py
+  parts_pascadi_a.jsonl "R(mu)" "R(rho')"` and `... parts_pascadi_b.jsonl R0 R5 R8 "R(tau1)" R7` (~30 min each, 2D jobs
+  into parts_pascadi.jsonl <1 min); Program 2: `cd indep_pascadi && python3 run2d.py 10 16 24 && python3 run3d.py 10
+  derived TA TB TC T0 T5 T7 T8` (~3 min); then `python3 assemble_pascadi.py`. Point X: add
+  `LICHTMAN_PARAMS="$(cat ../../runs/s97/pointX.txt)"` and files partsX_c/partsX_d.jsonl; I's by Program 2:
+  `cd indep && python3 ../indep_In_params.py 10 <rho rhop t1 t2 t3>`; `python3 assemble_pascadi_X.py`. Exploration probe:
+  `python3 explore_pascadi_params.py base | grad 0.002 <keys> | point rho t3 t2 mu t1 rhop` (~2-4 min per point).
 - S96, from code/twinupper/: `python3 certify_2D_2023.py` (<1 s); I's: `python3 -u certify_I_2023.py 4000 1e-6 <n ...>`
   (~5 min per I; run in 4 groups "9 15" "10 11" "12 13" "14", outputs runs/s96/certify_I_N4000_b1e-6_part*.out,
   concatenated into runs/s96/certify_I_N4000_b1e-6.out); `python3 certify_I_2023.py 2000 1e-4` (~30 s, coarse);
@@ -116,6 +132,13 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Direct arxiv.org PDF downloads work by curl in recent sessions; ScienceDirect, Wiley, JSTOR, Springer full texts are
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
+
+## Session 97 (11:34 AM CT research run of 10 Dec, started on time 17:34 UTC; no wait, no other run active)
+- Twin upper-bound: Pascadi θ = 0 recomputed (pilot §13), audit holds; exploration: re-tuned parameters C ≈ 3.1955
+  (two programs; hidden-constraint helper: none violated in parts read). Flag (b) + (c) raised (flags file, README).
+- Own idea for the ledger (paper run): "re-optimise the θ = 0 parameters" (origin exploration, status partial).
+- No parity item (paused). No news search (not the 3:34 AM run). Wolfram and mathbox NOT available. Lean, papers, site
+  not touched.
 
 ## Session 96 (3:34 AM CT research run of 10 Dec, started on time 09:34 UTC; no wait, no other run active)
 - News (helper): nothing new (notes/news-2026-12-10.md; Song-Yue v1, LWW v2, Lichtman, Pascadi unchanged).
