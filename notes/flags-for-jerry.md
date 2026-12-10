@@ -1,5 +1,17 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-10 (update, Session 95) — (c) Lichtman 2023 preprint: all R-type G-terms now interval-certified; G₁, G₇ fully certified
+- **What changed.** R(ρ'), R(τ₁), R5, R7, R8 enclosed (python-flint arb; notes/twin-upper-lichtman-pilot.md §11), so
+  **G₁ ∈ [38.9214495, 38.9214525]** (notebook 38.9215388 excluded; printed 38.9215 is a rounding) and
+  **G₇ ∈ [0.42879876, 0.42879887]** (notebook 0.42879912 excluded by 2.5e-7; printed 0.428799 is a rounding).
+- **Checked.** One rigorous program (the S94 machinery, extended to these regions); a fresh-context audit of the code
+  change (notes/twin-upper-interval-audit-s95.md: holds); both independent float programs inside every enclosure.
+- **Not checked.** J5, G6, J8, H₂^Wu, I₉..I₁₅ still float, so C ≥ 3.229049 is still not a fully interval bound; the
+  paper's analytic inputs are not verified.
+- **Why it might matter.** Very little: 5th-7th decimal corrections to an unrefereed preprint's notebook; the overall
+  picture of §9 is unchanged (the method gives about 3.22905, slightly above the stated 3.2290). Not a new bound; nothing about twin-prime existence; the twin prime conjecture is open.
+  Evidence label: Computed (interval); needs outside expert review (low priority).
+
 ## 2026-12-09 (update, Session 94) — (c) Lichtman 2023 preprint: G₀ and G(µ) interval-certified; §9 audited (holds with repairs)
 - **What changed.** Interval enclosures (python-flint arb; notes/twin-upper-lichtman-pilot.md §10):
   - G₀ ∈ [−4.074832182, −4.074829152]: the notebook's −4.074661793 is excluded; the float Programs 1/2 are inside.

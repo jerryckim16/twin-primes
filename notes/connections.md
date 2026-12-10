@@ -190,6 +190,7 @@ The twin prime conjecture is open. Nothing below is a step that is known to lead
   a one-point slice of the split form x^2 - y^2, Type I for d | n(n+2) is elementary anyway, and in Z x Z the twin target
   is parity-even. This route does not help; the multiplicative-large-sieve argument GS cite is unpublished. Distance to
   twins: unchanged.
-- Twin-prime upper-bound constant (Sessions 90-92; notes/twin-upper-lichtman-pilot.md): a verification of Lichtman's
-  pi_2(x) <= 3.29956 Pi_2(x) (two float programs; four-prime terms interval-certified). Upper bounds are not blocked by
+- Twin-prime upper-bound constant (Sessions 90-95; notes/twin-upper-lichtman-pilot.md): a verification of Lichtman's
+  pi_2(x) <= 3.29956 Pi_2(x) (two float programs; four-prime terms interval-certified) and of his 2023 preprint's 3.2290
+  (method gives about 3.22905; all three-dimensional G-terms interval-certified, 2D terms float). Upper bounds are not blocked by
   parity, but an upper bound says nothing about whether twins are infinite. Distance to twins: unchanged.

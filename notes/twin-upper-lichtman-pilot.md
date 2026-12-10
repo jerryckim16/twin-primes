@@ -310,3 +310,34 @@ the independent comparisons.
 - **Labels.** F, f, Ψ, Φ enclosures, G(c > µ), G₀, G(µ): Computed (interval, one rigorous program; the float Programs
   1/2 and the audit's own code agree). Invariance lemma: Proved here (elementary; possibly folklore, not searched).
   Analytic inputs of the paper: Literature, not verified. Needs outside expert review (low priority). Not a new bound.
+
+## 11. Interval enclosures of the remaining R-type terms; G₁ and G₇ fully certified (Session 95, 9 Dec, 7:34 PM CT paper run)
+- **Change.** `code/twinupper/certify_R_2023.py` gets the regions of R(τ₁), R7, R8 (v-range ε < v < u, as before) and R5
+  (ε < v < ρ'), the last through a module-level upper v-limit VUP (u by default, ρ' for R5). Fresh-context computation
+  audit (notes/twin-upper-interval-audit-s95.md): **holds**; regions match `R_triple` in `lichtman2023_Gn.py`; every
+  v-limit use goes through VUP; pointwise arb-vs-float check of the R5 integrand and a coarse full R5 run agree.
+- **Runs** (whole regions, N = 2000, remainder budget 1e-4 per unit area; outputs runs/s95/certify_*_K1_k0.out; about
+  3.5 core-hours, R5 and R8 slowed by exact-rational fallbacks near degenerate points):
+
+  | term | enclosure | float P1 (= P2 to ~1e-9) |
+  |---|---|---|
+  | R(ρ') | [0.016797 ± 5.02e-7] | 0.0167967393 (inside) |
+  | R(τ₁) | [0.233304 ± 7.80e-7] | 0.2333042434 (inside) |
+  | R5 | [0.679824 ± 4.69e-7] | 0.6798242237 (inside) |
+  | R7 | [0.1371699 ± 7.76e-8] | 0.1371699213 (inside) |
+  | R8 | [0.406550 ± 3.86e-7] | 0.4065502610 (inside) |
+
+- **Assembled** (`code/twinupper/assemble_R_certified_s95.py`, output `assemble_R_certified_s95.out`):
+  - **G₁ ∈ [38.9214495, 38.9214525]** (fully interval): the notebook's 38.9215388 is excluded (by 8.6e-5); the printed
+    38.9215 is the 4-decimal rounding of the true value (rounded up). Programs 1/2: 38.9214509 (inside).
+  - **G₇ ∈ [0.42879876, 0.42879887]** (fully interval): the notebook's 0.42879912 is excluded (by 2.5e-7); the printed
+    0.428799 is the 6-decimal rounding. Programs 1/2: 0.42879882 (inside).
+  - G₅ = [1.876819 ± 4.9e-7] and G₈ = [0.928682 ± 2.0e-7] with their R-parts certified and J5, J8 still float.
+- **Effect on (7.13).** None beyond §9: these enclosures contain the float values already used there (C ≥ 3.229049
+  with float J5, G6, J8, H₂^Wu, I₉..I₁₅). The G₁ shift is already in §9's float analysis.
+- **Still float only:** the 2D integrals J5, G6, J8, H₂^Wu and I₉..I₁₅. A 2D variant of the polygon machinery (no
+  v-integration; F instead of 1 − f) would finish a fully interval lower bound for (7.13). Whether to do it is for the
+  14 Dec review.
+- **Labels.** Computed (interval, one rigorous program; two independent float programs inside every enclosure); audited.
+  A 5th-decimal check of an unrefereed preprint's constant; not a new bound; nothing about twin-prime existence;
+  needs outside expert review (low priority).

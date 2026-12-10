@@ -5,7 +5,7 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 94, 11:34 AM CT research run of 9 Dec, started on time 17:34 UTC): PHASE B
+## POSITION (after Session 95, 7:34 PM CT paper run of 9 Dec, started on time 01:34 UTC 10 Dec): PHASE B
 - Bounds: established 246 (Polymath8b); claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, relative margin ~6e-8;
   Claimed; flag (f); our checks are data consistency only and the 176 check is STOPPED, handed to an expert); project 236
   CONDITIONAL (Song-Yue's equidistribution Thm 4.18 not verified by us; caveat everywhere), 240 conditional, 246 unconditional.
@@ -40,11 +40,14 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   G(rho), G(tau2), G(tau3) (certify_Gbig_2023.py, ~1e-10), and G0, G(mu) (certify_R_2023.py, polygon-certified v-structure;
   G0 in [-4.0748322, -4.0748292], G(mu) in [5.9006520, 5.9006627]: printed G(mu) <= 5.90044 FALSE, certified). Still float:
   G1, G5-G8, H2Wu, I9..I15. Computation audit: notes/twin-upper-interval-audit.md.
+- Twin upper-bound S95 (pilot §11): R(rho'), R(tau1), R5, R7, R8 interval-certified (VUP added for R5; audit
+  notes/twin-upper-interval-audit-s95.md: holds): G1 in [38.9214495, 38.9214525], G7 in [0.42879876, 0.42879887] fully
+  certified. Still float: J5, G6, J8, H2Wu (2D) and I9..I15.
 - Flags open: (c) Lichtman twin upper-bound slips (S91; updated S92: four-prime terms interval-certified; S93: 2023 G's -> 3.22905;
   S94: G0, G(mu) interval-certified, C >= 3.229049 after audit); (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
   notes/flags-for-jerry.md). No new flag in S89-S90.
-- log/entries.json: 42 entries after S92 (S92 merged Sessions 67-69 into log/archive-2026-11-30.json; the next paper run
-  merges Sessions 70-72 of 1 Dec into log/archive-2026-12-01.json).
+- log/entries.json: 41 entries after S95 (S95 merged Sessions 70-72 and 73-75 into log/archive-2026-12-01.json and
+  log/archive-2026-12-02.json; the next paper run merges Sessions 76-78 into log/archive-2026-12-03.json).
 - Tools: Wolfram connector and mathbox skills NOT available in S86-S90 (fresh-context helpers used instead).
 
 ## Next steps (in order; set by the 7 Dec review, section 8; updated S90)
@@ -64,14 +67,17 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 6. regress_all.py: one full run in the week of 21-28 Dec (run as python3.13).
 7. Closed: (D1) k = 50 GEH, (A) H_m (restart only if a source gives explicit δ >= 0.0136). Dropped: k = 3 GEH window, Lean
    Maynard programme, mechanism surveys. Paused: (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
-8. Next paper run (9 Dec, 7:34 PM CT): records, log merge of Sessions 70-72, site. NO main-paper bump before Mon 14 Dec
+8. Next paper run (10 Dec, 7:34 PM CT): records, log merge of Sessions 76-78, site. NO main-paper bump before Mon 14 Dec
    (two bumps used this week: v0.59, v0.60).
 9. Twin upper-bound line (the 14 Dec review decides): S94 built the interval machinery and certified G0, G(mu), G(c>mu).
-   If adopted: certify the remaining G's (R(rho'), R(tau1), R5, R7, R8 need only their regions added to certify_R_2023.py
-   plus a 2D variant for J5, G6, J8, H2Wu; ~1 run of compute) and I9..I15, giving a fully interval lower bound for (7.13);
+   S95 certified all R-type terms. If adopted: a 2D variant of the polygon machinery for J5, G6, J8, H2Wu and interval
+   I9..I15, giving a fully interval lower bound for (7.13);
    then possibly Pascadi's 3.203. Speed-up if needed: port the polygon loop to C or vectorise the sign checks.
 
 ## Resume commands (current lines)
+- S95 R-terms, from code/twinupper/: `python3 -u certify_R_2023.py <Rrhop|Rtau1|R5|R7|R8> 2000 1e-4` (whole region;
+  outputs to runs/s95/certify_<name>_K1_k0.out; Rrhop 3 min, R7 8 min, Rtau1 24 min, R8 ~65 min, R5 ~100 min), then
+  `python3 assemble_R_certified_s95.py`.
 - Interval G's (S94), from code/twinupper/: `python3 certify_Gbig_2023.py 4000 20000` (~6 s); R-terms by strips:
   `python3 -u certify_R_2023.py <R0|Rmu|Rrhop> 2000 <budget> <K> <k>` (strip k of K in t; budgets 1e-4 / 1e-3 used; the
   strips used are listed in assemble_R_certified.py; ~10-40 min each), then `python3 assemble_R_certified.py`.
@@ -103,6 +109,13 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Direct arxiv.org PDF downloads work by curl in recent sessions; ScienceDirect, Wiley, JSTOR, Springer full texts are
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
+
+## Session 95 (7:34 PM CT paper run of 9 Dec, started on time 01:34 UTC 10 Dec; no wait, no other run active)
+- Research: all R-type G-terms of the 2023 preprint interval-certified (pilot §11); G1, G7 fully certified; audit holds;
+  flag (c) updated.
+- Paper run: no paper bump (weekly limit); log merge of Sessions 70-75; status.json (S93-S95 results, idea note,
+  session_count 95); README (flag, small-results line); connections.md; site rebuilt.
+- No parity item (paused), no exploration, no news search. Wolfram and mathbox NOT available. Lean not touched.
 
 ## Session 94 (11:34 AM CT research run of 9 Dec, started on time 17:34 UTC; no wait, no other run active)
 - Twin upper-bound: interval machinery and certificates for G0, G(mu), G(c>mu) (pilot §10); §9 audited by a fresh-context
