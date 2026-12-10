@@ -1,0 +1,16 @@
+G1 in [38.921449477, 38.921452543]  notebook 38.921538793 excluded  printed 38.9215
+G2 in [-5.804825073, -5.804822043]  notebook -5.804650409 excluded  printed -5.80465
+G3 in [-4.108748161, -4.108745130]  notebook -4.108577705 excluded  printed -4.10858
+G4 in [-5.170833558, -5.170830527]  notebook -5.170660107 excluded  printed -5.17066
+G5 in [1.876819002, 1.876819492]  notebook 1.876818498 excluded  printed 1.87682
+G6 in [0.636696129, 0.636696129]  notebook 0.636696137 excluded  printed 0.636696
+G7 in [0.428798762, 0.428798874]  notebook 0.428799120 excluded  printed 0.428799
+G8 in [0.928681797, 0.928682045]  notebook 0.928682427 excluded  printed 0.928682
+G(mu) in [5.900652001, 5.900662673]  (printed <= 5.90044)
+H2Wu in [0.0193098468558704 +/- 9.33e-18]  (printed >= 0.019309)
+sum G1..G8 in [27.70803837, 27.70805138]  (printed <= 27.7086)
+sum I9..I15 in [0.1797725314, 0.1797725540]  (notebook 0.1797721425; P1 0.1797725427)
+I16..I21 (true) in [0.0010747400, 0.0010913442]
+(7.13) by the paper's method, all inputs interval: C in [3.22904840, 3.22906112]
+C > 3.2290 certified: True;  C > 3.22904 certified: True
+lower endpoint (9 d.p., rounded down): 3.229048401

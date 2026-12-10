@@ -1,5 +1,20 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-10 (update, Session 96) — (c) Lichtman 2023 preprint: every input of (7.13) now interval-certified; C ∈ [3.2290484, 3.2290611]
+- **What changed.** The last float inputs are now enclosed (notes/twin-upper-lichtman-pilot.md §12): the 2D terms
+  J5, G6, J8, H₂^Wu (exact reduction to elementary 1D integrals, Arb's rigorous integrator; radii < 1e-18) and
+  I₉..I₁₅ (rigorous Buchstab table, exact u-integration, polygon midpoint rule; radii < 2.5e-9; the notebook's I₉,
+  I₁₀, I₁₂, I₁₃, I₁₄ are excluded, its sum low by 4e-7). With all G's (S94-S96) and the true four-prime terms (S92),
+  the preprint's own method gives **C ∈ [3.2290484, 3.2290611]**, so C > 3.2290 is certified. Small correction:
+  the float-based "C ≥ 3.229049" of S94 becomes **C ≥ 3.229048** with every input an interval.
+- **Checked.** One rigorous program per piece; independent float programs inside every enclosure (for the I's the
+  only earlier program was Program 1; the auditor's own quadrature also agrees); fresh-context computation audit
+  (notes/twin-upper-interval-audit-s96.md): holds (two slips and style points, repaired).
+- **Not checked.** The paper's analytic inputs (Prop. 6.6, Kim-Sarnak θ, Wu's H-table) are Literature, not verified.
+- **Why it might matter.** Very little: a 5th-decimal correction to an unrefereed preprint's stated constant
+  (3.2290 → about 3.22905 by its own method). Not a new bound; nothing about twin-prime existence; the twin prime
+  conjecture is open. Evidence label: Computed (interval); needs outside expert review (low priority).
+
 ## 2026-12-10 (update, Session 95) — (c) Lichtman 2023 preprint: all R-type G-terms now interval-certified; G₁, G₇ fully certified
 - **What changed.** R(ρ'), R(τ₁), R5, R7, R8 enclosed (python-flint arb; notes/twin-upper-lichtman-pilot.md §11), so
   **G₁ ∈ [38.9214495, 38.9214525]** (notebook 38.9215388 excluded; printed 38.9215 is a rounding) and
