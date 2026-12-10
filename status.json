@@ -1,7 +1,7 @@
 {
  "version": "0.60",
- "updated": "2026-12-08",
- "session_count": 92,
+ "updated": "2026-12-09",
+ "session_count": 95,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
@@ -12,6 +12,16 @@
   "claimed_note": "176 claimed by Song-Yue, arXiv:2612.03693v1 (2 Dec 2026, k = 38, relative margin ~6e-8); Claimed, not verified by us (only the 38-tuple, the Thm 4.1 arithmetic and Lemma 6.3 spot-checked, the printed coefficients parsed, and eq. (66) reproduced from them to about 18.7 digits: data consistency only); needs outside expert review (flag of 3 Dec). Previously claimed: 182 (GPT-6 Astra / R. Sharifi), 186 (OpenAI)."
  },
  "results": [
+  {
+   "label": "Computed (interval, one rigorous program; float cross-checks by three programs) + fresh-context computation audit",
+   "text": "Sessions 94 (twin upper-bound pilot, Lichtman arXiv:2309.08522v1 Sec. 7, theta = 7/32): interval (python-flint arb) enclosures G0 in [-4.0748322, -4.0748292] and G(mu) in [5.9006520, 5.9006627]; the printed bound G(mu) <= 5.90044 is false and the notebook values of both are excluded; G(rho), G(tau2), G(tau3) enclosed to about 1e-10. Method: sieve functions F, f from the delay equations with exact remainders, exact v-integration, (t,u)-polygons with exactly certified level-function structure, midpoint rule with interval Hessians. A 5th-decimal correction to an unrefereed preprint; not a new bound; needs outside expert review (low priority).",
+   "where": "notes/twin-upper-lichtman-pilot.md Sec. 10; notes/twin-upper-interval-audit.md; code/twinupper/sieve_arb.py, certify_Gbig_2023.py, certify_R_2023.py, assemble_R_certified.py; runs/s94/"
+  },
+  {
+   "label": "Computed (float, two independent programs) + fresh-context audit",
+   "text": "Session 93 (twin upper-bound pilot): the G-integrals of Lichtman's 2023 preprint recomputed by two independent float programs (agreement about 1e-9): G0 and G(mu) differ from the author's notebook by about 2e-4; with the interval-certified four-prime terms the method gives C >= 3.229049 (audit repair; G's float), not the stated 3.2290. Not a new bound; the preprint's analytic inputs are not verified.",
+   "where": "notes/twin-upper-lichtman-pilot.md Sec. 9; notes/twin-upper-2023-G-audit.md; code/twinupper/lichtman2023_Gn.py, code/twinupper/indep2023/"
+  },
   {
    "label": "Computed",
    "text": "Lichtman's twin-prime upper-bound constant 3.29956 (ANT 2025, arXiv:2109.02851v2 Section 6.2) recomputed by two independent float programs (Session 91): two numerical slips that cancel in sign (four-prime terms I_16..I_21 computed with omega := 1 below 1; G_1 low by 7e-4); corrected value about 3.299434, so the theorem holds. Session 92: interval (arb) enclosure of the true four-prime (m = 1) terms: delta_18 in [4.6589e-4, 4.7183e-4] against the printed I_18 = 2.69e-4; sum delta_16..19 in [5.786e-4, 5.873e-4] against the printed 8.79e-4. The G's are not yet interval-certified. A check, not a record; needs outside expert review (flag (c), Session 91).",
@@ -1605,10 +1615,10 @@
    "note": "Proves (D) for U_k + linear tau terms; removes one minorant class for density reasons; says nothing about twins. Session 90: extended to a scalar tau(n)tau(n+2) term (D+); variable coefficients open; S90 recommends closing the line at the 14 Dec review."
   },
   {
-   "idea": "Certified reproduction of the twin-prime upper-bound constant (Lichtman 3.29956; 2023 preprint 3.2290) (Sessions 90-92)",
+   "idea": "Certified reproduction of the twin-prime upper-bound constant (Lichtman 3.29956; 2023 preprint 3.2290) (Sessions 90-95)",
    "origin": "own",
    "status": "partial",
-   "note": "Float pilot by two programs found two cancelling slips; the four-prime terms are now interval-certified; the G's (linear-sieve integrals) are not. The 14 Dec review decides whether to continue."
+   "note": "Float pilot by two programs found two cancelling slips (2021) and a 5e-5 shift above the stated 3.2290 (2023 preprint); the four-prime terms and most R-type G-integrals are now interval-certified; G1, J5, G6, J8, H2Wu and I9..I15 are still float. The 14 Dec review decides whether to continue."
   }
  ],
  "phase": "B",

@@ -5,6 +5,7 @@ author's notebook differs from our float Programs 1 and 2 (notes/twin-upper-lich
 
     R = int int int (1 - f(s)) dv/v^2 du/u dt/t,  s = (th(t,u,v) - t - u - v)/v,
     R0: rho' < t < mu, eps < u < rho', eps < v < u;     R(mu): eps < v < u < t < mu.
+    S95 adds R(tau1), R7, R8 (same v-range eps < v < u) and R5 (eps < v < rho', via VUP); regions in __main__.
 th(t,u,v) is the level function of (6.4) as transcribed in lichtman2023_Gn.py (theta3, NB = False): the max of eight
 components, each a min of lines in v (slopes constant, intercepts affine in (t,u) with rational coefficients), two
 gated by psi (value 0 below a threshold line) and two gated by the w-threshold (1+t)/2.
@@ -63,6 +64,7 @@ def aval(a, t, u):
 
 T_ = A(0, 1, 0)
 U_ = A(0, 0, 1)
+VUP = U_   # upper v-limit (affine in (t,u)); u for all R-terms except R5 (S95: VUP = rho')
 
 
 def components():
@@ -141,12 +143,12 @@ COMPF = [([(float(a[0]), float(a[1]), float(a[2]), float(b)) for a, b in lines],
 def structure_at(t, u):
     """PROPOSED v-structure at (t,u) (floats; only a proposal: certify() checks it exactly on the polygon)."""
     tf, uf = float(t), float(u)
-    lo, hi = float(eps), uf
+    lo, hi = float(eps), float(aval(VUP, t, u))
     x = EV_C[:, 0] + EV_C[:, 1] * tf + EV_C[:, 2] * uf
     idx = np.nonzero((x > lo) & (x < hi))[0]
     idx = idx[np.argsort(x[idx], kind="stable")]
     xs = [lo] + [x[i] for i in idx] + [hi]
-    zs = [A(eps)] + [EVENTS[i][1] for i in idx] + [U_]
+    zs = [A(eps)] + [EVENTS[i][1] for i in idx] + [VUP]
     Z, ACT = [zs[0]], []
     for k in range(len(xs) - 1):
         a_, b_ = xs[k], xs[k + 1]
@@ -158,8 +160,8 @@ def structure_at(t, u):
         else:
             ACT.append(act)
             Z.append(zs[k + 1])
-    if Z[-1] != U_:   # a dropped last interval: extend the last one to u (certify checks it; S94 audit fix 1)
-        Z[-1] = U_
+    if Z[-1] != VUP:   # a dropped last interval: extend the last one to VUP (certify checks it; S94 audit fix 1)
+        Z[-1] = VUP
     return Z, ACT
 
 
@@ -177,10 +179,10 @@ def VF(V):
 
 def structure_exact(t, u, merge=True):
     """the same proposal in exact rational arithmetic (fallback near degenerate points)."""
-    lo, hi = eps, u
+    lo, hi = eps, aval(VUP, t, u)
     pts = sorted(((aval(z, t, u), i) for i, (_, z) in enumerate(EVENTS) if lo < aval(z, t, u) < hi))
     xs = [lo] + [p[0] for p in pts] + [hi]
-    zs = [A(eps)] + [EVENTS[i][1] for _, i in pts] + [U_]
+    zs = [A(eps)] + [EVENTS[i][1] for _, i in pts] + [VUP]
     Z, ACT, KEYS = [zs[0]], [], []
     for k in range(len(xs) - 1):
         a_, b_ = xs[k], xs[k + 1]
@@ -239,11 +241,11 @@ def line_at(L, z):  # value of line L = (alpha, beta) at v = z (affine) -> affin
 def certify(Z, ACT, V):
     """verify the structure on polygon with vertices V; returns list of per-interval kinds ('phi' or 'lin')."""
     K = len(ACT)
-    # S94 audit fix 1: the structure must cover exactly v in [eps, u]
+    # S94 audit fix 1: the structure must cover exactly v in [eps, VUP] (VUP = u, or rho' for R5)
     if Z[0] != A(eps):
         raise Fail(asub(Z[0], A(eps)))
-    if Z[-1] != U_:
-        raise Fail(asub(U_, Z[-1]))
+    if Z[-1] != VUP:
+        raise Fail(asub(VUP, Z[-1]))
     for k in range(K):
         if not check_nonneg(asub(Z[k + 1], Z[k]), V):
             raise Fail(asub(Z[k + 1], Z[k]))
@@ -586,8 +588,21 @@ if __name__ == "__main__":
     elif which == "Rrhop":
         V0 = [(eps, eps), (rhop, eps), (rhop, rhop)]
         fl = 0.016796739275150935
+    elif which == "Rtau1":     # S95: eps < v < u < t < tau1
+        V0 = [(eps, eps), (t1, eps), (t1, t1)]
+        fl = 0.2333042434088167
+    elif which == "R7":        # S95: rho' < u < t < tau1, eps < v < u
+        V0 = [(rhop, rhop), (t1, rhop), (t1, t1)]
+        fl = 0.1371699213357833
+    elif which == "R8":        # S95: tau1 < t < mu, rho' < u < tau1, eps < v < u
+        V0 = [(t1, rhop), (mu, rhop), (mu, t1), (t1, t1)]
+        fl = 0.40655026098925345
+    elif which == "R5":        # S95: rho' < u < t < mu, eps < v < rho' (constant upper v-limit)
+        VUP = A(rhop)
+        V0 = [(rhop, rhop), (mu, rhop), (mu, mu)]
+        fl = 0.6798242236806636
     else:
-        raise SystemExit("R0 | Rmu | Rrhop")
+        raise SystemExit("R0 | Rmu | Rrhop | Rtau1 | R7 | R8 | R5")
     K = int(sys.argv[4]) if len(sys.argv) > 4 else 1      # optional strip split in t: strip k of K
     k = int(sys.argv[5]) if len(sys.argv) > 5 else 0
     if K > 1:
