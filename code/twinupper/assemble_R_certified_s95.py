@@ -1,5 +1,5 @@
 """Session 95: combine the interval enclosures of R(rho'), R(tau1), R5, R7, R8 (certify_R_2023.py, whole regions,
-budget 1e-4, runs/s95/certify_<name>_K1_k0.out) into G1 and G7 (fully interval) and G5, G8 minus their float
+budget 1e-4, runs/s95/certify_<name>_K1_k0.out, or the two t-strips K2_k0 + K2_k1) into G1 and G7 (fully interval) and G5, G8 minus their float
 2D parts J5, J8 (lichtman2023_Gn.py docstring):
   G1 = 4 (1/rho' + R(rho')) + 1/tau1 + R(tau1);  G7 = log(tau1/rho')/rho' - 1/rho' + 1/tau1 + R7;
   G5 = A^2/(2 rho') + J5 + R5;  G8 = a (1/rho' - 1/tau1) + J8 + R8   (J5, J8 float, from parts2023.jsonl)."""
@@ -7,15 +7,27 @@ import re, json
 from flint import arb, ctx
 ctx.prec = 128
 P = {d["name"]: d["value"] for d in map(json.loads, open("parts2023.jsonl"))}
-def enc(name):
+def _one(fn, strip):
     try:
-        txt = open(f"../../runs/s95/certify_{name}_K1_k0.out").read()
+        txt = open(fn).read()
     except FileNotFoundError:
         return None
-    m = re.search(r"# RESULT \S+ strip 0/1: mid \[(\S+) \+/- \S+\] rad \[(\S+) \+/- (\S+)\]", txt)
+    m = re.search(r"# RESULT \S+ strip (\S+): mid \[(\S+) \+/- \S+\] rad \[(\S+) \+/- (\S+)\]", txt)
     if not m:
         return None
-    return arb(m.group(1)) + arb(0, float(arb(m.group(2)).upper()) * 1.000001 + float(m.group(3)))
+    assert m.group(1) == strip, (fn, m.group(1))
+    return arb(m.group(2)) + arb(0, float(arb(m.group(3)).upper()) * 1.000001 + float(m.group(4)))
+
+
+def enc(name):
+    """whole-region run if finished, else the sum of the two t-strips (K = 2) if both finished."""
+    x = _one(f"../../runs/s95/certify_{name}_K1_k0.out", "0/1")
+    if x is not None:
+        return x
+    a, b = (_one(f"../../runs/s95/certify_{name}_K2_k{k}.out", f"{k}/2") for k in (0, 1))
+    return None if a is None or b is None else a + b
+
+
 rhop, t1, mu = arb("0.12313"), arb("0.163"), arb("0.210")
 E = {n: enc(n) for n in ("Rrhop", "Rtau1", "R5", "R7", "R8")}
 FL = {"Rrhop": "R(rho')", "Rtau1": "R(tau1)", "R5": "R5", "R7": "R7", "R8": "R8"}
