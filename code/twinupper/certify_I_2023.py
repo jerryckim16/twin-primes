@@ -20,7 +20,8 @@ Method (every number an enclosure).
  3. (t,v) domain: the box cut by the lines where the formula changes: t = ulo, v = uhi, t = v, t = uhi, v = ulo,
     and Xa = k, Xb = k (k = 1..5) in each of the forms ua in {ulo, t}, ub in {uhi, v} (all affine in (t,v)). On each
     cell of the arrangement the structure (ua, ub choice, emptiness, Xa <= 1) is constant (read exactly at the
-    centroid, verified by exact signs at the vertices), and G is C^1 with a.e.-bounded second derivatives (Om'' =
+    centroid, verified by exact signs at the vertices; KMAX = 5 suffices since Xa <= 4.13 on every domain, and
+    extra cut lines would only split cells further), and G is C^1 with a.e.-bounded second derivatives (Om'' =
     omega' is bounded; omega has its jump at 1 only on a cut line).
  4. On each convex cell: midpoint rule at the centroid with remainder bounded by the interval Hessian of the formula
     (second-order jets) over the cell's bounding box and the exact second moments (as in certify_R_2023.py,
@@ -192,7 +193,8 @@ def run(n, OM, budget):
         # exact check: every form has one sign on the cell (all vertices >= 0 or all <= 0)
         for f in FL:
             vals = [aval(f, a, b) for a, b in W]
-            assert all(x >= 0 for x in vals) or all(x <= 0 for x in vals), "cell not on one side of a form"
+            if not (all(x >= 0 for x in vals) or all(x <= 0 for x in vals)):   # S96 audit style: raise, not assert
+                raise RuntimeError("cell not on one side of a form")
         st = structure(ct, cv, ulo, uhi)
         if st is None:
             nz += 1

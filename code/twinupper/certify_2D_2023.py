@@ -23,6 +23,10 @@ integrator (acb.integral, Petras algorithm; the integrand is holomorphic near ea
 to every log so a branch-cut touch makes the result indeterminate), on pieces where th is one line and (for H2Wu)
 the H-index of A(t) is constant. Split points that are not exact (kinks, crossings) are replaced by dyadic midpoints;
 the sliver error is bounded explicitly (|t~ - t| * sup|integrand| over a ball, both lines).
+Endpoint tolerances (S96 audit slip 2): line_on and H_pieces accept a comparison up to 1e-40 / 1e-35 only at
+endpoints that are dyadic approximations (within 1e-45) of a kink or crossing; there the competing lines or
+the H-boundary differ by at most |slope| * 1e-45 < 1e-40, so the selection is exact on the piece except on the
+sliver, which sliver_bound covers. All certification checks raise (no assert), so python -O does not disable them.
 """
 import sys, time
 from flint import arb, acb, ctx
@@ -215,9 +219,11 @@ def H_pieces(lo, hi):
             Ax = (th_ball(x) - x) / rhop - 1
             tol = arb("1e-35")
             if k == -1:
-                assert Ax <= 2 + tol
+                ok = Ax <= 2 + tol
             else:
-                assert Ax >= H47[k][0] - tol and Ax <= H47[k][1] + tol
+                ok = Ax >= H47[k][0] - tol and Ax <= H47[k][1] + tol
+            if not ok:
+                raise ValueError("H index not certified on piece")
         res.append((a, k))
     res.append((pts[-1], None))
     return res
@@ -225,7 +231,9 @@ def H_pieces(lo, hi):
 
 if __name__ == "__main__":
     t0 = time.time()
-    print(f"# prec {ctx.prec}; reduction hypotheses certified: {checks()}  ({time.time()-t0:.1f}s)")
+    if not checks():   # S96 audit slip 1: enforced, not just printed
+        raise SystemExit("reduction hypotheses NOT certified")
+    print(f"# prec {ctx.prec}; reduction hypotheses certified: True  ({time.time()-t0:.1f}s)")
     fl = {"J5": 0.039625638910835995, "G6": 0.6366961285493593, "J8": 0.018830159292402768, "H2Wu": 0.01930984688551201}
     fl2 = {"J5": 0.039625638910835995, "G6": 0.6366961285233387, "J8": 0.018830159292402764, "H2Wu": 0.019309846855870415}
     res = {}

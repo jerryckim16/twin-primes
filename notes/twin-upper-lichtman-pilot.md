@@ -341,3 +341,50 @@ the independent comparisons.
 - **Labels.** Computed (interval, one rigorous program; two independent float programs inside every enclosure); audited.
   A 5th-decimal check of an unrefereed preprint's constant; not a new bound; nothing about twin-prime existence;
   needs outside expert review (low priority).
+
+## 12. The last float inputs: J5, G6, J8, H₂^Wu and I₉..I₁₅ interval-certified; (7.13) fully interval (Session 96, 10 Dec, 3:34 AM CT research run)
+- **2D terms** (`code/twinupper/certify_2D_2023.py`, output `.out`). On every domain the F-argument lies in (0, 2.21]
+  (certified by interval evaluation on 2000 t-strips), where F(s) = 2e^γ/s exactly. Then the u-integral is
+  elementary (Proved here, elementary): ∫du/(u(c−u)) = (1/c) log(u/(c−u)), giving
+  J5 = E∫_µ^τ₂ (tc)⁻¹[log(t/(c−t)) − log(ρ′/(c−ρ′))]dt, G6 and J8 = E∫(tc)⁻¹[log(τ₁/(c−τ₁)) − log(ρ′/(c−ρ′))]dt on
+  (τ₂,τ₃) and (µ,τ₂), and H₂^Wu = ∫_µ^ρ (tc)⁻¹ P(c/ρ′−1) dt with P a sum of logs over Wu's H-steps (c = θ(t) − t,
+  E = 2e^γ). The t-integrals are done by Arb's rigorous integrator (acb.integral) on pieces where θ is one line and
+  the H-step is fixed; inexact split points carry an explicit sliver bound. Radii ≤ 5e-19:
+  J5 = 0.03962563891083597, G6 = 0.63669612852333846, J8 = 0.01883015929240275, H₂^Wu = 0.01930984685587041.
+  Program 2 (fresh-context float, S93) agrees to ≤ 2.4e-16; Program 1 to 2e-17 (J5, J8) and 3e-11 (G6, H₂^Wu: float
+  error in Program 1); the auditor's own 30-digit mpmath evaluation of the original 2D integrals lies inside all four.
+- **I₉..I₁₅** (`code/twinupper/certify_I_2023.py`; runs `runs/s96/certify_I_N4000_b1e-6*.out`, 4 processes, ~6 min).
+  Rigorous Buchstab table from the exact identity sω(s) = 1 + Ω(s−1) (s ≥ 2), Ω = ∫₁ω, trapezoid with exact
+  remainder (N = 4000; node radii ≤ 1e-11). The u-integral is exact in Ω (X = (1−t−v)/u − 1, du/u² = −dX/(1−t−v));
+  the (t,v) domain is cut by the lines where the formula changes (t = u_lo, v = u_hi, t = v, …, X_a = k, X_b = k),
+  then the audited S94 polygon midpoint rule with interval Hessians (budget 1e-6 per unit area). Radii ≤ 2.4e-9:
+
+  | n | enclosure | P1 (float) | notebook |
+  |---|---|---|---|
+  | 9 | 0.03302956 ± 7.2e-9 | 0.033029555 inside | 0.033029464 excluded |
+  | 10 | 0.02478493 ± 6.8e-9 | inside | 0.024784689 excluded |
+  | 11 | 0.00846703 ± 1.8e-9 | inside | inside |
+  | 12 | 0.01675353 ± 4.2e-9 | inside | 0.016753503 excluded |
+  | 13 | 0.05668276 ± 6.5e-9 | inside | 0.056682712 excluded |
+  | 14 | 0.02644592 ± 3.3e-9 | inside | 0.026445916 excluded |
+  | 15 | 0.01360883 ± 1.7e-9 | inside | inside |
+
+  Σ I₉..I₁₅ ∈ [0.1797725314, 0.1797725540] (notebook 0.1797721425, low by 4.0e-7). This is the first independent
+  check of the I's (Program 1 was the only float program for them); the auditor's own separate 2D quadrature agrees
+  with Program 1 to ~1e-12.
+- **(7.13) fully interval** (`code/twinupper/assemble_full_2023.py`, output `.out`): every input is now an enclosure
+  (G-terms from S94/S95/S96, I₉..I₁₅ above, true four-prime terms §8):
+  **C ∈ [3.2290484, 3.2290611]**, so C > 3.2290 is certified (by 4.8e-5). Correction to §9: the fully interval lower
+  endpoint is 3.2290484, i.e. §9's "C ≥ 3.229049" (float G's) should read **C ≥ 3.229048** once every input is an
+  interval. The width (1.3e-5) comes almost entirely from the four-prime δ-enclosure (first-order boxes at their
+  3·10⁶ cap); a second-order δ engine would narrow it, but nothing depends on it.
+- **Audit** (fresh context, notes/twin-upper-interval-audit-s96.md): **holds**. Two slips (checks() printed but not
+  enforced; endpoint tolerances not explained) and style points (assert → raise; KMAX note), all repaired in S96;
+  33 660 pointwise Ω/ω checks against an independent mpmath Buchstab function passed.
+- **Conclusion.** With the preprint's own method, parameters (7.12) and stated analytic inputs, the constant is
+  C ∈ [3.2290484, 3.2290611], not ≤ 3.2290: now a complete interval certificate (one rigorous program for each piece,
+  independent float programs inside every enclosure, audited). Labels: Computed (interval). The analytic inputs
+  (Prop. 6.6, Kim-Sarnak, Wu's H-table) are Literature, not verified. A 5th-decimal correction to an unrefereed
+  preprint, not a new bound, nothing about twin-prime existence; needs outside expert review (low priority).
+  The pilot's feasibility question for the 14 Dec review is answered: certified reproduction of a published
+  twin upper-bound constant is doable in this project at modest cost.
