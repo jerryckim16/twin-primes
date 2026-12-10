@@ -3,7 +3,7 @@ Integrands are of the form  phi(s)/(t u^k)  with  s = (vt(t) - t - u)/D,  D = u 
 Nested Gauss-Legendre with exact breakpoints:
   u-breaks: where s hits a singular point of phi (odd integers for F; the step points
   of H^Wu), i.e. u = (vt(t)-t)/(1+S)  (D=u)  or  u = vt(t)-t-S*rho'  (D=rho');
-  t-breaks: kinks of vt (25/107, 2/7) and the t where a u-break meets a u-bound
+  t-breaks: kinks of vt (mu_0 (1/4 at theta = 0; 25/107 at 7/32), 2/7) and the t where a u-break meets a u-bound
   (vt is affine between its kinks, so these are found exactly by linear solve)."""
 import numpy as np
 from level import vt1, MU0, X23

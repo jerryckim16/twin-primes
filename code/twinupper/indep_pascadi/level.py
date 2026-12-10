@@ -123,7 +123,7 @@ def vt1(x):
     x = np.asarray(x, float)
     return np.minimum.reduce([(1 + x) / 2, (1 - (1.5 - 2 * TH) * x) / (1 + TH), 1 - (AL * TH + 3 * x) / 2])
 
-MU0 = (1 - TH) / (4 - 3 * TH)          # = 25/107, kink of vt1 between pieces 1 and 2
+MU0 = (1 - TH) / (4 - 3 * TH)          # = 1/4 at TH = 0 (25/107 at TH = 7/32), kink of vt1 between pieces 1 and 2
 X23 = MU0 if TH == 0 else (1 - 1 / (1 + TH)) / (1.5 - (1.5 - 2 * TH) / (1 + TH))   # kink between pieces 2 and 3 (pieces 2, 3 coincide when TH = 0)
 
 if __name__ == "__main__":

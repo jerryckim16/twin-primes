@@ -1,0 +1,18 @@
+/home/user/twin-primes/code/twinupper/lichtman_delta.py:26: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return quad(fu, max(ul, t), uh, args=(t,), epsabs=1e-15, epsrel=1e-12, limit=400)[0] / t
+/home/user/twin-primes/code/twinupper/lichtman_delta.py:27: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return quad(ft, tl, th, epsabs=1e-15, epsrel=1e-12, limit=400)[0]
+{"p": {"rho": 0.275, "t3": 0.25193, "t2": 0.20994, "mu": 0.20894, "t1": 0.16889, "rhop": 0.12955}, "C": 3.195507754335319, "sumG": 27.582626537087094, "H2Wu": 0.021327840168394275, "Gmu": 5.835696883390129, "I9_15": 0.1520082913140646, "I16_19": 0.0015046368905010166, "secs": 218.9}
+/home/user/twin-primes/code/twinupper/lichtman_delta.py:26: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return quad(fu, max(ul, t), uh, args=(t,), epsabs=1e-15, epsrel=1e-12, limit=400)[0] / t
+/home/user/twin-primes/code/twinupper/lichtman_delta.py:27: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return quad(ft, tl, th, epsabs=1e-15, epsrel=1e-12, limit=400)[0]
+{"p": {"rho": 0.275, "t3": 0.26401, "t2": 0.20782, "mu": 0.20682, "t1": 0.18067, "rhop": 0.14239}, "C": 3.2087627256094255, "sumG": 27.968256517797098, "H2Wu": 0.022295171384068783, "Gmu": 5.8268542355369455, "I9_15": 0.10638961376755615, "I16_19": 0.0015987724940025368, "secs": 299.4}

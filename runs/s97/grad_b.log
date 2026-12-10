@@ -1,0 +1,14 @@
+infeasible mu 1
+/home/user/twin-primes/code/twinupper/lichtman_delta.py:26: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return quad(fu, max(ul, t), uh, args=(t,), epsabs=1e-15, epsrel=1e-12, limit=400)[0] / t
+/home/user/twin-primes/code/twinupper/lichtman_delta.py:27: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return quad(ft, tl, th, epsabs=1e-15, epsrel=1e-12, limit=400)[0]
+{"p": {"rho": 0.275, "t3": 0.24589, "t2": 0.211, "mu": 0.208, "t1": 0.163, "rhop": 0.12313}, "C": 3.202458355600992, "sumG": 27.48315316160367, "H2Wu": 0.018754277712422985, "Gmu": 5.831461944475399, "I9_15": 0.17977254269289025, "I16_19": 0.0010830233326700792, "secs": 118.7}
+{"p": {"rho": 0.275, "t3": 0.24589, "t2": 0.211, "mu": 0.21, "t1": 0.165, "rhop": 0.12313}, "C": 3.2016133262948445, "sumG": 27.5001654987442, "H2Wu": 0.01829828568539742, "Gmu": 5.841065801448256, "I9_15": 0.1751962319624752, "I16_19": 0.0010830233326632416, "secs": 123.1}
+{"p": {"rho": 0.275, "t3": 0.24589, "t2": 0.211, "mu": 0.21, "t1": 0.161, "rhop": 0.12313}, "C": 3.203967937326672, "sumG": 27.466419688595163, "H2Wu": 0.01829828568539742, "Gmu": 5.841065801448256, "I9_15": 0.18456343922023816, "I16_19": 0.0010830233326723847, "secs": 120.9}
+{"p": {"rho": 0.275, "t3": 0.24589, "t2": 0.211, "mu": 0.21, "t1": 0.163, "rhop": 0.12513}, "C": 3.2015047880461265, "sumG": 27.512615699984316, "H2Wu": 0.019412586732471884, "Gmu": 5.841065801448256, "I9_15": 0.17309002857139577, "I16_19": 0.0010830233326700792, "secs": 112.2}
+{"p": {"rho": 0.275, "t3": 0.24589, "t2": 0.211, "mu": 0.21, "t1": 0.163, "rhop": 0.12113}, "C": 3.2040741148842393, "sumG": 27.453736172177948, "H2Wu": 0.017130210515664636, "Gmu": 5.841065801448256, "I9_15": 0.18669678119361036, "I16_19": 0.0010830233326700792, "secs": 118.5}

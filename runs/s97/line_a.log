@@ -1,0 +1,23 @@
+/home/user/twin-primes/code/twinupper/lichtman_delta.py:27: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return quad(ft, tl, th, epsabs=1e-15, epsrel=1e-12, limit=400)[0]
+/home/user/twin-primes/code/twinupper/lichtman_delta.py:26: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return quad(fu, max(ul, t), uh, args=(t,), epsabs=1e-15, epsrel=1e-12, limit=400)[0] / t
+{"p": {"rho": 0.275, "t3": 0.24891, "t2": 0.21047, "mu": 0.20947, "t1": 0.165945, "rhop": 0.12634}, "C": 3.198022956316096, "sumG": 27.52632687090684, "H2Wu": 0.020145181881355223, "Gmu": 5.838303133308643, "I9_15": 0.16540127347575295, "I16_19": 0.0013202356202040091, "secs": 116.6}
+/home/user/twin-primes/code/twinupper/lichtman_delta.py:26: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return quad(fu, max(ul, t), uh, args=(t,), epsabs=1e-15, epsrel=1e-12, limit=400)[0] / t
+/home/user/twin-primes/code/twinupper/lichtman_delta.py:26: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  return quad(fu, max(ul, t), uh, args=(t,), epsabs=1e-15, epsrel=1e-12, limit=400)[0] / t
+/home/user/twin-primes/code/twinupper/lichtman_delta.py:27: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return quad(ft, tl, th, epsabs=1e-15, epsrel=1e-12, limit=400)[0]
+{"p": {"rho": 0.275, "t3": 0.25797, "t2": 0.20888, "mu": 0.20788, "t1": 0.17478, "rhop": 0.13597}, "C": 3.197491510708276, "sumG": 27.7418882438254, "H2Wu": 0.021921109883714957, "Gmu": 5.830957191497854, "I9_15": 0.1277970671816539, "I16_19": 0.0016589592766726173, "secs": 221.5}

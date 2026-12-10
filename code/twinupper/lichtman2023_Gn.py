@@ -3,9 +3,9 @@ twin-prime case alpha = 0, Kim-Sarnak theta = 7/32. Program 1 (main session, Ses
 
 Level functions as printed in (6.2), (6.4) (we keep the third term 1-(alpha*theta+3t)/2 of (6.2) and the term
 (5-alpha*theta-3t3)/8 of w, both of which the notebook PrimeAPTwinTheta.nb omits; NB=True switches to the notebook's
-form; check_nb() shows they agree on the integration domains).
+form; the Session 93 checks (pilot notes section 9) show they agree on the integration domains).
 
-Exact reductions (F = f = 1 where the argument is >= 17, i.e. |F-1|,|1-f| < 1e-14; checked by check_args()):
+Exact reductions (F = f = 1 where the argument is >= 17, i.e. |F-1|,|1-f| < 1e-14; checked by indep2023/check_args.py):
   G(c)  = 1/c + R(c)                                    c <= mu,     R(c): eps<v<u<t<c
   G(c)  = -log(c/mu)/rho' + int_mu^c int_eps^rho' (F(s)-1) du dt/(t u^2),  s=(th(t)-t-u)/u   c > mu
   G0    = -A/rho' + R0,  A = log(mu/rho'),               R0: rho'<t<mu, eps<v<u<rho'
@@ -29,6 +29,8 @@ TH = float(os.environ.get("LICHTMAN_TH", 7 / 32))
 WVAR = os.environ.get("LICHTMAN_W", "printed")
 assert WVAR in ("printed", "derived")
 rho, t3, t2, mu, t1, rhop, eps = 0.275, 0.24589, 0.211, 0.210, 0.163, 0.12313, 0.002
+if os.environ.get("LICHTMAN_PARAMS"):  # Session 97 exploration: "rho t3 t2 mu t1 rhop" (eps stays 0.002)
+    rho, t3, t2, mu, t1, rhop = map(float, os.environ["LICHTMAN_PARAMS"].split())
 NB = False
 GL_X, GL_W = np.polynomial.legendre.leggauss(24)
 TOL = dict(epsabs=1e-10, epsrel=1e-10, limit=200)
@@ -244,4 +246,4 @@ if __name__ == "__main__":
         T = time.time(); v = JOBS[name]()
         print(name, repr(v), round(time.time() - T, 1), flush=True)
         with open(out, "a") as fh:
-            fh.write(json.dumps({"name": name, "value": v, "NB": NB, "TH": TH, "W": WVAR}) + "\n")
+            fh.write(json.dumps({"name": name, "value": v, "NB": NB, "TH": TH, "W": WVAR, "params": [rho, t3, t2, mu, t1, rhop]}) + "\n")

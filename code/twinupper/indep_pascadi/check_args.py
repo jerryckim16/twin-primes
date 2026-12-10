@@ -1,7 +1,7 @@
 """Verify that every 1/eps-weighted F or f in (7.5)-(7.8) has argument >= 14 on its whole
 domain, so F = f = 1 there to < 1e-16 and those terms can be done in closed form.
 (Lower bounds are checked on dense grids; they also follow analytically from
-vt(t,u,v) >= vt(t) = (1+t)/2 for t <= 25/107.)"""
+vt(t,u,v) >= vt(t) = (1+t)/2 for t <= mu_0 (1/4 at theta = 0; 25/107 at 7/32).)"""
 import numpy as np
 from level import Level, vt1
 from sieve2 import P, Q

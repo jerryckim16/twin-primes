@@ -44,7 +44,6 @@ def prog2(variant="derived"):
     for r in map(json.loads, open("indep_pascadi/out_3d.jsonl")):
         if r["variant"] == variant:
             R.setdefault(r["name"], {})[r["m"]] = r["value"]
-    m = max(min(v) for v in R.values()) if R else None
     T = {n: R[n][max(R[n])] for n in R}
     D2 = json.load(open("indep_pascadi/out_2d.json"))
     D = D2[max(D2, key=int)]

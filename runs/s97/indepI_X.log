@@ -1,0 +1,14 @@
+I_9 = 0.030443110836   (planes per level [4, 4, 3], 0.1s)
+I_10 = 0.017747412498   (planes per level [4, 4, 3], 0.1s)
+I_11 = 0.010348101767   (planes per level [2, 2, 2], 0.0s)
+I_12 = 0.011266381813   (planes per level [4, 4, 3], 0.1s)
+I_13 = 0.044908976520   (planes per level [3, 4, 3], 0.1s)
+I_14 = 0.026318462087   (planes per level [3, 3, 3], 0.0s)
+I_15 = 0.010975922109   (planes per level [2, 2, 2], 0.0s)
+sum I_9..I_15 = 0.152008367631
+I_16: sup of omega argument (1-t-u-v-w)/v over D_16: vertex value 0.76327 (at [0.20994 0.20994 0.20994 0.20994]), sampled max 0.73710  => omega=0, I_16=0
+I_17: sup of omega argument (1-t-u-v-w)/v over D_17: vertex value 0.56326 (at [0.20994 0.20994 0.20994 0.25193]), sampled max 0.53427  => omega=0, I_17=0
+I_18: sup of omega argument (1-t-u-v-w)/v over D_18: vertex value 0.30270 (at [0.20994 0.20994 0.25193 0.25193]), sampled max 0.28520  => omega=0, I_18=0
+I_19: sup of omega argument (1-t-u-v-w)/v over D_19: vertex value 0.29897 (at [0.16889 0.25193 0.25193 0.25193]), sampled max 0.27735  => omega=0, I_19=0
+I_20: min t+u+v+w+x = 1.21766 > 1  => I_20 = 0
+I_21: min sum = 1.51158 > 1  => I_21 = 0
