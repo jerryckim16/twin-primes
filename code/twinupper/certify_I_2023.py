@@ -218,7 +218,7 @@ if __name__ == "__main__":
         v, nc, nz, npoly = run(n, OM, budget)
         tot += v
         out[n] = v
-        d = abs(v - arb(repr(P1[n]))).upper()
+        print(f"# RESULT I{n}: mid {v.mid()} rad {v.rad()}", flush=True)
         print(f"I{n:<2d} in {v.str(12, radius=True)}  rad {float(v.rad()):.2e}  P1 {P1[n]} inside: "
               f"{v.contains(arb(repr(P1[n])))}  notebook {NB[n]} inside: {v.contains(arb(repr(NB[n])))}  "
               f"cells {nc} (zero {nz}) polys {npoly}  ({time.time()-t0:.0f}s)", flush=True)
