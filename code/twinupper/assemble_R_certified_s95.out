@@ -1,0 +1,9 @@
+Rrhop: [0.016797 +/- 5.02e-7]  float P1 0.016796739275150935  contained: True
+Rtau1: [0.233304 +/- 7.80e-7]  float P1 0.2333042434088167  contained: True
+R5: [0.679824 +/- 4.69e-7]  float P1 0.6798242236806636  contained: True
+R7: [0.1371699 +/- 7.76e-8]  float P1 0.1371699213357833  contained: True
+R8: [0.406550 +/- 3.86e-7]  float P1 0.40655026098925345  contained: True
+G1 = [38.92145 +/- 2.55e-6]  [38.921449477, 38.921452543]  notebook 38.92153879289572  notebook excluded: True  printed 38.9215 inside: False
+G7 = [0.4287988 +/- 7.40e-8]  [0.428798762, 0.428798874]  notebook 0.4287991197462908
+G5 (J5 float) = [1.876819 +/- 4.93e-7]  notebook 1.8768184980381026
+G8 (J8 float) = [0.928682 +/- 2.04e-7]  notebook 0.9286824274380787

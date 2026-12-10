@@ -13,6 +13,11 @@
  },
  "results": [
   {
+   "label": "Computed (interval, one rigorous program; two float programs inside) + fresh-context computation audit (holds)",
+   "text": "Session 95 (twin upper-bound pilot, Lichtman arXiv:2309.08522v1 Sec. 7): every three-dimensional (R-type) G-term is now interval-enclosed: R(rho'), R(tau1), R5, R7, R8, so G1 in [38.9214495, 38.9214525] and G7 in [0.42879876, 0.42879887] are fully certified (notebook values excluded; printed values are roundings). Still float: J5, G6, J8, H2Wu, I9..I15. Not a new bound.",
+   "where": "notes/twin-upper-lichtman-pilot.md Sec. 11; notes/twin-upper-interval-audit-s95.md; code/twinupper/certify_R_2023.py, assemble_R_certified_s95.py; runs/s95/"
+  },
+  {
    "label": "Computed (interval, one rigorous program; float cross-checks by three programs) + fresh-context computation audit",
    "text": "Sessions 94 (twin upper-bound pilot, Lichtman arXiv:2309.08522v1 Sec. 7, theta = 7/32): interval (python-flint arb) enclosures G0 in [-4.0748322, -4.0748292] and G(mu) in [5.9006520, 5.9006627]; the printed bound G(mu) <= 5.90044 is false and the notebook values of both are excluded; G(rho), G(tau2), G(tau3) enclosed to about 1e-10. Method: sieve functions F, f from the delay equations with exact remainders, exact v-integration, (t,u)-polygons with exactly certified level-function structure, midpoint rule with interval Hessians. A 5th-decimal correction to an unrefereed preprint; not a new bound; needs outside expert review (low priority).",
    "where": "notes/twin-upper-lichtman-pilot.md Sec. 10; notes/twin-upper-interval-audit.md; code/twinupper/sieve_arb.py, certify_Gbig_2023.py, certify_R_2023.py, assemble_R_certified.py; runs/s94/"
