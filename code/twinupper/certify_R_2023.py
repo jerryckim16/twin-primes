@@ -564,7 +564,7 @@ def integrate(V0, PF, budget_density, min_area=Fr(1, 10 ** 22), log=None):
 
 
 def crude_bound(V, area):
-    """|g| <= (1/(t u)) * int_eps^u dv/v^2 <= 1/(t u eps), since 0 <= 1 - f <= 1 on [0, 11.9] and |1-f| <= 1 always
+    """|g| <= (1/(t u)) * int_eps^VUP dv/v^2 <= 1/(t u eps) (VUP = u or rho'), since 0 <= 1 - f <= 1 on [0, 11.9] and |1-f| <= 1 always
     (f in [0, 1+delta]); used only on polygons of negligible area."""
     (ta, tb), (ua, ub) = bbox(V)
     b = 1 / (farb(ta) * farb(ua) * farb(eps))
