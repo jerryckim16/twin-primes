@@ -1,0 +1,2 @@
+{"name": "TA", "variant": "printed", "value": -0.01622773386407787, "m": 10, "n_tbreaks": 54, "inner_calls": 69000, "t_break_secs": 0.6, "secs": 6.1, "n_triple_raw": 11320, "n_triple_kept": 1877}
+{"name": "TB", "variant": "printed", "value": -0.19742202955019567, "m": 10, "n_tbreaks": 66, "inner_calls": 197800, "t_break_secs": 0.7, "secs": 19.9, "n_triple_raw": 22694, "n_triple_kept": 3554}

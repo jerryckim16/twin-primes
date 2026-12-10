@@ -18,12 +18,16 @@ Exact reductions (F = f = 1 where the argument is >= 17, i.e. |F-1|,|1-f| < 1e-1
   H2Wu  = int_mu^rho int_eps^rho' H(s) F(s) du dt/(t u^2)
 R(...) = triple integral of (1 - f((th(t,u,v)-t-u-v)/v)) dv du dt/(t u v^2).
 """
-import sys, json, time, math
+import sys, json, time, math, os
 import numpy as np
 from scipy.integrate import quad
 from sieve_functions import F, f, f_fast, EG2
 
-TH = 7 / 32
+# Session 97: env overrides for Pascadi arXiv:2505.00653v2 (proof of Cor. 1.4): LICHTMAN_TH=0 LICHTMAN_W=derived
+# (theta = 0, and the second w-term corrected from w(t1,t3,t2) to w(t2,t1,t3)). Defaults reproduce Session 93.
+TH = float(os.environ.get("LICHTMAN_TH", 7 / 32))
+WVAR = os.environ.get("LICHTMAN_W", "printed")
+assert WVAR in ("printed", "derived")
 rho, t3, t2, mu, t1, rhop, eps = 0.275, 0.24589, 0.211, 0.210, 0.163, 0.12313, 0.002
 NB = False
 GL_X, GL_W = np.polynomial.legendre.leggauss(24)
@@ -54,7 +58,8 @@ def theta3(t, u, v):
         m = min(min(p + q * c for p, q in wlin()), 1 - 2 * b)
         return m if m >= (1 + a) / 2 else 0.0
     psi = lambda x, y: x if x >= y else 0.0
-    return max(th1(t), th1(u), th1(t + u), th1(t + u + v), w(t, u, v), w(t, v, u),
+    w2 = w(t, v, u) if WVAR == "printed" else w(u, t, v)
+    return max(th1(t), th1(u), th1(t + u), th1(t + u + v), w(t, u, v), w2,
                psi(th1(t + v), t + 2 * u + v), psi(th1(u + v), 2 * t + u + v))
 
 
@@ -111,8 +116,10 @@ def theta_segments(t, u, lo, hi):
     S += psi_segments(comp_th(u, lo, hi), 2 * t + u, 1.0)        # psi(th(u+v), 2t+u+v)
     # w(t,u,v) = psi(min(lin(v), 1-2u), (1+t)/2)
     S += psi_segments(min_segments(wlin() + [(1 - 2 * u, 0.0)], lo, hi), (1 + t) / 2, 0.0)
-    # w(t,v,u) = psi(min(lin(u), 1-2v), (1+t)/2)
-    S += psi_segments(min_segments([(min(p + q * u for p, q in wlin()), 0.0), (1.0, -2.0)], lo, hi), (1 + t) / 2, 0.0)
+    if WVAR == "printed":  # w(t,v,u) = psi(min(lin(u), 1-2v), (1+t)/2)
+        S += psi_segments(min_segments([(min(p + q * u for p, q in wlin()), 0.0), (1.0, -2.0)], lo, hi), (1 + t) / 2, 0.0)
+    else:  # w(u,t,v) = psi(min(lin(v), 1-2t), (1+u)/2)
+        S += psi_segments(min_segments(wlin() + [(1 - 2 * t, 0.0)], lo, hi), (1 + u) / 2, 0.0)
     return S
 
 
@@ -237,4 +244,4 @@ if __name__ == "__main__":
         T = time.time(); v = JOBS[name]()
         print(name, repr(v), round(time.time() - T, 1), flush=True)
         with open(out, "a") as fh:
-            fh.write(json.dumps({"name": name, "value": v, "NB": NB}) + "\n")
+            fh.write(json.dumps({"name": name, "value": v, "NB": NB, "TH": TH, "W": WVAR}) + "\n")
