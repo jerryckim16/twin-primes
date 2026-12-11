@@ -1,0 +1,14 @@
+G1 P1 +38.899520441  P2 +38.899520441 (P1-P2 +7.9e-13)  Pascadi +38.898900  P1-Pascadi +6.20e-04
+G2 P1 -5.886227834  P2 -5.886227834 (P1-P2 -1.6e-10)  Pascadi -5.886060  P1-Pascadi -1.68e-04
+G3 P1 -4.131217726  P2 -4.131217726 (P1-P2 -1.6e-10)  Pascadi -4.131060  P1-Pascadi -1.58e-04
+G4 P1 -5.201810661  P2 -5.201810661 (P1-P2 -1.6e-10)  Pascadi -5.201640  P1-Pascadi -1.71e-04
+G5 P1 +1.840269305  P2 +1.840269305 (P1-P2 +6.3e-12)  Pascadi +1.840270  P1-Pascadi -6.95e-07
+G6 P1 +0.628687878  P2 +0.628687878 (P1-P2 +0.0e+00)  Pascadi +0.628688  P1-Pascadi -1.22e-07
+G7 P1 +0.420002591  P2 +0.420002591 (P1-P2 +1.0e-11)  Pascadi +0.420003  P1-Pascadi -4.09e-07
+G8 P1 +0.913625215  P2 +0.913625215 (P1-P2 -2.5e-12)  Pascadi +0.913626  P1-Pascadi -7.85e-07
+G0 -4.097301747 (P2 -4.097301747);  G(mu) 5.841065801 (P2 5.841065801);  H2Wu 0.0182982857 (P2 0.0182982857)
+sum G1..G8 27.48284921  (Pascadi's table 27.482727)
+Pascadi's printed G's + our G(mu), H2Wu + notebook I's: C = 3.2025392  (Pascadi: 3.20254)
+our G's + notebook I's:                               C = 3.2025529
+our G's + certified I9..I15 + true I16..I21:            C in [3.2026650, 3.2026759]  (float G's)
+Pascadi's Cor. 1.4 (3.203) holds by the method: True (margin 3.2e-04);  3.20254 reproduced: False
