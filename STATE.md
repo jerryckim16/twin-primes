@@ -55,7 +55,7 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Twin upper-bound S98 (pilot §14): Pascadi's level function re-read = ours; θ = 0 interval certifiers
   (code/twinupper/certify_R_pascadi.py, certify_Gbig_pascadi.py; text-substitution copies of the audited 2023 ones):
   G1 in [38.8995188, 38.8995222], G0 in [-4.0973024, -4.0973011], G2-G4 certified; Pascadi's printed G1-G4 excluded
-  (>= 1.5e-4). Notebook formula = ours (sympy), so the gap is numerical; cause not located. Audit
+  (>= 1.5e-4; two independent discrepancies, G1 and the shared G0). Notebook formula = ours (sympy), so the gap is numerical; cause not located. Audit
   notes/twin-upper-pascadi-interval-audit-s98.md (holds with repairs; w(t2,t1,t3) redundant for t1 <= 1/4).
   Still float at θ = 0: G(mu), R5, R7, R8, J5, G6, J8, H2Wu.
 - News S98 (notes/news-2026-12-11.md): Hughes arXiv:2612.15815v1 (LWW method -> two-point Chowla with log savings; claimed;

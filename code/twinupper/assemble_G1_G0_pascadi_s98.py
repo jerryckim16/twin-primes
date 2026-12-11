@@ -28,7 +28,7 @@ if R0 is not None:
     gb = open(os.path.join(D, "certify_Gbig_pascadi.out")).read()   # certify_Gbig_pascadi.py 4000 20000
     for n, c in ((2, "rho"), (3, "tau2"), (4, "tau3")):
         m = re.search(r"G\(" + c + r"\) in \[(\S+) \+/- (\S+)\]", gb)
-        Gc = arb(m.group(1)) + arb(0, arb(m.group(2)))
+        Gc = arb(m.group(1)) + arb(0, arb(m.group(2)) + arb("1e-9"))   # F = 1 allowance on the 1/eps term (audit: <= 4e-10)
         Gn = G0 + Gc
         pv = arb(repr(PASC[f"G{n}"])) + arb(0, arb("5e-6"))   # printed to 6 significant digits
         print(f"G{n} = G0 + G({c}) in [{float(Gn.lower()):.8f}, {float(Gn.upper()):.8f}]  Pascadi {PASC[f'G{n}']} (+/- 5e-6) "

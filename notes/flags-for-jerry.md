@@ -3,7 +3,8 @@
 ## 2026-12-11 (update, Session 98) — (c) Pascadi's θ = 0 table: G₁-G₄ now interval-certified; his printed G₁-G₄ excluded; formulas agree, so the gap is numerical
 - **What changed.** A θ = 0 copy of the audited interval certifier (code/twinupper/certify_R_pascadi.py,
   certify_Gbig_pascadi.py) gives G₁ ∈ [38.8995188, 38.8995222] (printed 38.8989, excluded by ≥ 5.7e-4),
-  G₀ ∈ [−4.0973024, −4.0973011], and G₂, G₃, G₄ each excluding the printed values by ≥ 1.5e-4. Pascadi's level
+  G₀ ∈ [−4.0973024, −4.0973011], and G₂, G₃, G₄ excluding the printed values by ≥ 1.5e-4 (one shared G₀ discrepancy, seen three times; so two
+  independent discrepancies: G₁ and G₀). Pascadi's level
   function (his (5.7)-(5.8), re-read) is exactly what we use, and the notebook's G-formula is analytically identical to
   ours (sympy check), so the differences are numerical (cancelling terms of size 10³-10⁴ in the notebook). The precise
   cause is not located (the notebook was not run; its G₁ error at θ = 0 is 7 times its 2023 error).

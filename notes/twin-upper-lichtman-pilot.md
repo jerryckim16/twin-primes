@@ -471,8 +471,9 @@ the independent comparisons.
   exact-rational fallbacks); G(ρ), G(τ₂), G(τ₃) by `certify_Gbig_pascadi.py 4000 20000` (θ = 0 copy of the S94
   certifier, radii < 1e-10). So **G₀ ∈ [−4.0973024, −4.0973011]** (the auditor's third code of §13, −4.097301744, is
   inside) and **G₂ ∈ [−5.8862285, −5.8862272], G₃ ∈ [−4.1312183, −4.1312171], G₄ ∈ [−5.2018113, −5.2018100]**:
-  Pascadi's printed G₂, G₃, G₄ are excluded by ≥ 1.5e-4 (allowing ±5e-6 rounding). With G₁, every printed value of
-  his table that differs from ours is now rigorously excluded; G₅-G₈ agree with his to rounding (float, §13).
+  Pascadi's printed G₂, G₃, G₄ are excluded by ≥ 1.5e-4 (allowing ±5e-6 rounding). These share G₀ and miss by the same
+  ≈ +1.6e-4, so this is **one** discrepancy (in G₀; 2023: +1.69e-4) seen three times. So there are two independent
+  discrepancies, G₁ (−6.2e-4) and G₀ (+1.6e-4), both rigorously excluded; G₅-G₈ agree with his to rounding (float, §13).
   Output: `code/twinupper/assemble_G1_G0_pascadi_s98.out`.
 - **Labels.** G₁: Computed (interval; one rigorous program + two float programs; fresh-context audit:
   notes/twin-upper-pascadi-interval-audit-s98.md). The cause of the notebook errors: not located (formulas agree; numerical). The analytic inputs (Pascadi's Thm 5.4, Wu's H-table) are not verified.

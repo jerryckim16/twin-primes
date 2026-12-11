@@ -79,3 +79,25 @@ and the sympy line in `notebook_cancellation_s98.py` confirms it. The same formu
 3. notebook_cancellation_s98.py: source or drop PG = WP/2; relabel l. 21 as G₂; scale "rel" by Σ|terms|.
 4. Add the ≤ 1e-7 F = f = 1 reduction error to the G₁ enclosure.
 5. Pilot §14: record that w(t₂,t₁,t₃) is provably redundant for t₁ ≤ 1/4, and record the independent spot check above.
+
+## Follow-up (same auditor, after the repairs)
+**Verdict: holds.** One wording repair is needed, plus a negligible allowance.
+- **certify_Gbig_pascadi.py vs certify_Gbig_2023.py.** The diff has only four changes: the docstring, `TH = arb(0)`,
+  `LINES` reduced to {(1+t)/2, 1−3t/2}, `range(3)` → `range(len(LINES))`, and the float references. Nothing else uses
+  TH or the number of lines. `kinks()` loops over pairs of the current LINES. `piece()` needs a strict minimum, so
+  keeping the coincident lines would have raised "ambiguous piece" (and divided by b1−b2 = 0): the reduction was
+  necessary, not optional. The only kink left is t = 1/4, which lies in [µ, ρ] only. G(τ₂) is unchanged from 2023, and
+  that is correct: (1+t)/2 is the active line on [0.210, 0.211] at both θ values (the 2023 crossing is at t = 0.2336).
+  G(τ₃) changes because [µ, τ₃] crosses 0.2336. The notebook's `Gbar[l]` reduces to −log(l/µ)/ρ' + ∬(F−1), which is
+  what this code integrates. All three enclosures (radius ≤ 8e-11) contain the Program 1 floats.
+- **R0 and G0.** `R0 ∈ [0.238496 ± 9.1e-7]` (full region, no strips, 2256 s, contains the float). G0 = −log(µ/ρ')/ρ' + R0
+  (+1e-7) ∈ [−4.097302359, −4.097301114]. This is the reduction in lichtman2023_Gn.py. It contains −4.0973017362
+  (my recomputation from the R0 midpoint), the S97 programs' −4.097301747, and the S97 third code's −4.097301744.
+  The 1e-7 allowance is generous: G0's 1/ε terms total ≈ 267 + 1100 ≈ 1.4e3, times δ = 2.8e-12, which is ≤ 4e-9.
+- **Assembly.** Re-running it reproduces `assemble_G1_G0_pascadi_s98.out` byte for byte. The regex parsing,
+  G_n = G0 + G(c_n) (notebook `G2=G0+Gbar[R]` etc.) and the ±5e-6 (G₂-G₄) and ±5e-5 (G₁) rounding allowances are all
+  correct. The gaps are 1.62e-4, 1.52e-4 and 1.65e-4 against radii of about 6e-7, so the exclusions are robust.
+  Minor: G(c) has a 1/ε term (log(c/µ)/ε ≤ 135) with no F = 1 allowance; it is ≤ 4e-10 and should be added for form.
+- **Wording repair.** G₂, G₃ and G₄ share G₀, and all three miss by the same amount, about +1.6e-4 (Pascadi minus ours). That is one
+  discrepancy, located in G₀ (2023: +1.69e-4), seen three times; it is not three independent exclusions. Say
+  "Pascadi's printed G₁ and G₀-based G₂-G₄ are excluded (two independent discrepancies: G₁ −6.2e-4, G₀ +1.6e-4)".
