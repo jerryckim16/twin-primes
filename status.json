@@ -13,8 +13,8 @@
  },
  "results": [
   {
-   "label": "Computed (float64, two programs; not interval-certified) + fresh-context audit",
-   "text": "Session 97 (twin upper-bound pilot, Pascadi arXiv:2505.00653v2, proof of Cor. 1.4: Lichtman's 2023 computation with theta = 0 and one typo fixed): G1..G8, G(mu), H2Wu recomputed by two float programs agreeing to 2e-10. G5-G8 match Pascadi's table; G2-G4 are lower by about 1.7e-4 (the same G0 shift as Lichtman's notebook); G1 is higher by 6.2e-4 (cause not located). With the certified theta-independent I's, the method gives C in about [3.20267, 3.20268] (G's float), not 3.20254, so Pascadi's stated 3.203 still holds (margin about 3e-4). Unrefereed preprint; not a new bound; needs outside expert review (low priority).",
+   "label": "Computed (float64, two programs; G0 also by a third independent code; not interval-certified) + fresh-context audit (holds with wording repairs)",
+   "text": "Session 97 (twin upper-bound pilot, Pascadi arXiv:2505.00653v2, proof of Cor. 1.4: Lichtman's 2023 computation with theta = 0 and one typo fixed): G1..G8, G(mu), H2Wu recomputed by two float programs agreeing to 2e-10. G5-G8 match Pascadi's table; G2-G4 are lower by about 1.7e-4 (the same G0 shift as Lichtman's notebook); G1 is higher by 6.2e-4 (cause not located). With the certified theta-independent I's, the method gives C in about [3.20267, 3.20268] (G's float), not 3.20254 (the gap mostly from Lichtman's inherited I-terms), so Pascadi's stated 3.203 still holds (margin about 3e-4). Unrefereed preprint; not a new bound; needs outside expert review (low priority).",
    "where": "notes/twin-upper-lichtman-pilot.md Sec. 13; notes/twin-upper-pascadi-audit-s97.md; code/twinupper/pascadi2025_Gn.py, pascadi2025_assemble.py/.out, pascadi2025_p2/"
   },
   {

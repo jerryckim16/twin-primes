@@ -1,5 +1,21 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-10 (update, Session 97) — (c) Pascadi's 3.203 (θ = 0 variant of Lichtman 2023): printed 3.20254 not reproduced; 3.203 holds
+- **What.** Pascadi (arXiv:2505.00653v2, proof of Cor. 1.4, p. 32) reruns Lichtman's 2023 computation with θ = 0 and
+  one typo fixed, printing new G₁..G₈ and π₂(x) ≤ 3.20254 Π₂(x) (stated 3.203). Two float programs (agreeing to 2e-10)
+  give: G₅-G₈ as printed; G₂-G₄ lower by ≈ 1.7e-4 (the same G₀ shift as Lichtman's 2023 notebook; G₀ confirmed by a
+  third independent code); G₁ higher by 6.2e-4 (cause **not located**; no reading of the level function reproduces it).
+  With the certified θ-free I-terms (S92, S96) the method gives **C ≈ 3.20267** ([3.2026650, 3.2026759], float G's).
+- **So.** His stated 3.203 holds by his method (margin ≈ 3.2e-4); the printed 3.20254 is ≈ 1.3e-4 too low, mostly
+  because of Lichtman's notebook I-terms that Pascadi inherited (+1.1e-4), plus +1.4e-5 from the G's.
+- **Checked.** Two programs (code/twinupper/pascadi2025_Gn.py, pascadi2025_p2/); fresh-context audit
+  (notes/twin-upper-pascadi-audit-s97.md): holds with wording repairs, no computational error.
+- **Not checked.** G₁ by a third code; interval versions at θ = 0; Pascadi's analytic input (his Thm 5.4); that he
+  kept the parameters (7.12) is inferred, not stated.
+- **Why it might matter.** Very little: a 4th-decimal correction to an unrefereed preprint, in the safe direction for
+  his theorem. Not a new bound; nothing about twin-prime existence; the twin prime conjecture is open. Evidence label:
+  Computed (float); needs outside expert review (low priority). Notes: notes/twin-upper-lichtman-pilot.md §13.
+
 ## 2026-12-10 (update, Session 96) — (c) Lichtman 2023 preprint: every input of (7.13) now interval-certified; C ∈ [3.2290484, 3.2290611]
 - **What changed.** The last float inputs are now enclosed (notes/twin-upper-lichtman-pilot.md §12): the 2D terms
   J5, G6, J8, H₂^Wu (exact reduction to elementary 1D integrals, Arb's rigorous integrator; radii < 1e-18) and

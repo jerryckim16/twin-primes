@@ -1,5 +1,2343 @@
 # Research log
 
+## 2026-12-10 - Session 97 (7:34 PM CT paper run of 10 Dec, started on time 01:34 UTC 11 Dec; no wait, no other run active): Paper run: Pascadi's twin upper-bound constant (theta = 0 variant of Lichtman 2023) recomputed by two programs: about 3.20267, not the printed 3.20254; his stated 3.203 holds
+
+- R
+- e
+- c
+- o
+- m
+- p
+- u
+- t
+- e
+- d
+-  
+- t
+- h
+- e
+-  
+- G
+- -
+- i
+- n
+- t
+- e
+- g
+- r
+- a
+- l
+- s
+-  
+- b
+- e
+- h
+- i
+- n
+- d
+-  
+- P
+- a
+- s
+- c
+- a
+- d
+- i
+- '
+- s
+-  
+- 3
+- .
+- 2
+- 0
+- 3
+-  
+- (
+- a
+- r
+- X
+- i
+- v
+- :
+- 2
+- 5
+- 0
+- 5
+- .
+- 0
+- 0
+- 6
+- 5
+- 3
+- v
+- 2
+- ,
+-  
+- C
+- o
+- r
+- .
+-  
+- 1
+- .
+- 4
+- :
+-  
+- L
+- i
+- c
+- h
+- t
+- m
+- a
+- n
+- '
+- s
+-  
+- 2
+- 0
+- 2
+- 3
+-  
+- c
+- o
+- m
+- p
+- u
+- t
+- a
+- t
+- i
+- o
+- n
+-  
+- w
+- i
+- t
+- h
+-  
+- t
+- h
+- e
+- t
+- a
+-  
+- =
+-  
+- 0
+-  
+- a
+- n
+- d
+-  
+- o
+- n
+- e
+-  
+- t
+- y
+- p
+- o
+-  
+- f
+- i
+- x
+- e
+- d
+- )
+-  
+- w
+- i
+- t
+- h
+-  
+- b
+- o
+- t
+- h
+-  
+- f
+- l
+- o
+- a
+- t
+-  
+- p
+- r
+- o
+- g
+- r
+- a
+- m
+- s
+-  
+- a
+- d
+- a
+- p
+- t
+- e
+- d
+-  
+- t
+- o
+-  
+- t
+- h
+- e
+- t
+- a
+-  
+- =
+-  
+- 0
+- ;
+-  
+- t
+- h
+- e
+- y
+-  
+- a
+- g
+- r
+- e
+- e
+-  
+- t
+- o
+-  
+- 2
+- e
+- -
+- 1
+- 0
+- .
+-  
+- G
+- 5
+- -
+- G
+- 8
+-  
+- m
+- a
+- t
+- c
+- h
+-  
+- h
+- i
+- s
+-  
+- t
+- a
+- b
+- l
+- e
+- ;
+-  
+- G
+- 2
+- -
+- G
+- 4
+-  
+- a
+- r
+- e
+-  
+- l
+- o
+- w
+- e
+- r
+-  
+- b
+- y
+-  
+- a
+- b
+- o
+- u
+- t
+-  
+- 1
+- .
+- 7
+- e
+- -
+- 4
+-  
+- (
+- t
+- h
+- e
+-  
+- s
+- a
+- m
+- e
+-  
+- G
+- 0
+-  
+- s
+- h
+- i
+- f
+- t
+-  
+- a
+- s
+-  
+- L
+- i
+- c
+- h
+- t
+- m
+- a
+- n
+- '
+- s
+-  
+- n
+- o
+- t
+- e
+- b
+- o
+- o
+- k
+- ;
+-  
+- G
+- 0
+-  
+- c
+- o
+- n
+- f
+- i
+- r
+- m
+- e
+- d
+-  
+- b
+- y
+-  
+- t
+- h
+- e
+-  
+- a
+- u
+- d
+- i
+- t
+- o
+- r
+- '
+- s
+-  
+- o
+- w
+- n
+-  
+- t
+- h
+- i
+- r
+- d
+-  
+- c
+- o
+- d
+- e
+- )
+- ;
+-  
+- G
+- 1
+-  
+- i
+- s
+-  
+- h
+- i
+- g
+- h
+- e
+- r
+-  
+- b
+- y
+-  
+- 6
+- .
+- 2
+- e
+- -
+- 4
+- ,
+-  
+- a
+- n
+- d
+-  
+- n
+- o
+-  
+- r
+- e
+- a
+- d
+- i
+- n
+- g
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- l
+- e
+- v
+- e
+- l
+-  
+- f
+- u
+- n
+- c
+- t
+- i
+- o
+- n
+-  
+- r
+- e
+- p
+- r
+- o
+- d
+- u
+- c
+- e
+- s
+-  
+- h
+- i
+- s
+-  
+- v
+- a
+- l
+- u
+- e
+- .
+-  
+- W
+- i
+- t
+- h
+-  
+- t
+- h
+- e
+-  
+- c
+- e
+- r
+- t
+- i
+- f
+- i
+- e
+- d
+-  
+- t
+- h
+- e
+- t
+- a
+- -
+- f
+- r
+- e
+- e
+-  
+- I
+- -
+- t
+- e
+- r
+- m
+- s
+-  
+- t
+- h
+- e
+-  
+- m
+- e
+- t
+- h
+- o
+- d
+-  
+- g
+- i
+- v
+- e
+- s
+-  
+- C
+-  
+- i
+- n
+-  
+- [
+- 3
+- .
+- 2
+- 0
+- 2
+- 6
+- 6
+- 5
+- 0
+- ,
+-  
+- 3
+- .
+- 2
+- 0
+- 2
+- 6
+- 7
+- 5
+- 9
+- ]
+-  
+- (
+- f
+- l
+- o
+- a
+- t
+-  
+- G
+- '
+- s
+- )
+- :
+-  
+- h
+- i
+- s
+-  
+- 3
+- .
+- 2
+- 0
+- 3
+-  
+- h
+- o
+- l
+- d
+- s
+-  
+- w
+- i
+- t
+- h
+-  
+- m
+- a
+- r
+- g
+- i
+- n
+-  
+- a
+- b
+- o
+- u
+- t
+-  
+- 3
+- e
+- -
+- 4
+- ,
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- p
+- r
+- i
+- n
+- t
+- e
+- d
+-  
+- 3
+- .
+- 2
+- 0
+- 2
+- 5
+- 4
+-  
+- i
+- s
+-  
+- l
+- o
+- w
+-  
+- m
+- o
+- s
+- t
+- l
+- y
+-  
+- b
+- e
+- c
+- a
+- u
+- s
+- e
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- i
+- n
+- h
+- e
+- r
+- i
+- t
+- e
+- d
+-  
+- I
+- -
+- t
+- e
+- r
+- m
+- s
+- .
+-  
+- P
+- a
+- p
+- e
+- r
+-  
+- r
+- u
+- n
+- :
+-  
+- n
+- o
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- b
+- u
+- m
+- p
+-  
+- (
+- w
+- e
+- e
+- k
+- l
+- y
+-  
+- l
+- i
+- m
+- i
+- t
+- )
+- ;
+-  
+- l
+- o
+- g
+-  
+- m
+- e
+- r
+- g
+- e
+-  
+- o
+- f
+-  
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+- s
+-  
+- 7
+- 6
+- -
+- 7
+- 8
+- ;
+-  
+- s
+- t
+- a
+- t
+- u
+- s
+- .
+- j
+- s
+- o
+- n
+- ,
+-  
+- R
+- E
+- A
+- D
+- M
+- E
+- ,
+-  
+- f
+- l
+- a
+- g
+- s
+- ;
+-  
+- s
+- i
+- t
+- e
+-  
+- r
+- e
+- b
+- u
+- i
+- l
+- t
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ;
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 7
+- 6
+-  
+- (
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- ,
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+- )
+- ;
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- i
+- t
+- s
+-  
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- a
+- r
+- e
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- b
+- y
+-  
+- u
+- s
+- )
+- .
+
+Flag for Jerry: (c) updated: Pascadi's theta = 0 variant: printed 3.20254 not reproduced (about 3.20267 by the method); stated 3.203 holds; float, audited; needs outside expert review (low priority); not a new bound
+
+Parity attempt: none this run (parity share paused until the 14 Dec review)
+
+Explored: none this run (this week's remaining exploration slot left unused)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- a
+- n
+- d
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- u
+- s
+- e
+- d
+-  
+- f
+- o
+- r
+-  
+- t
+- h
+- e
+-  
+- a
+- u
+- d
+- i
+- t
+- )
+- .
+-  
+- T
+- h
+- e
+-  
+- c
+- a
+- u
+- s
+- e
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- G
+- 1
+-  
+- g
+- a
+- p
+-  
+- w
+- a
+- s
+-  
+- n
+- o
+- t
+-  
+- l
+- o
+- c
+- a
+- t
+- e
+- d
+-  
+- (
+- w
+- -
+- t
+- e
+- r
+- m
+-  
+- r
+- e
+- a
+- d
+- i
+- n
+- g
+- s
+- ,
+-  
+- d
+- r
+- o
+- p
+- -
+- o
+- n
+- e
+- -
+- t
+- e
+- r
+- m
+-  
+- a
+- n
+- d
+-  
+- k
+- e
+- e
+- p
+- i
+- n
+- g
+-  
+- m
+- u
+- 0
+-  
+- =
+-  
+- 2
+- 5
+- /
+- 1
+- 0
+- 7
+-  
+- a
+- l
+- l
+-  
+- f
+- a
+- i
+- l
+- )
+- ;
+-  
+- G
+- 1
+-  
+- h
+- a
+- s
+-  
+- n
+- o
+- t
+-  
+- b
+- e
+- e
+- n
+-  
+- c
+- h
+- e
+- c
+- k
+- e
+- d
+-  
+- b
+- y
+-  
+- a
+-  
+- t
+- h
+- i
+- r
+- d
+-  
+- c
+- o
+- d
+- e
+- .
+-  
+- T
+- h
+- e
+-  
+- t
+- h
+- e
+- t
+- a
+-  
+- =
+-  
+- 0
+-  
+- v
+- a
+- l
+- u
+- e
+- s
+-  
+- a
+- r
+- e
+-  
+- f
+- l
+- o
+- a
+- t
+-  
+- o
+- n
+- l
+- y
+-  
+- (
+- n
+- o
+-  
+- i
+- n
+- t
+- e
+- r
+- v
+- a
+- l
+-  
+- v
+- e
+- r
+- s
+- i
+- o
+- n
+- s
+- )
+- .
+-  
+- N
+- o
+-  
+- n
+- e
+- w
+- s
+-  
+- s
+- e
+- a
+- r
+- c
+- h
+-  
+- (
+- n
+- o
+- t
+-  
+- t
+- h
+- e
+-  
+- 3
+- :
+- 3
+- 4
+-  
+- A
+- M
+-  
+- r
+- u
+- n
+- )
+- .
+
+Next: 14 Dec review (3:34 AM CT run of Mon 14 Dec): decide the twin upper-bound line (2023 pilot complete; Pascadi float check done), close or keep the model-problem line, paper-run frequency. No main-paper bump before 14 Dec. Next paper run: log merge of Sessions 79-81.
+
+## 2026-12-10 - Session 96 (3:34 AM CT research run of 10 Dec, started on time 09:34 UTC; no wait, no other run active): Research run: Lichtman's 2023 twin upper-bound constant now fully interval-certified by its own method: C in [3.2290484, 3.2290611]
+
+- C
+- e
+- r
+- t
+- i
+- f
+- i
+- e
+- d
+-  
+- t
+- h
+- e
+-  
+- l
+- a
+- s
+- t
+-  
+- f
+- l
+- o
+- a
+- t
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- o
+- f
+-  
+- (
+- 7
+- .
+- 1
+- 3
+- )
+-  
+- i
+- n
+-  
+- L
+- i
+- c
+- h
+- t
+- m
+- a
+- n
+- '
+- s
+-  
+- 2
+- 0
+- 2
+- 3
+-  
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- .
+-  
+- T
+- h
+- e
+-  
+- 2
+- D
+-  
+- t
+- e
+- r
+- m
+- s
+-  
+- J
+- 5
+- ,
+-  
+- G
+- 6
+- ,
+-  
+- J
+- 8
+- ,
+-  
+- H
+- 2
+- W
+- u
+-  
+- r
+- e
+- d
+- u
+- c
+- e
+-  
+- e
+- x
+- a
+- c
+- t
+- l
+- y
+-  
+- t
+- o
+-  
+- e
+- l
+- e
+- m
+- e
+- n
+- t
+- a
+- r
+- y
+-  
+- o
+- n
+- e
+- -
+- d
+- i
+- m
+- e
+- n
+- s
+- i
+- o
+- n
+- a
+- l
+-  
+- i
+- n
+- t
+- e
+- g
+- r
+- a
+- l
+- s
+-  
+- (
+- t
+- h
+- e
+-  
+- F
+- -
+- a
+- r
+- g
+- u
+- m
+- e
+- n
+- t
+-  
+- s
+- t
+- a
+- y
+- s
+-  
+- b
+- e
+- l
+- o
+- w
+-  
+- 2
+- .
+- 2
+- 1
+- ,
+-  
+- w
+- h
+- e
+- r
+- e
+-  
+- F
+-  
+- =
+-  
+- 2
+- e
+- ^
+- g
+- a
+- m
+- m
+- a
+- /
+- s
+- )
+-  
+- a
+- n
+- d
+-  
+- w
+- e
+- r
+- e
+-  
+- e
+- n
+- c
+- l
+- o
+- s
+- e
+- d
+-  
+- b
+- y
+-  
+- A
+- r
+- b
+- '
+- s
+-  
+- r
+- i
+- g
+- o
+- r
+- o
+- u
+- s
+-  
+- i
+- n
+- t
+- e
+- g
+- r
+- a
+- t
+- o
+- r
+-  
+- t
+- o
+-  
+- r
+- a
+- d
+- i
+- u
+- s
+-  
+- <
+-  
+- 1
+- e
+- -
+- 1
+- 8
+- .
+-  
+- I
+- 9
+- .
+- .
+- I
+- 1
+- 5
+-  
+- w
+- e
+- r
+- e
+-  
+- e
+- n
+- c
+- l
+- o
+- s
+- e
+- d
+-  
+- (
+- r
+- a
+- d
+- i
+- u
+- s
+-  
+- <
+-  
+- 2
+- .
+- 5
+- e
+- -
+- 9
+- )
+-  
+- b
+- y
+-  
+- a
+-  
+- n
+- e
+- w
+-  
+- p
+- r
+- o
+- g
+- r
+- a
+- m
+- :
+-  
+- a
+-  
+- r
+- i
+- g
+- o
+- r
+- o
+- u
+- s
+-  
+- B
+- u
+- c
+- h
+- s
+- t
+- a
+- b
+-  
+- t
+- a
+- b
+- l
+- e
+- ,
+-  
+- e
+- x
+- a
+- c
+- t
+-  
+- u
+- -
+- i
+- n
+- t
+- e
+- g
+- r
+- a
+- t
+- i
+- o
+- n
+- ,
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- a
+- u
+- d
+- i
+- t
+- e
+- d
+-  
+- p
+- o
+- l
+- y
+- g
+- o
+- n
+-  
+- m
+- i
+- d
+- p
+- o
+- i
+- n
+- t
+-  
+- r
+- u
+- l
+- e
+- ;
+-  
+- f
+- i
+- v
+- e
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- n
+- o
+- t
+- e
+- b
+- o
+- o
+- k
+- '
+- s
+-  
+- s
+- e
+- v
+- e
+- n
+-  
+- I
+- '
+- s
+-  
+- a
+- r
+- e
+-  
+- e
+- x
+- c
+- l
+- u
+- d
+- e
+- d
+-  
+- a
+- n
+- d
+-  
+- i
+- t
+- s
+-  
+- s
+- u
+- m
+-  
+- i
+- s
+-  
+- l
+- o
+- w
+-  
+- b
+- y
+-  
+- 4
+- e
+- -
+- 7
+- .
+-  
+- W
+- i
+- t
+- h
+-  
+- e
+- v
+- e
+- r
+- y
+-  
+- i
+- n
+- p
+- u
+- t
+-  
+- a
+- n
+-  
+- i
+- n
+- t
+- e
+- r
+- v
+- a
+- l
+- ,
+-  
+- t
+- h
+- e
+-  
+- m
+- e
+- t
+- h
+- o
+- d
+-  
+- g
+- i
+- v
+- e
+- s
+-  
+- C
+-  
+- i
+- n
+-  
+- [
+- 3
+- .
+- 2
+- 2
+- 9
+- 0
+- 4
+- 8
+- 4
+- ,
+-  
+- 3
+- .
+- 2
+- 2
+- 9
+- 0
+- 6
+- 1
+- 1
+- ]
+-  
+- (
+- >
+-  
+- 3
+- .
+- 2
+- 2
+- 9
+- 0
+-  
+- c
+- e
+- r
+- t
+- i
+- f
+- i
+- e
+- d
+- ;
+-  
+- t
+- h
+- e
+-  
+- e
+- a
+- r
+- l
+- i
+- e
+- r
+-  
+- f
+- l
+- o
+- a
+- t
+- -
+- b
+- a
+- s
+- e
+- d
+-  
+- l
+- o
+- w
+- e
+- r
+-  
+- b
+- o
+- u
+- n
+- d
+-  
+- 3
+- .
+- 2
+- 2
+- 9
+- 0
+- 4
+- 9
+-  
+- b
+- e
+- c
+- o
+- m
+- e
+- s
+-  
+- 3
+- .
+- 2
+- 2
+- 9
+- 0
+- 4
+- 8
+- )
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ;
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 7
+- 6
+-  
+- (
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- ,
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+- )
+- ;
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- i
+- t
+- s
+-  
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- a
+- r
+- e
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- b
+- y
+-  
+- u
+- s
+- )
+- .
+
+Flag for Jerry: (c) updated: Lichtman 2023 preprint: all inputs of (7.13) interval-certified, C in [3.2290484, 3.2290611] by its own method (stated 3.2290); audited; needs outside expert review (low priority); not a new bound
+
+Parity attempt: none this run (parity share paused until the 14 Dec review)
+
+Explored: none this run (this week's remaining exploration slot left unused)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- a
+- n
+- d
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- u
+- s
+- e
+- d
+-  
+- f
+- o
+- r
+-  
+- t
+- h
+- e
+-  
+- c
+- o
+- m
+- p
+- u
+- t
+- a
+- t
+- i
+- o
+- n
+-  
+- a
+- u
+- d
+- i
+- t
+- )
+- .
+-  
+- T
+- h
+- e
+-  
+- f
+- o
+- u
+- r
+- -
+- p
+- r
+- i
+- m
+- e
+-  
+- d
+- e
+- l
+- t
+- a
+-  
+- e
+- n
+- c
+- l
+- o
+- s
+- u
+- r
+- e
+-  
+- (
+- S
+- 9
+- 2
+-  
+- e
+- n
+- g
+- i
+- n
+- e
+- ,
+-  
+- a
+- t
+-  
+- i
+- t
+- s
+-  
+- 3
+- e
+- 6
+- -
+- b
+- o
+- x
+-  
+- m
+- e
+- m
+- o
+- r
+- y
+-  
+- c
+- a
+- p
+- )
+-  
+- n
+- o
+- w
+-  
+- d
+- o
+- m
+- i
+- n
+- a
+- t
+- e
+- s
+-  
+- t
+- h
+- e
+-  
+- w
+- i
+- d
+- t
+- h
+-  
+- o
+- f
+-  
+- C
+-  
+- (
+- a
+- b
+- o
+- u
+- t
+-  
+- 1
+- .
+- 3
+- e
+- -
+- 5
+- )
+- ;
+-  
+- n
+- o
+- t
+-  
+- t
+- i
+- g
+- h
+- t
+- e
+- n
+- e
+- d
+- .
+-  
+- N
+- e
+- w
+- s
+-  
+- s
+- e
+- a
+- r
+- c
+- h
+-  
+- (
+- h
+- e
+- l
+- p
+- e
+- r
+- )
+- :
+-  
+- n
+- o
+- t
+- h
+- i
+- n
+- g
+-  
+- n
+- e
+- w
+- .
+
+Next: 14 Dec review (3:34 AM CT run of Mon 14 Dec): decide the twin upper-bound line (the 2023 pilot is now complete; candidates: Pascadi's 3.203, or a write-up), close or keep the model-problem line, paper-run frequency. No main-paper bump before 14 Dec. Tonight's paper run: records, log merge of Sessions 76-78, site.
+
 ## 2026-12-09 - Session 95 (7:34 PM CT paper run of 9 Dec, started on time 01:34 UTC 10 Dec; no wait, no other run active): Paper run: every three-dimensional G-term of Lichtman's 2023 twin upper-bound preprint now interval-certified (G1, G7 fully); records and log merge
 
 - E
@@ -19994,972 +22332,31 @@ Did not work or is blocked:
 
 Next: Paper runs of 4-6 Dec: records and site only (no main-paper bump before Mon 7 Dec). Weekly review Mon 7 Dec 3:34 AM CT: decide on the 176 check (pilot says eq. (66) is 1-2 runs), the twin re-tune of card M, and whether the parity share moves to model problems or checking claimed results.
 
-## 2026-12-04 - Session 78 (7:34 PM CT paper run of 3 Dec, started on time 01:34 UTC 4 Dec; no wait, no other run active): Paper run: parity route card L (Mauduit-Rivat carry propagation) located; claimed bound 182 -> 176 in status.json and README (Song-Yue, Claimed, flagged); records and site (no paper bump this week); log merge of 23 Nov
+## 2026-12-03 - Daily summary of Sessions 76-78 (3 Dec; full entries in log/archive-2026-12-03.json): Paper run: parity route card L (Mauduit-Rivat carry propagation) located; claimed bound 182 -> 176 in status.json and README (Song-Yue, Claimed, flagged); records and site (no paper bump this week); log merge of 23 Nov; Research run: parity route card K (random multiplicative functions, derandomization at the vertex lambda) located; k = 50 GEH pilot scan (no-go, Heuristic); 176 claim spot checks (no error found); Research run: new claimed bound H_1 <= 176 (Song-Yue arXiv:2612.03693, flagged; tuple checked only); parity route card J (exponent extrapolation of Bombieri's sieve) located; H_2/GEH k = 50 literature check; learning exploration (dead end)
 
-- P
-- a
-- r
-- i
-- t
-- y
--  
-- r
-- o
-- u
-- t
-- e
--  
-- c
-- a
-- r
-- d
--  
-- L
--  
-- w
-- r
-- i
-- t
-- t
-- e
-- n
--  
-- b
-- y
--  
-- a
--  
-- h
-- e
-- l
-- p
-- e
-- r
--  
-- a
-- n
-- d
--  
-- a
-- d
-- v
-- e
-- r
-- s
-- a
-- r
-- i
-- a
-- l
-- l
-- y
--  
-- a
-- u
-- d
-- i
-- t
-- e
-- d
--  
-- i
-- n
--  
-- f
-- r
-- e
-- s
-- h
--  
-- c
-- o
-- n
-- t
-- e
-- x
-- t
--  
-- (
-- 2
--  
-- e
-- r
-- r
-- o
-- r
-- s
-- ,
--  
-- 5
--  
-- g
-- a
-- p
-- s
-- ,
--  
-- 2
--  
-- o
-- v
-- e
-- r
-- s
-- t
-- a
-- t
-- e
-- m
-- e
-- n
-- t
-- s
-- ,
--  
-- 7
--  
-- s
-- l
-- i
-- p
-- s
-- ,
--  
-- 2
--  
-- s
-- t
-- y
-- l
-- e
-- ;
--  
-- a
-- l
-- l
--  
-- a
-- p
-- p
-- l
-- i
-- e
-- d
-- )
-- ;
--  
-- i
-- t
-- s
--  
-- s
-- c
-- r
-- i
-- p
-- t
--  
-- g
-- i
-- v
-- e
-- s
--  
-- 2
-- 2
--  
-- P
-- A
-- S
-- S
--  
-- w
-- i
-- t
-- h
--  
-- t
-- h
-- e
--  
-- 8
--  
-- n
-- e
-- g
-- a
-- t
-- i
-- v
-- e
--  
-- c
-- o
-- n
-- t
-- r
-- o
-- l
-- s
--  
-- f
-- a
-- i
-- l
-- i
-- n
-- g
--  
-- a
-- s
--  
-- d
-- e
-- s
-- i
-- g
-- n
-- e
-- d
--  
-- (
-- a
-- b
-- o
-- u
-- t
--  
-- 2
-- 0
--  
-- s
-- ;
--  
-- r
-- e
-- -
-- r
-- u
-- n
--  
-- b
-- y
--  
-- t
-- h
-- e
--  
-- a
-- u
-- d
-- i
-- t
-- o
-- r
-- ,
--  
-- i
-- d
-- e
-- n
-- t
-- i
-- c
-- a
-- l
-- )
-- .
--  
-- T
-- h
-- e
--  
-- m
-- a
-- i
-- n
--  
-- s
-- e
-- s
-- s
-- i
-- o
-- n
--  
-- r
-- e
-- c
-- o
-- m
-- p
-- u
-- t
-- e
-- d
--  
-- i
-- n
-- d
-- e
-- p
-- e
-- n
-- d
-- e
-- n
-- t
-- l
-- y
--  
-- t
-- h
-- e
--  
-- T
-- h
-- u
-- e
-- -
-- M
-- o
-- r
-- s
-- e
--  
-- s
-- u
-- m
-- s
--  
-- s
-- u
-- m
-- _
-- {
-- n
-- <
-- 2
-- ^
-- K
-- }
--  
-- t
-- (
-- n
-- )
-- t
-- (
-- n
-- +
-- 2
-- )
--  
-- f
-- o
-- r
--  
-- K
--  
-- =
--  
-- 4
-- .
-- .
-- 2
-- 0
--  
-- (
-- e
-- q
-- u
-- a
-- l
--  
-- t
-- o
--  
-- -
-- (
-- 2
-- ^
-- K
--  
-- -
--  
-- 4
-- (
-- -
-- 1
-- )
-- ^
-- K
-- )
-- /
-- 3
-- )
--  
-- a
-- n
-- d
--  
-- s
-- u
-- m
-- _
-- {
-- p
-- <
-- 1
-- e
-- 7
-- }
--  
-- t
-- (
-- p
-- )
-- t
-- (
-- p
-- +
-- 2
-- )
-- /
-- p
-- i
-- (
-- x
-- )
--  
-- =
--  
-- -
-- 0
-- .
-- 3
-- 3
-- 3
-- 2
-- 2
-- .
--  
-- R
-- e
-- c
-- o
-- r
-- d
-- s
-- :
--  
-- t
-- h
-- e
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- n
-- u
-- m
-- b
-- e
-- r
--  
-- i
-- s
--  
-- n
-- o
-- w
--  
-- 1
-- 7
-- 6
--  
-- e
-- v
-- e
-- r
-- y
-- w
-- h
-- e
-- r
-- e
--  
-- (
-- S
-- o
-- n
-- g
-- -
-- Y
-- u
-- e
--  
-- a
-- r
-- X
-- i
-- v
-- :
-- 2
-- 6
-- 1
-- 2
-- .
-- 0
-- 3
-- 6
-- 9
-- 3
-- v
-- 1
-- ,
--  
-- C
-- l
-- a
-- i
-- m
-- e
-- d
-- ,
--  
-- n
-- e
-- e
-- d
-- s
--  
-- o
-- u
-- t
-- s
-- i
-- d
-- e
--  
-- e
-- x
-- p
-- e
-- r
-- t
--  
-- r
-- e
-- v
-- i
-- e
-- w
-- )
-- ;
--  
-- c
-- a
-- r
-- d
-- s
--  
-- J
-- ,
--  
-- K
-- ,
--  
-- L
--  
-- a
-- n
-- d
--  
-- t
-- h
-- e
--  
-- k
--  
-- =
--  
-- 5
-- 0
--  
-- G
-- E
-- H
--  
-- p
-- i
-- l
-- o
-- t
--  
-- w
-- e
-- r
-- e
--  
-- a
-- d
-- d
-- e
-- d
--  
-- t
-- o
--  
-- s
-- t
-- a
-- t
-- u
-- s
-- .
-- j
-- s
-- o
-- n
-- ;
--  
-- S
-- e
-- s
-- s
-- i
-- o
-- n
-- s
--  
-- 4
-- 6
-- -
-- 4
-- 9
--  
-- w
-- e
-- r
-- e
--  
-- m
-- e
-- r
-- g
-- e
-- d
--  
-- i
-- n
-- t
-- o
--  
-- a
--  
-- d
-- a
-- i
-- l
-- y
--  
-- s
-- u
-- m
-- m
-- a
-- r
-- y
--  
-- (
-- l
-- o
-- g
-- /
-- a
-- r
-- c
-- h
-- i
-- v
-- e
-- -
-- 2
-- 0
-- 2
-- 6
-- -
-- 1
-- 1
-- -
-- 2
-- 3
-- .
-- j
-- s
-- o
-- n
-- )
-- ;
--  
-- s
-- i
-- t
-- e
--  
-- r
-- e
-- b
-- u
-- i
-- l
-- t
-- .
--  
-- N
-- o
--  
-- p
-- a
-- p
-- e
-- r
--  
-- b
-- u
-- m
-- p
--  
-- (
-- w
-- e
-- e
-- k
-- l
-- y
--  
-- r
-- u
-- l
-- e
-- :
--  
-- m
-- a
-- i
-- n
--  
-- p
-- a
-- p
-- e
-- r
--  
-- s
-- t
-- a
-- y
-- s
--  
-- v
-- 0
-- .
-- 5
-- 8
--  
-- u
-- n
-- t
-- i
-- l
--  
-- M
-- o
-- n
--  
-- 7
--  
-- D
-- e
-- c
-- ;
--  
-- s
-- m
-- a
-- l
-- l
-- -
-- r
-- e
-- s
-- u
-- l
-- t
-- s
--  
-- p
-- a
-- p
-- e
-- r
-- s
--  
-- f
-- r
-- o
-- z
-- e
-- n
-- )
-- .
--  
-- B
-- o
-- u
-- n
-- d
-- s
-- :
--  
-- e
-- s
-- t
-- a
-- b
-- l
-- i
-- s
-- h
-- e
-- d
--  
-- 2
-- 4
-- 6
-- ;
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- 1
-- 7
-- 6
--  
-- (
-- p
-- r
-- e
-- p
-- r
-- i
-- n
-- t
-- ,
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
-- )
-- ;
--  
-- p
-- r
-- o
-- j
-- e
-- c
-- t
--  
-- 2
-- 3
-- 6
--  
-- c
-- o
-- n
-- d
-- i
-- t
-- i
-- o
-- n
-- a
-- l
--  
-- (
-- i
-- t
-- s
--  
-- a
-- n
-- a
-- l
-- y
-- t
-- i
-- c
--  
-- i
-- n
-- p
-- u
-- t
-- s
--  
-- a
-- r
-- e
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
--  
-- b
-- y
--  
-- u
-- s
-- )
-- .
+- Session 78: Paper run: parity route card L (Mauduit-Rivat carry propagation) located; claimed bound 182 -> 176 in status.json and README (Song-Yue, Claimed, flagged); records and site (no paper bump this week); log merge of 23 Nov.
+- Session 77: Research run: parity route card K (random multiplicative functions, derandomization at the vertex lambda) located; k = 50 GEH pilot scan (no-go, Heuristic); 176 claim spot checks (no error found).
+- Session 76: Research run: new claimed bound H_1 <= 176 (Song-Yue arXiv:2612.03693, flagged; tuple checked only); parity route card J (exponent extrapolation of Bombieri's sieve) located; H_2/GEH k = 50 literature check; learning exploration (dead end).
 
-Flag for Jerry: No new flag. Flag (f) of 3 Dec (Song-Yue 176) unchanged: Claimed, needs outside expert review.
+Flag for Jerry: Session 78: No new flag. Flag (f) of 3 Dec (Song-Yue 176) unchanged: Claimed, needs outside expert review. | Session 77: FLAG (f) updated: Song-Yue arXiv:2612.03693v1 (claimed H_1 <= 176): Thm 4.1 arithmetic and Lemma 6.3 also check out; still Claimed, needs outside expert review. | Session 76: FLAG (f): Song-Yue arXiv:2612.03693v1 claims H_1 <= 176 (Claimed; tuple checked only; needs outside expert review).
 
-Parity attempt: Route card L (notes/parity-attempts/2026-12-04-carry-propagation.md): located, folklore in substance. Thue-Morse satisfies every Mauduit-Rivat input (cancellation against primes, Type I/II, carry and Fourier properties) yet has shift-2 autocorrelation -1/3 (Proved here; Mahler 1927), so those inputs cannot imply two-point cancellation; Rudin-Shapiro meets them with correlation 0, so they are silent either way. The carry property forces f(n+2)conj(f(n)) to be close to a 2^r-periodic function; lambda(n)lambda(n+2) is not (Tao), so lambda fails it. For t the shift is harmless because t(n+2)t(n) depends only on low digits. First unresolved: MR's Type II bound (5) for g = lambda(.+2), an analogue of the bilinear input (B) of the 14 Nov card. Twins untouched.
+Parity attempt: Session 78: Route card L (notes/parity-attempts/2026-12-04-carry-propagation.md): located, folklore in substance. Thue-Morse satisfies every Mauduit-Rivat input (cancellation against primes, Type I/II, carry and Fourier properties) yet has shift-2 autocorrelation -1/3 (Proved here; Mahler 1927), so those inputs cannot imply two-point cancellation; Rudin-Shapiro meets them with correlation 0, so they are silent either way. The carry property forces f(n+2)conj(f(n)) to be close to a 2^r-periodic function; lambda(n)lambda(n+2) is not (Tao), so lambda fails it. For t the shift is harmless because t(n+2)t(n) depends only on low digits. First unresolved: MR's Type II bound (5) for g = lambda(.+2), an analogue of the bilinear input (B) of the 14 Nov card. Twins untouched. | Session 77: Route card K (notes/parity-attempts/2026-12-03-random-multiplicative.md): located, folklore in substance. P_x(eps) = sum_{n<=x} f(n)f(n+2) over completely multiplicative f in {+-1}^P equals sum_c r_x(c) eps^c with r_x(c) counted by truncated Pell orbits; random-Chowla theorems use only this vertex-free data and measure statements over the cube. Pretentious vertices (+1; chi_{-4}-type with P_x = -x/2 + O(1)) show nothing transfers to a named vertex without non-pretentiousness, and 'non-pretentious implies o(x)' at lambda, shift 2, is the target itself (corrected two-point Elliott; log form = Tao, card G). Script code/parity/random_mult_check.py (20 PASS; lambda sums 12, 258, 68 at 1e4, 1e5, 1e6, recomputed independently). Fresh-context audit: 1 error (parity-sensitivity threshold for the biased interpolation set too low; corrected), 1 gap (chi_{-8} vertex, now proved |P_x| <= 4), 2 overstatements, 6 slips, 6 style; applied. | Session 76: Route card J (notes/parity-attempts/2026-12-03-exponent-extrapolation.md): located. A Muntz-type lemma with q_N(b) = b - b(1-b)^N recovers the k = 1 difference of two sequences from their k >= 2 Bombieri data whenever the difference measure sigma_x[a] - sigma_x[b] has bounded variation. Selberg's 1 + lambda satisfies R(nu) for all nu < 1, yet its difference from 1 has variation ~ (6/pi^2)L^2; its k = 1 discrepancy is the boundary dipole f -> -f'(0) at beta = 0, an order-x term in every S_k (sum lambda Lambda_k = (6/pi^2)M_k x + o(x), M_k from G = zeta(2s)/zeta(s)). Twins to 1e8 (two programs): the lambda-twist moves T_1 by 1 but D_2/x, D_3/x stay bounded (about -3.8, -19); a local model reproduces them. First unresolved: S_z with error o(x) for some z > 1 (necessary, not shown sufficient). Fresh-context audit: 2 errors (a wrong heuristic constant; a wrong no-go argument via a_n = 1), 2 gaps, 3 overstatements, 4 slips, 1 style; all applied. Twins untouched.
 
-Explored: none this run (the 3 Dec Central-day exploration was used by Session 76)
+Explored: Session 78: none this run (the 3 Dec Central-day exploration was used by Session 76) | Session 77: none this run (the 3 Dec Central-day exploration was used by Session 76) | Session 76: Can logistic regression on 357 residue features of p predict lambda(p+2)? (code/explore/lambda_shifted_prime_learn.py; 664,577 primes up to 1e7): test accuracy 0.49931 vs baseline 0.50002 (-0.8 s.e.); a positive control is learned perfectly. Dead end, as the parity heuristic predicts.
 
 Did not work or is blocked:
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 7
+- 8
+- :
+-  
 - W
 - o
 - l
@@ -21173,789 +22570,21 @@ Did not work or is blocked:
 - d
 - )
 - .
-
-Next: Weekly review Mon 7 Dec (3:34 AM CT run): decide on the restart proposal, the k = 50 GEH no-go, a one-run 176 data-consistency check, and whether the parity share moves to model problems with provable targets or to checking claimed results (cards G-L were all 'located, folklore in substance'). Research runs of 4 Dec: one exploration (4 Dec CT still free); news search at 3:34 AM.
-
-## 2026-12-03 - Session 77 (11:34 AM CT research run, started on time 17:34 UTC; no wait, no other run active): Research run: parity route card K (random multiplicative functions, derandomization at the vertex lambda) located; k = 50 GEH pilot scan (no-go, Heuristic); 176 claim spot checks (no error found)
-
-- B
-- o
-- u
-- n
-- d
 -  
-- s
-- h
-- a
-- r
-- e
-- :
--  
-- p
-- i
-- l
-- o
-- t
--  
-- d
-- a
-- t
-- a
--  
-- f
-- o
-- r
--  
-- t
-- h
-- e
--  
-- r
-- e
-- v
-- i
-- e
-- w
-- '
-- s
--  
-- o
-- p
-- t
-- i
-- o
-- n
--  
-- (
-- D
-- 1
-- )
-- .
--  
-- C
-- e
-- r
-- t
-- i
-- f
-- i
-- e
-- d
--  
-- l
-- o
-- w
-- e
-- r
--  
-- b
-- o
-- u
-- n
-- d
-- s
--  
-- f
-- o
-- r
--  
-- M
-- _
-- {
-- 5
-- 0
-- ,
-- 1
-- /
-- 4
-- 9
-- }
--  
-- a
-- t
--  
-- D
--  
-- =
--  
-- 2
-- 0
-- ,
--  
-- 2
-- 2
-- ,
--  
-- 2
-- 4
-- ,
--  
-- 2
-- 5
-- ,
--  
-- 2
-- 7
--  
-- a
-- r
-- e
--  
-- 3
-- .
-- 9
-- 7
-- 8
-- 0
-- 9
-- ,
--  
-- 3
-- .
-- 9
-- 8
-- 5
-- 4
-- 5
-- ,
--  
-- 3
-- .
-- 9
-- 9
-- 0
-- 1
-- 6
-- ,
--  
-- 3
-- .
-- 9
-- 9
-- 1
-- 7
-- 4
-- ,
--  
-- 3
-- .
-- 9
-- 9
-- 4
-- 0
-- 2
-- ,
--  
-- a
-- l
-- l
--  
-- b
-- e
-- l
-- o
-- w
--  
-- 4
-- ,
--  
-- a
-- n
-- d
--  
-- t
-- h
-- e
--  
-- l
-- a
-- t
-- e
-- r
--  
-- p
-- o
-- i
-- n
-- t
-- s
--  
-- f
-- a
-- l
-- l
--  
-- b
-- e
-- l
-- o
-- w
--  
-- b
-- o
-- t
-- h
--  
-- d
-- e
-- g
-- r
-- e
-- e
-- -
-- e
-- x
-- t
-- r
-- a
-- p
-- o
-- l
-- a
-- t
-- i
-- o
-- n
--  
-- m
-- o
-- d
-- e
-- l
-- s
-- ,
--  
-- s
-- o
--  
-- k
--  
-- =
--  
-- 5
-- 0
--  
-- v
-- e
-- r
-- y
--  
-- l
-- i
-- k
-- e
-- l
-- y
--  
-- d
-- o
-- e
-- s
--  
-- n
-- o
-- t
--  
-- g
-- i
-- v
-- e
--  
-- H
-- _
-- 2
--  
-- <
-- =
--  
-- 2
-- 4
-- 6
--  
-- u
-- n
-- d
-- e
-- r
--  
-- G
-- E
-- H
--  
-- (
-- H
-- e
-- u
-- r
-- i
-- s
-- t
-- i
-- c
-- ;
--  
-- n
-- o
-- t
-- e
-- s
-- /
-- k
-- 5
-- 0
-- -
-- g
-- e
-- h
-- -
-- p
-- i
-- l
-- o
-- t
-- .
-- m
-- d
-- )
-- .
+- |
 -  
 - S
+- e
+- s
+- s
+- i
 - o
 - n
-- g
-- -
-- Y
-- u
-- e
 -  
-- 1
 - 7
-- 6
+- 7
 - :
 -  
-- t
-- h
-- e
--  
-- T
-- h
-- m
--  
-- 4
-- .
-- 1
--  
-- a
-- r
-- i
-- t
-- h
-- m
-- e
-- t
-- i
-- c
--  
-- (
-- l
-- e
-- a
-- s
-- t
--  
-- r
-- a
-- t
-- i
-- o
--  
-- 1
--  
-- +
--  
-- 5
-- .
-- 9
-- 4
-- e
-- -
-- 8
-- )
--  
-- a
-- n
-- d
--  
-- L
-- e
-- m
-- m
-- a
--  
-- 6
-- .
-- 3
--  
-- (
-- D
-- i
-- c
-- k
-- m
-- a
-- n
--  
-- c
-- e
-- l
-- l
--  
-- e
-- n
-- c
-- l
-- o
-- s
-- u
-- r
-- e
-- s
-- ,
--  
-- r
-- e
-- a
-- d
--  
-- l
-- i
-- n
-- e
--  
-- b
-- y
--  
-- l
-- i
-- n
-- e
--  
-- a
-- n
-- d
--  
-- c
-- h
-- e
-- c
-- k
-- e
-- d
--  
-- n
-- u
-- m
-- e
-- r
-- i
-- c
-- a
-- l
-- l
-- y
--  
-- f
-- o
-- r
--  
-- m
--  
-- =
--  
-- 1
-- -
-- 5
-- 0
--  
-- w
-- i
-- t
-- h
--  
-- n
-- e
-- g
-- a
-- t
-- i
-- v
-- e
--  
-- c
-- o
-- n
-- t
-- r
-- o
-- l
-- s
-- )
--  
-- c
-- h
-- e
-- c
-- k
--  
-- o
-- u
-- t
--  
-- (
-- c
-- o
-- d
-- e
-- /
-- n
-- e
-- w
-- s
-- /
-- s
-- y
-- 1
-- 7
-- 6
-- _
-- l
-- e
-- m
-- m
-- a
-- 6
-- 3
-- _
-- c
-- h
-- e
-- c
-- k
-- .
-- p
-- y
-- ,
--  
-- 1
-- 2
--  
-- P
-- A
-- S
-- S
-- )
-- ;
--  
-- s
-- c
-- o
-- p
-- i
-- n
-- g
--  
-- f
-- o
-- r
--  
-- t
-- h
-- e
--  
-- r
-- e
-- v
-- i
-- e
-- w
--  
-- i
-- n
--  
-- n
-- o
-- t
-- e
-- s
-- /
-- s
-- y
-- 1
-- 7
-- 6
-- -
-- s
-- c
-- o
-- p
-- i
-- n
-- g
-- .
-- m
-- d
-- .
--  
-- B
-- o
-- u
-- n
-- d
-- s
--  
-- u
-- n
-- c
-- h
-- a
-- n
-- g
-- e
-- d
-- :
--  
-- e
-- s
-- t
-- a
-- b
-- l
-- i
-- s
-- h
-- e
-- d
--  
-- 2
-- 4
-- 6
-- ;
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- 1
-- 7
-- 6
--  
-- (
-- p
-- r
-- e
-- p
-- r
-- i
-- n
-- t
-- ,
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
-- )
-- ;
--  
-- p
-- r
-- o
-- j
-- e
-- c
-- t
--  
-- 2
-- 3
-- 6
--  
-- c
-- o
-- n
-- d
-- i
-- t
-- i
-- o
-- n
-- a
-- l
--  
-- (
-- i
-- t
-- s
--  
-- a
-- n
-- a
-- l
-- y
-- t
-- i
-- c
--  
-- i
-- n
-- p
-- u
-- t
-- s
--  
-- a
-- r
-- e
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
--  
-- b
-- y
--  
-- u
-- s
-- )
-- .
-
-Flag for Jerry: FLAG (f) updated: Song-Yue arXiv:2612.03693v1 (claimed H_1 <= 176): Thm 4.1 arithmetic and Lemma 6.3 also check out; still Claimed, needs outside expert review.
-
-Parity attempt: Route card K (notes/parity-attempts/2026-12-03-random-multiplicative.md): located, folklore in substance. P_x(eps) = sum_{n<=x} f(n)f(n+2) over completely multiplicative f in {+-1}^P equals sum_c r_x(c) eps^c with r_x(c) counted by truncated Pell orbits; random-Chowla theorems use only this vertex-free data and measure statements over the cube. Pretentious vertices (+1; chi_{-4}-type with P_x = -x/2 + O(1)) show nothing transfers to a named vertex without non-pretentiousness, and 'non-pretentious implies o(x)' at lambda, shift 2, is the target itself (corrected two-point Elliott; log form = Tao, card G). Script code/parity/random_mult_check.py (20 PASS; lambda sums 12, 258, 68 at 1e4, 1e5, 1e6, recomputed independently). Fresh-context audit: 1 error (parity-sensitivity threshold for the biased interpolation set too low; corrected), 1 gap (chi_{-8} vertex, now proved |P_x| <= 4), 2 overstatements, 6 slips, 6 style; applied.
-
-Explored: none this run (the 3 Dec Central-day exploration was used by Session 76)
-
-Did not work or is blocked:
 - W
 - o
 - l
@@ -22103,747 +22732,21 @@ Did not work or is blocked:
 - s
 - )
 - .
-
-Next: Paper run tonight: claimed number 182 -> 176 in status.json and the README table (Claimed, flag); add cards J and K to status.json results. Weekly review Mon 7 Dec: inputs notes/proposals/2026-12-02-restart-options.md, notes/k50-geh-pilot.md (recommend closing D1), notes/sy176-scoping.md (recommend at most a one-run data-consistency check).
-
-## 2026-12-03 - Session 76 (3:34 AM CT research run, started on time 09:35 UTC; no wait, no other run active): Research run: new claimed bound H_1 <= 176 (Song-Yue arXiv:2612.03693, flagged; tuple checked only); parity route card J (exponent extrapolation of Bombieri's sieve) located; H_2/GEH k = 50 literature check; learning exploration (dead end)
-
-- N
-- e
-- w
-- s
 -  
-- s
-- e
-- a
-- r
-- c
-- h
--  
-- f
-- o
-- u
-- n
-- d
--  
-- a
--  
-- n
-- e
-- w
--  
-- p
-- r
-- e
-- p
-- r
-- i
-- n
-- t
-- ,
+- |
 -  
 - S
+- e
+- s
+- s
+- i
 - o
 - n
-- g
-- -
-- Y
-- u
-- e
 -  
-- a
-- r
-- X
-- i
-- v
-- :
-- 2
-- 6
-- 1
-- 2
-- .
-- 0
-- 3
-- 6
-- 9
-- 3
-- v
-- 1
--  
-- (
-- 2
--  
-- D
-- e
-- c
-- ,
--  
-- 3
-- 2
-- 4
--  
-- p
-- p
-- .
-- )
-- ,
--  
-- c
-- l
-- a
-- i
-- m
-- i
-- n
-- g
--  
-- H
-- _
-- 1
--  
-- <
-- =
--  
-- 1
 - 7
 - 6
--  
-- w
-- i
-- t
-- h
--  
-- k
--  
-- =
--  
-- 3
-- 8
--  
-- a
-- n
-- d
--  
-- a
--  
-- r
-- e
-- l
-- a
-- t
-- i
-- v
-- e
--  
-- p
-- o
-- s
-- i
-- t
-- i
-- v
-- i
-- t
-- y
--  
-- m
-- a
-- r
-- g
-- i
-- n
--  
-- o
-- f
--  
-- a
-- b
-- o
-- u
-- t
--  
-- 6
-- e
-- -
-- 8
-- .
--  
-- W
-- e
--  
-- c
-- h
-- e
-- c
-- k
-- e
-- d
--  
-- o
-- n
-- l
-- y
--  
-- t
-- h
-- a
-- t
--  
-- i
-- t
-- s
--  
-- 3
-- 8
-- -
-- t
-- u
-- p
-- l
-- e
--  
-- i
-- s
--  
-- a
-- d
-- m
-- i
-- s
-- s
-- i
-- b
-- l
-- e
--  
-- w
-- i
-- t
-- h
--  
-- d
-- i
-- a
-- m
-- e
-- t
-- e
-- r
--  
-- 1
-- 7
-- 6
--  
-- (
-- c
-- o
-- d
-- e
-- /
-- n
-- e
-- w
-- s
-- /
-- s
-- y
-- 1
-- 7
-- 6
-- _
-- t
-- u
-- p
-- l
-- e
-- _
-- c
-- h
-- e
-- c
-- k
-- .
-- p
-- y
-- ,
--  
-- P
-- A
-- S
-- S
-- )
-- ;
--  
-- t
-- h
-- e
--  
-- a
-- r
-- g
-- u
-- m
-- e
-- n
-- t
--  
-- i
-- s
--  
-- C
-- l
-- a
-- i
-- m
-- e
-- d
-- .
--  
-- B
-- o
-- u
-- n
-- d
--  
-- s
-- h
-- a
-- r
-- e
 - :
 -  
-- a
--  
-- l
-- i
-- t
-- e
-- r
-- a
-- t
-- u
-- r
-- e
--  
-- c
-- h
-- e
-- c
-- k
--  
-- f
-- o
-- r
--  
-- t
-- h
-- e
--  
-- r
-- e
-- v
-- i
-- e
-- w
-- '
-- s
--  
-- r
-- e
-- s
-- t
-- a
-- r
-- t
--  
-- o
-- p
-- t
-- i
-- o
-- n
--  
-- D
-- 1
--  
-- (
-- n
-- o
-- t
-- e
-- s
-- /
-- l
-- i
-- t
-- e
-- r
-- a
-- t
-- u
-- r
-- e
-- -
-- c
-- h
-- e
-- c
-- k
-- -
-- h
-- 2
-- -
-- g
-- e
-- h
-- -
-- k
-- 5
-- 0
-- .
-- m
-- d
-- )
-- .
--  
-- P
-- o
-- l
-- y
-- m
-- a
-- t
-- h
-- 8
-- b
-- '
-- s
--  
-- r
-- e
-- m
-- a
-- r
-- k
--  
-- a
-- f
-- t
-- e
-- r
--  
-- T
-- h
-- m
--  
-- 3
-- .
-- 1
-- 2
--  
-- a
-- l
-- l
-- o
-- w
-- s
--  
-- e
-- p
-- s
--  
-- =
--  
-- 1
-- /
-- (
-- k
-- -
-- 1
-- )
--  
-- i
-- t
-- s
-- e
-- l
-- f
-- ,
--  
-- s
-- o
--  
-- a
--  
-- k
--  
-- =
--  
-- 5
-- 0
--  
-- G
-- E
-- H
--  
-- s
-- c
-- a
-- n
--  
-- s
-- h
-- o
-- u
-- l
-- d
--  
-- u
-- s
-- e
--  
-- e
-- p
-- s
--  
-- =
--  
-- 1
-- /
-- 4
-- 9
-- ,
--  
-- n
-- o
-- t
--  
-- 4
-- 8
-- /
-- 2
-- 4
-- 0
-- 1
-- ;
--  
-- n
-- o
--  
-- s
-- o
-- u
-- r
-- c
-- e
--  
-- r
-- e
-- c
-- o
-- r
-- d
-- s
--  
-- a
--  
-- k
--  
-- =
--  
-- 5
-- 0
--  
-- a
-- t
-- t
-- e
-- m
-- p
-- t
--  
-- f
-- o
-- r
--  
-- H
-- _
-- 2
--  
-- u
-- n
-- d
-- e
-- r
--  
-- G
-- E
-- H
-- .
--  
-- B
-- o
-- u
-- n
-- d
-- s
-- :
--  
-- e
-- s
-- t
-- a
-- b
-- l
-- i
-- s
-- h
-- e
-- d
--  
-- 2
-- 4
-- 6
-- ;
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- 1
-- 7
-- 6
--  
-- (
-- w
-- a
-- s
--  
-- 1
-- 8
-- 2
-- ;
--  
-- p
-- r
-- e
-- p
-- r
-- i
-- n
-- t
-- ,
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
-- )
-- ;
--  
-- p
-- r
-- o
-- j
-- e
-- c
-- t
--  
-- 2
-- 3
-- 6
--  
-- c
-- o
-- n
-- d
-- i
-- t
-- i
-- o
-- n
-- a
-- l
--  
-- (
-- i
-- t
-- s
--  
-- a
-- n
-- a
-- l
-- y
-- t
-- i
-- c
--  
-- i
-- n
-- p
-- u
-- t
-- s
--  
-- a
-- r
-- e
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
--  
-- b
-- y
--  
-- u
-- s
-- )
-- .
--  
-- L
-- W
-- W
--  
-- s
-- t
-- i
-- l
-- l
--  
-- v
-- 2
-- .
-
-Flag for Jerry: FLAG (f): Song-Yue arXiv:2612.03693v1 claims H_1 <= 176 (Claimed; tuple checked only; needs outside expert review).
-
-Parity attempt: Route card J (notes/parity-attempts/2026-12-03-exponent-extrapolation.md): located. A Muntz-type lemma with q_N(b) = b - b(1-b)^N recovers the k = 1 difference of two sequences from their k >= 2 Bombieri data whenever the difference measure sigma_x[a] - sigma_x[b] has bounded variation. Selberg's 1 + lambda satisfies R(nu) for all nu < 1, yet its difference from 1 has variation ~ (6/pi^2)L^2; its k = 1 discrepancy is the boundary dipole f -> -f'(0) at beta = 0, an order-x term in every S_k (sum lambda Lambda_k = (6/pi^2)M_k x + o(x), M_k from G = zeta(2s)/zeta(s)). Twins to 1e8 (two programs): the lambda-twist moves T_1 by 1 but D_2/x, D_3/x stay bounded (about -3.8, -19); a local model reproduces them. First unresolved: S_z with error o(x) for some z > 1 (necessary, not shown sufficient). Fresh-context audit: 2 errors (a wrong heuristic constant; a wrong no-go argument via a_n = 1), 2 gaps, 3 overstatements, 4 slips, 1 style; all applied. Twins untouched.
-
-Explored: Can logistic regression on 357 residue features of p predict lambda(p+2)? (code/explore/lambda_shifted_prime_learn.py; 664,577 primes up to 1e7): test accuracy 0.49931 vs baseline 0.50002 (-0.8 s.e.); a positive control is learned perfectly. Dead end, as the parity heuristic predicts.
-
-Did not work or is blocked:
 - W
 - o
 - l
@@ -23068,7 +22971,7 @@ Did not work or is blocked:
 - 7
 - .
 
-Next: Paper run tonight: update the claimed number to 176 (Claimed) in status.json and the README table, with the flag; fold card J into the parity README only (no paper bump before 7 Dec). Weekly review on Mon 7 Dec should decide whether a 176 check (rung) is worth starting and whether to run the k = 50 GEH scan at eps = 1/49.
+Next: Weekly review Mon 7 Dec (3:34 AM CT run): decide on the restart proposal, the k = 50 GEH no-go, a one-run 176 data-consistency check, and whether the parity share moves to model problems with provable targets or to checking claimed results (cards G-L were all 'located, folklore in substance'). Research runs of 4 Dec: one exploration (4 Dec CT still free); news search at 3:34 AM.
 
 ## 2026-12-02 - Daily summary of Sessions 73-75 (2 Dec; full entries in log/archive-2026-12-02.json): Paper run: parity route card I (signs of Kloosterman sums at almost-primes) located; records and site (no paper bump this week); log merge of 22 Nov; parity route card H (growing-level approximants Λ_R) located; restart-options proposal for the 7 Dec review; Baker-Irving Lemma 5 card closes the explicit App. A inputs of the 186 paper (186 share pauses); parity route card G (dilation invariance / strong stationarity) located; Beurling exploration (dead end)
 

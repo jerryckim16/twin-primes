@@ -393,8 +393,10 @@ the independent comparisons.
 - **Source (read).** Pascadi, arXiv:2505.00653v2 (SHA-256 2d0ba499…), proof of Cor. 1.4, p. 32: Lichtman's §7.1-7.2
   computation with θ = 0 instead of 7/32 (his Thm 5.4 replaces Lichtman's Prop. 6.6) and the typo
   w(t₁,t₃,t₂) → w(t₂,t₁,t₃) in Lichtman's (6.4) corrected; "adapting PrimeAPTwinTheta.nb"; new table of G₁..G₈;
-  result ≤ 3.20254 Π₂(x) (stated 3.203); parameters (7.12) not changed. Lichtman's I_n = I_n(ρ, ρ', τ₁, τ₂, τ₃)
-  of (7.1) do not involve θ (arXiv:2309.08522v1 p. 29), so Pascadi's I's are Lichtman's.
+  result ≤ 3.20254 Π₂(x) (stated 3.203). He does not restate the parameters; that (7.12) is kept is *inferred*
+  ("we very closely follow"; supported by G₅-G₈ matching). Lichtman's I_n = I_n(ρ, ρ', τ₁, τ₂, τ₃) of (7.1) do not
+  involve θ (arXiv:2309.08522v1 p. 29), so Pascadi's I's are Lichtman's; H₂^Wu and G(µ) *do* depend on θ and were
+  recomputed at θ = 0 (Wu's H-table for ϑ = 4/7 stays valid: ϑ ≥ 0.5875 > 4/7 on [µ, ρ]).
 - **Programs.** Program 1: `code/twinupper/pascadi2025_Gn.py` (S93 Program 1 with TH = 0 and the second w-term read
   as w(u,t,v); segment form checked against the direct formula at 4000 random points: 1.1e-16). Program 2:
   `code/twinupper/pascadi2025_p2/` (the S93 fresh-context program with TH = 0; X23 guarded, since pieces 2 and 3 of
@@ -419,13 +421,20 @@ the independent comparisons.
   - G₁: cause **not located**. All readings of the second w-term (printed, derived, none), dropping any single term
     of (6.4) (`pascadi2025_p2/diag_G1.out`: G₁ only increases) and keeping the 2023 kink µ₀ = 25/107 in (7.11)
     (`pascadi2025_diag_mu0.py`: G₁ = 38.8729) fail to give 38.8989. In 2023 the notebook's G₁ was off by +8.8e-5,
-    here by −6.2e-4, so this is not the same slip.
+    here by −6.2e-4, so this is not the same slip. The G₁ value rests on the two programs only (Program 2 is a
+    θ-edited copy of the S93 independent program, so they share a lineage); G₁ has not been checked by a third code.
+  - G₀ was checked by a third, independent code (the auditor's own DDE sieve functions and quadrature): −4.097301744
+    (programs −4.097301747; control at θ = 7/32: −4.074830679 vs −4.074830695).
 - **Constant (7.13).** Pascadi's printed G's with our G(µ), H₂^Wu and the notebook I's give 3.2025392 (his 3.20254:
   consistent). Our G's with the notebook I's give 3.2025529; with the certified I₉..I₁₅ and the true four-prime
   terms (§8, §12): **C ∈ [3.2026650, 3.2026759]** (G's float). So by Pascadi's own method and inputs his
-  Corollary 1.4 (3.203) **holds**, with margin ≈ 3.2e-4, but the method gives ≈ 3.20267, not 3.20254 (the +1.2e-4
-  from the four-prime and I-terms, §5, §12, plus +1.4e-5 from ΣG).
+  Corollary 1.4 (3.203) **holds**, with margin ≈ 3.2e-4, but the method gives ≈ 3.20267, not 3.20254 (≈ +1.1e-4
+  from Lichtman's I-terms, i.e. the four-prime terms and I₉..I₁₅ (§5, §12), which Pascadi inherited, plus +1.4e-5
+  from ΣG; so the gap is mostly not Pascadi's G's).
 - **Labels.** Computed (float64, two programs; not interval-certified: the S94-S96 interval machinery would need its
   level-function tables regenerated at θ = 0). The analytic inputs (Pascadi's Thm 5.4, Wu's H-table) are Literature
   / Claimed, not verified. Unrefereed preprint; a 4th-5th-decimal correction; not a new bound; nothing about
   twin-prime existence; the twin prime conjecture is open.
+- **Audit** (fresh context, notes/twin-upper-pascadi-audit-s97.md): **holds with wording repairs** (parameters inferred,
+  not stated; H₂^Wu and G(µ) θ-dependent; the gap is attributed mainly to the I-terms; G₁ not checked by a third
+  code), all applied above. No computational error found.
