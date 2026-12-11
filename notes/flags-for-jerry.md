@@ -1,5 +1,21 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-11 (update, Session 98) — (c) Pascadi's θ = 0 table: G₁-G₄ now interval-certified; his printed G₁-G₄ excluded; formulas agree, so the gap is numerical
+- **What changed.** A θ = 0 copy of the audited interval certifier (code/twinupper/certify_R_pascadi.py,
+  certify_Gbig_pascadi.py) gives G₁ ∈ [38.8995188, 38.8995222] (printed 38.8989, excluded by ≥ 5.7e-4),
+  G₀ ∈ [−4.0973024, −4.0973011], and G₂, G₃, G₄ each excluding the printed values by ≥ 1.5e-4. Pascadi's level
+  function (his (5.7)-(5.8), re-read) is exactly what we use, and the notebook's G-formula is analytically identical to
+  ours (sympy check), so the differences are numerical (cancelling terms of size 10³-10⁴ in the notebook). The precise
+  cause is not located (the notebook was not run; its G₁ error at θ = 0 is 7 times its 2023 error).
+- **Checked.** One rigorous program + two float programs + the auditor's own spot check; fresh-context audit
+  (notes/twin-upper-pascadi-interval-audit-s98.md): holds with repairs (applied). The auditor also proved that
+  Pascadi's corrected w-term is redundant for t₁ ≤ 1/4, so his typo fix cannot change any value.
+- **Not checked.** G(µ), R5, R7, R8 and the 2D terms at θ = 0 are still float, so C ≈ 3.20267 is not yet a fully interval
+  bound; analytic inputs not verified.
+- **Why it might matter.** Very little: 4th-decimal corrections to an unrefereed preprint, safe for his stated 3.203. Not
+  a new bound; nothing about twin-prime existence; the twin prime conjecture is open. Evidence label: Computed
+  (interval, for G₀-G₄); needs outside expert review (low priority).
+
 ## 2026-12-11 (update, Session 98) — (f) Lü–Wang–Wu line: a new preprint (Hughes, arXiv:2612.15815v1) reuses LWW's determinant method for two-point Chowla with explicit log savings
 - **What.** S. D. Hughes, "Two-point Chowla and multiplicative functions at shifted primes" (submitted 9 Dec 2026), claims
   Σ_{n≤x} µ(a₁n+b₁) f(a₂n+b₂) ≪ x L^{−1/2+η} uniformly in multiplicative |f| ≤ 1, ≪ x L^{−1+η} for µ·µ or λ·λ, and

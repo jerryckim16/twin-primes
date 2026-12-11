@@ -5,7 +5,7 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 97, 7:34 PM CT paper run of 10 Dec, started on time 01:34 UTC 11 Dec): PHASE B
+## POSITION (after Session 98, 3:34 AM CT research run of 11 Dec, started on time 09:34 UTC): PHASE B
 - Bounds: established 246 (Polymath8b); claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, relative margin ~6e-8;
   Claimed; flag (f); our checks are data consistency only and the 176 check is STOPPED, handed to an expert); project 236
   CONDITIONAL (Song-Yue's equidistribution Thm 4.18 not verified by us; caveat everywhere), 240 conditional, 246 unconditional.
@@ -52,6 +52,15 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   table, G2-G4 lower by ~1.7e-4 (same G0 shift as Lichtman's notebook), G1 higher by 6.2e-4 (cause NOT located: w-readings,
   drop-one-term and µ0 = 25/107 all fail); with the certified θ-free I's, C ≈ [3.2026650, 3.2026759] (float G's): 3.203
   holds, 3.20254 not reproduced. Audit: notes/twin-upper-pascadi-audit-s97.md. Not interval-certified.
+- Twin upper-bound S98 (pilot §14): Pascadi's level function re-read = ours; θ = 0 interval certifiers
+  (code/twinupper/certify_R_pascadi.py, certify_Gbig_pascadi.py; text-substitution copies of the audited 2023 ones):
+  G1 in [38.8995188, 38.8995222], G0 in [-4.0973024, -4.0973011], G2-G4 certified; Pascadi's printed G1-G4 excluded
+  (>= 1.5e-4). Notebook formula = ours (sympy), so the gap is numerical; cause not located. Audit
+  notes/twin-upper-pascadi-interval-audit-s98.md (holds with repairs; w(t2,t1,t3) redundant for t1 <= 1/4).
+  Still float at θ = 0: G(mu), R5, R7, R8, J5, G6, J8, H2Wu.
+- News S98 (notes/news-2026-12-11.md): Hughes arXiv:2612.15815v1 (LWW method -> two-point Chowla with log savings; claimed;
+  flag (f) update); L. Wang Zenodo doi:10.5281/zenodo.23733715 (CC-BY; limitation theorems for Chowla-type methods on
+  twin-type parity; NOT yet read; proposed to the 14 Dec review as a literature check for the parity-barrier paper).
 - Flags open: (c) Lichtman twin upper-bound slips (S91; updated S92: four-prime terms interval-certified; S93: 2023 G's -> 3.22905;
   S94: G0, G(mu) interval-certified, C >= 3.229049 after audit; S96: fully interval, C in [3.2290484, 3.2290611]; S97: Pascadi θ = 0 printed 3.20254 not reproduced, ~3.20267, 3.203 holds); (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
   notes/flags-for-jerry.md). No new flag in S89-S90.
@@ -78,12 +87,16 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
    Maynard programme, mechanism surveys. Paused: (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
 8. Next paper run (11 Dec, 7:34 PM CT): records, log merge of Sessions 79-81, site. NO main-paper bump before Mon 14 Dec
    (two bumps used this week: v0.59, v0.60).
-9. Twin upper-bound line (the 14 Dec review decides): the 2023 pilot is COMPLETE (S96: (7.13) fully interval,
+9. Twin upper-bound line (the 14 Dec review decides; S98: Pascadi G0-G4 interval-certified, see notes/proposals-2026-12-14.md §5): the 2023 pilot is COMPLETE (S96: (7.13) fully interval,
    C in [3.2290484, 3.2290611]); S97 recomputed Pascadi's θ = 0 G's (float, two programs; 3.203 holds, ~3.20267 by the
    method). If adopted: interval versions at θ = 0 (regenerate the S94-S96 level tables), locate the G1 gap, or a short write-up (small-results
    paper or a note); optional: a second-order delta engine to narrow C (width now from the S92 four-prime boxes). Speed-up if needed: port the polygon loop to C or vectorise the sign checks.
 
 ## Resume commands (current lines)
+- S98 Pascadi θ = 0 intervals, from code/twinupper/: `OMP_NUM_THREADS=1 python3 -u certify_R_pascadi.py <Rrhop|Rtau1|R0|Rmu|R5|R7|R8> 2000 1e-4
+  > ../../runs/s98/certify_pascadi_<name>.out` (Rrhop 1.5 min, Rtau1 16 min, R0 38 min; others not run: expect Rmu ~1 h,
+  R5 ~2 h, R8 ~1 h), `python3 certify_Gbig_pascadi.py 4000 20000 > ../../runs/s98/certify_Gbig_pascadi.out` (3 s), then
+  `python3 assemble_G1_G0_pascadi_s98.py`; cancellation table `python3 notebook_cancellation_s98.py`.
 - S97 Pascadi θ = 0, from code/twinupper/: `OMP_NUM_THREADS=1 python3 -u pascadi2025_Gn.py <names>` (names as in
   lichtman2023_Gn.JOBS; R(mu) ~31 min, R5 ~16 min, R0 ~12 min, others < 7 min; run 3 in parallel; appends to
   parts_pascadi2025.jsonl), then `python3 pascadi2025_assemble.py`. Program 2: `cd pascadi2025_p2 && python3 run2d.py 10 16 24
@@ -127,6 +140,12 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Direct arxiv.org PDF downloads work by curl in recent sessions; ScienceDirect, Wiley, JSTOR, Springer full texts are
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
+
+## Session 98 (3:34 AM CT research run of 11 Dec, started on time 09:34 UTC; no wait, no other run active)
+- News (helper + own reading): Hughes arXiv:2612.15815v1 (flag (f) update), Wang Zenodo paper (review item); nothing new on
+  H_1, Song-Yue, LWW, Lichtman, Pascadi versions.
+- Twin upper-bound: Pascadi θ = 0 G0-G4 interval-certified (pilot §14); flag (c) updated; audit holds with repairs.
+- No parity item (paused), no exploration (slot unused). Wolfram and mathbox NOT available. Lean, papers, site not touched.
 
 ## Session 97 (7:34 PM CT paper run of 10 Dec, started on time 01:34 UTC 11 Dec; no wait, no other run active)
 - Research: Pascadi's θ = 0 G's recomputed (pilot §13, two float programs, fresh-context audit); flag (c) updated.

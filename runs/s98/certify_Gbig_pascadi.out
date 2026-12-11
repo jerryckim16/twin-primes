@@ -1,0 +1,4 @@
+# sieve tables N=4000, SMAX=24 in 2.0s; M=20000 midpoint cells per smooth piece
+G(rho) in [-1.7889260869 +/- 7.58e-11]  rad 4.66e-11  float(P1) -1.7889260868712078 contained: True  (0.4s)
+G(tau2) in [-0.03391597869 +/- 2.06e-12]  rad 8.21e-13  float(P1) -0.03391597868876691 contained: True  (0.2s)
+G(tau3) in [-1.1045089139 +/- 7.27e-11]  rad 2.73e-11  float(P1) -1.1045089139453765 contained: True  (0.2s)

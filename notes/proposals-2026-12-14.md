@@ -50,6 +50,6 @@ review decides; nothing here changes the programme by itself. The twin prime con
   citation if there is overlap (no new result needed).
 - **LWW line, new claimed preprint:** Hughes arXiv:2612.15815v1 (flag (f) update in notes/flags-for-jerry.md). A check of
   it would be another LWW-scale job; recommend NOT starting one (our LWW check is closed and handed to an expert).
-- **Twin upper-bound line:** S98 interval-certified G₁ at θ = 0 (pilot §14; Pascadi's 38.8989 excluded) and showed
+- **Twin upper-bound line:** S98 interval-certified G₀-G₄ at θ = 0 (pilot §14; Pascadi's printed G₁-G₄ excluded) and showed
   the notebook's G-formulas agree exactly with ours, so his G-discrepancies are numerical (cancelling terms of size
-  ~10³-10⁴); the precise cause is not located. G₀ at θ = 0: see pilot §14.
+  ~10³-10⁴); the precise cause is not located. Remaining for a fully interval θ = 0 constant: G(µ), R5, R7, R8 and the 2D terms (about 3 core-hours); the review decides.
