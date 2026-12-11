@@ -1,0 +1,8 @@
+{"name": "TA", "variant": "derived", "value": -0.01622773386407787, "m": 10, "n_tbreaks": 46, "inner_calls": 70100, "t_break_secs": 0.6, "secs": 5.5, "n_triple_raw": 9424, "n_triple_kept": 1320}
+{"name": "TB", "variant": "derived", "value": -0.19742202955019555, "m": 10, "n_tbreaks": 59, "inner_calls": 173200, "t_break_secs": 0.5, "secs": 15.0, "n_triple_raw": 20393, "n_triple_kept": 3723}
+{"name": "TC", "variant": "derived", "value": -0.8655112761299254, "m": 10, "n_tbreaks": 147, "inner_calls": 570300, "t_break_secs": 0.9, "secs": 53.4, "n_triple_raw": 50489, "n_triple_kept": 10571}
+{"name": "T0", "variant": "derived", "value": -0.23849637623972386, "m": 10, "n_tbreaks": 149, "inner_calls": 370200, "t_break_secs": 0.6, "secs": 29.0, "n_triple_raw": 30279, "n_triple_kept": 4589}
+{"name": "T5", "variant": "derived", "value": -0.6432742820165108, "m": 10, "n_tbreaks": 165, "inner_calls": 222100, "t_break_secs": 0.6, "secs": 23.4, "n_triple_raw": 42031, "n_triple_kept": 8678}
+{"name": "T7", "variant": "derived", "value": -0.1283736945208421, "m": 10, "n_tbreaks": 45, "inner_calls": 19900, "t_break_secs": 0.5, "secs": 3.1, "n_triple_raw": 12897, "n_triple_kept": 2812}
+{"name": "T8", "variant": "derived", "value": -0.391493554804416, "m": 10, "n_tbreaks": 68, "inner_calls": 38600, "t_break_secs": 0.5, "secs": 5.3, "n_triple_raw": 13219, "n_triple_kept": 652}
+{"name": "TD", "variant": "derived", "value": -0.3045696801151375, "m": 10, "n_tbreaks": 104, "inner_calls": 129000, "t_break_secs": 0.5, "secs": 13.9, "n_triple_raw": 23367, "n_triple_kept": 6535}
