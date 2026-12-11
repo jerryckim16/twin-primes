@@ -45,7 +45,7 @@ review decides; nothing here changes the programme by itself. The twin prime con
   not reach twin primes: a method-limitation theorem and an explicit parity compiler" (Zenodo
   doi:10.5281/zenodo.23733715, v1.1, CC-BY-4.0, 28 Oct 2026; metadata read, PDF not yet read) proves (per its
   description) limitation theorems for dilation-spectral and entropy-decrement certificates on twin-type parity and
-  discusses the LWW argument. Our frozen parity-barrier v1.1 neither cites nor compares with it. Proposal: one research
+  discusses the LWW argument. [S99 correction: v1.1 already cites it, Remark 6.17 only, §6.4; see notes/lit-wang-zenodo-2026.md.] Proposal: one research
   run reads it in full (it is openly licensed) and records overlaps; a dot release of the parity-barrier paper adds the
   citation if there is overlap (no new result needed).
 - **LWW line, new claimed preprint:** Hughes arXiv:2612.15815v1 (flag (f) update in notes/flags-for-jerry.md). A check of
@@ -53,3 +53,13 @@ review decides; nothing here changes the programme by itself. The twin prime con
 - **Twin upper-bound line:** S98 interval-certified G₀-G₄ at θ = 0 (pilot §14; Pascadi's printed G₁-G₄ excluded) and showed
   the notebook's G-formulas agree exactly with ours, so his G-discrepancies are numerical (cancelling terms of size
   ~10³-10⁴); the precise cause is not located. Remaining for a fully interval θ = 0 constant: G(µ), R5, R7, R8 and the 2D terms (about 3 core-hours); the review decides.
+
+## S99 addendum (11 Dec, research run)
+- Twin upper-bound line: Pascadi's θ = 0 constant is now fully interval-certified (pilot §15; audited): C ∈ [3.2026645,
+  3.2026765]. Both computations (Lichtman 2023, Pascadi θ = 0) are complete. Options for the review: a short write-up
+  (small-results note) or close the line.
+- Parity-barrier v1.1.1 (dot release): the §7.3 sentence "PNT in most intervals [X, X+X^{1/6-ε}] ... is not known" is
+  out of date (Guth-Maynard arXiv:2405.20552, Cor. 1.4: almost all intervals of length X^{2/15+ε}); plus one sentence
+  citing Wang [Wan26, Thm 6.6, Cor. 6.11, Thm 6.15] (notes/lit-wang-zenodo-2026.md). The paper run may do this now.
+- Possible bounded parity item (if the parity share restarts): check Wang's Remark 6.17 reach claims for LWW
+  (c < 1/5 as written, c < 1/4 within the framework) against our LWW cards.

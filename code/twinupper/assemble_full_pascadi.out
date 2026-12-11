@@ -1,0 +1,24 @@
+R(mu): whole [1.07916 +/- 2.02e-6], strips [1.07916 +/- 2.03e-6]: consistent
+G1 in [38.899518894, 38.899522132]  Pascadi 38.8989: nearest-rounding EXCLUDED; upward-rounding EXCLUDED; printed - true in [-6.22e-04, -6.19e-04]
+G2 in [-5.886228447, -5.886227199]  Pascadi -5.88606: nearest-rounding EXCLUDED; upward-rounding EXCLUDED; printed - true in [+1.67e-04, +1.68e-04]
+G3 in [-4.131218339, -4.131217091]  Pascadi -4.13106: nearest-rounding EXCLUDED; upward-rounding EXCLUDED; printed - true in [+1.57e-04, +1.58e-04]
+G4 in [-5.201811274, -5.201810026]  Pascadi -5.20164: nearest-rounding EXCLUDED; upward-rounding EXCLUDED; printed - true in [+1.70e-04, +1.71e-04]
+G5 in [1.840268960, 1.840269651]  Pascadi 1.84027: nearest-rounding consistent; upward-rounding consistent; printed - true in [+3.49e-07, +1.04e-06]
+G6 in [0.628687878, 0.628687878]  Pascadi 0.628688: nearest-rounding consistent; upward-rounding consistent; printed - true in [+1.22e-07, +1.22e-07]
+G7 in [0.420002432, 0.420002750]  Pascadi 0.420003: nearest-rounding consistent; upward-rounding consistent; printed - true in [+2.50e-07, +5.68e-07]
+G8 in [0.913624994, 0.913625435]  Pascadi 0.913626: nearest-rounding EXCLUDED; upward-rounding consistent; printed - true in [+5.65e-07, +1.01e-06]
+G0 in [-4.097302359, -4.097301114]
+G(mu) in [5.841064762, 5.841066881]
+J5 in [0.0396256389108360 +/- 2.52e-17]
+G6 in [0.628687878218923 +/- 1.10e-16]
+J8 in [0.0188301592924028 +/- 4.56e-17]
+H2Wu in [0.0182982856853974 +/- 9.83e-18]
+Rmu in [1.07916 +/- 2.02e-6]
+R5 in [0.643274 +/- 5.28e-7]
+R7 in [0.1283737 +/- 6.44e-8]
+R8 in [0.391494 +/- 5.66e-7]
+sum G1..G8 in [27.48284510, 27.48285353]  (Pascadi's table sum 27.482727)
+theta = 0 constant by the method, all inputs interval: C in [3.20266453, 3.20267646]
+C < 3.203 certified (Pascadi's Cor. 1.4 holds by the method): True
+C <= 3.20254 (printed value reproduced): False;  C > 3.20254 certified: True
+upper endpoint (8 d.p., rounded up): 3.20267646

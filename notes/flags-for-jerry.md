@@ -1,5 +1,22 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-11 (update, Session 99) — (c) Pascadi's θ = 0 constant now fully interval-certified: C ∈ [3.2026645, 3.2026765]; his stated 3.203 holds, his printed 3.20254 is excluded
+- **What changed.** The last float inputs at θ = 0 (G(µ), R5, R7, R8 and the 2D terms J5, G6, J8, H₂^Wu) are now
+  interval-certified (code/twinupper/certify_R_pascadi.py, certify_2D_pascadi.py; assembly
+  code/twinupper/assemble_full_pascadi.py). By Lichtman's method (7.13) with every input an arb enclosure,
+  C ∈ [3.2026645, 3.2026765]: Pascadi's Cor. 1.4 (3.203) holds by the method (margin ≥ 3.2e-4); his printed 3.20254
+  is too small by ≥ 1.2e-4 (rigorously excluded). His G₅-G₈ fit his table if it was rounded up (G₈ is excluded only
+  under round-to-nearest, by a marginal 6.5e-8); the two real discrepancies remain G₁ (unsafe direction, −6.2e-4) and the
+  shared G₀ (safe direction, +1.6e-4).
+- **Checked.** One rigorous program per term (R(µ) also by an independent strip decomposition, consistent), two float
+  programs inside every enclosure; fresh-context computation audit (notes/twin-upper-pascadi-interval-audit-s99.md):
+  holds, with own-code spot checks of the 2D terms (< 1e-19), R7 and R8 (≤ 5e-8); minor code repairs applied.
+- **Not checked.** The analytic inputs (Pascadi's Theorem 5.4, Wu's H-table, Lichtman's framework); the cause of the
+  notebook errors (formulas agree; numerical).
+- **Why it might matter.** Very little: a 4th-decimal correction to an unrefereed preprint, safe for its stated 3.203.
+  Not a new bound; nothing about twin-prime existence; the twin prime conjecture is open. Evidence label: Computed
+  (interval); needs outside expert review (low priority). Files: notes/twin-upper-lichtman-pilot.md §15.
+
 ## 2026-12-11 (update, Session 98) — (c) Pascadi's θ = 0 table: G₁-G₄ now interval-certified; his printed G₁-G₄ excluded; formulas agree, so the gap is numerical
 - **What changed.** A θ = 0 copy of the audited interval certifier (code/twinupper/certify_R_pascadi.py,
   certify_Gbig_pascadi.py) gives G₁ ∈ [38.8995188, 38.8995222] (printed 38.8989, excluded by ≥ 5.7e-4),

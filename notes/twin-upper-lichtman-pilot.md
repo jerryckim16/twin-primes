@@ -479,3 +479,35 @@ the independent comparisons.
   notes/twin-upper-pascadi-interval-audit-s98.md). The cause of the notebook errors: not located (formulas agree; numerical). The analytic inputs (Pascadi's Thm 5.4, Wu's H-table) are not verified.
   A 4th-decimal matter in an unrefereed preprint, in the safe direction for his stated 3.203; not a new bound; nothing
   about twin-prime existence; the twin prime conjecture is open.
+
+## 15. Pascadi θ = 0: every input interval-certified; C ∈ [3.2026645, 3.2026765] (Session 99, 11 Dec, 11:34 AM CT research run)
+- **Remaining R-terms** (`certify_R_pascadi.py <name> 2000 1e-4`, the S98 program unchanged; runs/s99/):
+  R(µ) ∈ [1.07916 ± 2.0e-6] (whole region, ~2 h, 965 485 certified polygons), R5 ∈ [0.643274 ± 5.3e-7],
+  R7 ∈ [0.1283737 ± 6.4e-8], R8 ∈ [0.391494 ± 5.7e-7]; Program 1's float values are inside all four.
+  Strip runs of R(µ) (t-strips 0/2, 2/4, 6/8, 14/16, 15/16, the S94 partition, each a separate run) sum to
+  [1.07916 ± 2.03e-6], consistent with the whole-region run (the assembler checks the overlap and uses the intersection).
+- **2D terms** (`certify_2D_pascadi.py`, a θ = 0 text-substitution copy of the audited S96 program: TH = 0, the two
+  coincident lines of ϑ merged, loops over len(LINES); the reduction hypotheses re-certified at θ = 0):
+  J5, G6, J8, H₂^Wu enclosed to radius < 3e-19; both float programs inside (H₂^Wu: P1 within 1.2e-11, P2 within 7e-18).
+  J5 and J8 coincide with their θ = 7/32 values (on [µ, τ₂] the θ-line is never the minimum).
+- **Assembly** (`assemble_full_pascadi.py`, output `assemble_full_pascadi.out`; formulas as in the audited
+  assemble_full_2023.py; I₉..I₁₅ and I₁₆..I₂₁ θ-free, the S96/S92 enclosures; allowances 1e-7 on every G obtained by the
+  reduction G[l] = 1/l + R(l), 1e-9 on each G(c)):
+  G(µ) ∈ [5.8410648, 5.8410669], G₅ ∈ [1.8402690, 1.8402697], G₆ = 0.62868788, G₇ ∈ [0.4200024, 0.4200028],
+  G₈ ∈ [0.9136250, 0.9136255]; ΣG₁..G₈ ∈ [27.4828451, 27.4828536] (Pascadi's table: 27.482727), and
+  **C ∈ [3.2026645, 3.2026765]** (θ = 0, Lichtman's method (7.13), every input an arb enclosure).
+  So Pascadi's stated **3.203 holds by the method** (margin ≥ 3.2e-4) and his printed **3.20254 is excluded** (C > 3.20254
+  certified; it is too small by ≥ 1.2e-4). The float estimate of §13 ([3.2026650, 3.2026759]) is inside.
+- **Printed table, two rounding readings.** G₅, G₆, G₇: consistent with both. G₈ (printed 0.913626, true 0.9136252):
+  excluded under round-to-nearest, consistent with upward rounding; the G₅-G₇ entries also fit upward rounding, so his
+  table was probably rounded up (the safe direction for an upper bound): not a discrepancy. G₁ (printed − true ≈ −6.2e-4,
+  the unsafe direction) and G₂-G₄ (≈ +1.6e-4 via G₀, safe direction) are excluded under both readings; these are the two
+  independent discrepancies of §14. Net effect: printed 3.20254 vs certified ≈ 3.20267.
+- **Minor repair to §12 (S96).** assemble_full_2023.py did not add the 1e-7 F = f = 1 allowance found by the S98 audit;
+  adding it to G₁, G₀ (thrice), G₅, G₇, G₈, G(µ) widens ΣG by < 1e-6 and C by < 1.3e-7, so C ∈ [3.2290484, 3.2290611]
+  becomes at worst [3.2290482, 3.2290613]; "> 3.2290 certified" is unaffected. (Not re-run; the S98 auditor bounded the
+  true error for G₀ by 4e-9.)
+- **Labels.** Computed (interval; one rigorous program per term, two float programs agreeing; S99 computation audit:
+  notes/twin-upper-pascadi-interval-audit-s99.md, holds; own-code spot checks of the 2D terms, R7, R8). The analytic inputs (Pascadi's Theorem 5.4, Wu's H-table,
+  Lichtman's framework) are not verified by us. A 4th-decimal correction to an unrefereed preprint, in the safe direction
+  for his stated 3.203; not a new bound; nothing about twin-prime existence; the twin prime conjecture is open.
