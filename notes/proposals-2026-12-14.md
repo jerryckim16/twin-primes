@@ -45,7 +45,7 @@ review decides; nothing here changes the programme by itself. The twin prime con
   not reach twin primes: a method-limitation theorem and an explicit parity compiler" (Zenodo
   doi:10.5281/zenodo.23733715, v1.1, CC-BY-4.0, 28 Oct 2026; metadata read, PDF not yet read) proves (per its
   description) limitation theorems for dilation-spectral and entropy-decrement certificates on twin-type parity and
-  discusses the LWW argument. Our frozen parity-barrier v1.1 neither cites nor compares with it. Proposal: one research
+  discusses the LWW argument. [S99 correction: v1.1 already cites it, Remark 6.17 only, §6.4; see notes/lit-wang-zenodo-2026.md.] Proposal: one research
   run reads it in full (it is openly licensed) and records overlaps; a dot release of the parity-barrier paper adds the
   citation if there is overlap (no new result needed).
 - **LWW line, new claimed preprint:** Hughes arXiv:2612.15815v1 (flag (f) update in notes/flags-for-jerry.md). A check of
