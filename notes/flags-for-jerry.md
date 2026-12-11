@@ -1,5 +1,36 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-11 (update, Session 98) — (c) Pascadi's θ = 0 table: G₁-G₄ now interval-certified; his printed G₁-G₄ excluded; formulas agree, so the gap is numerical
+- **What changed.** A θ = 0 copy of the audited interval certifier (code/twinupper/certify_R_pascadi.py,
+  certify_Gbig_pascadi.py) gives G₁ ∈ [38.8995188, 38.8995222] (printed 38.8989, excluded by ≥ 5.7e-4),
+  G₀ ∈ [−4.0973024, −4.0973011], and G₂, G₃, G₄ excluding the printed values by ≥ 1.5e-4 (one shared G₀ discrepancy, seen three times; so two
+  independent discrepancies: G₁ and G₀). Pascadi's level
+  function (his (5.7)-(5.8), re-read) is exactly what we use, and the notebook's G-formula is analytically identical to
+  ours (sympy check), so the differences are numerical (cancelling terms of size 10³-10⁴ in the notebook). The precise
+  cause is not located (the notebook was not run; its G₁ error at θ = 0 is 7 times its 2023 error).
+- **Checked.** One rigorous program + two float programs + the auditor's own spot check; fresh-context audit
+  (notes/twin-upper-pascadi-interval-audit-s98.md): holds with repairs (applied). The auditor also proved that
+  Pascadi's corrected w-term is redundant for t₁ ≤ 1/4, so his typo fix cannot change any value.
+- **Not checked.** G(µ), R5, R7, R8 and the 2D terms at θ = 0 are still float, so C ≈ 3.20267 is not yet a fully interval
+  bound; analytic inputs not verified.
+- **Why it might matter.** Very little: 4th-decimal corrections to an unrefereed preprint, safe for his stated 3.203. Not
+  a new bound; nothing about twin-prime existence; the twin prime conjecture is open. Evidence label: Computed
+  (interval, for G₀-G₄); needs outside expert review (low priority).
+
+## 2026-12-11 (update, Session 98) — (f) Lü–Wang–Wu line: a new preprint (Hughes, arXiv:2612.15815v1) reuses LWW's determinant method for two-point Chowla with explicit log savings
+- **What.** S. D. Hughes, "Two-point Chowla and multiplicative functions at shifted primes" (submitted 9 Dec 2026), claims
+  Σ_{n≤x} µ(a₁n+b₁) f(a₂n+b₂) ≪ x L^{−1/2+η} uniformly in multiplicative |f| ≤ 1, ≪ x L^{−1+η} for µ·µ or λ·λ, and
+  Σ_{p≤x} µ(p+ν) ≪ π(x) L^{−1/2+η}, "adapting the determinant method of Lü, Wang and Wu", with Lean proofs of the main
+  statements under stated literature hypotheses. It sits alongside Lichtman arXiv:2611.28392 (binary Chowla
+  ≪ X(log X)^{−1+ε}) already in our notes.
+- **Why it might matter.** If correct, the LWW mechanism (which our check found no error in, but which is unrefereed) is
+  robust enough to be reused and quantified; it does not change the parity barrier for twins (Σ µ(p+2) small says nothing
+  about p+2 prime). Related and openly licensed: L. Wang, Zenodo doi:10.5281/zenodo.23733715 (method-limitation theorems
+  for dilation-spectral and entropy-decrement arguments on twin-type parity), which bears on our parity-barrier paper.
+- **Checked.** Abstract and introduction (pp. 1-3) and bibliography of Hughes v1 read; Wang's Zenodo metadata read. Nothing
+  verified; the Lean repository was not opened. Evidence label: Claimed. Needs outside expert review. The twin prime
+  conjecture is open.
+
 ## 2026-12-10 (update, Session 97) — (c) Pascadi's 3.203 (θ = 0 variant of Lichtman 2023): printed 3.20254 not reproduced; 3.203 holds
 - **What.** Pascadi (arXiv:2505.00653v2, proof of Cor. 1.4, p. 32) reruns Lichtman's 2023 computation with θ = 0 and
   one typo fixed, printing new G₁..G₈ and π₂(x) ≤ 3.20254 Π₂(x) (stated 3.203). Two float programs (agreeing to 2e-10)

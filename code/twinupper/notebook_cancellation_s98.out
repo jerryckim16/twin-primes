@@ -1,0 +1,8 @@
+1/e - T2 + T3 - T4 (with f=1 in T4) = 1/l (expected 1/l)
+term                          size  2023 diff      rel Pascadi diff      rel
+G1 = 4G[rho']+G[tau1]      21816.5  +8.78e-05  4.0e-09    -6.20e-04  2.8e-08
+G0 (2023) / G2 (Pascadi)    1099.8  +1.69e-04  1.5e-07    +1.68e-04  1.5e-07
+G7                            19.7  +3.10e-07  1.6e-08    +4.09e-07  2.1e-08
+size = largest single cancelling term (not the sum of all terms); 'rel' = |diff| / size. Pascadi's column for
+G0 uses his G2 = G0 + Gbig(rho) against our float G2 (Gbig not certified at theta = 0). Heuristic only.
+note: Pascadi's G7 is printed to 6 digits, so its diff is rounding-limited (|diff| <= 5e-7)

@@ -1,0 +1,6 @@
+R(rho') in [0.016228 +/- 5.08e-7];  R(tau1) in [0.213650 +/- 7.17e-7]
+G1 in [38.899518894, 38.899522132]  Pascadi 38.8989 inside: False; Pascadi's 38.8989 +/- 5e-5 (rounding) disjoint: True; gap >= 5.69e-04
+R0 in [0.238496 +/- 9.10e-7];  G0 in [-4.097302359, -4.097301114]
+G2 = G0 + G(rho) in [-5.88622845, -5.88622720]  Pascadi -5.88606 (+/- 5e-6) excluded: True  gap >= 1.62e-04
+G3 = G0 + G(tau2) in [-4.13121834, -4.13121709]  Pascadi -4.13106 (+/- 5e-6) excluded: True  gap >= 1.52e-04
+G4 = G0 + G(tau3) in [-5.20181127, -5.20181003]  Pascadi -5.20164 (+/- 5e-6) excluded: True  gap >= 1.65e-04
