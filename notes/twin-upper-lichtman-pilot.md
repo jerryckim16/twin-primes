@@ -438,3 +438,38 @@ the independent comparisons.
 - **Audit** (fresh context, notes/twin-upper-pascadi-audit-s97.md): **holds with wording repairs** (parameters inferred,
   not stated; H₂^Wu and G(µ) θ-dependent; the gap is attributed mainly to the I-terms; G₁ not checked by a third
   code), all applied above. No computational error found.
+
+## 14. Pascadi θ = 0: G₁ interval-certified; the notebook discrepancies located as numerical (Session 98, 11 Dec, research run)
+- **Source re-read.** Pascadi arXiv:2505.00653v2 (SHA-256 2d0ba499…, same file as §13), (5.7)-(5.8) and p. 32:
+  ϑ(t) = min((1+t)/2, (2−3t)/2); (5.8) is Lichtman's (6.4) at θ = 0 with w(t₂,t₁,t₃) as the second w-term;
+  w(t₁,t₂,t₃) = ψ(min((5−3t₃)/8, 1−2t₂−2δ), (1+t₁)/2). So his Theorem 5.4 gives exactly the level function our programs
+  use (δ → 0); the G₁ gap is **not** a level-function difference.
+- **Interval program.** `code/twinupper/certify_R_pascadi.py`: certify_R_2023.py (S94-S95, audited) by text
+  substitution: θ = 0, coincident lines removed, sixth component w(u,t,v). Exact level function checked against
+  Program 1's θ = 0 theta3 at 5000 random points (max difference 1.1e-16). Runs (runs/s98/, N = 2000, budget 1e-4):
+  R(ρ') ∈ [0.0162277473 ± 2.6e-7] (90 s), R(τ₁) ∈ [0.2136497 ± 5.0e-7] (16 min); both float programs inside.
+- **Result.** `assemble_G1_G0_pascadi_s98.py`: **G₁ ∈ [38.8995188, 38.8995222]** (widened by 1e-7 for the F = f = 1 step of the reduction, audit repair) (θ = 0, Pascadi's level function and
+  Lichtman's (7.12) parameters). Pascadi's printed 38.8989 is excluded, by at least 5.7e-4 even allowing for his
+  rounding. The float value of §13 (38.899520441) is inside.
+- **Redundancy (found by the audit, proved there).** For t₁ ≤ 1/4 the component w(t₂,t₁,t₃) is always
+  ≤ max(ϑ(t₁), w(t₁,t₂,t₃)), so Pascadi's typo fix only *removes* Lichtman's printed w(t₁,t₃,t₂); our substitution cannot
+  change any R value (consistent with §13's diag: printed/derived/none give the same G₁). Proof in
+  notes/twin-upper-pascadi-interval-audit-s98.md (Proved here, audited once; possibly folklore).
+- **The notebook's numbers (cause NOT located).** The notebook (PrimeAPTwinTheta.nb, read as text, not run) computes
+  G[l] = F(ϑ_ε/ε)/ε − (1/ε)∫f/t + (1/ε)∫∫F/(tu) − ∫∫∫ f/(tuv²) with NIntegrate at WorkingPrecision 15 and the default
+  PrecisionGoal (documentation: "related to WorkingPrecision", value not stated). Since every F, f argument carrying 1/ε
+  is ≥ 87, the four terms are 1/ε, L/ε, L²/(2ε) and L²/(2ε) − L/ε + 1/ε − 1/l − R(l) (L = log(l/ε)); they cancel exactly
+  to our 1/l + R(l) (sympy check, `notebook_cancellation_s98.py`). So the formulas agree and the gap is numerical, in
+  the notebook or in Pascadi's adaptation of it. Sizes: for G₁ = 4G[ρ'] + G[τ₁] the largest cancelling terms total
+  ≈ 2.2·10⁴, and the gap is 2.8e-8 of that; the same notebook was off by only +8.8e-5 (4e-9) in 2023, so the θ = 0
+  error is about 7 times larger and of opposite sign: **unexplained**. G₀'s offset is the same at θ = 7/32 (+1.69e-4,
+  certified, §10) and at θ = 0 (+1.68e-4 on G₂, float); the large cancelling parts do not depend on θ, which fits a
+  θ-independent quadrature error (hypothesis). Table: `notebook_cancellation_s98.out`.
+- **Audit spot check** (auditor's own level function and crude quadrature): R(ρ') = 0.0162277 ± 1e-7,
+  R(τ₁) = 0.213652 ± 3e-6, G₁ ≈ 38.89952 ± 1e-5.
+- **G₀ at θ = 0:** R0 interval run (`certify_R_pascadi.py R0 2000 1e-4`) slow (exact fallbacks); see the S98 log entry
+  for whether it finished.
+- **Labels.** G₁: Computed (interval; one rigorous program + two float programs; fresh-context audit:
+  notes/twin-upper-pascadi-interval-audit-s98.md). The cause of the notebook errors: not located (formulas agree; numerical). The analytic inputs (Pascadi's Thm 5.4, Wu's H-table) are not verified.
+  A 4th-decimal matter in an unrefereed preprint, in the safe direction for his stated 3.203; not a new bound; nothing
+  about twin-prime existence; the twin prime conjecture is open.

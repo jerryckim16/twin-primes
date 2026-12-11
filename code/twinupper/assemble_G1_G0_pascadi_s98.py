@@ -17,6 +17,7 @@ rhop, t1, mu = arb("0.12313"), arb("0.163"), arb("0.210")
 PASC = {"G1": 38.8989, "G2": -5.88606, "G3": -4.13106, "G4": -5.20164}
 Rr, Rt, R0 = R("Rrhop"), R("Rtau1"), R("R0")
 G1 = 4 * (1 / rhop + Rr) + 1 / t1 + Rt
+G1 += arb(0, arb('1e-7'))   # S98 audit: F = f = 1 for arguments >= 87 in the reduction G[l] = 1/l + R(l); error <= 1e-7
 print(f"R(rho') in {Rr.str(10, radius=True)};  R(tau1) in {Rt.str(10, radius=True)}")
 print(f"G1 in [{float(G1.lower()):.9f}, {float(G1.upper()):.9f}]  Pascadi 38.8989 inside: {G1.contains(arb('38.8989'))}; "
       f"Pascadi's 38.8989 +/- 5e-5 (rounding) disjoint: {not G1.overlaps(arb('38.8989') + arb(0, arb('5e-5')))}; "
