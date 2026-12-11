@@ -380,3 +380,10 @@
   progress: it 1895000 done-area 0.9834 stack 10 {'cert': 947495, 'cuts': 230, 'bis': 947274, 'tiny': 0, 'exact': 320598} rad 9.39e-07 (6854s)
   progress: it 1900000 done-area 0.9837 stack 10 {'cert': 949995, 'cuts': 230, 'bis': 949774, 'tiny': 0, 'exact': 320598} rad 9.39e-07 (6862s)
   progress: it 1905000 done-area 0.9840 stack 6 {'cert': 952497, 'cuts': 230, 'bis': 952272, 'tiny': 0, 'exact': 320598} rad 9.40e-07 (6869s)
+  progress: it 1910000 done-area 0.9917 stack 6 {'cert': 954997, 'cuts': 232, 'bis': 954770, 'tiny': 0, 'exact': 320598} rad 9.49e-07 (6875s)
+  progress: it 1915000 done-area 0.9984 stack 8 {'cert': 957496, 'cuts': 233, 'bis': 957270, 'tiny': 0, 'exact': 320598} rad 9.57e-07 (6880s)
+  progress: it 1920000 done-area 0.9992 stack 8 {'cert': 959996, 'cuts': 233, 'bis': 959770, 'tiny': 0, 'exact': 320598} rad 9.58e-07 (6886s)
+  progress: it 1925000 done-area 0.9996 stack 8 {'cert': 962496, 'cuts': 233, 'bis': 962270, 'tiny': 0, 'exact': 320598} rad 9.59e-07 (6892s)
+  progress: it 1930000 done-area 0.9999 stack 4 {'cert': 964998, 'cuts': 233, 'bis': 964768, 'tiny': 0, 'exact': 320598} rad 9.59e-07 (6898s)
+# RESULT Rmu strip 0/1: mid [1.0791610595221151063212625466004013039 +/- 4.18e-39] rad [9.5911104303070260357344523072242736816e-7 +/- 4.07e-45]
+Rmu in [1.07916 +/- 2.02e-6]  rad 9.591e-07  float(P1) 1.079161039434266  contained: True  stats {'cert': 965485, 'cuts': 233, 'bis': 965251, 'tiny': 0, 'exact': 320598} tiny-area 0.00e+00  (6899s)

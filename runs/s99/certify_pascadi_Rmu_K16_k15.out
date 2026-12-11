@@ -52,3 +52,5 @@
   progress: it 250000 done-area 0.4199 stack 16 {'cert': 124992, 'cuts': 37, 'bis': 124970, 'tiny': 0, 'exact': 135507} rad 6.60e-08 (1504s)
   progress: it 255000 done-area 0.4212 stack 16 {'cert': 127492, 'cuts': 37, 'bis': 127470, 'tiny': 0, 'exact': 140507} rad 6.61e-08 (1560s)
   progress: it 260000 done-area 0.4230 stack 8 {'cert': 129996, 'cuts': 37, 'bis': 129966, 'tiny': 0, 'exact': 145507} rad 6.63e-08 (1615s)
+  progress: it 265000 done-area 0.4257 stack 12 {'cert': 132494, 'cuts': 38, 'bis': 132467, 'tiny': 0, 'exact': 150506} rad 6.67e-08 (1670s)
+  progress: it 270000 done-area 0.4280 stack 12 {'cert': 134994, 'cuts': 38, 'bis': 134967, 'tiny': 0, 'exact': 155506} rad 6.70e-08 (1724s)

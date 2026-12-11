@@ -101,8 +101,12 @@ for n in G:
     p = PASC[n]
     ulp = arb(10) ** (-(len(p.split(".")[1]))) / 2
     pv = arb(p) + arb(0, ulp)
-    print(f"G{n} in [{float(G[n].lower()):.9f}, {float(G[n].upper()):.9f}]  Pascadi {p} (+/- {float(ulp):.0e}) "
-          f"{'EXCLUDED' if not G[n].overlaps(pv) else 'consistent'}")
+    up = arb(p) - 2 * arb(ulp)                   # 'rounded up' reading: true value in [printed - 1 unit, printed]
+    up = up.union(arb(p))
+    print(f"G{n} in [{float(G[n].lower()):.9f}, {float(G[n].upper()):.9f}]  Pascadi {p}: nearest-rounding "
+          f"{'EXCLUDED' if not G[n].overlaps(pv) else 'consistent'}; upward-rounding "
+          f"{'EXCLUDED' if not G[n].overlaps(up) else 'consistent'}; printed - true "
+          f"in [{float((arb(p) - G[n]).lower()):+.2e}, {float((arb(p) - G[n]).upper()):+.2e}]")
 print(f"G0 in [{float(G0.lower()):.9f}, {float(G0.upper()):.9f}]")
 print(f"G(mu) in [{float(Gmu.lower()):.9f}, {float(Gmu.upper()):.9f}]")
 for k in ("J5", "G6", "J8", "H2Wu"):
