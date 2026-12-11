@@ -388,3 +388,44 @@ the independent comparisons.
   preprint, not a new bound, nothing about twin-prime existence; needs outside expert review (low priority).
   The pilot's feasibility question for the 14 Dec review is answered: certified reproduction of a published
   twin upper-bound constant is doable in this project at modest cost.
+
+## 13. Pascadi's 3.203 (θ = 0): G's recomputed by two float programs (Session 97, 10 Dec, 7:34 PM CT paper run)
+- **Source (read).** Pascadi, arXiv:2505.00653v2 (SHA-256 2d0ba499…), proof of Cor. 1.4, p. 32: Lichtman's §7.1-7.2
+  computation with θ = 0 instead of 7/32 (his Thm 5.4 replaces Lichtman's Prop. 6.6) and the typo
+  w(t₁,t₃,t₂) → w(t₂,t₁,t₃) in Lichtman's (6.4) corrected; "adapting PrimeAPTwinTheta.nb"; new table of G₁..G₈;
+  result ≤ 3.20254 Π₂(x) (stated 3.203); parameters (7.12) not changed. Lichtman's I_n = I_n(ρ, ρ', τ₁, τ₂, τ₃)
+  of (7.1) do not involve θ (arXiv:2309.08522v1 p. 29), so Pascadi's I's are Lichtman's.
+- **Programs.** Program 1: `code/twinupper/pascadi2025_Gn.py` (S93 Program 1 with TH = 0 and the second w-term read
+  as w(u,t,v); segment form checked against the direct formula at 4000 random points: 1.1e-16). Program 2:
+  `code/twinupper/pascadi2025_p2/` (the S93 fresh-context program with TH = 0; X23 guarded, since pieces 2 and 3 of
+  (6.2) coincide at θ = 0; `check_args.py`: every 1/ε-weighted argument ≥ 87, so the exact reductions still hold).
+  Quadrature orders m = 7 and m = 10 agree to 2e-12; the two programs agree on every G to ≤ 2e-10.
+- **Results** (float; `pascadi2025_assemble.out`):
+
+  | | P1 = P2 | Pascadi p. 32 | difference |
+  |---|---|---|---|
+  | G₁ | 38.899520441 | 38.8989 | +6.2e-4 |
+  | G₂ | −5.886227834 | −5.88606 | −1.7e-4 |
+  | G₃ | −4.131217726 | −4.13106 | −1.6e-4 |
+  | G₄ | −5.201810661 | −5.20164 | −1.7e-4 |
+  | G₅ | 1.840269305 | 1.84027 | rounding |
+  | G₆ | 0.628687878 | 0.628688 | rounding |
+  | G₇ | 0.420002591 | 0.420003 | rounding |
+  | G₈ | 0.913625215 | 0.913626 | −7.9e-7 (same small notebook offset as in 2023, §9) |
+  | G(µ), H₂^Wu | 5.841065801, 0.0182982857 | not printed | |
+
+  - G₂-G₄ share G₀ = −4.097301747; their common shift (≈ −1.7e-4) is the same size and sign as the 2023 notebook's
+    G₀ error (§9-§10), so it is most likely inherited from the adapted notebook.
+  - G₁: cause **not located**. All readings of the second w-term (printed, derived, none), dropping any single term
+    of (6.4) (`pascadi2025_p2/diag_G1.out`: G₁ only increases) and keeping the 2023 kink µ₀ = 25/107 in (7.11)
+    (`pascadi2025_diag_mu0.py`: G₁ = 38.8729) fail to give 38.8989. In 2023 the notebook's G₁ was off by +8.8e-5,
+    here by −6.2e-4, so this is not the same slip.
+- **Constant (7.13).** Pascadi's printed G's with our G(µ), H₂^Wu and the notebook I's give 3.2025392 (his 3.20254:
+  consistent). Our G's with the notebook I's give 3.2025529; with the certified I₉..I₁₅ and the true four-prime
+  terms (§8, §12): **C ∈ [3.2026650, 3.2026759]** (G's float). So by Pascadi's own method and inputs his
+  Corollary 1.4 (3.203) **holds**, with margin ≈ 3.2e-4, but the method gives ≈ 3.20267, not 3.20254 (the +1.2e-4
+  from the four-prime and I-terms, §5, §12, plus +1.4e-5 from ΣG).
+- **Labels.** Computed (float64, two programs; not interval-certified: the S94-S96 interval machinery would need its
+  level-function tables regenerated at θ = 0). The analytic inputs (Pascadi's Thm 5.4, Wu's H-table) are Literature
+  / Claimed, not verified. Unrefereed preprint; a 4th-5th-decimal correction; not a new bound; nothing about
+  twin-prime existence; the twin prime conjecture is open.

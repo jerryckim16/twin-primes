@@ -1,7 +1,7 @@
 {
  "version": "0.60",
- "updated": "2026-12-09",
- "session_count": 95,
+ "updated": "2026-12-10",
+ "session_count": 97,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
@@ -12,6 +12,16 @@
   "claimed_note": "176 claimed by Song-Yue, arXiv:2612.03693v1 (2 Dec 2026, k = 38, relative margin ~6e-8); Claimed, not verified by us (only the 38-tuple, the Thm 4.1 arithmetic and Lemma 6.3 spot-checked, the printed coefficients parsed, and eq. (66) reproduced from them to about 18.7 digits: data consistency only); needs outside expert review (flag of 3 Dec). Previously claimed: 182 (GPT-6 Astra / R. Sharifi), 186 (OpenAI)."
  },
  "results": [
+  {
+   "label": "Computed (float64, two programs; not interval-certified) + fresh-context audit",
+   "text": "Session 97 (twin upper-bound pilot, Pascadi arXiv:2505.00653v2, proof of Cor. 1.4: Lichtman's 2023 computation with theta = 0 and one typo fixed): G1..G8, G(mu), H2Wu recomputed by two float programs agreeing to 2e-10. G5-G8 match Pascadi's table; G2-G4 are lower by about 1.7e-4 (the same G0 shift as Lichtman's notebook); G1 is higher by 6.2e-4 (cause not located). With the certified theta-independent I's, the method gives C in about [3.20267, 3.20268] (G's float), not 3.20254, so Pascadi's stated 3.203 still holds (margin about 3e-4). Unrefereed preprint; not a new bound; needs outside expert review (low priority).",
+   "where": "notes/twin-upper-lichtman-pilot.md Sec. 13; notes/twin-upper-pascadi-audit-s97.md; code/twinupper/pascadi2025_Gn.py, pascadi2025_assemble.py/.out, pascadi2025_p2/"
+  },
+  {
+   "label": "Computed (interval, one rigorous program per piece; independent float programs inside) + fresh-context computation audit (holds)",
+   "text": "Session 96 (twin upper-bound pilot, Lichtman arXiv:2309.08522v1 Sec. 7): the last float inputs are interval-certified (J5, G6, J8, H2Wu by an exact reduction and Arb's rigorous integrator; I9..I15 by a rigorous Buchstab table and polygon quadrature; five notebook I's excluded). With every input an interval, the preprint's own method gives C in [3.2290484, 3.2290611] (stated 3.2290), so C > 3.2290 is certified. A 5th-decimal correction to an unrefereed preprint; not a new bound; needs outside expert review (low priority).",
+   "where": "notes/twin-upper-lichtman-pilot.md Sec. 12; notes/twin-upper-interval-audit-s96.md; code/twinupper/certify_2D_2023.py, certify_I_2023.py, assemble_full_2023.py/.out"
+  },
   {
    "label": "Computed (interval, one rigorous program; two float programs inside) + fresh-context computation audit (holds)",
    "text": "Session 95 (twin upper-bound pilot, Lichtman arXiv:2309.08522v1 Sec. 7): every three-dimensional (R-type) G-term is now interval-enclosed: R(rho'), R(tau1), R5, R7, R8, so G1 in [38.9214495, 38.9214525] and G7 in [0.42879876, 0.42879887] are fully certified (notebook values excluded; printed values are roundings). Still float: J5, G6, J8, H2Wu, I9..I15. Not a new bound.",
@@ -1620,10 +1630,10 @@
    "note": "Proves (D) for U_k + linear tau terms; removes one minorant class for density reasons; says nothing about twins. Session 90: extended to a scalar tau(n)tau(n+2) term (D+); variable coefficients open; S90 recommends closing the line at the 14 Dec review."
   },
   {
-   "idea": "Certified reproduction of the twin-prime upper-bound constant (Lichtman 3.29956; 2023 preprint 3.2290) (Sessions 90-95)",
+   "idea": "Certified reproduction of the twin-prime upper-bound constant (Lichtman 3.29956; 2023 preprint 3.2290; Pascadi 3.203) (Sessions 90-97)",
    "origin": "own",
    "status": "partial",
-   "note": "Float pilot by two programs found two cancelling slips (2021) and a 5e-5 shift above the stated 3.2290 (2023 preprint); the four-prime terms and most R-type G-integrals are now interval-certified; G1, J5, G6, J8, H2Wu and I9..I15 are still float. The 14 Dec review decides whether to continue."
+   "note": "Two float programs found two cancelling slips in the refereed 3.29956 (theorem holds); the 2023 preprint's (7.13) is now fully interval-certified by its own method, C in [3.2290484, 3.2290611] (stated 3.2290); Pascadi's theta = 0 variant gives about 3.20267 by two float programs (stated 3.203 holds; printed 3.20254 not reproduced). The 14 Dec review decides whether to continue."
   }
  ],
  "phase": "B",

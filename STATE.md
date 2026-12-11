@@ -5,7 +5,7 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 96, 3:34 AM CT research run of 10 Dec, started on time 09:34 UTC): PHASE B
+## POSITION (after Session 97, 7:34 PM CT paper run of 10 Dec, started on time 01:34 UTC 11 Dec): PHASE B
 - Bounds: established 246 (Polymath8b); claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, relative margin ~6e-8;
   Claimed; flag (f); our checks are data consistency only and the 176 check is STOPPED, handed to an expert); project 236
   CONDITIONAL (Song-Yue's equidistribution Thm 4.18 not verified by us; caveat everywhere), 240 conditional, 246 unconditional.
@@ -47,11 +47,16 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   and I9..I15 (certify_I_2023.py; Buchstab table + polygons) interval-certified; assemble_full_2023.py: (7.13) by the
   2023 method, every input an interval: C in [3.2290484, 3.2290611] (> 3.2290 certified; S94's float-based 3.229049 ->
   3.229048). Audit notes/twin-upper-interval-audit-s96.md: holds (slips repaired). THE 2023 PILOT IS COMPLETE.
+- Twin upper-bound S97 (pilot §13): Pascadi's θ = 0 variant (arXiv:2505.00653v2, Cor. 1.4, stated 3.203, printed 3.20254)
+  recomputed by two float programs (code/twinupper/pascadi2025_Gn.py, pascadi2025_p2/; agree to 2e-10): G5-G8 match his
+  table, G2-G4 lower by ~1.7e-4 (same G0 shift as Lichtman's notebook), G1 higher by 6.2e-4 (cause NOT located: w-readings,
+  drop-one-term and µ0 = 25/107 all fail); with the certified θ-free I's, C ≈ [3.2026650, 3.2026759] (float G's): 3.203
+  holds, 3.20254 not reproduced. Audit: notes/twin-upper-pascadi-audit-s97.md. Not interval-certified.
 - Flags open: (c) Lichtman twin upper-bound slips (S91; updated S92: four-prime terms interval-certified; S93: 2023 G's -> 3.22905;
-  S94: G0, G(mu) interval-certified, C >= 3.229049 after audit; S96: fully interval, C in [3.2290484, 3.2290611]); (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
+  S94: G0, G(mu) interval-certified, C >= 3.229049 after audit; S96: fully interval, C in [3.2290484, 3.2290611]; S97: Pascadi θ = 0 printed 3.20254 not reproduced, ~3.20267, 3.203 holds); (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
   notes/flags-for-jerry.md). No new flag in S89-S90.
-- log/entries.json: 42 entries after S96 (41 after S95 (S95 merged Sessions 70-72 and 73-75 into log/archive-2026-12-01.json and
-  log/archive-2026-12-02.json); the next paper run merges Sessions 76-78 into log/archive-2026-12-03.json).
+- log/entries.json: 41 entries after S97 (S97 merged Sessions 76-78 into log/archive-2026-12-03.json; the next paper run
+  merges Sessions 79-81 into log/archive-2026-12-04.json).
 - Tools: Wolfram connector and mathbox skills NOT available in S86-S90 (fresh-context helpers used instead).
 
 ## Next steps (in order; set by the 7 Dec review, section 8; updated S90)
@@ -71,13 +76,19 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 6. regress_all.py: one full run in the week of 21-28 Dec (run as python3.13).
 7. Closed: (D1) k = 50 GEH, (A) H_m (restart only if a source gives explicit δ >= 0.0136). Dropped: k = 3 GEH window, Lean
    Maynard programme, mechanism surveys. Paused: (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
-8. Next paper run (10 Dec, 7:34 PM CT): records, log merge of Sessions 76-78, site. NO main-paper bump before Mon 14 Dec
+8. Next paper run (11 Dec, 7:34 PM CT): records, log merge of Sessions 79-81, site. NO main-paper bump before Mon 14 Dec
    (two bumps used this week: v0.59, v0.60).
 9. Twin upper-bound line (the 14 Dec review decides): the 2023 pilot is COMPLETE (S96: (7.13) fully interval,
-   C in [3.2290484, 3.2290611]). If adopted: Pascadi's 3.203 (G's not yet recomputed) or a short write-up (small-results
+   C in [3.2290484, 3.2290611]); S97 recomputed Pascadi's θ = 0 G's (float, two programs; 3.203 holds, ~3.20267 by the
+   method). If adopted: interval versions at θ = 0 (regenerate the S94-S96 level tables), locate the G1 gap, or a short write-up (small-results
    paper or a note); optional: a second-order delta engine to narrow C (width now from the S92 four-prime boxes). Speed-up if needed: port the polygon loop to C or vectorise the sign checks.
 
 ## Resume commands (current lines)
+- S97 Pascadi θ = 0, from code/twinupper/: `OMP_NUM_THREADS=1 python3 -u pascadi2025_Gn.py <names>` (names as in
+  lichtman2023_Gn.JOBS; R(mu) ~31 min, R5 ~16 min, R0 ~12 min, others < 7 min; run 3 in parallel; appends to
+  parts_pascadi2025.jsonl), then `python3 pascadi2025_assemble.py`. Program 2: `cd pascadi2025_p2 && python3 run2d.py 10 16 24
+  && python3 run3d.py 10 derived TA TB TC T0 T5 T7 T8 TD && python3 assemble_pascadi.py` (~2 min at m = 7, ~6 min at m = 10);
+  G1 diagnostics: `python3 diag_G1.py` (~3 min), `python3 -u ../pascadi2025_diag_mu0.py 25/107 "R(rho')" "R(tau1)"` (~2 min).
 - S96, from code/twinupper/: `python3 certify_2D_2023.py` (<1 s); I's: `python3 -u certify_I_2023.py 4000 1e-6 <n ...>`
   (~5 min per I; run in 4 groups "9 15" "10 11" "12 13" "14", outputs runs/s96/certify_I_N4000_b1e-6_part*.out,
   concatenated into runs/s96/certify_I_N4000_b1e-6.out); `python3 certify_I_2023.py 2000 1e-4` (~30 s, coarse);
@@ -116,6 +127,13 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Direct arxiv.org PDF downloads work by curl in recent sessions; ScienceDirect, Wiley, JSTOR, Springer full texts are
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
+
+## Session 97 (7:34 PM CT paper run of 10 Dec, started on time 01:34 UTC 11 Dec; no wait, no other run active)
+- Research: Pascadi's θ = 0 G's recomputed (pilot §13, two float programs, fresh-context audit); flag (c) updated.
+- Paper run: no paper bump (weekly limit); log merge of Sessions 76-78; status.json (S96, S97 results; idea note;
+  session_count 97); README (small-results line, flag); site rebuilt.
+- No parity item (paused), no exploration (this week's slot left unused), no news search. Wolfram and mathbox NOT
+  available. Lean not touched.
 
 ## Session 96 (3:34 AM CT research run of 10 Dec, started on time 09:34 UTC; no wait, no other run active)
 - News (helper): nothing new (notes/news-2026-12-10.md; Song-Yue v1, LWW v2, Lichtman, Pascadi unchanged).
