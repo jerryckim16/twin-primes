@@ -1,5 +1,19 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-11 (update, Session 98) — (f) Lü–Wang–Wu line: a new preprint (Hughes, arXiv:2612.15815v1) reuses LWW's determinant method for two-point Chowla with explicit log savings
+- **What.** S. D. Hughes, "Two-point Chowla and multiplicative functions at shifted primes" (submitted 9 Dec 2026), claims
+  Σ_{n≤x} µ(a₁n+b₁) f(a₂n+b₂) ≪ x L^{−1/2+η} uniformly in multiplicative |f| ≤ 1, ≪ x L^{−1+η} for µ·µ or λ·λ, and
+  Σ_{p≤x} µ(p+ν) ≪ π(x) L^{−1/2+η}, "adapting the determinant method of Lü, Wang and Wu", with Lean proofs of the main
+  statements under stated literature hypotheses. It sits alongside Lichtman arXiv:2611.28392 (binary Chowla
+  ≪ X(log X)^{−1+ε}) already in our notes.
+- **Why it might matter.** If correct, the LWW mechanism (which our check found no error in, but which is unrefereed) is
+  robust enough to be reused and quantified; it does not change the parity barrier for twins (Σ µ(p+2) small says nothing
+  about p+2 prime). Related and openly licensed: L. Wang, Zenodo doi:10.5281/zenodo.23733715 (method-limitation theorems
+  for dilation-spectral and entropy-decrement arguments on twin-type parity), which bears on our parity-barrier paper.
+- **Checked.** Abstract and introduction (pp. 1-3) and bibliography of Hughes v1 read; Wang's Zenodo metadata read. Nothing
+  verified; the Lean repository was not opened. Evidence label: Claimed. Needs outside expert review. The twin prime
+  conjecture is open.
+
 ## 2026-12-10 (update, Session 97) — (c) Pascadi's 3.203 (θ = 0 variant of Lichtman 2023): printed 3.20254 not reproduced; 3.203 holds
 - **What.** Pascadi (arXiv:2505.00653v2, proof of Cor. 1.4, p. 32) reruns Lichtman's 2023 computation with θ = 0 and
   one typo fixed, printing new G₁..G₈ and π₂(x) ≤ 3.20254 Π₂(x) (stated 3.203). Two float programs (agreeing to 2e-10)

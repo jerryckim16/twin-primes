@@ -39,3 +39,16 @@ review decides; nothing here changes the programme by itself. The twin prime con
 - Variable-coefficient D⁺ (part (ii)): see §1.
 - Restart H_m or GEH k = 50: closed by the 7 Dec review on evidence; no new input since.
 - 176: stopped; reopen only on new data or version (news of 8 Dec: still v1).
+
+## 5. New since the proposals were written (Session 98, 11 Dec)
+- **Literature-check item for the parity-barrier paper (recommended).** L. Wang, "Why expansion methods for Chowla do
+  not reach twin primes: a method-limitation theorem and an explicit parity compiler" (Zenodo
+  doi:10.5281/zenodo.23733715, v1.1, CC-BY-4.0, 28 Oct 2026; metadata read, PDF not yet read) proves (per its
+  description) limitation theorems for dilation-spectral and entropy-decrement certificates on twin-type parity and
+  discusses the LWW argument. Our frozen parity-barrier v1.1 neither cites nor compares with it. Proposal: one research
+  run reads it in full (it is openly licensed) and records overlaps; a dot release of the parity-barrier paper adds the
+  citation if there is overlap (no new result needed).
+- **LWW line, new claimed preprint:** Hughes arXiv:2612.15815v1 (flag (f) update in notes/flags-for-jerry.md). A check of
+  it would be another LWW-scale job; recommend NOT starting one (our LWW check is closed and handed to an expert).
+- **Twin upper-bound line:** S98 interval-certified G₁ and G₀ at θ = 0 (pilot §14) and located the notebook's
+  discrepancies as consistent with numerical cancellation (terms of size ~10³-10⁴ at a 7.5-digit precision goal).
