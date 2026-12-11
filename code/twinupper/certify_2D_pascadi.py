@@ -3,7 +3,7 @@ proof of Cor. 1.4 (p. 32). Generated from certify_2D_2023.py (S96, audited) by t
 coincident lines of th merged (LINES has 2 entries: (1+t)/2 and 1-3t/2; loops use len(LINES)), float references =
 Program 1 (parts_pascadi2025.jsonl) and Program 2 (pascadi2025_p2/out_2d.json) at theta = 0. The reduction
 hypotheses (0 < s <= 3 on J5, G6, J8; c/eps - 1 > 3 for H2Wu) are re-certified by checks() at theta = 0.
-Original docstring follows.
+Original docstring follows (its 'three lines' are two at theta = 0).
 Interval enclosures of the two-dimensional terms J5, G6, J8, H2Wu of Lichtman, arXiv:2309.08522v1 Sec. 7
 (theta = 7/32, alpha = 0, parameters (7.12)), as defined in code/twinupper/lichtman2023_Gn.py (module docstring):
   J5   = (1/rho') int_mu^tau2  int_rho'^t    F((c(t)-u)/rho') du dt/(t u)
@@ -50,7 +50,7 @@ SLIVER = []   # (location, bound) log
 
 
 def th_ball(t):
-    """th on a real ball t (min of the three lines, interval-wise)."""
+    """th on a real ball t (min of the lines in LINES, interval-wise; two lines at theta = 0)."""
     vals = [p + q * t for p, q in LINES]
     lo = min(v.lower() for v in vals)
     hi = min(v.upper() for v in vals)

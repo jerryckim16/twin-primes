@@ -18,13 +18,20 @@ from flint import arb, ctx
 ctx.prec = 128
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUNS = os.path.join(HERE, "..", "..", "runs")
+def chk(cond, what):
+    """S99 audit repair: certification checks raise (python -O cannot disable them)."""
+    if not cond:
+        raise SystemExit(f"check failed: {what}")
+
+
 RES = re.compile(r"# RESULT \S+ strip 0/1: mid \[(\S+) \+/- \S+\] rad \[(\S+) \+/- (\S+)\]")
 
 
 def R(sess, name):
     m = RES.search(open(os.path.join(RUNS, sess, f"certify_pascadi_{name}.out")).read())
-    assert m, (sess, name)
+    chk(m, (sess, name))
     mid, rad, rr = m.groups()
+    chk(float(re.search(r"mid \[\S+ \+/- (\S+)\]", m.group(0)).group(1)) <= 1e-38, "midpoint radius")
     return arb(mid) + arb(0, arb(rad) + arb(rr) + arb("1e-38"))
 
 
@@ -32,7 +39,7 @@ Rv = {n: R("s98", n) for n in ("Rrhop", "Rtau1", "R0")}
 Rv.update({n: R("s99", n) for n in ("R5", "R7", "R8")})
 # R(mu): the whole-region run and/or the strip partition of S94 (t-strips 0/2, 2/4, 6/8, 14/16, 15/16 cover the
 # region exactly once); if both are available they must overlap (consistency check) and the intersection is used.
-RS = re.compile(r"# RESULT \S+ strip (\S+): mid \[(\S+) \+/- \S+\] rad \[(\S+) \+/- (\S+)\]")
+RS = re.compile(r"# RESULT \S+ strip (\S+): mid \[(\S+) \+/- \S+\] rad (?:\[(\S+) \+/- (\S+)\]|(\S+))")
 
 
 def Rstrip(K, k):
@@ -40,28 +47,30 @@ def Rstrip(K, k):
     m = RS.search(open(fn).read()) if os.path.exists(fn) else None
     if not m:
         return None
-    assert m.group(1) == f"{k}/{K}", fn
-    return arb(m.group(2)) + arb(0, arb(m.group(3)) + arb(m.group(4)) + arb("1e-38"))
+    chk(m.group(1) == f"{k}/{K}", fn)
+    chk(float(re.search(r"mid \[\S+ \+/- (\S+)\]", m.group(0)).group(1)) <= 1e-38, "midpoint radius")
+    rad, rr = (m.group(3), m.group(4)) if m.group(3) else (m.group(5), "0")   # exact radius printed without brackets
+    return arb(m.group(2)) + arb(0, arb(rad) + arb(rr) + arb("1e-38"))
 
 
 strips = [Rstrip(K, k) for K, k in ((2, 0), (4, 2), (8, 6), (16, 14), (16, 15))]
 Rmu_strips = sum(strips, arb(0)) if all(x is not None for x in strips) else None
 try:
     Rmu_whole = R("s99", "Rmu")
-except AssertionError:
+except SystemExit:
     Rmu_whole = None
 if Rmu_whole is not None and Rmu_strips is not None:
-    assert Rmu_whole.overlaps(Rmu_strips), (Rmu_whole, Rmu_strips)
+    chk(Rmu_whole.overlaps(Rmu_strips), "R(mu) whole vs strips")
     lo = max(Rmu_whole.lower(), Rmu_strips.lower()); hi = min(Rmu_whole.upper(), Rmu_strips.upper())
     Rv["Rmu"] = arb(lo).union(arb(hi))
     print(f"R(mu): whole {Rmu_whole.str(10, radius=True)}, strips {Rmu_strips.str(10, radius=True)}: consistent")
 else:
     Rv["Rmu"] = Rmu_whole if Rmu_whole is not None else Rmu_strips
     print(f"R(mu) from {'the whole-region run' if Rmu_whole is not None else 'the strip partition'}")
-assert Rv["Rmu"] is not None
+chk(Rv["Rmu"] is not None, "R(mu) available")
 
 import certify_2D_pascadi as D2
-assert D2.checks()
+chk(D2.checks(), "2D reduction hypotheses")
 D = {}
 for name, g, lo, hi in (("J5", D2.g_J5, D2.mu, D2.t2), ("G6", D2.g_G6J8, D2.t2, D2.t3), ("J8", D2.g_G6J8, D2.mu, D2.t2)):
     D2.SLIVER.clear()
@@ -81,7 +90,7 @@ txt = open(os.path.join(RUNS, "s96", "certify_I_N4000_b1e-6.out")).read()
 I = {}
 for m in re.finditer(r"# RESULT I(\d+): mid \[(\S+) \+/- (\S+)\] rad \[(\S+) \+/- (\S+)\]", txt):
     I[int(m.group(1))] = arb(m.group(2)) + arb(0, float(m.group(3)) + float(arb(m.group(4)).upper()) * 1.000001 + float(m.group(5)))
-assert sorted(I) == list(range(9, 16)), sorted(I)
+chk(sorted(I) == list(range(9, 16)), sorted(I))
 m = re.search(r"sum delta_16\.\.19 in \[(\S+), (\S+)\]", open(os.path.join(HERE, "lichtman_delta_arb_2023.out")).read())
 DELTA = arb(m.group(1)).union(arb(m.group(2))) + arb(0, 1e-12)
 
@@ -101,7 +110,7 @@ for n in G:
     p = PASC[n]
     ulp = arb(10) ** (-(len(p.split(".")[1]))) / 2
     pv = arb(p) + arb(0, ulp)
-    up = arb(p) - 2 * arb(ulp)                   # 'rounded up' reading: true value in [printed - 1 unit, printed]
+    up = arb(p) - 2 * arb(ulp)                   # 'rounded up' (toward +inf) reading: true value in [printed - 1 unit, printed]
     up = up.union(arb(p))
     print(f"G{n} in [{float(G[n].lower()):.9f}, {float(G[n].upper()):.9f}]  Pascadi {p}: nearest-rounding "
           f"{'EXCLUDED' if not G[n].overlaps(pv) else 'consistent'}; upward-rounding "

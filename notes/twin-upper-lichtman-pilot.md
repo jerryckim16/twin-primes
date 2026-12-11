@@ -484,8 +484,8 @@ the independent comparisons.
 - **Remaining R-terms** (`certify_R_pascadi.py <name> 2000 1e-4`, the S98 program unchanged; runs/s99/):
   R(µ) ∈ [1.07916 ± 2.0e-6] (whole region, ~2 h, 965 485 certified polygons), R5 ∈ [0.643274 ± 5.3e-7],
   R7 ∈ [0.1283737 ± 6.4e-8], R8 ∈ [0.391494 ± 5.7e-7]; Program 1's float values are inside all four.
-  Strip runs of R(µ) (t-strips 0/2, 2/4, 6/8, 14/16, 15/16, the S94 partition) were started as a consistency check;
-  see the S99 resume line for their status.
+  Strip runs of R(µ) (t-strips 0/2, 2/4, 6/8, 14/16, 15/16, the S94 partition, each a separate run) sum to
+  [1.07916 ± 2.03e-6], consistent with the whole-region run (the assembler checks the overlap and uses the intersection).
 - **2D terms** (`certify_2D_pascadi.py`, a θ = 0 text-substitution copy of the audited S96 program: TH = 0, the two
   coincident lines of ϑ merged, loops over len(LINES); the reduction hypotheses re-certified at θ = 0):
   J5, G6, J8, H₂^Wu enclosed to radius < 3e-19; both float programs inside (H₂^Wu: P1 within 1.2e-11, P2 within 7e-18).
@@ -508,6 +508,6 @@ the independent comparisons.
   becomes at worst [3.2290482, 3.2290613]; "> 3.2290 certified" is unaffected. (Not re-run; the S98 auditor bounded the
   true error for G₀ by 4e-9.)
 - **Labels.** Computed (interval; one rigorous program per term, two float programs agreeing; S99 computation audit:
-  see notes/twin-upper-pascadi-interval-audit-s99.md). The analytic inputs (Pascadi's Theorem 5.4, Wu's H-table,
+  notes/twin-upper-pascadi-interval-audit-s99.md, holds; own-code spot checks of the 2D terms, R7, R8). The analytic inputs (Pascadi's Theorem 5.4, Wu's H-table,
   Lichtman's framework) are not verified by us. A 4th-decimal correction to an unrefereed preprint, in the safe direction
   for his stated 3.203; not a new bound; nothing about twin-prime existence; the twin prime conjecture is open.
