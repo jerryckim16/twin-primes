@@ -29,7 +29,36 @@ def R(sess, name):
 
 
 Rv = {n: R("s98", n) for n in ("Rrhop", "Rtau1", "R0")}
-Rv.update({n: R("s99", n) for n in ("Rmu", "R5", "R7", "R8")})
+Rv.update({n: R("s99", n) for n in ("R5", "R7", "R8")})
+# R(mu): the whole-region run and/or the strip partition of S94 (t-strips 0/2, 2/4, 6/8, 14/16, 15/16 cover the
+# region exactly once); if both are available they must overlap (consistency check) and the intersection is used.
+RS = re.compile(r"# RESULT \S+ strip (\S+): mid \[(\S+) \+/- \S+\] rad \[(\S+) \+/- (\S+)\]")
+
+
+def Rstrip(K, k):
+    fn = os.path.join(RUNS, "s99", f"certify_pascadi_Rmu_K{K}_k{k}.out")
+    m = RS.search(open(fn).read()) if os.path.exists(fn) else None
+    if not m:
+        return None
+    assert m.group(1) == f"{k}/{K}", fn
+    return arb(m.group(2)) + arb(0, arb(m.group(3)) + arb(m.group(4)) + arb("1e-38"))
+
+
+strips = [Rstrip(K, k) for K, k in ((2, 0), (4, 2), (8, 6), (16, 14), (16, 15))]
+Rmu_strips = sum(strips, arb(0)) if all(x is not None for x in strips) else None
+try:
+    Rmu_whole = R("s99", "Rmu")
+except AssertionError:
+    Rmu_whole = None
+if Rmu_whole is not None and Rmu_strips is not None:
+    assert Rmu_whole.overlaps(Rmu_strips), (Rmu_whole, Rmu_strips)
+    lo = max(Rmu_whole.lower(), Rmu_strips.lower()); hi = min(Rmu_whole.upper(), Rmu_strips.upper())
+    Rv["Rmu"] = arb(lo).union(arb(hi))
+    print(f"R(mu): whole {Rmu_whole.str(10, radius=True)}, strips {Rmu_strips.str(10, radius=True)}: consistent")
+else:
+    Rv["Rmu"] = Rmu_whole if Rmu_whole is not None else Rmu_strips
+    print(f"R(mu) from {'the whole-region run' if Rmu_whole is not None else 'the strip partition'}")
+assert Rv["Rmu"] is not None
 
 import certify_2D_pascadi as D2
 assert D2.checks()
