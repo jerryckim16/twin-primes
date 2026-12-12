@@ -1,5 +1,4337 @@
 # Research log
 
+## 2026-12-11 - Session 100 (7:34 PM CT paper run of 11 Dec, started on time 01:34 UTC 12 Dec; no wait, no other run active): Paper run: parity-barrier paper v1.1.1 (erratum: the prime number theorem in almost all short intervals is known down to X^(2/15), Guth-Maynard; one sentence citing Wang); records, log merge, site
+
+- R
+- e
+- -
+- o
+- p
+- e
+- n
+- e
+- d
+-  
+- G
+- u
+- t
+- h
+- -
+- M
+- a
+- y
+- n
+- a
+- r
+- d
+-  
+- (
+- a
+- r
+- X
+- i
+- v
+- :
+- 2
+- 4
+- 0
+- 5
+- .
+- 2
+- 0
+- 5
+- 5
+- 2
+- v
+- 1
+- ,
+-  
+- C
+- o
+- r
+- .
+-  
+- 1
+- .
+- 4
+- ,
+-  
+- p
+- .
+-  
+- 3
+- )
+- :
+-  
+- f
+- o
+- r
+-  
+- y
+-  
+- i
+- n
+-  
+- [
+- X
+- ^
+- (
+- 2
+- /
+- 1
+- 5
+- +
+- e
+- p
+- s
+- )
+- ,
+-  
+- X
+- ^
+- 0
+- .
+- 9
+- 9
+- ]
+- ,
+-  
+- p
+- i
+- (
+- x
+- +
+- y
+- )
+- -
+- p
+- i
+- (
+- x
+- )
+-  
+- h
+- a
+- s
+-  
+- i
+- t
+- s
+-  
+- e
+- x
+- p
+- e
+- c
+- t
+- e
+- d
+-  
+- a
+- s
+- y
+- m
+- p
+- t
+- o
+- t
+- i
+- c
+-  
+- f
+- o
+- r
+-  
+- a
+- l
+- l
+-  
+- b
+- u
+- t
+-  
+- a
+-  
+- s
+- m
+- a
+- l
+- l
+-  
+- s
+- e
+- t
+-  
+- o
+- f
+-  
+- x
+-  
+- i
+- n
+-  
+- [
+- X
+- ,
+-  
+- 2
+- X
+- ]
+- .
+-  
+- O
+- u
+- r
+-  
+- f
+- r
+- o
+- z
+- e
+- n
+-  
+- p
+- a
+- r
+- i
+- t
+- y
+- -
+- b
+- a
+- r
+- r
+- i
+- e
+- r
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- (
+- S
+- e
+- c
+- t
+- i
+- o
+- n
+-  
+- 7
+- .
+- 3
+- ,
+-  
+- R
+- e
+- m
+- a
+- r
+- k
+-  
+- 7
+- .
+- 5
+- )
+-  
+- s
+- t
+- i
+- l
+- l
+-  
+- c
+- a
+- l
+- l
+- e
+- d
+-  
+- t
+- h
+- e
+-  
+- X
+- ^
+- (
+- 1
+- /
+- 6
+- -
+- e
+- p
+- s
+- )
+-  
+- c
+- a
+- s
+- e
+-  
+- '
+- n
+- o
+- t
+-  
+- k
+- n
+- o
+- w
+- n
+- '
+- ,
+-  
+- q
+- u
+- o
+- t
+- i
+- n
+- g
+-  
+- M
+- a
+- t
+- o
+- m
+- a
+- k
+- i
+- -
+- R
+- a
+- d
+- z
+- i
+- w
+- i
+- l
+- l
+- -
+- T
+- a
+- o
+-  
+- 2
+- 0
+- 1
+- 7
+- ;
+-  
+- v
+- 1
+- .
+- 1
+- .
+- 1
+-  
+- c
+- o
+- r
+- r
+- e
+- c
+- t
+- s
+-  
+- t
+- h
+- i
+- s
+-  
+- a
+- s
+-  
+- a
+-  
+- d
+- a
+- t
+- e
+- d
+-  
+- e
+- r
+- r
+- a
+- t
+- u
+- m
+-  
+- (
+- t
+- h
+- e
+-  
+- a
+- v
+- e
+- r
+- a
+- g
+- e
+- d
+-  
+- H
+- a
+- r
+- d
+- y
+- -
+- L
+- i
+- t
+- t
+- l
+- e
+- w
+- o
+- o
+- d
+-  
+- e
+- s
+- t
+- i
+- m
+- a
+- t
+- e
+-  
+- i
+- t
+- s
+- e
+- l
+- f
+-  
+- i
+- s
+-  
+- s
+- t
+- i
+- l
+- l
+-  
+- p
+- r
+- o
+- v
+- e
+- d
+-  
+- o
+- n
+- l
+- y
+-  
+- f
+- o
+- r
+-  
+- H
+-  
+- >
+- =
+-  
+- X
+- ^
+- (
+- 8
+- /
+- 3
+- 3
+- +
+- e
+- p
+- s
+- )
+- )
+-  
+- a
+- n
+- d
+-  
+- a
+- d
+- d
+- s
+-  
+- o
+- n
+- e
+-  
+- s
+- e
+- n
+- t
+- e
+- n
+- c
+- e
+-  
+- c
+- i
+- t
+- i
+- n
+- g
+-  
+- L
+- .
+-  
+- W
+- a
+- n
+- g
+- '
+- s
+-  
+- m
+- e
+- t
+- h
+- o
+- d
+- -
+- l
+- i
+- m
+- i
+- t
+- a
+- t
+- i
+- o
+- n
+-  
+- t
+- h
+- e
+- o
+- r
+- e
+- m
+- s
+-  
+- (
+- T
+- h
+- m
+-  
+- 6
+- .
+- 6
+- ,
+-  
+- C
+- o
+- r
+- .
+-  
+- 6
+- .
+- 1
+- 1
+- ,
+-  
+- T
+- h
+- m
+-  
+- 6
+- .
+- 1
+- 5
+- ;
+-  
+- C
+- l
+- a
+- i
+- m
+- e
+- d
+- ,
+-  
+- u
+- n
+- r
+- e
+- f
+- e
+- r
+- e
+- e
+- d
+- )
+- ;
+-  
+- n
+- o
+-  
+- r
+- e
+- s
+- u
+- l
+- t
+-  
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- ;
+-  
+- c
+- o
+- m
+- p
+- i
+- l
+- e
+- d
+-  
+- c
+- l
+- e
+- a
+- n
+- l
+- y
+-  
+- (
+- 2
+- 6
+-  
+- p
+- p
+- .
+- ,
+-  
+- n
+- o
+-  
+- w
+- a
+- r
+- n
+- i
+- n
+- g
+- s
+- )
+- .
+-  
+- R
+- e
+- c
+- o
+- r
+- d
+- s
+- :
+-  
+- s
+- t
+- a
+- t
+- u
+- s
+- .
+- j
+- s
+- o
+- n
+-  
+- (
+- s
+- e
+- s
+- s
+- i
+- o
+- n
+- _
+- c
+- o
+- u
+- n
+- t
+-  
+- 1
+- 0
+- 0
+- ,
+-  
+- S
+- 9
+- 8
+- -
+- S
+- 1
+- 0
+- 0
+-  
+- r
+- e
+- s
+- u
+- l
+- t
+- s
+- ,
+-  
+- p
+- a
+- r
+- i
+- t
+- y
+- -
+- b
+- a
+- r
+- r
+- i
+- e
+- r
+-  
+- v
+- 1
+- .
+- 1
+- .
+- 1
+- )
+- ,
+-  
+- R
+- E
+- A
+- D
+- M
+- E
+- ,
+-  
+- l
+- o
+- g
+-  
+- m
+- e
+- r
+- g
+- e
+-  
+- o
+- f
+-  
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+- s
+-  
+- 7
+- 9
+- -
+- 8
+- 1
+-  
+- i
+- n
+- t
+- o
+-  
+- l
+- o
+- g
+- /
+- a
+- r
+- c
+- h
+- i
+- v
+- e
+- -
+- 2
+- 0
+- 2
+- 6
+- -
+- 1
+- 2
+- -
+- 0
+- 4
+- .
+- j
+- s
+- o
+- n
+- ,
+-  
+- s
+- i
+- t
+- e
+-  
+- r
+- e
+- b
+- u
+- i
+- l
+- t
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ;
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 7
+- 6
+-  
+- (
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- ,
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+- )
+- ;
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- i
+- t
+- s
+-  
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- a
+- r
+- e
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- b
+- y
+-  
+- u
+- s
+- )
+- .
+
+Parity attempt: none this run (parity share paused until the 14 Dec review); the parity-barrier erratum is a correction of our own literature statement, not an attempt
+
+Explored: none this run (this week's last exploration slot left unused: no idea tied to an active question that was not a repeat)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- a
+- n
+- d
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- t
+- h
+- e
+-  
+- e
+- r
+- r
+- a
+- t
+- u
+- m
+-  
+- i
+- s
+-  
+- a
+-  
+- o
+- n
+- e
+- -
+- s
+- e
+- n
+- t
+- e
+- n
+- c
+- e
+-  
+- l
+- i
+- t
+- e
+- r
+- a
+- t
+- u
+- r
+- e
+-  
+- c
+- o
+- r
+- r
+- e
+- c
+- t
+- i
+- o
+- n
+- ,
+-  
+- c
+- h
+- e
+- c
+- k
+- e
+- d
+-  
+- a
+- g
+- a
+- i
+- n
+- s
+- t
+-  
+- t
+- h
+- e
+-  
+- s
+- o
+- u
+- r
+- c
+- e
+-  
+- b
+- y
+-  
+- t
+- h
+- e
+-  
+- m
+- a
+- i
+- n
+-  
+- s
+- e
+- s
+- s
+- i
+- o
+- n
+- ;
+-  
+- n
+- o
+-  
+- a
+- u
+- d
+- i
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- u
+- s
+- e
+- d
+- )
+- .
+-  
+- N
+- o
+-  
+- m
+- a
+- i
+- n
+- -
+- p
+- a
+- p
+- e
+- r
+-  
+- b
+- u
+- m
+- p
+-  
+- (
+- w
+- e
+- e
+- k
+- l
+- y
+-  
+- l
+- i
+- m
+- i
+- t
+-  
+- o
+- f
+-  
+- t
+- w
+- o
+-  
+- b
+- u
+- m
+- p
+- s
+-  
+- r
+- e
+- a
+- c
+- h
+- e
+- d
+- )
+- .
+-  
+- W
+- a
+- n
+- g
+- '
+- s
+-  
+- c
+- i
+- t
+- e
+- d
+-  
+- s
+- o
+- u
+- r
+- c
+- e
+- s
+-  
+- (
+- T
+- a
+- o
+-  
+- 2
+- 0
+- 1
+- 6
+- ,
+-  
+- H
+- e
+- l
+- f
+- g
+- o
+- t
+- t
+- -
+- R
+- a
+- d
+- z
+- i
+- w
+- i
+- l
+- l
+- ,
+-  
+- P
+- i
+- l
+- a
+- t
+- t
+- e
+- )
+-  
+- s
+- t
+- i
+- l
+- l
+-  
+- n
+- o
+- t
+-  
+- o
+- p
+- e
+- n
+- e
+- d
+- .
+
+Next: Weekly review in the 3:34 AM CT run of Mon 14 Dec (09:34 UTC): decide the twin upper-bound line (both computations complete: short write-up or close), the model-problem line (recommendation: close), paper-run cadence, and whether the parity share restarts (candidate: check Wang's Remark 6.17 reach claims against our LWW cards). Weekend research runs: news search (3:34 AM), no new parity item before the review.
+
+## 2026-12-11 - Session 99 (11:34 AM CT research run of 11 Dec, started on time 17:34 UTC; no wait, no other run active): Research run: Pascadi's theta = 0 twin upper-bound constant fully interval-certified (3.203 holds, printed 3.20254 excluded); Wang's Zenodo paper literature-checked
+
+- I
+- n
+- t
+- e
+- r
+- v
+- a
+- l
+- -
+- c
+- e
+- r
+- t
+- i
+- f
+- i
+- e
+- d
+-  
+- t
+- h
+- e
+-  
+- l
+- a
+- s
+- t
+-  
+- f
+- l
+- o
+- a
+- t
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- o
+- f
+-  
+- P
+- a
+- s
+- c
+- a
+- d
+- i
+- '
+- s
+-  
+- t
+- h
+- e
+- t
+- a
+-  
+- =
+-  
+- 0
+-  
+- c
+- o
+- n
+- s
+- t
+- a
+- n
+- t
+-  
+- (
+- a
+- r
+- X
+- i
+- v
+- :
+- 2
+- 5
+- 0
+- 5
+- .
+- 0
+- 0
+- 6
+- 5
+- 3
+- v
+- 2
+- ,
+-  
+- C
+- o
+- r
+- .
+-  
+- 1
+- .
+- 4
+- )
+- :
+-  
+- R
+- (
+- m
+- u
+- )
+- ,
+-  
+- R
+- 5
+- ,
+-  
+- R
+- 7
+- ,
+-  
+- R
+- 8
+-  
+- (
+- R
+- (
+- m
+- u
+- )
+-  
+- a
+- l
+- s
+- o
+-  
+- b
+- y
+-  
+- a
+-  
+- s
+- t
+- r
+- i
+- p
+-  
+- d
+- e
+- c
+- o
+- m
+- p
+- o
+- s
+- i
+- t
+- i
+- o
+- n
+- ,
+-  
+- c
+- o
+- n
+- s
+- i
+- s
+- t
+- e
+- n
+- t
+- )
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- 2
+- D
+-  
+- t
+- e
+- r
+- m
+- s
+-  
+- J
+- 5
+- ,
+-  
+- G
+- 6
+- ,
+-  
+- J
+- 8
+- ,
+-  
+- H
+- 2
+- W
+- u
+- .
+-  
+- W
+- i
+- t
+- h
+-  
+- e
+- v
+- e
+- r
+- y
+-  
+- i
+- n
+- p
+- u
+- t
+-  
+- a
+- n
+-  
+- a
+- r
+- b
+-  
+- e
+- n
+- c
+- l
+- o
+- s
+- u
+- r
+- e
+- ,
+-  
+- L
+- i
+- c
+- h
+- t
+- m
+- a
+- n
+- '
+- s
+-  
+- m
+- e
+- t
+- h
+- o
+- d
+-  
+- g
+- i
+- v
+- e
+- s
+-  
+- C
+-  
+- i
+- n
+-  
+- [
+- 3
+- .
+- 2
+- 0
+- 2
+- 6
+- 6
+- 4
+- 5
+- ,
+-  
+- 3
+- .
+- 2
+- 0
+- 2
+- 6
+- 7
+- 6
+- 5
+- ]
+- :
+-  
+- h
+- i
+- s
+-  
+- s
+- t
+- a
+- t
+- e
+- d
+-  
+- 3
+- .
+- 2
+- 0
+- 3
+-  
+- h
+- o
+- l
+- d
+- s
+-  
+- (
+- m
+- a
+- r
+- g
+- i
+- n
+-  
+- a
+- t
+-  
+- l
+- e
+- a
+- s
+- t
+-  
+- 3
+- .
+- 2
+- e
+- -
+- 4
+- )
+-  
+- a
+- n
+- d
+-  
+- h
+- i
+- s
+-  
+- p
+- r
+- i
+- n
+- t
+- e
+- d
+-  
+- 3
+- .
+- 2
+- 0
+- 2
+- 5
+- 4
+-  
+- i
+- s
+-  
+- e
+- x
+- c
+- l
+- u
+- d
+- e
+- d
+- ;
+-  
+- t
+- h
+- e
+-  
+- t
+- w
+- o
+-  
+- r
+- e
+- a
+- l
+-  
+- d
+- i
+- s
+- c
+- r
+- e
+- p
+- a
+- n
+- c
+- i
+- e
+- s
+-  
+- r
+- e
+- m
+- a
+- i
+- n
+-  
+- G
+- 1
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- s
+- h
+- a
+- r
+- e
+- d
+-  
+- G
+- 0
+-  
+- (
+- h
+- i
+- s
+-  
+- G
+- 5
+- -
+- G
+- 8
+-  
+- f
+- i
+- t
+-  
+- a
+- n
+-  
+- u
+- p
+- w
+- a
+- r
+- d
+- -
+- r
+- o
+- u
+- n
+- d
+- e
+- d
+-  
+- t
+- a
+- b
+- l
+- e
+- )
+- .
+-  
+- A
+-  
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- a
+- u
+- d
+- i
+- t
+-  
+- w
+- i
+- t
+- h
+-  
+- i
+- t
+- s
+-  
+- o
+- w
+- n
+-  
+- c
+- o
+- d
+- e
+-  
+- h
+- o
+- l
+- d
+- s
+-  
+- (
+- m
+- i
+- n
+- o
+- r
+-  
+- c
+- o
+- d
+- e
+-  
+- r
+- e
+- p
+- a
+- i
+- r
+- s
+-  
+- a
+- p
+- p
+- l
+- i
+- e
+- d
+- )
+- .
+-  
+- A
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- r
+- e
+- a
+- d
+-  
+- L
+- .
+-  
+- W
+- a
+- n
+- g
+- '
+- s
+-  
+- o
+- p
+- e
+- n
+- l
+- y
+-  
+- l
+- i
+- c
+- e
+- n
+- s
+- e
+- d
+-  
+- Z
+- e
+- n
+- o
+- d
+- o
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- i
+- n
+-  
+- f
+- u
+- l
+- l
+-  
+- (
+- v
+- 1
+- .
+- 1
+- ,
+-  
+- s
+- e
+- c
+- t
+- i
+- o
+- n
+-  
+- 6
+-  
+- i
+- d
+- e
+- n
+- t
+- i
+- c
+- a
+- l
+-  
+- i
+- n
+-  
+- v
+- 1
+- .
+- 3
+- )
+- :
+-  
+- n
+- o
+- t
+- h
+- i
+- n
+- g
+-  
+- w
+- e
+-  
+- l
+- a
+- b
+- e
+- l
+-  
+- P
+- r
+- o
+- v
+- e
+- d
+-  
+- h
+- e
+- r
+- e
+-  
+- i
+- s
+-  
+- i
+- n
+-  
+- i
+- t
+- ,
+-  
+- n
+- o
+- t
+- h
+- i
+- n
+- g
+-  
+- c
+- o
+- n
+- t
+- r
+- a
+- d
+- i
+- c
+- t
+- s
+-  
+- u
+- s
+- ;
+-  
+- o
+- u
+- r
+-  
+- p
+- a
+- r
+- i
+- t
+- y
+- -
+- b
+- a
+- r
+- r
+- i
+- e
+- r
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- a
+- l
+- r
+- e
+- a
+- d
+- y
+-  
+- c
+- i
+- t
+- e
+- s
+-  
+- i
+- t
+-  
+- (
+- R
+- e
+- m
+- a
+- r
+- k
+-  
+- 6
+- .
+- 1
+- 7
+- )
+- ,
+-  
+- s
+- o
+-  
+- a
+- n
+-  
+- S
+- 9
+- 0
+-  
+- n
+- o
+- t
+- e
+-  
+- w
+- a
+- s
+-  
+- c
+- o
+- r
+- r
+- e
+- c
+- t
+- e
+- d
+- .
+-  
+- G
+- u
+- t
+- h
+- -
+- M
+- a
+- y
+- n
+- a
+- r
+- d
+-  
+- (
+- a
+- r
+- X
+- i
+- v
+- :
+- 2
+- 4
+- 0
+- 5
+- .
+- 2
+- 0
+- 5
+- 5
+- 2
+- ,
+-  
+- C
+- o
+- r
+- .
+-  
+- 1
+- .
+- 4
+- ,
+-  
+- o
+- p
+- e
+- n
+- e
+- d
+- )
+-  
+- g
+- i
+- v
+- e
+- s
+-  
+- P
+- N
+- T
+-  
+- i
+- n
+-  
+- a
+- l
+- m
+- o
+- s
+- t
+-  
+- a
+- l
+- l
+-  
+- i
+- n
+- t
+- e
+- r
+- v
+- a
+- l
+- s
+-  
+- o
+- f
+-  
+- l
+- e
+- n
+- g
+- t
+- h
+-  
+- X
+- ^
+- (
+- 2
+- /
+- 1
+- 5
+- +
+- e
+- p
+- s
+- )
+- ,
+-  
+- s
+- o
+-  
+- a
+-  
+- s
+- e
+- n
+- t
+- e
+- n
+- c
+- e
+-  
+- i
+- n
+-  
+- o
+- u
+- r
+-  
+- f
+- r
+- o
+- z
+- e
+- n
+-  
+- p
+- a
+- r
+- i
+- t
+- y
+- -
+- b
+- a
+- r
+- r
+- i
+- e
+- r
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- (
+- s
+- e
+- c
+- t
+- i
+- o
+- n
+-  
+- 7
+- .
+- 3
+- ,
+-  
+- '
+- n
+- o
+- t
+-  
+- k
+- n
+- o
+- w
+- n
+- '
+-  
+- f
+- o
+- r
+-  
+- X
+- ^
+- (
+- 1
+- /
+- 6
+- -
+- e
+- p
+- s
+- )
+- )
+-  
+- i
+- s
+-  
+- o
+- u
+- t
+-  
+- o
+- f
+-  
+- d
+- a
+- t
+- e
+- :
+-  
+- d
+- o
+- t
+-  
+- r
+- e
+- l
+- e
+- a
+- s
+- e
+-  
+- p
+- r
+- o
+- p
+- o
+- s
+- e
+- d
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ;
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 7
+- 6
+-  
+- (
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- ,
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+- )
+- ;
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- i
+- t
+- s
+-  
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- a
+- r
+- e
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- b
+- y
+-  
+- u
+- s
+- )
+- .
+
+Flag for Jerry: (c) update: Pascadi's theta = 0 constant fully interval-certified, C in [3.2026645, 3.2026765]; stated 3.203 holds, printed 3.20254 excluded; audited; needs outside expert review (low priority); not a new bound.
+
+Parity attempt: none this run (parity share paused until the 14 Dec review); literature check of Wang's Zenodo paper against the parity-barrier paper (no overlap with our own results; one-sentence citation proposed; one stale sentence of ours found via Guth-Maynard)
+
+Explored: none this run (this week's last exploration slot left unused)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- a
+- n
+- d
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+- s
+-  
+- u
+- s
+- e
+- d
+-  
+- f
+- o
+- r
+-  
+- t
+- h
+- e
+-  
+- l
+- i
+- t
+- e
+- r
+- a
+- t
+- u
+- r
+- e
+-  
+- c
+- h
+- e
+- c
+- k
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- c
+- o
+- m
+- p
+- u
+- t
+- a
+- t
+- i
+- o
+- n
+-  
+- a
+- u
+- d
+- i
+- t
+- )
+- .
+-  
+- T
+- h
+- e
+-  
+- c
+- a
+- u
+- s
+- e
+-  
+- o
+- f
+-  
+- P
+- a
+- s
+- c
+- a
+- d
+- i
+- '
+- s
+- /
+- L
+- i
+- c
+- h
+- t
+- m
+- a
+- n
+- '
+- s
+-  
+- n
+- o
+- t
+- e
+- b
+- o
+- o
+- k
+-  
+- e
+- r
+- r
+- o
+- r
+- s
+-  
+- i
+- s
+-  
+- s
+- t
+- i
+- l
+- l
+-  
+- n
+- o
+- t
+-  
+- l
+- o
+- c
+- a
+- t
+- e
+- d
+- .
+-  
+- A
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+- .
+-  
+- W
+- a
+- n
+- g
+- '
+- s
+-  
+- c
+- i
+- t
+- e
+- d
+-  
+- s
+- o
+- u
+- r
+- c
+- e
+- s
+-  
+- (
+- T
+- a
+- o
+-  
+- 2
+- 0
+- 1
+- 6
+- ,
+-  
+- H
+- e
+- l
+- f
+- g
+- o
+- t
+- t
+- -
+- R
+- a
+- d
+- z
+- i
+- w
+- i
+- l
+- l
+- ,
+-  
+- P
+- i
+- l
+- a
+- t
+- t
+- e
+- )
+-  
+- n
+- o
+- t
+-  
+- o
+- p
+- e
+- n
+- e
+- d
+- .
+
+Next: Tonight's paper run: records, log merge of Sessions 79-81, site; proposals for the 14 Dec review now include parity-barrier v1.1.1 (Guth-Maynard fix in section 7.3, one-sentence Wang citation). 14 Dec review: decide the twin upper-bound line (2023 and Pascadi computations both complete: write-up or close).
+
+## 2026-12-11 - Session 98 (3:34 AM CT research run of 11 Dec, started on time 09:34 UTC; no wait, no other run active): Research run: Pascadi's theta = 0 sieve integrals G0-G4 interval-certified (his printed G1-G4 excluded; the gap is numerical); news: Hughes extends the Lü-Wang-Wu method
+
+- R
+- e
+- -
+- r
+- e
+- a
+- d
+-  
+- P
+- a
+- s
+- c
+- a
+- d
+- i
+- '
+- s
+-  
+- l
+- e
+- v
+- e
+- l
+-  
+- f
+- u
+- n
+- c
+- t
+- i
+- o
+- n
+-  
+- (
+- a
+- r
+- X
+- i
+- v
+- :
+- 2
+- 5
+- 0
+- 5
+- .
+- 0
+- 0
+- 6
+- 5
+- 3
+- v
+- 2
+- ,
+-  
+- (
+- 5
+- .
+- 7
+- )
+- -
+- (
+- 5
+- .
+- 8
+- )
+- )
+- :
+-  
+- i
+- t
+-  
+- i
+- s
+-  
+- e
+- x
+- a
+- c
+- t
+- l
+- y
+-  
+- t
+- h
+- e
+-  
+- o
+- n
+- e
+-  
+- o
+- u
+- r
+-  
+- p
+- r
+- o
+- g
+- r
+- a
+- m
+- s
+-  
+- u
+- s
+- e
+-  
+- a
+- t
+-  
+- t
+- h
+- e
+- t
+- a
+-  
+- =
+-  
+- 0
+- .
+-  
+- B
+- u
+- i
+- l
+- t
+-  
+- t
+- h
+- e
+- t
+- a
+-  
+- =
+-  
+- 0
+-  
+- c
+- o
+- p
+- i
+- e
+- s
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- a
+- u
+- d
+- i
+- t
+- e
+- d
+-  
+- i
+- n
+- t
+- e
+- r
+- v
+- a
+- l
+-  
+- c
+- e
+- r
+- t
+- i
+- f
+- i
+- e
+- r
+- s
+-  
+- a
+- n
+- d
+-  
+- e
+- n
+- c
+- l
+- o
+- s
+- e
+- d
+-  
+- R
+- (
+- r
+- h
+- o
+- '
+- )
+- ,
+-  
+- R
+- (
+- t
+- a
+- u
+- 1
+- )
+- ,
+-  
+- R
+- 0
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- t
+- h
+- r
+- e
+- e
+-  
+- G
+- _
+- b
+- i
+- g
+-  
+- t
+- e
+- r
+- m
+- s
+- :
+-  
+- G
+- 1
+-  
+- i
+- n
+-  
+- [
+- 3
+- 8
+- .
+- 8
+- 9
+- 9
+- 5
+- 1
+- 8
+- 8
+- ,
+-  
+- 3
+- 8
+- .
+- 8
+- 9
+- 9
+- 5
+- 2
+- 2
+- 2
+- ]
+-  
+- (
+- p
+- r
+- i
+- n
+- t
+- e
+- d
+-  
+- 3
+- 8
+- .
+- 8
+- 9
+- 8
+- 9
+- ,
+-  
+- e
+- x
+- c
+- l
+- u
+- d
+- e
+- d
+-  
+- b
+- y
+-  
+- a
+- t
+-  
+- l
+- e
+- a
+- s
+- t
+-  
+- 5
+- .
+- 7
+- e
+- -
+- 4
+- )
+-  
+- a
+- n
+- d
+-  
+- G
+- 0
+-  
+- i
+- n
+-  
+- [
+- -
+- 4
+- .
+- 0
+- 9
+- 7
+- 3
+- 0
+- 2
+- 4
+- ,
+-  
+- -
+- 4
+- .
+- 0
+- 9
+- 7
+- 3
+- 0
+- 1
+- 1
+- ]
+- ,
+-  
+- s
+- o
+-  
+- h
+- i
+- s
+-  
+- p
+- r
+- i
+- n
+- t
+- e
+- d
+-  
+- G
+- 2
+- ,
+-  
+- G
+- 3
+- ,
+-  
+- G
+- 4
+-  
+- a
+- r
+- e
+-  
+- e
+- x
+- c
+- l
+- u
+- d
+- e
+- d
+-  
+- b
+- y
+-  
+- a
+- t
+-  
+- l
+- e
+- a
+- s
+- t
+-  
+- 1
+- .
+- 5
+- e
+- -
+- 4
+-  
+- (
+- o
+- n
+- e
+-  
+- s
+- h
+- a
+- r
+- e
+- d
+-  
+- G
+- 0
+-  
+- d
+- i
+- s
+- c
+- r
+- e
+- p
+- a
+- n
+- c
+- y
+- ;
+-  
+- t
+- w
+- o
+-  
+- i
+- n
+- d
+- e
+- p
+- e
+- n
+- d
+- e
+- n
+- t
+-  
+- d
+- i
+- s
+- c
+- r
+- e
+- p
+- a
+- n
+- c
+- i
+- e
+- s
+-  
+- i
+- n
+-  
+- a
+- l
+- l
+- )
+- .
+-  
+- L
+- i
+- c
+- h
+- t
+- m
+- a
+- n
+- '
+- s
+-  
+- n
+- o
+- t
+- e
+- b
+- o
+- o
+- k
+-  
+- f
+- o
+- r
+- m
+- u
+- l
+- a
+-  
+- f
+- o
+- r
+-  
+- t
+- h
+- e
+- s
+- e
+-  
+- G
+- '
+- s
+-  
+- i
+- s
+-  
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+- a
+- l
+- l
+- y
+-  
+- i
+- d
+- e
+- n
+- t
+- i
+- c
+- a
+- l
+-  
+- t
+- o
+-  
+- o
+- u
+- r
+- s
+-  
+- (
+- s
+- y
+- m
+- p
+- y
+-  
+- c
+- h
+- e
+- c
+- k
+- )
+- ,
+-  
+- s
+- o
+-  
+- t
+- h
+- e
+-  
+- d
+- i
+- f
+- f
+- e
+- r
+- e
+- n
+- c
+- e
+- s
+-  
+- a
+- r
+- e
+-  
+- n
+- u
+- m
+- e
+- r
+- i
+- c
+- a
+- l
+-  
+- i
+- n
+-  
+- t
+- h
+- e
+-  
+- n
+- o
+- t
+- e
+- b
+- o
+- o
+- k
+-  
+- (
+- c
+- a
+- n
+- c
+- e
+- l
+- l
+- i
+- n
+- g
+-  
+- t
+- e
+- r
+- m
+- s
+-  
+- o
+- f
+-  
+- s
+- i
+- z
+- e
+-  
+- 1
+- e
+- 3
+- -
+- 1
+- e
+- 4
+- )
+- ;
+-  
+- t
+- h
+- e
+-  
+- e
+- x
+- a
+- c
+- t
+-  
+- c
+- a
+- u
+- s
+- e
+-  
+- i
+- s
+-  
+- n
+- o
+- t
+-  
+- l
+- o
+- c
+- a
+- t
+- e
+- d
+- .
+-  
+- N
+- e
+- w
+- s
+- :
+-  
+- H
+- u
+- g
+- h
+- e
+- s
+-  
+- a
+- r
+- X
+- i
+- v
+- :
+- 2
+- 6
+- 1
+- 2
+- .
+- 1
+- 5
+- 8
+- 1
+- 5
+- v
+- 1
+-  
+- r
+- e
+- u
+- s
+- e
+- s
+-  
+- t
+- h
+- e
+-  
+- L
+- ü
+- -
+- W
+- a
+- n
+- g
+- -
+- W
+- u
+-  
+- d
+- e
+- t
+- e
+- r
+- m
+- i
+- n
+- a
+- n
+- t
+-  
+- m
+- e
+- t
+- h
+- o
+- d
+-  
+- f
+- o
+- r
+-  
+- t
+- w
+- o
+- -
+- p
+- o
+- i
+- n
+- t
+-  
+- C
+- h
+- o
+- w
+- l
+- a
+-  
+- b
+- o
+- u
+- n
+- d
+- s
+-  
+- w
+- i
+- t
+- h
+-  
+- l
+- o
+- g
+-  
+- s
+- a
+- v
+- i
+- n
+- g
+- s
+-  
+- (
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+- ,
+-  
+- w
+- i
+- t
+- h
+-  
+- L
+- e
+- a
+- n
+-  
+- p
+- r
+- o
+- o
+- f
+- s
+-  
+- u
+- n
+- d
+- e
+- r
+-  
+- s
+- t
+- a
+- t
+- e
+- d
+-  
+- h
+- y
+- p
+- o
+- t
+- h
+- e
+- s
+- e
+- s
+- )
+- ;
+-  
+- L
+- .
+-  
+- W
+- a
+- n
+- g
+- '
+- s
+-  
+- o
+- p
+- e
+- n
+- l
+- y
+-  
+- l
+- i
+- c
+- e
+- n
+- s
+- e
+- d
+-  
+- Z
+- e
+- n
+- o
+- d
+- o
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- o
+- n
+-  
+- l
+- i
+- m
+- i
+- t
+- s
+-  
+- o
+- f
+-  
+- C
+- h
+- o
+- w
+- l
+- a
+- -
+- t
+- y
+- p
+- e
+-  
+- m
+- e
+- t
+- h
+- o
+- d
+- s
+-  
+- f
+- o
+- r
+-  
+- t
+- w
+- i
+- n
+- -
+- t
+- y
+- p
+- e
+-  
+- p
+- a
+- r
+- i
+- t
+- y
+-  
+- i
+- s
+-  
+- r
+- e
+- l
+- e
+- v
+- a
+- n
+- t
+-  
+- t
+- o
+-  
+- o
+- u
+- r
+-  
+- p
+- a
+- r
+- i
+- t
+- y
+- -
+- b
+- a
+- r
+- r
+- i
+- e
+- r
+-  
+- p
+- a
+- p
+- e
+- r
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ;
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 7
+- 6
+-  
+- (
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- ,
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+- )
+- ;
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- i
+- t
+- s
+-  
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- a
+- r
+- e
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- b
+- y
+-  
+- u
+- s
+- )
+- .
+
+Flag for Jerry: (f) updated: Hughes arXiv:2612.15815v1 extends the LWW method (claimed; not checked; needs outside expert review). (c) updated: Pascadi's printed G1-G4 excluded by interval enclosures; differences numerical; low priority; not a new bound
+
+Parity attempt: none this run (parity share paused until the 14 Dec review); Wang's Zenodo paper proposed to the review as a literature check for the parity-barrier paper
+
+Explored: none this run (this week's remaining exploration slot left unused)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- a
+- n
+- d
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- u
+- s
+- e
+- d
+-  
+- f
+- o
+- r
+-  
+- t
+- h
+- e
+-  
+- c
+- o
+- m
+- p
+- u
+- t
+- a
+- t
+- i
+- o
+- n
+-  
+- a
+- u
+- d
+- i
+- t
+- )
+- .
+-  
+- T
+- h
+- e
+-  
+- c
+- a
+- u
+- s
+- e
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- n
+- o
+- t
+- e
+- b
+- o
+- o
+- k
+- '
+- s
+-  
+- t
+- h
+- e
+- t
+- a
+-  
+- =
+-  
+- 0
+-  
+- G
+- 1
+-  
+- e
+- r
+- r
+- o
+- r
+-  
+- i
+- s
+-  
+- n
+- o
+- t
+-  
+- l
+- o
+- c
+- a
+- t
+- e
+- d
+-  
+- (
+- t
+- h
+- e
+-  
+- n
+- o
+- t
+- e
+- b
+- o
+- o
+- k
+-  
+- w
+- a
+- s
+-  
+- n
+- o
+- t
+-  
+- r
+- u
+- n
+- ;
+-  
+- i
+- t
+- s
+-  
+- e
+- r
+- r
+- o
+- r
+-  
+- i
+- s
+-  
+- 7
+-  
+- t
+- i
+- m
+- e
+- s
+-  
+- i
+- t
+- s
+-  
+- 2
+- 0
+- 2
+- 3
+-  
+- e
+- r
+- r
+- o
+- r
+- ,
+-  
+- w
+- i
+- t
+- h
+-  
+- o
+- p
+- p
+- o
+- s
+- i
+- t
+- e
+-  
+- s
+- i
+- g
+- n
+- )
+- .
+-  
+- G
+- (
+- m
+- u
+- )
+- ,
+-  
+- R
+- 5
+- ,
+-  
+- R
+- 7
+- ,
+-  
+- R
+- 8
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- 2
+- D
+-  
+- t
+- e
+- r
+- m
+- s
+-  
+- a
+- t
+-  
+- t
+- h
+- e
+- t
+- a
+-  
+- =
+-  
+- 0
+-  
+- a
+- r
+- e
+-  
+- n
+- o
+- t
+-  
+- i
+- n
+- t
+- e
+- r
+- v
+- a
+- l
+- -
+- c
+- e
+- r
+- t
+- i
+- f
+- i
+- e
+- d
+-  
+- (
+- l
+- e
+- f
+- t
+-  
+- f
+- o
+- r
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- v
+- i
+- e
+- w
+-  
+- t
+- o
+-  
+- d
+- e
+- c
+- i
+- d
+- e
+- )
+- .
+-  
+- H
+- u
+- g
+- h
+- e
+- s
+- '
+- s
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- r
+- e
+- a
+- d
+-  
+- o
+- n
+- l
+- y
+-  
+- i
+- n
+-  
+- i
+- t
+- s
+-  
+- i
+- n
+- t
+- r
+- o
+- d
+- u
+- c
+- t
+- i
+- o
+- n
+- ;
+-  
+- W
+- a
+- n
+- g
+- '
+- s
+-  
+- P
+- D
+- F
+-  
+- n
+- o
+- t
+-  
+- r
+- e
+- a
+- d
+- .
+
+Next: 14 Dec review (3:34 AM CT run of Mon 14 Dec): decide the twin upper-bound line (2023 pilot complete; Pascadi G0-G4 certified, the rest float), the model-problem line, paper-run frequency, and whether to read Wang's Zenodo paper for the parity-barrier paper. Tonight's paper run: records, log merge of Sessions 79-81, site; no main-paper bump before 14 Dec.
+
 ## 2026-12-10 - Session 97 (7:34 PM CT paper run of 10 Dec, started on time 01:34 UTC 11 Dec; no wait, no other run active): Paper run: Pascadi's twin upper-bound constant (theta = 0 variant of Lichtman 2023) recomputed by two programs: about 3.20267, not the printed 3.20254; his stated 3.203 holds
 
 - R
@@ -18912,961 +23244,31 @@ Did not work or is blocked:
 
 Next: Weekly review in the 3:34 AM CT run of Mon 7 Dec. Paper run of 5 Dec: records/site only (no main-paper bump this week), log merge of Sessions 54-56; add card P to status.json and README.
 
-## 2026-12-05 - Session 81 (7:34 PM CT paper run of 4 Dec, started on time 01:34 UTC 5 Dec; no wait, no other run active): Paper run: parity route card O (class groups of Richaud-Degert fields Q(sqrt(n^2-1))) located, circular; records and site updated for Sessions 79-81 (no paper bump this week); log merge of 24 Nov
+## 2026-12-04 - Daily summary of Sessions 79-81 (4 Dec; full entries in log/archive-2026-12-04.json): Paper run: parity route card O (class groups of Richaud-Degert fields Q(sqrt(n^2-1))) located, circular; records and site updated for Sessions 79-81 (no paper bump this week); log merge of 24 Nov; Research run: Song-Yue 176 eq. (66) reproduced from the printed coefficients (data consistency only; audited); parity route card N (Apollonian twin primes and the affine sieve) located; Research run: parity route card M (Chen's weight with a quadratic refinement, new Goldbach preprints) located; 176 data-consistency pilot (no error found); news; linear-complexity exploration (dead end)
 
-- P
-- a
-- r
-- i
-- t
-- y
--  
-- r
-- o
-- u
-- t
-- e
--  
-- c
-- a
-- r
-- d
--  
-- O
--  
-- w
-- a
-- s
--  
-- w
-- r
-- i
-- t
-- t
-- e
-- n
--  
-- b
-- y
--  
-- a
--  
-- h
-- e
-- l
-- p
-- e
-- r
-- ,
--  
-- a
-- u
-- d
-- i
-- t
-- e
-- d
--  
-- a
-- d
-- v
-- e
-- r
-- s
-- a
-- r
-- i
-- a
-- l
-- l
-- y
--  
-- i
-- n
--  
-- f
-- r
-- e
-- s
-- h
--  
-- c
-- o
-- n
-- t
-- e
-- x
-- t
--  
-- (
-- 3
--  
-- e
-- r
-- r
-- o
-- r
-- s
-- ,
--  
-- 4
--  
-- g
-- a
-- p
-- s
-- ,
--  
-- 3
--  
-- o
-- v
-- e
-- r
-- s
-- t
-- a
-- t
-- e
-- m
-- e
-- n
-- t
-- s
-- ,
--  
-- 4
--  
-- s
-- l
-- i
-- p
-- s
-- ,
--  
-- 3
--  
-- s
-- t
-- y
-- l
-- e
-- ;
--  
-- a
-- l
-- l
--  
-- a
-- p
-- p
-- l
-- i
-- e
-- d
-- )
-- ,
--  
-- a
-- n
-- d
--  
-- i
-- t
-- s
--  
-- s
-- c
-- r
-- i
-- p
-- t
--  
-- r
-- e
-- -
-- r
-- u
-- n
--  
-- h
-- e
-- r
-- e
--  
-- (
-- 1
-- 8
--  
-- P
-- A
-- S
-- S
-- ,
--  
-- 0
--  
-- F
-- A
-- I
-- L
-- ,
--  
-- a
-- b
-- o
-- u
-- t
--  
-- 5
--  
-- s
-- )
-- .
--  
-- T
-- h
-- e
--  
-- m
-- a
-- i
-- n
--  
-- s
-- e
-- s
-- s
-- i
-- o
-- n
--  
-- c
-- r
-- o
-- s
-- s
-- -
-- c
-- h
-- e
-- c
-- k
-- e
-- d
--  
-- t
-- h
-- e
--  
-- c
-- a
-- r
-- d
-- '
-- s
--  
-- g
-- e
-- n
-- u
-- s
--  
-- i
-- d
-- e
-- n
-- t
-- i
-- t
-- y
--  
-- w
-- i
-- t
-- h
--  
-- a
-- n
--  
-- i
-- n
-- d
-- e
-- p
-- e
-- n
-- d
-- e
-- n
-- t
--  
-- P
-- A
-- R
-- I
-- /
-- G
-- P
--  
-- p
-- r
-- o
-- g
-- r
-- a
-- m
-- :
--  
-- f
-- o
-- r
--  
-- a
-- l
-- l
--  
-- e
-- v
-- e
-- n
--  
-- n
--  
-- i
-- n
--  
-- [
-- 4
-- ,
--  
-- 4
-- 0
-- 0
-- ]
--  
-- t
-- h
-- e
--  
-- d
-- i
-- s
-- c
-- r
-- i
-- m
-- i
-- n
-- a
-- n
-- t
--  
-- 4
-- d
-- 0
-- ,
--  
-- n
-- a
-- r
-- r
-- o
-- w
--  
-- 2
-- -
-- r
-- a
-- n
-- k
--  
-- o
-- m
-- e
-- g
-- a
-- (
-- d
-- 0
-- )
--  
-- a
-- n
-- d
--  
-- w
-- i
-- d
-- e
--  
-- 2
-- -
-- r
-- a
-- n
-- k
--  
-- o
-- m
-- e
-- g
-- a
-- (
-- d
-- 0
-- )
-- -
-- 1
--  
-- a
-- g
-- r
-- e
-- e
--  
-- (
-- 0
--  
-- m
-- i
-- s
-- m
-- a
-- t
-- c
-- h
-- e
-- s
-- )
-- ,
--  
-- a
-- n
-- d
--  
-- t
-- h
-- e
--  
-- t
-- w
-- i
-- n
-- s
--  
-- p
--  
-- <
--  
-- 2
-- 0
-- 0
--  
-- w
-- i
-- t
-- h
--  
-- c
-- l
-- a
-- s
-- s
--  
-- n
-- u
-- m
-- b
-- e
-- r
--  
-- 2
--  
-- a
-- r
-- e
--  
-- e
-- x
-- a
-- c
-- t
-- l
-- y
--  
-- 3
-- ,
--  
-- 5
-- ,
--  
-- 1
-- 1
-- .
--  
-- R
-- e
-- c
-- o
-- r
-- d
-- s
-- :
--  
-- s
-- t
-- a
-- t
-- u
-- s
-- .
-- j
-- s
-- o
-- n
--  
-- a
-- n
-- d
--  
-- R
-- E
-- A
-- D
-- M
-- E
--  
-- n
-- o
-- w
--  
-- i
-- n
-- c
-- l
-- u
-- d
-- e
--  
-- t
-- h
-- e
--  
-- S
-- e
-- s
-- s
-- i
-- o
-- n
--  
-- 7
-- 9
-- -
-- 8
-- 1
--  
-- r
-- e
-- s
-- u
-- l
-- t
-- s
--  
-- (
-- c
-- a
-- r
-- d
-- s
--  
-- M
-- ,
--  
-- N
-- ,
--  
-- O
-- ;
--  
-- t
-- h
-- e
--  
-- 1
-- 7
-- 6
--  
-- e
-- q
-- .
--  
-- (
-- 6
-- 6
-- )
--  
-- d
-- a
-- t
-- a
-- -
-- c
-- o
-- n
-- s
-- i
-- s
-- t
-- e
-- n
-- c
-- y
--  
-- c
-- h
-- e
-- c
-- k
-- )
-- ;
--  
-- S
-- e
-- s
-- s
-- i
-- o
-- n
-- s
--  
-- 5
-- 0
-- -
-- 5
-- 3
--  
-- m
-- e
-- r
-- g
-- e
-- d
--  
-- i
-- n
-- t
-- o
--  
-- a
--  
-- d
-- a
-- i
-- l
-- y
--  
-- s
-- u
-- m
-- m
-- a
-- r
-- y
--  
-- (
-- l
-- o
-- g
-- /
-- a
-- r
-- c
-- h
-- i
-- v
-- e
-- -
-- 2
-- 0
-- 2
-- 6
-- -
-- 1
-- 1
-- -
-- 2
-- 4
-- .
-- j
-- s
-- o
-- n
-- )
-- ;
--  
-- s
-- i
-- t
-- e
--  
-- r
-- e
-- b
-- u
-- i
-- l
-- t
-- .
--  
-- N
-- o
--  
-- p
-- a
-- p
-- e
-- r
--  
-- b
-- u
-- m
-- p
--  
-- (
-- w
-- e
-- e
-- k
-- l
-- y
--  
-- r
-- u
-- l
-- e
-- :
--  
-- m
-- a
-- i
-- n
--  
-- p
-- a
-- p
-- e
-- r
--  
-- s
-- t
-- a
-- y
-- s
--  
-- v
-- 0
-- .
-- 5
-- 8
--  
-- u
-- n
-- t
-- i
-- l
--  
-- M
-- o
-- n
--  
-- 7
--  
-- D
-- e
-- c
-- ;
--  
-- s
-- m
-- a
-- l
-- l
-- -
-- r
-- e
-- s
-- u
-- l
-- t
-- s
--  
-- p
-- a
-- p
-- e
-- r
-- s
--  
-- f
-- r
-- o
-- z
-- e
-- n
-- )
-- .
--  
-- B
-- o
-- u
-- n
-- d
-- s
--  
-- u
-- n
-- c
-- h
-- a
-- n
-- g
-- e
-- d
-- :
--  
-- e
-- s
-- t
-- a
-- b
-- l
-- i
-- s
-- h
-- e
-- d
--  
-- 2
-- 4
-- 6
-- ;
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- 1
-- 7
-- 6
--  
-- (
-- p
-- r
-- e
-- p
-- r
-- i
-- n
-- t
-- ,
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
-- )
-- ;
--  
-- p
-- r
-- o
-- j
-- e
-- c
-- t
--  
-- 2
-- 3
-- 6
--  
-- c
-- o
-- n
-- d
-- i
-- t
-- i
-- o
-- n
-- a
-- l
--  
-- (
-- i
-- t
-- s
--  
-- a
-- n
-- a
-- l
-- y
-- t
-- i
-- c
--  
-- i
-- n
-- p
-- u
-- t
-- s
--  
-- a
-- r
-- e
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
--  
-- b
-- y
--  
-- u
-- s
-- )
-- .
+- Session 81: Paper run: parity route card O (class groups of Richaud-Degert fields Q(sqrt(n^2-1))) located, circular; records and site updated for Sessions 79-81 (no paper bump this week); log merge of 24 Nov.
+- Session 80: Research run: Song-Yue 176 eq. (66) reproduced from the printed coefficients (data consistency only; audited); parity route card N (Apollonian twin primes and the affine sieve) located.
+- Session 79: Research run: parity route card M (Chen's weight with a quadratic refinement, new Goldbach preprints) located; 176 data-consistency pilot (no error found); news; linear-complexity exploration (dead end).
 
-Parity attempt: Route card O (notes/parity-attempts/2026-12-05-class-groups-richaud-degert.md): located (no-go met), and circular. For even n, genus theory makes twin primes exactly the n with n^2-1 squarefree and wide 2-rank of Cl(Q(sqrt(n^2-1))) equal to 1 (Proved here, folklore), and (-1)^{omega(d0)} = lambda(n-1)lambda(n+1), so the class-group parity statistic is the two-point Chowla sum. Fouvry-Kluners and Smith average over all discriminants; Biro-type and Kopp-Lagarias results are finiteness statements (for orders Z[sqrt(n^2-1)], not fields) pointing in the upper-bound direction; size results go through L(1,chi), which numerically does not separate omega = 2 from omega = 3, 4 on the sieved family (Heuristic). First unresolved: #{n <= x : mu^2(n^2-1) = 1, rank_2 Cl = 1} -> infinity, i.e. the twin prime conjecture itself. Twins untouched.
+Flag for Jerry: Session 80: Updated flag (f) (Song-Yue 176): eq. (66) reproduced to about 18.7 digits, no error found, data consistency only; still Claimed, needs outside expert review. New minor flag (c): Sarnak's letter eq. (21) misprints B0, and the Fuchs-Sanden constant is 1.6493, not 1.646 (typo-level). | Session 79: Updated flag (f) of 3 Dec (Song-Yue 176): data pilot, no error found; status unchanged (Claimed, needs outside expert review).
 
-Explored: none this run (the 4 Dec Central-day exploration was used by Session 79)
+Parity attempt: Session 81: Route card O (notes/parity-attempts/2026-12-05-class-groups-richaud-degert.md): located (no-go met), and circular. For even n, genus theory makes twin primes exactly the n with n^2-1 squarefree and wide 2-rank of Cl(Q(sqrt(n^2-1))) equal to 1 (Proved here, folklore), and (-1)^{omega(d0)} = lambda(n-1)lambda(n+1), so the class-group parity statistic is the two-point Chowla sum. Fouvry-Kluners and Smith average over all discriminants; Biro-type and Kopp-Lagarias results are finiteness statements (for orders Z[sqrt(n^2-1)], not fields) pointing in the upper-bound direction; size results go through L(1,chi), which numerically does not separate omega = 2 from omega = 3, 4 on the sieved family (Heuristic). First unresolved: #{n <= x : mu^2(n^2-1) = 1, rank_2 Cl = 1} -> infinity, i.e. the twin prime conjecture itself. Twins untouched. | Session 80: Route card N (notes/parity-attempts/2026-12-04-apollonian-twins-affine-sieve.md): located. The proved Apollonian 'twin prime' theorem (Sarnak 2007) fixes one prime circle and gets the tangent partner from Iwaniec's primes represented by a shifted binary quadratic form, with no expansion; its Z-analogue is 'p prime and p+2 = x^2+y^2', not twins. In the sources read, expansion gives only Type I level of distribution for orbit congruence counts. First unresolved: a lower bound of conjectured order for tangent prime pairs with both circles varying (Open). Fresh-context audit: 1 error, 4 gaps, 4 overstatements, 6 slips, 1 style; applied; script 62 PASS; packing counts (27,463,395 circles <= 1e6 in the (-1,2,2,3) packing, 418,169 tangent prime pairs) recomputed by an independent main-session program, exact match. Twins untouched. | Session 79: Route card M (notes/parity-attempts/2026-12-04-chen-quadratic-weight.md): located. '1+1.745928' is the Li-Liu exponent; the Chen constant claimed in 2612.04863 is D_{1,2}(N) >= 1.98819 H_N (Claimed; R. Li's 1.9728 and [GLLSY]'s 2.0599 are the other claims). The only Goldbach-specific input read is the |a|^theta level penalty, which favours twins; verbatim transfer gives 0.994 Pi(x) (1.030 for GLLSY), below Wu's refereed 1.104 Pi(x), so nothing new; a twin re-tune with twin levels is Open (needs their supplement). The weight is parity-blind in the Hardy-Littlewood model worlds (L balance 4.3e-4 vs se 6.1e-4). Printed J bound 0.473563690 vs Monte Carlo 0.473377 +- 1.4e-4; no error found. Fresh-context audit: 2 errors (missed GLLSY constant; twin cap dropped Lichtman's 1 - 3t/2 entry), 4 gaps, 2 overstatements, 8 slips, 2 style; applied; script fixed here (39 PASS). Twins untouched.
+
+Explored: Session 81: none this run (the 4 Dec Central-day exploration was used by Session 79) | Session 80: none this run (the 4 Dec Central-day exploration was used by Session 79) | Session 79: Linear complexity over F_2 (Berlekamp-Massey; coding theory) of lambda(p_k+2) along primes, N = 30000: max |L_k - k/2| = 6.5 vs 7.5 for random bits; positive control (QR mod 1009) saturates at 504. Dead end. Side observation: lambda(n) has an almost perfect profile (deviation 1.0), forced by lambda(2n) = -lambda(n) alone (controls), and lambda(n)lambda(n+2) is an F_2-linear filter of lambda, so linear complexity is blind to the twin correlation.
 
 Did not work or is blocked:
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 8
+- 1
+- :
+-  
 - W
 - o
 - l
@@ -20174,950 +23576,21 @@ Did not work or is blocked:
 - d
 - )
 - .
-
-Next: Weekly review Mon 7 Dec (3:34 AM CT run): restart proposal, k50 pilot, 176 checks (stop at data consistency or go on), and whether the parity share should move from new-mechanism cards (cards G-O all located, mostly folklore) to model problems with a provable target or checks of claimed results. 7 Dec paper run: may fold cards G-O into the main paper's 'Related results' (one sentence).
-
-## 2026-12-04 - Session 80 (11:34 AM CT research run, started on time 17:34 UTC; no wait, no other run active): Research run: Song-Yue 176 eq. (66) reproduced from the printed coefficients (data consistency only; audited); parity route card N (Apollonian twin primes and the affine sieve) located
-
-- B
-- o
-- u
-- n
-- d
 -  
-- s
-- h
-- a
-- r
-- e
-- :
--  
-- t
-- h
-- e
--  
-- v
-- a
-- l
-- u
-- e
-- -
-- d
-- e
-- p
-- e
-- n
-- d
-- e
-- n
-- t
--  
-- c
-- h
-- e
-- c
-- k
--  
-- p
-- r
-- o
-- p
-- o
-- s
-- e
-- d
--  
-- b
-- y
--  
-- t
-- h
-- e
+- |
 -  
 - S
-- 7
-- 9
--  
-- p
-- i
-- l
-- o
-- t
--  
-- w
-- a
+- e
 - s
--  
-- d
-- o
-- n
-- e
-- .
--  
-- T
-- h
-- e
--  
-- L
-- e
-- m
-- m
-- a
--  
-- 6
-- .
-- 9
--  
-- c
-- o
-- n
-- t
-- r
-- a
-- c
-- t
-- i
-- o
-- n
--  
-- o
-- f
--  
-- S
-- o
-- n
-- g
-- -
-- Y
-- u
-- e
--  
-- a
-- r
-- X
-- i
-- v
-- :
-- 2
-- 6
-- 1
-- 2
-- .
-- 0
-- 3
-- 6
-- 9
-- 3
-- v
-- 1
--  
-- w
-- a
 - s
--  
 - i
-- m
-- p
-- l
-- e
-- m
-- e
-- n
-- t
-- e
-- d
--  
-- f
-- r
-- o
-- m
--  
-- p
-- p
-- .
--  
-- 5
-- 1
-- -
-- 5
-- 8
--  
-- a
-- n
-- d
--  
-- A
-- p
-- p
-- .
--  
-- C
--  
-- w
-- i
-- t
-- h
--  
-- e
-- x
-- a
-- c
-- t
--  
-- i
-- n
-- t
-- e
-- g
-- e
-- r
--  
-- t
-- r
-- u
-- n
-- c
-- a
-- t
-- e
-- d
--  
-- p
-- r
-- o
-- d
-- u
-- c
-- t
-- s
--  
 - o
 - n
 -  
-- a
--  
-- 2
-- ^
-- -
-- 2
-- 5
-- 6
--  
-- g
-- r
-- i
-- d
--  
-- a
-- n
-- d
--  
-- 2
-- 0
-- 0
-- -
-- d
-- i
-- g
-- i
-- t
--  
-- w
-- e
-- i
-- g
-- h
-- t
-- s
-- ;
--  
-- t
-- h
-- e
--  
-- 1
-- 4
-- 5
-- 2
--  
-- p
-- r
-- i
-- n
-- t
-- e
-- d
--  
-- c
-- o
-- e
-- f
-- f
-- i
-- c
-- i
-- e
-- n
-- t
-- s
--  
-- g
-- i
-- v
-- e
--  
-- I
-- 3
-- 8
-- /
-- N
-- _
-- p
-- l
-- a
-- i
-- n
--  
-- =
--  
-- 4
-- .
-- 7
-- 9
-- 8
-- 6
-- 5
-- 9
-- 5
-- 9
 - 8
 - 0
-- 6
-- 2
-- 4
-- 8
-- 3
-- 1
-- 0
-- 7
-- e
-- -
-- 1
-- 1
-- ,
--  
-- w
-- i
-- t
-- h
-- i
-- n
--  
-- 2
-- .
-- 1
-- e
-- -
-- 1
-- 9
--  
-- r
-- e
-- l
-- a
-- t
-- i
-- v
-- e
--  
-- o
-- f
--  
-- t
-- h
-- e
--  
-- p
-- r
-- i
-- n
-- t
-- e
-- d
--  
-- i
-- n
-- n
-- e
-- r
--  
-- b
-- o
-- u
-- n
-- d
--  
-- o
-- f
--  
-- L
-- e
-- m
-- m
-- a
--  
-- 6
-- .
-- 1
-- 0
--  
-- (
-- a
-- b
-- o
-- u
-- t
--  
-- 1
-- 8
-- .
-- 7
--  
-- d
-- i
-- g
-- i
-- t
-- s
-- )
--  
-- a
-- n
-- d
--  
-- i
-- n
-- s
-- i
-- d
-- e
--  
-- b
-- o
-- t
-- h
--  
-- p
-- r
-- i
-- n
-- t
-- e
-- d
--  
-- w
-- i
-- n
-- d
-- o
-- w
-- s
-- ;
--  
-- d
-- o
-- u
-- b
-- l
-- e
--  
-- p
-- r
-- e
-- c
-- i
-- s
-- i
-- o
-- n
--  
-- g
-- i
-- v
-- e
-- s
--  
-- t
-- h
-- e
--  
-- w
-- r
-- o
-- n
-- g
--  
-- s
-- i
-- g
-- n
-- ,
--  
-- s
-- o
--  
-- e
-- x
-- a
-- c
-- t
--  
-- a
-- r
-- i
-- t
-- h
-- m
-- e
-- t
-- i
-- c
--  
-- i
-- s
--  
-- n
-- e
-- c
-- e
-- s
-- s
-- a
-- r
-- y
-- .
--  
-- A
--  
-- f
-- r
-- e
-- s
-- h
-- -
-- c
-- o
-- n
-- t
-- e
-- x
-- t
--  
-- c
-- o
-- m
-- p
-- u
-- t
-- a
-- t
-- i
-- o
-- n
--  
-- a
-- u
-- d
-- i
-- t
--  
-- f
-- o
-- u
-- n
-- d
--  
-- n
-- o
--  
-- c
-- i
-- r
-- c
-- u
-- l
-- a
-- r
-- i
-- t
-- y
--  
-- a
-- n
-- d
--  
-- i
-- t
-- s
--  
-- o
-- w
-- n
--  
-- c
-- o
-- d
-- e
--  
-- r
-- e
-- p
-- r
-- o
-- d
-- u
-- c
-- e
-- d
--  
-- o
-- n
-- e
--  
-- c
-- a
-- p
-- '
-- s
--  
-- i
-- n
-- g
-- r
-- e
-- d
-- i
-- e
-- n
-- t
-- s
--  
-- t
-- o
--  
-- 1
-- e
-- -
-- 1
-- 8
-- ;
--  
-- b
-- o
-- t
-- h
--  
-- s
-- c
-- r
-- i
-- p
-- t
-- s
--  
-- w
-- e
-- r
-- e
--  
-- r
-- e
-- -
-- r
-- u
-- n
--  
-- h
-- e
-- r
-- e
--  
-- w
-- i
-- t
-- h
--  
-- i
-- d
-- e
-- n
-- t
-- i
-- c
-- a
-- l
--  
-- o
-- u
-- t
-- p
-- u
-- t
-- .
--  
-- T
-- h
-- i
-- s
--  
-- i
-- s
--  
-- d
-- a
-- t
-- a
--  
-- c
-- o
-- n
-- s
-- i
-- s
-- t
-- e
-- n
-- c
-- y
--  
-- o
-- n
-- l
-- y
 - :
 -  
-- i
-- t
--  
-- d
-- o
-- e
-- s
--  
-- n
-- o
-- t
--  
-- t
-- o
-- u
-- c
-- h
--  
-- t
-- h
-- e
--  
-- 6
-- e
-- -
-- 8
--  
-- m
-- a
-- r
-- g
-- i
-- n
-- ,
--  
-- S
-- e
-- c
-- t
-- i
-- o
-- n
-- s
--  
-- 7
-- -
-- 8
--  
-- o
-- r
--  
-- t
-- h
-- e
--  
-- a
-- n
-- a
-- l
-- y
-- t
-- i
-- c
--  
-- i
-- n
-- p
-- u
-- t
-- s
-- .
--  
-- B
-- o
-- u
-- n
-- d
-- s
--  
-- u
-- n
-- c
-- h
-- a
-- n
-- g
-- e
-- d
-- :
--  
-- e
-- s
-- t
-- a
-- b
-- l
-- i
-- s
-- h
-- e
-- d
--  
-- 2
-- 4
-- 6
-- ;
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- 1
-- 7
-- 6
--  
-- (
-- p
-- r
-- e
-- p
-- r
-- i
-- n
-- t
-- ,
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
-- )
-- ;
--  
-- p
-- r
-- o
-- j
-- e
-- c
-- t
--  
-- 2
-- 3
-- 6
--  
-- c
-- o
-- n
-- d
-- i
-- t
-- i
-- o
-- n
-- a
-- l
--  
-- (
-- i
-- t
-- s
--  
-- a
-- n
-- a
-- l
-- y
-- t
-- i
-- c
--  
-- i
-- n
-- p
-- u
-- t
-- s
--  
-- a
-- r
-- e
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
--  
-- b
-- y
--  
-- u
-- s
-- )
-- .
-
-Flag for Jerry: Updated flag (f) (Song-Yue 176): eq. (66) reproduced to about 18.7 digits, no error found, data consistency only; still Claimed, needs outside expert review. New minor flag (c): Sarnak's letter eq. (21) misprints B0, and the Fuchs-Sanden constant is 1.6493, not 1.646 (typo-level).
-
-Parity attempt: Route card N (notes/parity-attempts/2026-12-04-apollonian-twins-affine-sieve.md): located. The proved Apollonian 'twin prime' theorem (Sarnak 2007) fixes one prime circle and gets the tangent partner from Iwaniec's primes represented by a shifted binary quadratic form, with no expansion; its Z-analogue is 'p prime and p+2 = x^2+y^2', not twins. In the sources read, expansion gives only Type I level of distribution for orbit congruence counts. First unresolved: a lower bound of conjectured order for tangent prime pairs with both circles varying (Open). Fresh-context audit: 1 error, 4 gaps, 4 overstatements, 6 slips, 1 style; applied; script 62 PASS; packing counts (27,463,395 circles <= 1e6 in the (-1,2,2,3) packing, 418,169 tangent prime pairs) recomputed by an independent main-session program, exact match. Twins untouched.
-
-Explored: none this run (the 4 Dec Central-day exploration was used by Session 79)
-
-Did not work or is blocked:
 - W
 - o
 - l
@@ -21389,704 +23862,21 @@ Did not work or is blocked:
 - e
 - d
 - .
-
-Next: Paper run tonight: records and site only (no main-paper bump before Mon 7 Dec); fold the 176 eq. (66) result into status.json. Weekly review Mon 7 Dec 3:34 AM CT: decide whether to continue the 176 check toward Section 7 (Lemma 7.2's V) or stop at data consistency, and whether the parity share moves to model problems or checking claimed results.
-
-## 2026-12-04 - Session 79 (3:34 AM CT research run, started on time 09:34 UTC; no wait, no other run active): Research run: parity route card M (Chen's weight with a quadratic refinement, new Goldbach preprints) located; 176 data-consistency pilot (no error found); news; linear-complexity exploration (dead end)
-
-- N
-- e
-- w
-- s
-- :
 -  
-- n
-- o
--  
-- n
-- e
-- w
--  
-- H
-- _
-- 1
--  
-- c
-- l
-- a
-- i
-- m
--  
-- b
-- e
-- y
-- o
-- n
-- d
+- |
 -  
 - S
-- o
-- n
-- g
-- -
-- Y
-- u
 - e
-- '
 - s
--  
-- 1
-- 7
-- 6
--  
-- (
 - s
-- t
 - i
-- l
-- l
--  
-- v
-- 1
-- )
-- ;
--  
-- L
-- W
-- W
--  
-- s
-- t
-- i
-- l
-- l
--  
-- v
-- 2
-- ;
--  
-- t
-- w
 - o
--  
 - n
-- e
-- w
--  
-- C
-- h
-- e
-- n
-- -
-- t
-- y
-- p
-- e
--  
-- G
-- o
-- l
-- d
-- b
-- a
-- c
-- h
--  
-- p
-- r
-- e
-- p
-- r
-- i
-- n
-- t
-- s
--  
-- (
-- a
-- r
-- X
-- i
-- v
-- :
-- 2
-- 6
-- 1
-- 2
-- .
-- 0
-- 4
-- 8
-- 6
-- 3
-- ,
--  
-- 2
-- 6
-- 1
-- 2
-- .
-- 0
-- 4
-- 4
-- 6
-- 3
-- )
--  
-- t
-- a
-- k
-- e
-- n
--  
-- u
-- p
--  
-- b
-- y
--  
-- c
-- a
-- r
-- d
--  
-- M
-- .
--  
-- B
-- o
-- u
-- n
-- d
--  
-- s
-- h
-- a
-- r
-- e
-- :
--  
-- a
--  
-- p
-- i
-- l
-- o
-- t
--  
-- f
-- o
-- r
--  
-- t
-- h
-- e
 -  
 - 7
--  
-- D
-- e
-- c
--  
-- r
-- e
-- v
-- i
-- e
-- w
--  
-- p
-- a
-- r
-- s
-- e
-- d
--  
-- t
-- h
-- e
--  
-- 1
-- 4
-- 5
-- 2
--  
-- p
-- r
-- i
-- n
-- t
-- e
-- d
--  
-- t
-- r
-- i
-- a
-- l
--  
-- c
-- o
-- e
-- f
-- f
-- i
-- c
-- i
-- e
-- n
-- t
-- s
--  
-- o
-- f
--  
-- t
-- h
-- e
--  
-- 1
-- 7
-- 6
--  
-- p
-- r
-- e
-- p
-- r
-- i
-- n
-- t
--  
-- (
-- a
-- l
-- l
--  
-- e
-- x
-- a
-- c
-- t
--  
-- d
-- y
-- a
-- d
-- i
-- c
-- s
-- ;
--  
-- t
-- w
-- o
--  
-- t
-- e
-- x
-- t
--  
-- e
-- x
-- t
-- r
-- a
-- c
-- t
-- i
-- o
-- n
-- s
--  
-- a
-- g
-- r
-- e
-- e
-- ;
--  
-- f
-- o
-- u
-- r
--  
-- r
-- e
-- -
-- l
-- o
-- c
-- a
-- t
-- e
-- d
--  
-- b
-- y
--  
-- h
-- a
-- n
-- d
--  
-- h
-- e
-- r
-- e
-- )
--  
-- a
-- n
-- d
--  
-- r
-- e
-- p
-- r
-- o
-- d
-- u
-- c
-- e
-- d
--  
-- s
-- e
-- v
-- e
-- r
-- a
-- l
--  
-- p
-- r
-- i
-- n
-- t
-- e
-- d
--  
-- c
-- o
-- u
-- n
-- t
-- s
--  
-- (
-- 2
-- 3
-- 0
--  
-- t
-- u
-- p
-- l
-- e
-- s
-- ,
--  
-- 1
-- 1
-- 5
-- 0
--  
-- t
-- e
-- r
-- m
-- s
-- ,
--  
-- 1
-- 5
-- 2
-- 8
-- 1
-- 3
 - 9
--  
-- z
-- e
-- r
-- o
--  
-- a
-- t
-- o
-- m
-- s
-- )
--  
-- a
-- n
-- d
--  
-- t
-- h
-- e
--  
-- N
-- _
-- p
-- l
-- a
-- i
-- n
--  
-- w
-- i
-- n
-- d
-- o
-- w
-- ;
--  
-- n
-- o
--  
-- v
-- a
-- l
-- u
-- e
-- -
-- d
-- e
-- p
-- e
-- n
-- d
-- e
-- n
-- t
--  
-- q
-- u
-- a
-- n
-- t
-- i
-- t
-- y
--  
-- y
-- e
-- t
--  
-- (
-- e
-- q
-- .
--  
-- (
-- 6
-- 6
-- )
--  
-- w
-- o
-- u
-- l
-- d
--  
-- n
-- e
-- e
-- d
--  
-- a
--  
-- n
-- e
-- w
--  
-- c
-- o
-- n
-- t
-- r
-- a
-- c
-- t
-- i
-- o
-- n
--  
-- c
-- o
-- d
-- e
-- ,
--  
-- a
-- b
-- o
-- u
-- t
--  
-- 1
-- -
-- 2
--  
-- r
-- u
-- n
-- s
-- )
-- .
--  
-- B
-- o
-- u
-- n
-- d
-- s
--  
-- u
-- n
-- c
-- h
-- a
-- n
-- g
-- e
-- d
 - :
 -  
-- e
-- s
-- t
-- a
-- b
-- l
-- i
-- s
-- h
-- e
-- d
--  
-- 2
-- 4
-- 6
-- ;
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- 1
-- 7
-- 6
--  
-- (
-- p
-- r
-- e
-- p
-- r
-- i
-- n
-- t
-- ,
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
-- )
-- ;
--  
-- p
-- r
-- o
-- j
-- e
-- c
-- t
--  
-- 2
-- 3
-- 6
--  
-- c
-- o
-- n
-- d
-- i
-- t
-- i
-- o
-- n
-- a
-- l
--  
-- (
-- i
-- t
-- s
--  
-- a
-- n
-- a
-- l
-- y
-- t
-- i
-- c
--  
-- i
-- n
-- p
-- u
-- t
-- s
--  
-- a
-- r
-- e
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
--  
-- b
-- y
--  
-- u
-- s
-- )
-- .
-
-Flag for Jerry: Updated flag (f) of 3 Dec (Song-Yue 176): data pilot, no error found; status unchanged (Claimed, needs outside expert review).
-
-Parity attempt: Route card M (notes/parity-attempts/2026-12-04-chen-quadratic-weight.md): located. '1+1.745928' is the Li-Liu exponent; the Chen constant claimed in 2612.04863 is D_{1,2}(N) >= 1.98819 H_N (Claimed; R. Li's 1.9728 and [GLLSY]'s 2.0599 are the other claims). The only Goldbach-specific input read is the |a|^theta level penalty, which favours twins; verbatim transfer gives 0.994 Pi(x) (1.030 for GLLSY), below Wu's refereed 1.104 Pi(x), so nothing new; a twin re-tune with twin levels is Open (needs their supplement). The weight is parity-blind in the Hardy-Littlewood model worlds (L balance 4.3e-4 vs se 6.1e-4). Printed J bound 0.473563690 vs Monte Carlo 0.473377 +- 1.4e-4; no error found. Fresh-context audit: 2 errors (missed GLLSY constant; twin cap dropped Lichtman's 1 - 3t/2 entry), 4 gaps, 2 overstatements, 8 slips, 2 style; applied; script fixed here (39 PASS). Twins untouched.
-
-Explored: Linear complexity over F_2 (Berlekamp-Massey; coding theory) of lambda(p_k+2) along primes, N = 30000: max |L_k - k/2| = 6.5 vs 7.5 for random bits; positive control (QR mod 1009) saturates at 504. Dead end. Side observation: lambda(n) has an almost perfect profile (deviation 1.0), forced by lambda(2n) = -lambda(n) alone (controls), and lambda(n)lambda(n+2) is an F_2-linear filter of lambda, so linear complexity is blind to the twin correlation.
-
-Did not work or is blocked:
 - W
 - o
 - l
@@ -22330,7 +24120,7 @@ Did not work or is blocked:
 - d
 - .
 
-Next: Paper runs of 4-6 Dec: records and site only (no main-paper bump before Mon 7 Dec). Weekly review Mon 7 Dec 3:34 AM CT: decide on the 176 check (pilot says eq. (66) is 1-2 runs), the twin re-tune of card M, and whether the parity share moves to model problems or checking claimed results.
+Next: Weekly review Mon 7 Dec (3:34 AM CT run): restart proposal, k50 pilot, 176 checks (stop at data consistency or go on), and whether the parity share should move from new-mechanism cards (cards G-O all located, mostly folklore) to model problems with a provable target or checks of claimed results. 7 Dec paper run: may fold cards G-O into the main paper's 'Related results' (one sentence).
 
 ## 2026-12-03 - Daily summary of Sessions 76-78 (3 Dec; full entries in log/archive-2026-12-03.json): Paper run: parity route card L (Mauduit-Rivat carry propagation) located; claimed bound 182 -> 176 in status.json and README (Song-Yue, Claimed, flagged); records and site (no paper bump this week); log merge of 23 Nov; Research run: parity route card K (random multiplicative functions, derandomization at the vertex lambda) located; k = 50 GEH pilot scan (no-go, Heuristic); 176 claim spot checks (no error found); Research run: new claimed bound H_1 <= 176 (Song-Yue arXiv:2612.03693, flagged; tuple checked only); parity route card J (exponent extrapolation of Bombieri's sieve) located; H_2/GEH k = 50 literature check; learning exploration (dead end)
 

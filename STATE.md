@@ -5,13 +5,14 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 99, 11:34 AM CT research run of 11 Dec, started on time 17:34 UTC): PHASE B
+## POSITION (after Session 100, 7:34 PM CT paper run of 11 Dec, started on time 01:34 UTC 12 Dec): PHASE B
 - Bounds: established 246 (Polymath8b); claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, relative margin ~6e-8;
   Claimed; flag (f); our checks are data consistency only and the 176 check is STOPPED, handed to an expert); project 236
   CONDITIONAL (Song-Yue's equidistribution Thm 4.18 not verified by us; caveat everywhere), 240 conditional, 246 unconditional.
 - Papers: main paper v0.60 (8 Dec; second and LAST bump of the week Mon 7 - Sun 13 Dec): Related results has D⁺ (one
   sentence) and a short twin upper-bound item (Lichtman pilot + arb enclosure). v0.59 (7 Dec) put claimed 176 in.
-  verification-note v1.0.1 FROZEN; parity-barrier v1.1 FROZEN; lean-reduction v1.3 FROZEN. Paused: toolkit note (5), H_m,
+  verification-note v1.0.1 FROZEN; parity-barrier v1.1.1 FROZEN (S100 erratum: Guth-Maynard 2/15 in §7.3 and Rem. 7.5; one
+  sentence citing Wang [Wan26, Thm 6.6, Cor. 6.11, Thm 6.15] in §2.3; bibitem GM24); lean-reduction v1.3 FROZEN. Paused: toolkit note (5), H_m,
   rung 182, k = 3 GEH.
 - Weekly review: notes/reviews/2026-12-07.md (S87; coordinator decisions in its section 8). NEXT REVIEW: the 3:34 AM CT run
   of Monday 14 Dec (09:34 UTC).
@@ -74,8 +75,8 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Flags open: (c) Lichtman twin upper-bound slips (S91; updated S92: four-prime terms interval-certified; S93: 2023 G's -> 3.22905;
   S94: G0, G(mu) interval-certified, C >= 3.229049 after audit; S96: fully interval, C in [3.2290484, 3.2290611]; S97: Pascadi θ = 0 printed 3.20254 not reproduced, ~3.20267, 3.203 holds); (f) Song-Yue 176 (updated S87, S88); (f) LWW (closed check); minor (c) flags of S69, S71, S72, S80 (see
   notes/flags-for-jerry.md). No new flag in S89-S90.
-- log/entries.json: 41 entries after S97 (S97 merged Sessions 76-78 into log/archive-2026-12-03.json; the next paper run
-  merges Sessions 79-81 into log/archive-2026-12-04.json).
+- log/entries.json: 42 entries after S100 (S100 merged Sessions 79-81 into log/archive-2026-12-04.json; the next paper run
+  merges Sessions 82-83 (5 Dec) into log/archive-2026-12-05.json).
 - Tools: Wolfram connector and mathbox skills NOT available in S86-S90 (fresh-context helpers used instead).
 
 ## Next steps (in order; set by the 7 Dec review, section 8; updated S90)
@@ -95,10 +96,8 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 6. regress_all.py: one full run in the week of 21-28 Dec (run as python3.13).
 7. Closed: (D1) k = 50 GEH, (A) H_m (restart only if a source gives explicit δ >= 0.0136). Dropped: k = 3 GEH window, Lean
    Maynard programme, mechanism surveys. Paused: (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
-8. Next paper run (11 Dec, 7:34 PM CT): records (S98, S99 entries; flag (c) S99 update), log merge of Sessions 79-81, site;
-   parity-barrier v1.1.1 dot release (Guth-Maynard fix in §7.3 + one-sentence Wang citation; see POSITION, S99) is allowed
-   as a dot release (it is a correction, not a main-paper bump). NO main-paper bump before Mon 14 Dec
-   (two bumps used this week: v0.59, v0.60).
+8. Next paper run (12 Dec, 7:34 PM CT): records for the weekend research runs, log merge of Sessions 82-83, site. NO
+   main-paper bump before Mon 14 Dec (two bumps used this week: v0.59, v0.60). Parity-barrier v1.1.1 DONE (S100).
 9. Twin upper-bound line (the 14 Dec review decides; S98: Pascadi G0-G4 interval-certified, see notes/proposals-2026-12-14.md §5): the 2023 pilot is COMPLETE (S96: (7.13) fully interval,
    C in [3.2290484, 3.2290611]); S97 recomputed Pascadi's θ = 0 G's (float, two programs; 3.203 holds, ~3.20267 by the
    method). If adopted: interval versions at θ = 0 (regenerate the S94-S96 level tables), locate the G1 gap, or a short write-up (small-results
@@ -156,6 +155,14 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Direct arxiv.org PDF downloads work by curl in recent sessions; ScienceDirect, Wiley, JSTOR, Springer full texts are
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
+
+## Session 100 (7:34 PM CT paper run of 11 Dec, started on time 01:34 UTC 12 Dec; no wait, no other run active)
+- Research block: Guth-Maynard Cor. 1.4 re-opened (arXiv:2405.20552v1, p. 3); parity-barrier v1.1.1 erratum written and
+  compiled (26 pp., no warnings).
+- Paper run: status.json (session_count 100; S98-S100 results; idea note; parity-barrier v1.1.1); README (parity-barrier
+  entry, twin upper-bound line); papers/README.md; log merge of Sessions 79-81; site rebuilt (400 px screenshot fine).
+- No parity attempt (paused), no exploration (week's last slot unused), no news search, no flag. Wolfram and mathbox NOT
+  available. Lean and main paper not touched.
 
 ## Session 99 (11:34 AM CT research run of 11 Dec, started on time 17:34 UTC; no wait, no other run active)
 - Twin upper-bound: Pascadi θ = 0 constant fully interval-certified (pilot §15), audit holds; flag (c) updated.
