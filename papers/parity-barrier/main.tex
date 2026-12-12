@@ -18,7 +18,7 @@
 \title[The parity barrier and twin primes]{The parity barrier and twin primes: what is known and what is missing}
 \author{Jerry Kim}
 \thanks{Prepared with the assistance of Claude (Anthropic). Scripts and notes are in the repository \url{https://github.com/jerryckim16/twin-primes}; the companion papers are listed at \url{https://jerryckim16.github.io/twin-primes/}.}
-\date{Version 1.1 (frozen), 23 November 2026}
+\date{Version 1.1.1 (frozen; erratum), 11 December 2026}
 
 \begin{document}
 
@@ -163,7 +163,11 @@ Tao notes that such estimates ``are well known to be subject to the parity
 problem obstruction'', that the proof gets around it with a bilinear
 estimate using $\lambda(pn)=-\lambda(n)$ at small primes, and that the method
 does ``not appear to have any bearing as yet on twin prime-type sums''
-\cite[pp.~3--5]{Tao16}.
+\cite[pp.~3--5]{Tao16}. Wang \cite[Theorem~6.6, Corollary~6.11, Theorem~6.15]{Wan26}
+(\lbl{Claimed}; unrefereed) proves limitation theorems for explicitly defined
+classes of dilation--spectral and entropy-decrement arguments on $z$-rough
+supports (reach $\log z=O(\sqrt{\log x})$, respectively $z\le(e\log x)^{O(\varepsilon^4)}$); they concern
+classes of methods, not twin primes.
 
 \begin{remark}[\lbl{Proved here}; a direct corollary of {\cite[Theorem~1.2]{Tao16}}]\label{rem:tao-weight}
 If $w$ is periodic and $h\ne h'$, then
@@ -1457,7 +1461,11 @@ $\Lambda(n)e(\beta n)$ (Gallagher's lemma; pp.~10--11). Such arguments cannot wo
 for $H$ below $\log X$, even under GLH, GRH or EH, because the term $h=0$ would
 dominate (footnote~4), and the conclusion for most $h=O(X^{1/6-\varepsilon})$ would
 give the prime number theorem in most intervals $[X,X+X^{1/6-\varepsilon}]$, which
-is not known (p.~5). For $\lambda$ the averaged problem is solved at every scale:
+was not known when \cite{MRT17} was written (p.~5); Guth and Maynard
+\cite[Corollary~1.4]{GM24} have since proved it for almost all intervals of
+length $y\in[X^{2/15+\varepsilon},X^{0.99}]$, so this implication now obstructs
+only below $X^{2/15}$ (erratum, version 1.1.1); the averaged estimate itself is
+still proved only for $H\ge X^{8/33+\varepsilon}$. For $\lambda$ the averaged problem is solved at every scale:
 $\sum_{h\le H}|\sum_{n\le X}\lambda(n)\lambda(n+h)|=o(HX)$ whenever $H\to\infty$
 \cite{MRT15} (abstract), an argument using multiplicativity at small primes,
 which $\Lambda$ lacks (\cite[footnote~4]{MRT17}). The sequel \cite{MRT17b}
@@ -1552,7 +1560,7 @@ With $c(0)=N\log N-N+o(N)$, the upper-bound sieve and the prime number theorem:
 \begin{remark}[What averaging buys; \lbl{Heuristic}, our reading unless cited]\label{rem:mrt17}
 On average over shifts the Liouville model of parity is solved for any
 $H\to\infty$, while the prime part is proved only for $H\ge X^{8/33+\varepsilon}$;
-below $X^{1/6}$ the obstruction named in \cite[p.~5]{MRT17} is the distribution
+below $X^{1/6}$ (now $X^{2/15}$, by \cite[Corollary~1.4]{GM24}) the obstruction named in \cite[p.~5]{MRT17} is the distribution
 of $\Lambda$ in almost all short intervals, not the parity of $\Omega(n)$. Hybrid
 averages stop near the mean prime gap (Proposition~\ref{prop:lt22}: below
 $(c\log X)^{1/(1+\delta)}$), as do the
@@ -1707,7 +1715,8 @@ $\frac12$, not $1$.
   arXiv:2610.20242v2 (19 Nov 2026; preprint; read: Sections 1, 2 (Props.~2.1 and 2.3),
   3, 4.1, the statement of Proposition~4.2, (5.1), Proposition~5.3 and Section~5.3; the
   proof of Proposition~4.2, pp.~18--60, not read; not verified).
-\bibitem{Wan26} Liang~Wang, \emph{Why expansion methods for Chowla do not reach twin primes: a method-limitation theorem and an explicit parity compiler}, preprint, Zenodo, doi:10.5281/zenodo.23687596 (v1.3, 2026; unrefereed; read: Remark~6.17).
+\bibitem{Wan26} Liang~Wang, \emph{Why expansion methods for Chowla do not reach twin primes: a method-limitation theorem and an explicit parity compiler}, preprint, Zenodo, doi:10.5281/zenodo.23687596 (v1.3, 2026; unrefereed; read: Remark~6.17; \S6 read in full in v1.1, identical in v1.3; Theorems~6.6, 6.15 and Corollary~6.11 checked line by line by an AI reader, not by a specialist).
+\bibitem{GM24} L.~Guth and J.~Maynard, \emph{New large value estimates for Dirichlet polynomials}, arXiv:2405.20552v1 (31 May 2024; read: Corollaries~1.3 and~1.4, p.~3; journal version not consulted).
 \bibitem{HLWW26} G.~Hu, G.~L\"u, Z.~Wang and J.~Wu, \emph{On the higher-order Titchmarsh divisor problem}, arXiv:2611.12756v1 (9 Nov 2026), preprint (read in full for citations of \cite{LWW26}).
 \bibitem{BH98} R.~C.~Baker and G.~Harman, \emph{Shifted primes without large prime factors}, Acta Arith.\ \textbf{83} (1998), 331--361 (not opened; known to us only as quoted in \cite{Li25} and \cite{Din25}).
 \bibitem{Li25} R.~Li, \emph{An average Brun--Titchmarsh theorem and shifted primes with a large prime factor}, arXiv:2508.18285v3 (7 Oct 2025), preprint (read: pp.~1--2).
@@ -1797,6 +1806,11 @@ repository (\texttt{notes/audit-parity-*.md}, \texttt{notes/parity-attempts/},
   (after a literature check: \cite{LWW26} still v2, no public comment found, and
   a fresh-context adversarial audit). Bibliographic data added for
   \cite{MR16,GT10,GT12}; two remark labels renamed. Nothing else changed.
+\item[1.1.1] (11 Dec 2026) Erratum: Section~\ref{subsec:mrt17} and
+  Remark~\ref{rem:mrt17} called the prime number theorem in almost all
+  intervals of length $X^{1/6-\varepsilon}$ unknown; it is known down to
+  $X^{2/15+\varepsilon}$ \cite[Corollary~1.4]{GM24}. One sentence citing
+  \cite{Wan26} added in Section~\ref{subsec:typeI}. No result changed.
 \end{itemize}
 
 \end{document}

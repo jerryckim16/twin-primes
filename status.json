@@ -1,7 +1,7 @@
 {
  "version": "0.60",
- "updated": "2026-12-10",
- "session_count": 97,
+ "updated": "2026-12-11",
+ "session_count": 100,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
@@ -12,6 +12,21 @@
   "claimed_note": "176 claimed by Song-Yue, arXiv:2612.03693v1 (2 Dec 2026, k = 38, relative margin ~6e-8); Claimed, not verified by us (only the 38-tuple, the Thm 4.1 arithmetic and Lemma 6.3 spot-checked, the printed coefficients parsed, and eq. (66) reproduced from them to about 18.7 digits: data consistency only); needs outside expert review (flag of 3 Dec). Previously claimed: 182 (GPT-6 Astra / R. Sharifi), 186 (OpenAI)."
  },
  "results": [
+  {
+   "label": "Literature (Guth-Maynard arXiv:2405.20552v1, Cor. 1.4, opened S99 and re-opened S100) + erratum in our own paper",
+   "text": "Session 100 (paper run): parity-barrier paper v1.1.1 (erratum dot release): Section 7.3 and Remark 7.5 said that the prime number theorem in almost all intervals of length X^(1/6-eps) is not known (quoting Matomaki-Radziwill-Tao 2017, p. 5); Guth-Maynard (2024) prove it for lengths in [X^(2/15+eps), X^0.99], so the sentence was out of date and is corrected. One sentence citing L. Wang's limitation theorems (Zenodo, Claimed, unrefereed) added. No result changed.",
+   "where": "papers/parity-barrier/main.tex (v1.1.1, Appendix A); notes/lit-wang-zenodo-2026.md"
+  },
+  {
+   "label": "Computed (interval, one rigorous program per piece; two float programs inside; R(mu) also by strips) + fresh-context computation audit (holds, repairs applied)",
+   "text": "Session 99 (twin upper-bound pilot, Pascadi arXiv:2505.00653v2, Cor. 1.4, theta = 0): R(mu), R5, R7, R8 and the 2D terms J5, G6, J8, H2Wu interval-certified; with every input an arb enclosure, Lichtman's method gives C in [3.2026645, 3.2026765]: the stated 3.203 holds (margin >= 3.2e-4), the printed 3.20254 is excluded. Unrefereed preprint; not a new bound; needs outside expert review (low priority).",
+   "where": "notes/twin-upper-lichtman-pilot.md Sec. 15; notes/twin-upper-pascadi-interval-audit-s99.md; code/twinupper/certify_R_pascadi.py, certify_2D_pascadi.py, assemble_full_pascadi.py; runs/s99/"
+  },
+  {
+   "label": "Computed (interval, one rigorous program; float programs inside) + fresh-context audit (holds with repairs)",
+   "text": "Session 98 (Pascadi theta = 0): G1 in [38.8995188, 38.8995222] and G0 in [-4.0973024, -4.0973011] interval-certified (G2-G4 follow); Pascadi's printed G1-G4 excluded by >= 1.5e-4; his level function and Lichtman's notebook G-formula agree with ours exactly (sympy), so the differences are numerical; cause not located.",
+   "where": "notes/twin-upper-lichtman-pilot.md Sec. 14; notes/twin-upper-pascadi-interval-audit-s98.md; code/twinupper/certify_R_pascadi.py, certify_Gbig_pascadi.py"
+  },
   {
    "label": "Computed (float64, two programs; G0 also by a third independent code; not interval-certified) + fresh-context audit (holds with wording repairs)",
    "text": "Session 97 (twin upper-bound pilot, Pascadi arXiv:2505.00653v2, proof of Cor. 1.4: Lichtman's 2023 computation with theta = 0 and one typo fixed): G1..G8, G(mu), H2Wu recomputed by two float programs agreeing to 2e-10. G5-G8 match Pascadi's table; G2-G4 are lower by about 1.7e-4 (the same G0 shift as Lichtman's notebook); G1 is higher by 6.2e-4 (cause not located). With the certified theta-independent I's, the method gives C in about [3.20267, 3.20268] (G's float), not 3.20254 (the gap mostly from Lichtman's inherited I-terms), so Pascadi's stated 3.203 still holds (margin about 3e-4). Unrefereed preprint; not a new bound; needs outside expert review (low priority).",
@@ -1630,10 +1645,10 @@
    "note": "Proves (D) for U_k + linear tau terms; removes one minorant class for density reasons; says nothing about twins. Session 90: extended to a scalar tau(n)tau(n+2) term (D+); variable coefficients open; S90 recommends closing the line at the 14 Dec review."
   },
   {
-   "idea": "Certified reproduction of the twin-prime upper-bound constant (Lichtman 3.29956; 2023 preprint 3.2290; Pascadi 3.203) (Sessions 90-97)",
+   "idea": "Certified reproduction of the twin-prime upper-bound constant (Lichtman 3.29956; 2023 preprint 3.2290; Pascadi 3.203) (Sessions 90-99)",
    "origin": "own",
    "status": "partial",
-   "note": "Two float programs found two cancelling slips in the refereed 3.29956 (theorem holds); the 2023 preprint's (7.13) is now fully interval-certified by its own method, C in [3.2290484, 3.2290611] (stated 3.2290); Pascadi's theta = 0 variant gives about 3.20267 by two float programs (stated 3.203 holds; printed 3.20254 not reproduced). The 14 Dec review decides whether to continue."
+   "note": "Two float programs found two cancelling slips in the refereed 3.29956 (theorem holds); the 2023 preprint's (7.13) is fully interval-certified by its own method, C in [3.2290484, 3.2290611] (stated 3.2290); Pascadi's theta = 0 variant fully interval-certified, C in [3.2026645, 3.2026765] (stated 3.203 holds; printed 3.20254 excluded). Both computations complete; the 14 Dec review decides between a short write-up and closing the line."
   }
  ],
  "phase": "B",
@@ -1641,10 +1656,10 @@
   {
    "slug": "parity-barrier",
    "title": "The parity barrier and twin primes: what is known and what is missing",
-   "version": "1.1",
+   "version": "1.1.1",
    "status": "frozen",
    "pdf": "docs/papers/parity-barrier.pdf",
-   "summary": "Frozen v1.1 (23 Nov 2026, 26 pp.): v1.0 (18 Nov) plus one subsection approved by Jerry (Section 6.4): a consistency observation on the Type II estimate of Lu-Wang-Wu (arXiv:2610.20242, Claimed) -- if their Props. 4.2 and 5.3 hold, >> x/(log x)^2 primes p have p+2 = a l, l prime, a = x^{o(1)} (Proved here in outline, conditional; not an error found; not about twins); literature-checked and adversarially audited. Survey of the obstacle between bounded gaps and twin primes, read in the sources, with own results, each labelled: window form of Tao's convex-hull criterion; GEH ceilings, k = 2 at the parity value 2, the k = 3 eps-window; Pintz's dichotomy with Maynard weights (|d| <= 12); consistency tests; why Gowers norms and averages over the shift stop at the mean gap; asymptotic sieves for Lambda(n+2); F_q[T], a^2+b^4, x^3+2y^3; the Siegel-zero world. No claim of progress on the twin prime conjecture."
+   "summary": "Frozen v1.1.1 (11 Dec 2026, erratum dot release: the prime number theorem in almost all short intervals is now known down to X^(2/15+eps) by Guth-Maynard, correcting a sentence of Section 7.3; one sentence citing L. Wang's method-limitation theorems). v1.1 (23 Nov 2026, 26 pp.): v1.0 (18 Nov) plus one subsection approved by Jerry (Section 6.4): a consistency observation on the Type II estimate of Lu-Wang-Wu (arXiv:2610.20242, Claimed) -- if their Props. 4.2 and 5.3 hold, >> x/(log x)^2 primes p have p+2 = a l, l prime, a = x^{o(1)} (Proved here in outline, conditional; not an error found; not about twins); literature-checked and adversarially audited. Survey of the obstacle between bounded gaps and twin primes, read in the sources, with own results, each labelled: window form of Tao's convex-hull criterion; GEH ceilings, k = 2 at the parity value 2, the k = 3 eps-window; Pintz's dichotomy with Maynard weights (|d| <= 12); consistency tests; why Gowers norms and averages over the shift stop at the mean gap; asymptotic sieves for Lambda(n+2); F_q[T], a^2+b^4, x^3+2y^3; the Siegel-zero world. No claim of progress on the twin prime conjecture."
   },
   {
    "slug": "verification-note",
