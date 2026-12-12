@@ -1,0 +1,3 @@
+# tables N=2000 in 0.8s; delta = [2.7568606115687972063499344670584595539e-12 +/- 1.65e-50]; budget density 0.001
+# strip 12/16: t in [0.15275, 0.1653125], area 1.972705e-03
+  progress: it 5000 done-area 0.6463 stack 8 {'cert': 2496, 'cuts': 10, 'bis': 2493, 'tiny': 0} rad 4.23e-07 (12s)
