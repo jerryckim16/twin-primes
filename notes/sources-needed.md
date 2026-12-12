@@ -216,3 +216,12 @@
 - Tried (8 Dec 2026, Session 89 helper): https://www.sciencedirect.com/science/article/pii/S0022314X07001217 returned
   HTTP 403; the Springer page for the CAM-B paper shows the abstract only ("This is a preview of subscription content").
 - Status: needed (low priority; the re-tune item is closed as inconclusive)
+
+## Bombieri, Friedlander, Iwaniec: "Primes in arithmetic progressions to large moduli", Acta Math. 156 (1986), 203-251 (doi:10.1007/BF02399204)
+- Why: F8 / window obstruction (notes/twin-upper-f8-s102.md). Theorem 10 (level 4/7, well-factorable weights) is quoted
+  by Maynard (arXiv:2006.07088v1, Theorem A, opened) and Lichtman 2021. Neither quote covers moduli p1 p2 c with
+  t + 2u > 4/7. We need to check whether BFI's *proof*, or another theorem in the paper (e.g. for moduli with a fixed
+  factor), covers them. If it does, the gap in the Lichtman/Pascadi twin upper-bound proofs may close.
+- Tried: https://link.springer.com/content/pdf/10.1007/BF02399204.pdf returned an HTML page (HTTP 200), not a PDF.
+  The Project Euclid article URL also returned an HTML page. 12 Dec 2026, Session 102.
+- Status: needed.

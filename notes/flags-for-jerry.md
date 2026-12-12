@@ -1,5 +1,53 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-12 (new, Session 102) — (c) probable gap in the twin upper-bound proofs of Lichtman (2021, refereed; 2023 preprint) and Pascadi (2025): a level-of-distribution step is used outside its hypothesis, and on a small region no factorisation of the needed shape exists
+- **What it is.** Lichtman's remainder bounds for linear-sieve terms (2021 Prop. 5.4; 2023 Prop. 6.6; Pascadi
+  Thm 5.4) assume the prime vector is well-factorable: p₁p₂² < D. The constants apply them to S(A_{p₁p₂}, z) with two
+  primes just above x^{1/5}, where this fails:
+  - 2021: Γ₅, G₅'s 2-d term over t ∈ (1/5, τ₂ = 0.20867];
+  - 2023 and Pascadi: µ = 0.210, in G(µ), G₅.
+
+  The proofs give only "similarly" / "just as in". On the sub-region t + 4u > 1, a short lemma of ours (Proved here)
+  shows that for every N in the window ((1−t−2u)/2, u) no factorisation d = d₁d₂d₃ of the form (3.7) / (6.3)
+  exists for any modulus divisible by p₁p₂, at any level. As written, the proofs need every N.
+- **Size.** A crude valid repair (level 1/2, Bombieri-Vinogradov, on that region) costs:
+  - +2.5e-3 in the refereed 2021 constant (3.29956 → about 3.3021, above the headline 3.3);
+  - +4.9e-3 at Pascadi's θ = 0 (3.20267 → about 3.2076, above his 3.203).
+
+  Choosing parameters so that no term reaches the region (τ₂ = 1/5) avoids the gap:
+  - 2021: our float searches reach only C ≈ 3.30012-3.30015 with the Wu term (local search, 3.3 not reached);
+  - θ = 0: C ≈ 3.1947 with re-tuned parameters (below 3.203, so Pascadi's claimed 3.203 would survive via our
+    re-tune). Pascadi's own parameters with τ₂ = 1/5 give 3.20421.
+- **Why it might matter.** If correct, the refereed "π₂(x) ≤ 3.3 Π₂(x)" would not follow from the paper's argument as
+  written. Its improvement over Wu's 3.39 would survive (C ≈ 3.30). Wu (arXiv:0705.1652) has the same formal lapse in
+  a smaller corner, according to the audit. **Most likely we are missing a standard argument**, for example a BFI
+  result whose proof needs less than full well-factorability. BFI 1986 could not be opened: see
+  notes/sources-needed.md. Upper bounds only. Nothing about twin-prime existence; the twin prime conjecture is open.
+- **Evidence label.**
+  - The window lemma is Proved here (elementary).
+  - The reading of the sources is Literature, opened this run: 2109.02851v2 §3, §5, §6; 2309.08522v1 §5-7;
+    2505.00653v2; Maynard 2006.07088v1, Def. 1 and Thm A.
+  - The costs and constants are Computed (float, audited engines; not interval-certified).
+
+  **Needs outside expert review.**
+- **Checked.**
+  - Fresh-context adversarial audit (notes/twin-upper-f8-window-audit.md): verdict "real gap in the proofs as
+    written", about 85% confidence. Its own script reproduces the 2021 cost (0.0225827 in G₅, 0.0025359 in C). It
+    checked that every N is needed (2023 Heath-Brown configuration), and that Wu and BFI Thm 10 as quoted do not
+    cover the moduli.
+  - Exact LP check of the window (code/explore/f8_corner_lp.py).
+- **Not checked.**
+  - BFI's proofs (source unavailable).
+  - Whether any different Type I/II input or decomposition of Γ₅ closes the window.
+  - The non-well-factorable strip outside the window: it is not covered as stated, but a factorisation may exist
+    there.
+  - Interval certificates at the gap-free points.
+- **Files.** notes/twin-upper-f8-s102.md, notes/twin-upper-f8-window-audit.md, code/explore/f8_corner_lp.py,
+  code/explore/f8_corner_cost.py, code/explore/wu_savings_2021.py, runs/s102/.
+- **Effect on the S101 flag.** The S101 re-tune (µ = 0.203) also touches the region (repair cost 5.7e-4 → about
+  3.1950). The gap-free re-tune keeps C ≈ 3.1947 < 3.203. So the S101 flag stands, with its F8 caveat now resolved
+  in favour of τ₂ = 1/5.
+
 ## 2026-12-12 (new, Session 101) — (a)/(b) possible improvement: re-tuning the parameters of Lichtman's method at Pascadi's θ = 0 gives a twin upper-bound constant C ∈ [3.19438813, 3.19440575] (interval), below the claimed 3.203
 - **What it is.** Pascadi (arXiv:2505.00653v2, Cor. 1.4) states π₂(x) ≤ (3.203 + o(1))Π₂(x). His proof feeds his level
   of distribution (θ = 0) into Lichtman's Prop. 7.1 (arXiv:2309.08522v1), reusing Lichtman's 2023 parameters (7.12).
