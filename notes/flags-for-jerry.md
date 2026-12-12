@@ -1,5 +1,44 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-12 (new, Session 101) — (a)/(b) possible improvement: re-tuning the parameters of Lichtman's method at Pascadi's θ = 0 gives a twin upper-bound constant C ∈ [3.19438813, 3.19440575] (interval), below the claimed 3.203
+- **What it is.** Pascadi (arXiv:2505.00653v2, Cor. 1.4) states π₂(x) ≤ (3.203 + o(1))Π₂(x). His proof feeds his level
+  of distribution (θ = 0) into Lichtman's Prop. 7.1 (arXiv:2309.08522v1), reusing Lichtman's 2023 parameters (7.12).
+  Both authors say they did not fully optimise. Keeping their framework and inputs exactly, we searched over the
+  free parameters (ρ, τ₁, τ₂, τ₃, µ).
+  - At (ρ, τ₃, τ₂, µ, τ₁, ρ′, ε) = (0.274, 0.2579, 0.204, 0.203, 0.174, 0.12313, 0.002), the method gives
+    **C ∈ [3.19438813, 3.19440575]**, with every input an arb interval.
+  - At the printed parameters the same method gives [3.2026645, 3.2026765] (S99).
+  - At Lichtman's own θ = 7/32 (stated 3.2290) a float search reaches ≤ 3.22636 (not certified).
+  - In the refereed 2021 setting the parameters are near-optimal (gain 5e-4 without the Wu term; does not reach the
+    refereed 3.29956).
+- **Why it might matter.** If correct, the best claimed twin-prime upper-bound constant would drop by about 0.009
+  (0.27%) under the same claimed inputs. This is a parameter optimisation of others' method, not a new idea.
+  Upper bounds are not blocked by parity, and this says **nothing about the existence of twin primes**: the twin prime
+  conjecture is open.
+- **Evidence label.** Computed (interval) for the numbers, conditional on Claimed analytic inputs:
+  - Pascadi Thm 5.4 and Lichtman Prop. 6.6 / 7.1, both unrefereed;
+  - Wu's H-table (refereed, imported as numbers).
+
+  Presumed wrong until checked further. **Needs outside expert review.**
+- **Checked.**
+  1. Two independent float engines agree to 3e-6 at the optimum.
+  2. Both reproduce the two existing certificates at the printed parameters.
+  3. One interval program: the audited S94-S99 certifiers with only the parameter header changed.
+  4. Fresh-context audit of the driver and of the framework's hypotheses (notes/twin-upper-retune-s101-audit.md: holds
+     with repairs). Every hypothesis the sources state holds at the new point, including Wu's Lemma 4.2, which we read
+     (arXiv:0705.1652; ordering only). One well-factorability condition is met with a thin margin (G₆:
+     τ₃ + 2τ₁ < ϑ(τ₃), margin 0.007); it is now asserted.
+  5. Computation audit of the certificate: notes/twin-upper-retune-s101-cert-audit.md.
+- **Not checked.**
+  - The analytic inputs.
+  - Whether Prop. 7.1's proof ("just as in [Lichtman 2021]") needs more than its stated range.
+  - An inherited gap the audit found in the sources themselves (F8): for µ > 1/5, Prop. 6.6 is applied to p₁p₂ that are
+    not well-factorable in a small corner. This affects Pascadi's and Lichtman's printed constants too; at our µ the
+    corner is about 10× smaller.
+  - The θ = 7/32 point has no independent interval check.
+- **Files.** notes/twin-upper-retune-s101.md, notes/explorations.md (S101), code/explore/twin_upper_retune*.py,
+  code/twinupper/*_s101.py, code/twinupper/assemble_retune_s101.py, runs/s101/.
+
 ## 2026-12-11 (update, Session 99) — (c) Pascadi's θ = 0 constant now fully interval-certified: C ∈ [3.2026645, 3.2026765]; his stated 3.203 holds, his printed 3.20254 is excluded
 - **What changed.** The last float inputs at θ = 0 (G(µ), R5, R7, R8 and the 2D terms J5, G6, J8, H₂^Wu) are now
   interval-certified (code/twinupper/certify_R_pascadi.py, certify_2D_pascadi.py; assembly
