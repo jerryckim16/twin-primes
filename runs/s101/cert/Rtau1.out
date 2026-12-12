@@ -129,3 +129,13 @@
   progress: it 640000 done-area 0.9801 stack 12 {'cert': 319994, 'cuts': 38, 'bis': 319967, 'tiny': 0} rad 6.00e-07 (1177s)
   progress: it 645000 done-area 0.9806 stack 8 {'cert': 322496, 'cuts': 38, 'bis': 322465, 'tiny': 0} rad 6.00e-07 (1184s)
   progress: it 650000 done-area 0.9813 stack 8 {'cert': 324996, 'cuts': 38, 'bis': 324965, 'tiny': 0} rad 6.01e-07 (1191s)
+  progress: it 655000 done-area 0.9817 stack 12 {'cert': 327494, 'cuts': 38, 'bis': 327467, 'tiny': 0} rad 6.01e-07 (1198s)
+  progress: it 660000 done-area 0.9828 stack 8 {'cert': 329996, 'cuts': 38, 'bis': 329965, 'tiny': 0} rad 6.03e-07 (1204s)
+  progress: it 665000 done-area 0.9841 stack 10 {'cert': 332495, 'cuts': 38, 'bis': 332466, 'tiny': 0} rad 6.04e-07 (1210s)
+  progress: it 670000 done-area 0.9855 stack 8 {'cert': 334996, 'cuts': 38, 'bis': 334965, 'tiny': 0} rad 6.06e-07 (1216s)
+  progress: it 675000 done-area 0.9904 stack 8 {'cert': 337496, 'cuts': 40, 'bis': 337463, 'tiny': 0} rad 6.11e-07 (1223s)
+  progress: it 680000 done-area 0.9986 stack 6 {'cert': 339997, 'cuts': 41, 'bis': 339961, 'tiny': 0} rad 6.18e-07 (1227s)
+  progress: it 685000 done-area 0.9992 stack 6 {'cert': 342497, 'cuts': 41, 'bis': 342461, 'tiny': 0} rad 6.19e-07 (1233s)
+  progress: it 690000 done-area 0.9997 stack 4 {'cert': 344998, 'cuts': 41, 'bis': 344960, 'tiny': 0} rad 6.20e-07 (1239s)
+# RESULT Rtau1 strip 0/1: mid [0.33807956507491410589003011075683404334 +/- 3.04e-39] rad [6.1982403032345700921723619103431701660e-7 +/- 1.57e-45]
+Rtau1 in [0.33808 +/- 1.06e-6]  rad 6.198e-07  float(P1) 0.2136497634166389  contained: False  stats {'cert': 346717, 'cuts': 41, 'bis': 346675, 'tiny': 0} tiny-area 0.00e+00  (1242s)
