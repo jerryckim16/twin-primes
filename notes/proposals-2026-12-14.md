@@ -63,3 +63,13 @@ review decides; nothing here changes the programme by itself. The twin prime con
   citing Wang [Wan26, Thm 6.6, Cor. 6.11, Thm 6.15] (notes/lit-wang-zenodo-2026.md). The paper run may do this now.
 - Possible bounded parity item (if the parity share restarts): check Wang's Remark 6.17 reach claims for LWW
   (c < 1/5 as written, c < 1/4 within the framework) against our LWW cards.
+
+## Addendum (Session 102, 12 Dec): F8 settled as a probable gap in the sources (flag (c))
+- See notes/twin-upper-f8-s102.md and its audit notes/twin-upper-f8-window-audit.md.
+- Decisions for the review:
+  1. Whether to pursue a standard argument for the window. BFI 1986 is needed; it is listed in sources-needed.
+  2. Whether to run a 2021 gap-free joint search with the Wu term in the objective. Best so far is 3.30012, against
+     3.3.
+  3. Whether to move the θ = 0 interval certificate to the gap-free point (float 3.1936554).
+  4. Whether a small-results note on "the well-factorability window in Lichtman's twin upper bound" is worth writing.
+     It would be Proved here plus Computed, and needs outside expert review.
