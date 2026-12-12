@@ -1,3 +1,9 @@
 # tables N=2000 in 0.8s; delta = [2.7568606115687972063499344670584595539e-12 +/- 1.65e-50]; budget density 0.001
 # strip 12/16: t in [0.15275, 0.1653125], area 1.972705e-03
   progress: it 5000 done-area 0.6463 stack 8 {'cert': 2496, 'cuts': 10, 'bis': 2493, 'tiny': 0} rad 4.23e-07 (12s)
+  progress: it 10000 done-area 0.8228 stack 10 {'cert': 4995, 'cuts': 14, 'bis': 4990, 'tiny': 0} rad 6.72e-07 (23s)
+  progress: it 15000 done-area 0.9104 stack 12 {'cert': 7494, 'cuts': 16, 'bis': 7489, 'tiny': 0} rad 7.86e-07 (33s)
+  progress: it 20000 done-area 0.9354 stack 12 {'cert': 9994, 'cuts': 16, 'bis': 9989, 'tiny': 0} rad 8.11e-07 (42s)
+  progress: it 25000 done-area 0.9609 stack 10 {'cert': 12495, 'cuts': 16, 'bis': 12488, 'tiny': 0} rad 8.39e-07 (52s)
+# RESULT Rmu strip 12/16: mid [0.10765753931681151099022327185387739647 +/- 1.35e-39] rad [8.7920375069217016061884351074695587158e-7 +/- 2.04e-45]
+Rmu in [0.10766 +/- 3.34e-6]  rad 8.792e-07  float(P1) 1.079161039434266  contained: False  stats {'cert': 14070, 'cuts': 19, 'bis': 14050, 'tiny': 0} tiny-area 0.00e+00  (56s)
