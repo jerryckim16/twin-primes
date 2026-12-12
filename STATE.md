@@ -5,7 +5,14 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 101, 3:34 AM CT research run of 12 Dec, started on time 09:34 UTC; no wait): PHASE B
+## POSITION (after Session 102, 11:34 AM CT research run of 12 Dec, started on time 17:34 UTC; no wait): PHASE B
+- S102 (NEW, flag (c)): F8 settled (notes/twin-upper-f8-s102.md; audit notes/twin-upper-f8-window-audit.md: real gap
+  in the proofs as written, ~85%). Lichtman's remainder bounds (2021 Prop. 5.4, 2023 Prop. 6.6) assume p1 p2^2 < D but
+  are applied to two primes just above x^{1/5} (2021 Gamma_5 2-d term, t in (1/5, 0.20867]; 2023/Pascadi mu = 0.21).
+  Window lemma (proved here): for t + 4u > 1, no (3.7)/(6.3) factorisation exists for N in ((1-t-2u)/2, u). Crude
+  BV repair: +2.5e-3 (2021, 3.29956 -> ~3.3021 > 3.3), +4.9e-3 (Pascadi). Gap-free tau2 = 1/5: 2021 best ~3.30012
+  with Wu (3.3 NOT reached, local search); theta = 0 re-tune 3.1936554 at (rho, t3, t2, mu, t1, rho') = (0.273,
+  0.2559, 0.2, 0.1999, 0.172, 0.13113) (float; Program 1 cross-check in note §5a). BFI 1986 needed (sources-needed).
 - S101 (NEW, flag (a)/(b)): twin upper-bound parameter re-tune (exploration, notes/twin-upper-retune-s101.md). At Pascadi's
   θ = 0 with Lichtman's Prop. 7.1 unchanged, (ρ, τ₃, τ₂, µ, τ₁, ρ′) = (0.274, 0.2579, 0.204, 0.203, 0.174, 0.12313) gives
   C ∈ [3.19438813, 3.19440575] (interval; claimed 3.203). θ = 7/32 float 3.22636 (two engines, runs/s101/p1_opt2023.json). Refereed 2021: near-optimal (gain 5e-4,
@@ -86,7 +93,12 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Tools: Wolfram connector and mathbox skills NOT available in S86-S90 (fresh-context helpers used instead).
 
 ## Next steps (in order; set by the 7 Dec review, section 8; updated S101)
-0. 14 DEC WEEKLY REVIEW (3:34 AM CT run, Mon 14 Dec): must judge the S101 re-tune (flag (a)/(b)). Proposed follow-ups:
+0. 14 DEC WEEKLY REVIEW (3:34 AM CT run, Mon 14 Dec): must judge flag (c) S102 (F8 window gap in Lichtman 2021/2023,
+   Pascadi) and the S101 re-tune. S102 DONE (i): F8 is a probable gap (note above). Proposed follow-ups: (a) look for a
+   standard argument covering the window (BFI 1986 proofs: source needed; other Type II inputs); (b) 2021 joint search
+   with the Wu term in the objective, and mu < 1/5, to see whether 3.3 is reachable gap-free (now ~3.30012);
+   (c) interval-certify the theta = 0 GAP-FREE point (3.19366) instead of the S101 point (certifier copies *_s101.py with
+   the new header; ~2.5 h); (d) a short small-results note only after (a). Older S101 items: Proposed follow-ups:
    (i) F8: decide whether Prop. 6.6 / Pascadi Thm 5.4 cover the non-well-factorable µ-corner for µ > 1/5 (read
    Lichtman 2021 Prop. 5.4's use, 2309.08522 §6); if not, bound the corner's cost (affects printed AND re-tuned
    constants); (ii) free ρ′ in the θ = 0 search with the F7 assertion (expect a further ~1e-3 at most); (iii) interval
@@ -105,6 +117,13 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 9. Twin upper-bound line: 2023 pilot and Pascadi θ = 0 certificates COMPLETE (S96, S99); S101 re-tune as in item 0.
 
 ## Resume commands (current lines)
+- S102 F8: window LP `python3 code/explore/f8_corner_lp.py 0` (<1 min); repair costs `python3 code/explore/f8_corner_cost.py`
+  (~5 min, writes runs/s102/f8_corner_cost.json); Wu savings 2021 `python3 code/explore/wu_savings_2021.py <rho> <rho'>`
+  (~2 min); gap-free searches: 2021 `python3 code/explore/twin_upper_retune2021.py search '{"t2":0.2}' 0.002
+  t1,t3,rho,rhop 0.0005` (~1 h); theta = 0 from code/twinupper/pascadi2025_p2 `python3 ../../explore/twin_upper_retune.py
+  search '{"rho":0.274,"t3":0.2579,"t2":0.2,"mu":0.1999,"t1":0.174,"rhop":0.12313}' 0.002 rho,t3,t1,rhop 0.0005` (~1.5 h;
+  tau2 < 0.2 is rejected by the m = 1 check); Program 1 check from code/twinupper `python3 ../explore/twin_upper_retune_p1.py
+  '<params>'` (~35 min).
 - S101 re-tune, float driver (from code/twinupper/pascadi2025_p2, or RETUNE_P2=indep2023 from code/twinupper/indep2023):
   `OMP_NUM_THREADS=1 python3 ../../explore/twin_upper_retune.py point|grad|pts|search ...` (~75 s per point, 4 in parallel;
   search usage in the file); cross-check `python3 ../explore/twin_upper_retune_p1.py '<params>'` from code/twinupper
@@ -162,6 +181,12 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Direct arxiv.org PDF downloads work by curl in recent sessions; ScienceDirect, Wiley, JSTOR, Springer full texts are
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
+
+## Session 102 (11:34 AM CT research run of 12 Dec, started on time 17:34 UTC; no wait, no other run active)
+- F8 (review item (i)): probable gap in the sources, flag (c) raised (flags file, README). Sources read: Lichtman 2021
+  §3, §5-6; 2023 §5-7; Pascadi; Maynard 2006.07088v1 Def. 1, Thm A. Fresh-context audit: holds.
+- No parity item (paused), no exploration (week's slots used), no news search (not the 3:34 AM run). Wolfram and mathbox
+  NOT available. Lean, papers, site not touched.
 
 ## Session 101 (3:34 AM CT research run of 12 Dec, started on time 09:34 UTC; no wait, no other run active)
 - News (helper): nothing new (notes/news-2026-12-12.md).

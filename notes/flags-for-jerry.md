@@ -16,7 +16,7 @@
 
   Choosing parameters so that no term reaches the region (τ₂ = 1/5) avoids the gap:
   - 2021: our float searches reach only C ≈ 3.30012-3.30015 with the Wu term (local search, 3.3 not reached);
-  - θ = 0: C ≈ 3.1947 with re-tuned parameters (below 3.203, so Pascadi's claimed 3.203 would survive via our
+  - θ = 0: C ≈ 3.19366 with re-tuned parameters (float) (below 3.203, so Pascadi's claimed 3.203 would survive via our
     re-tune). Pascadi's own parameters with τ₂ = 1/5 give 3.20421.
 - **Why it might matter.** If correct, the refereed "π₂(x) ≤ 3.3 Π₂(x)" would not follow from the paper's argument as
   written. Its improvement over Wu's 3.39 would survive (C ≈ 3.30). Wu (arXiv:0705.1652) has the same formal lapse in
@@ -45,7 +45,7 @@
 - **Files.** notes/twin-upper-f8-s102.md, notes/twin-upper-f8-window-audit.md, code/explore/f8_corner_lp.py,
   code/explore/f8_corner_cost.py, code/explore/wu_savings_2021.py, runs/s102/.
 - **Effect on the S101 flag.** The S101 re-tune (µ = 0.203) also touches the region (repair cost 5.7e-4 → about
-  3.1950). The gap-free re-tune keeps C ≈ 3.1947 < 3.203. So the S101 flag stands, with its F8 caveat now resolved
+  3.1950). The gap-free re-tune gives C ≈ 3.19366 < 3.203 (float). So the S101 flag stands, with its F8 caveat now resolved
   in favour of τ₂ = 1/5.
 
 ## 2026-12-12 (new, Session 101) — (a)/(b) possible improvement: re-tuning the parameters of Lichtman's method at Pascadi's θ = 0 gives a twin upper-bound constant C ∈ [3.19438813, 3.19440575] (interval), below the claimed 3.203
@@ -87,6 +87,10 @@
     not well-factorable in a small corner. This affects Pascadi's and Lichtman's printed constants too; at our µ the
     corner is about 10× smaller.
   - The θ = 7/32 point has no interval check (two float engines only).
+- **Update (Session 102).** F8 is resolved as a probable gap in the sources themselves (see the S102 entry above).
+  The S101 point (µ = 0.203) touches the uncovered region; a crude repair costs +5.7e-4. A gap-free re-tune with
+  τ₂ = 1/5 and µ = 0.1999 gives C ≈ 3.1936554 (float, Program 2; Program 1 cross-check in
+  notes/twin-upper-f8-s102.md §5a), still below 3.203. Not interval-certified.
 - **Files.** notes/twin-upper-retune-s101.md, notes/explorations.md (S101), code/explore/twin_upper_retune*.py,
   code/twinupper/*_s101.py, code/twinupper/assemble_retune_s101.py, runs/s101/.
 

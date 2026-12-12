@@ -90,7 +90,31 @@ larger.
 - With these choices the D^well hypotheses hold wherever the f-terms are positive (f(s) > 0 forces t + u + 3v < ϑ).
 - G₆'s condition t + 2u < ϑ(t) is asserted in the drivers.
 
-RESULTS_PLACEHOLDER
+**τ₂ = 1/5 boundary.** At τ₂ = 1/5 exactly, the excluded sets have measure zero:
+- the four-prime m = 1 forcing (5τ₂ ≥ 1) holds;
+- t + 4u ≤ 1 holds on every two-prime range.
+
+C is continuous in τ₂, so these values are limits of valid constants. With τ₂ < 1/5 the four-prime shortcut fails
+(I₁₆ acquires m > 1 terms), and the driver rejects such points.
+
+| setting (float, Program 2 engines) | parameters (ρ, τ₃, τ₂, µ, τ₁, ρ′) | C |
+|---|---|---|
+| 2021 refereed, (6.21) with τ₂ = 1/5, no Wu | 0.27195, 0.24589, 0.2, 1/5, 0.16288, 0.12313 | 3.3016119 |
+| 2021, τ₂ = 1/5, searched (runs/s102/search2021_t2_02.jsonl), no Wu | 0.27045, 0.24139, 0.2, 1/5, 0.16588, 0.12563 | 3.3009223 |
+| same, minus Wu savings 8.009e-4 (code/explore/wu_savings_2021.py at ρ = 0.27045) | | **≈ 3.30012** |
+| same with ρ = 0.27195 (Wu savings 8.600e-4) | 0.27195, 0.24189, 0.2, 1/5, 0.16588, 0.12513 | 3.3009981 − 0.00086 ≈ 3.30014 |
+| Pascadi θ = 0, printed with τ₂ = 0.2, µ = 0.1999 | 0.275, 0.24589, 0.2, 0.1999, 0.163, 0.12313 | 3.2042079 |
+| θ = 0, gap-free, searched (runs/s102/search0_gapfree.jsonl) | 0.273, 0.2559, 0.2, 0.1999, 0.172, 0.13113 | **3.1936554** |
+
+**Readings.**
+- **2021.** Our searches found no gap-free parameters reaching 3.3. The best is about 3.30012, 1.2e-4 above. This
+  is a local pattern search, with the Wu term added afterwards and depending only on ρ. A joint search, or other
+  values of µ ≤ 1/5, might close 1.2e-4. **Not established either way.**
+- **θ = 0.** The gap-free re-tune gives 3.19366, below both Pascadi's 3.203 and the S101 value 3.19440. Freeing ρ′
+  (from 0.12313 to 0.13113) more than pays for τ₂ = 1/5. So, under Pascadi's claimed inputs, a constant below 3.203
+  exists that avoids the gap (float only).
+- **Independent check.** Program 1 re-evaluation at the θ = 0 gap-free optimum: see §5a.
+
 
 ## 6. What is not checked
 
