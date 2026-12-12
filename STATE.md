@@ -12,7 +12,7 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   Window lemma (proved here): for t + 4u > 1, no (3.7)/(6.3) factorisation exists for N in ((1-t-2u)/2, u). Crude
   BV repair: +2.5e-3 (2021, 3.29956 -> ~3.3021 > 3.3), +4.9e-3 (Pascadi). Gap-free tau2 = 1/5: 2021 best ~3.30012
   with Wu (3.3 NOT reached, local search); theta = 0 re-tune 3.1936554 at (rho, t3, t2, mu, t1, rho') = (0.273,
-  0.2559, 0.2, 0.1999, 0.172, 0.13113) (float; Program 1 cross-check in note §5a). BFI 1986 needed (sources-needed).
+  0.2559, 0.2, 0.1999, 0.172, 0.13113) (float; Program 1 agrees: 3.1936552). BFI 1986 needed (sources-needed).
 - S101 (NEW, flag (a)/(b)): twin upper-bound parameter re-tune (exploration, notes/twin-upper-retune-s101.md). At Pascadi's
   θ = 0 with Lichtman's Prop. 7.1 unchanged, (ρ, τ₃, τ₂, µ, τ₁, ρ′) = (0.274, 0.2579, 0.204, 0.203, 0.174, 0.12313) gives
   C ∈ [3.19438813, 3.19440575] (interval; claimed 3.203). θ = 7/32 float 3.22636 (two engines, runs/s101/p1_opt2023.json). Refereed 2021: near-optimal (gain 5e-4,

@@ -116,6 +116,13 @@ C is continuous in τ₂, so these values are limits of valid constants. With τ
 - **Independent check.** Program 1 re-evaluation at the θ = 0 gap-free optimum: see §5a.
 
 
+## 5a. Independent re-evaluation of the θ = 0 gap-free point
+
+- Program 1 (code/explore/twin_upper_retune_p1.py: Program 1 G's, the S91 helper's I-terms, Monte Carlo δ's) gives
+  C = 3.1936552 (MC s.e. 1.7e-6) at (0.273, 0.2559, 0.2, 0.1999, 0.172, 0.13113, ε = 0.002).
+- Program 2 gives 3.1936554, so the two agree to 2e-7. Output: runs/s102/p1_gapfree.json.
+- Float only. This is not an interval certificate.
+
 ## 6. What is not checked
 
 - Whether a sharper argument covers the window N:
