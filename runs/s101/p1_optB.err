@@ -1,0 +1,8 @@
+/home/user/twin-primes/code/explore/../twinupper/lichtman2023_Gn.py:165: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return quad(lambda u: inner_v(eps, vhi_fn(t, u), t, u) / u, ulo, uhi_fn(t), **TOL)[0] / t
+/home/user/twin-primes/code/explore/../twinupper/lichtman2023_Gn.py:165: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return quad(lambda u: inner_v(eps, vhi_fn(t, u), t, u) / u, ulo, uhi_fn(t), **TOL)[0] / t
