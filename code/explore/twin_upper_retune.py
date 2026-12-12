@@ -37,6 +37,10 @@ def check(p):
     assert 0 < eps <= 0.1 <= rhop <= t1 < mu <= t2 < t3 <= rho <= 0.3, p
     assert mu <= level.MU0 + 1e-15, "mu <= mu_0 = (1-theta)/(4-3theta)"
     assert float(level.vt1(np.array(rho))) >= 4 / 7, "Wu H_{4/7} needs level >= 4/7 at t = rho"
+    # well-factorability (Lichtman 2023 (6.11): D1...D_{m-1} D_m^2 < D) of b = p1 p2 in G6, binding at (tau3, tau1);
+    # S101 audit F7 (added after the first searches; those searched points all satisfy it, checked in the notes)
+    v3 = float(level.vt1(np.array(t3)))
+    assert t3 + 2 * t1 < v3 and 2 * t3 < v3, "G6 well-factorability"
     # 3-dim switched sets: max t+u+v < 1 (no m = 1 products)
     for d in LI_D3(p).values():
         assert d[1] + d[3] + d[5] < 1, ("3-dim sum", d)

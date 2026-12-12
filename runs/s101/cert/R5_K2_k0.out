@@ -1,0 +1,12 @@
+# tables N=2000 in 0.8s; delta = [2.7568606115687972063499344670584595539e-12 +/- 1.65e-50]; budget density 0.0001
+# strip 0/2: t in [0.12313, 0.163065], area 7.974021e-04
+  progress: it 5000 done-area 0.0817 stack 10 {'cert': 2495, 'cuts': 3, 'bis': 2501, 'tiny': 0} rad 4.71e-09 (9s)
+  progress: it 10000 done-area 0.1695 stack 10 {'cert': 4995, 'cuts': 3, 'bis': 5001, 'tiny': 0} rad 9.61e-09 (18s)
+  progress: it 15000 done-area 0.2563 stack 10 {'cert': 7495, 'cuts': 3, 'bis': 7501, 'tiny': 0} rad 1.50e-08 (27s)
+  progress: it 20000 done-area 0.3394 stack 8 {'cert': 9996, 'cuts': 3, 'bis': 10000, 'tiny': 0} rad 2.06e-08 (36s)
+  progress: it 25000 done-area 0.3865 stack 12 {'cert': 12494, 'cuts': 4, 'bis': 12501, 'tiny': 0} rad 2.29e-08 (45s)
+  progress: it 30000 done-area 0.4333 stack 10 {'cert': 14995, 'cuts': 4, 'bis': 15000, 'tiny': 0} rad 2.53e-08 (54s)
+  progress: it 35000 done-area 0.4828 stack 14 {'cert': 17493, 'cuts': 4, 'bis': 17502, 'tiny': 0} rad 2.82e-08 (64s)
+  progress: it 40000 done-area 0.5301 stack 10 {'cert': 19995, 'cuts': 4, 'bis': 20000, 'tiny': 0} rad 3.07e-08 (73s)
+  progress: it 45000 done-area 0.5869 stack 10 {'cert': 22495, 'cuts': 4, 'bis': 22500, 'tiny': 0} rad 3.45e-08 (82s)
+  progress: it 50000 done-area 0.6276 stack 14 {'cert': 24993, 'cuts': 4, 'bis': 25002, 'tiny': 0} rad 3.66e-08 (91s)
