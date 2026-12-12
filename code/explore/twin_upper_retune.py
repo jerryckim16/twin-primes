@@ -17,7 +17,7 @@ Usage (from code/twinupper/pascadi2025_p2):  python3 -I ../../explore/twin_upper
 """
 import sys, os, json, math, time
 HERE = os.path.dirname(os.path.abspath(__file__))
-P2 = os.path.join(HERE, "..", "twinupper", "pascadi2025_p2")
+P2 = os.path.join(HERE, "..", "twinupper", os.environ.get("RETUNE_P2", "pascadi2025_p2"))  # or indep2023 (theta = 7/32)
 TU = os.path.join(HERE, "..", "twinupper")
 os.chdir(P2)
 sys.path[:0] = [P2, TU]
@@ -35,8 +35,8 @@ LI.EPSABS = 1e-11
 def check(p):
     rho, t3, t2, mu, t1, rhop, eps = (p[k] for k in ("rho", "t3", "t2", "mu", "t1", "rhop", "eps"))
     assert 0 < eps <= 0.1 <= rhop <= t1 < mu <= t2 < t3 <= rho <= 0.3, p
-    assert mu <= 0.25 + 1e-15, "mu <= mu_0 = 1/4 at theta = 0"
-    assert 1 - 1.5 * rho >= 4 / 7, "Wu H_{4/7} needs level >= 4/7 at t = rho"
+    assert mu <= level.MU0 + 1e-15, "mu <= mu_0 = (1-theta)/(4-3theta)"
+    assert float(level.vt1(np.array(rho))) >= 4 / 7, "Wu H_{4/7} needs level >= 4/7 at t = rho"
     # 3-dim switched sets: max t+u+v < 1 (no m = 1 products)
     for d in LI_D3(p).values():
         assert d[1] + d[3] + d[5] < 1, ("3-dim sum", d)
@@ -110,3 +110,51 @@ if __name__ == "__main__":
         with Pool(4) as pool:
             for r in pool.imap(C_of, ok):
                 print(json.dumps(r), flush=True)
+    elif mode == "pts":
+        from multiprocessing import Pool
+        ok = []
+        for q in json.loads(sys.argv[2]):
+            try:
+                check({**BASE, **q}); ok.append(q)
+            except AssertionError as e:
+                print("skip", json.dumps(q), str(e)[:200], flush=True)
+        with Pool(4) as pool:
+            for r in pool.imap(C_of, ok):
+                print(json.dumps(r), flush=True)
+    elif mode == "search":
+        # pattern search: python3 twin_upper_retune.py search <start json> <step> <free keys comma> <min step>
+        from multiprocessing import Pool
+        x = {**BASE, **json.loads(sys.argv[2])}
+        step, keys, smin = float(sys.argv[3]), sys.argv[4].split(","), float(sys.argv[5])
+        pool = Pool(4)
+        best = C_of(x)
+        print(json.dumps({"iter": 0, "step": step, **best}), flush=True)
+        it = 0
+        while step >= smin:
+            it += 1
+            cand = []
+            for k in keys:
+                for sgn in (1, -1):
+                    q = {**x, k: round(x[k] + sgn * step, 7)}
+                    try:
+                        check(q); cand.append(q)
+                    except AssertionError:
+                        pass
+            res = list(pool.imap(C_of, cand))
+            imp = sorted([r for r in res if r["C"] < best["C"] - 1e-8], key=lambda r: r["C"])
+            if imp:
+                # combine the improving directions (one per key) and try the combination too
+                comb = dict(x)
+                for r in imp:
+                    for k in keys:
+                        if r["params"][k] != x[k] and comb[k] == x[k]:
+                            comb[k] = r["params"][k]
+                try:
+                    check(comb); rc = C_of(comb)
+                except AssertionError:
+                    rc = None
+                new = imp[0] if rc is None or rc["C"] >= imp[0]["C"] else rc
+                best, x = new, dict(new["params"])
+            else:
+                step /= 2
+            print(json.dumps({"iter": it, "step": step, **best}), flush=True)
