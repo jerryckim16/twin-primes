@@ -8,7 +8,8 @@
   - At (ρ, τ₃, τ₂, µ, τ₁, ρ′, ε) = (0.274, 0.2579, 0.204, 0.203, 0.174, 0.12313, 0.002), the method gives
     **C ∈ [3.19438813, 3.19440575]**, with every input an arb interval.
   - At the printed parameters the same method gives [3.2026645, 3.2026765] (S99).
-  - At Lichtman's own θ = 7/32 (stated 3.2290) a float search reaches ≤ 3.22636 (not certified).
+  - At Lichtman's own θ = 7/32 (stated 3.2290) a float search reaches 3.22636 (two float engines agree to 6e-7;
+    not interval-certified).
   - In the refereed 2021 setting the parameters are near-optimal (gain 5e-4 without the Wu term; does not reach the
     refereed 3.29956).
 - **Why it might matter.** If correct, the best claimed twin-prime upper-bound constant would drop by about 0.009
@@ -28,14 +29,16 @@
      with repairs). Every hypothesis the sources state holds at the new point, including Wu's Lemma 4.2, which we read
      (arXiv:0705.1652; ordering only). One well-factorability condition is met with a thin margin (G₆:
      τ₃ + 2τ₁ < ϑ(τ₃), margin 0.007); it is now asserted.
-  5. Computation audit of the certificate: notes/twin-upper-retune-s101-cert-audit.md.
+  5. Computation audit of the certificate (notes/twin-upper-retune-s101-cert-audit.md): holds. The copies differ from
+     the audited originals only in the parameter line, and the auditor's own float checks of R(µ), R0, R5, G(µ), the
+     2D terms, the three Gbar's and δ₁₆ agree.
 - **Not checked.**
   - The analytic inputs.
   - Whether Prop. 7.1's proof ("just as in [Lichtman 2021]") needs more than its stated range.
   - An inherited gap the audit found in the sources themselves (F8): for µ > 1/5, Prop. 6.6 is applied to p₁p₂ that are
     not well-factorable in a small corner. This affects Pascadi's and Lichtman's printed constants too; at our µ the
     corner is about 10× smaller.
-  - The θ = 7/32 point has no independent interval check.
+  - The θ = 7/32 point has no interval check (two float engines only).
 - **Files.** notes/twin-upper-retune-s101.md, notes/explorations.md (S101), code/explore/twin_upper_retune*.py,
   code/twinupper/*_s101.py, code/twinupper/assemble_retune_s101.py, runs/s101/.
 

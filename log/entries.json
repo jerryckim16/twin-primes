@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-12",
+  "slot": "Session 101 (3:34 AM CT research run of 12 Dec, started on time 09:34 UTC; no wait, no other run active)",
+  "title": "Research run: re-tuning the parameters of Lichtman's twin upper-bound method at Pascadi's theta = 0 gives C in [3.19438813, 3.19440575] (interval), below the claimed 3.203; flag raised, needs outside expert review",
+  "did": "Exploration (this week's second slot): a parameter-generic driver around the audited float engines (gradient, scans, pattern search) shows that the parameters Lichtman (2023) and Pascadi (2025) reused are not optimal for their stronger level functions. Keeping Prop. 7.1 and Pascadi's theta = 0 input unchanged, (rho, tau3, tau2, mu, tau1, rho') = (0.274, 0.2579, 0.204, 0.203, 0.174, 0.12313) gives C in [3.19438813, 3.19440575] with every input an interval (audited certifier copies; two float engines agree to 3e-6), against [3.2026645, 3.2026765] at the printed parameters; at theta = 7/32 a float search reaches 3.22636 (stated 3.2290; two float engines agree to 6e-7). In the refereed 2021 setting the parameters are near-optimal (3.30029 -> 3.29979 without the Wu term; the refereed 3.29956 is untouched). Wu's Lemma 4.2 (arXiv:0705.1652) was read: it needs only the parameter ordering. Two fresh-context audits: driver and framework holds with repairs (a thin well-factorability condition for G6 now asserted; an inherited gap in the sources for mu > 1/5, F8, open), certificate holds. News: nothing new. Bounds unchanged: established 246; claimed 176 (preprint, not verified); project 236 conditional (its analytic inputs are not verified by us). The twin-prime upper-bound constant says nothing about twin-prime existence; the conjecture is open.",
+  "parity": "none this run (parity share paused until the 14 Dec review)",
+  "explored": "twin upper-bound parameter re-tune (sieve optimisation of Lichtman's Prop. 7.1): promising; theta = 0 interval certificate C in [3.19438813, 3.19440575] under claimed inputs (notes/twin-upper-retune-s101.md, notes/explorations.md)",
+  "failed": "Wolfram connector and mathbox skills not available (fresh-context helpers used). A kill of one slow strip stopped the xargs queue; the remaining certifier jobs were relaunched (no effect on results). theta = 7/32 point not interval-certified. rho' was not freed in the theta = 0 search.",
+  "next": "14 Dec weekly review judges the re-tune; then F8 (does Prop. 6.6 cover the non-well-factorable mu-corner for mu > 1/5?), freeing rho' with the F7 assertion, a theta = 7/32 certificate, and a write-up only after F8.",
+  "flag": "NEW (a)/(b): re-tuned parameters give a twin upper-bound constant C in [3.19438813, 3.19440575] below Pascadi's claimed 3.203 under the same claimed inputs; presumed wrong until fully checked; needs outside expert review (notes/flags-for-jerry.md)."
+ },
+ {
   "date": "2026-12-11",
   "slot": "Session 100 (7:34 PM CT paper run of 11 Dec, started on time 01:34 UTC 12 Dec; no wait, no other run active)",
   "title": "Paper run: parity-barrier paper v1.1.1 (erratum: the prime number theorem in almost all short intervals is known down to X^(2/15), Guth-Maynard; one sentence citing Wang); records, log merge, site",

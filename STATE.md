@@ -8,7 +8,7 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 ## POSITION (after Session 101, 3:34 AM CT research run of 12 Dec, started on time 09:34 UTC; no wait): PHASE B
 - S101 (NEW, flag (a)/(b)): twin upper-bound parameter re-tune (exploration, notes/twin-upper-retune-s101.md). At Pascadi's
   θ = 0 with Lichtman's Prop. 7.1 unchanged, (ρ, τ₃, τ₂, µ, τ₁, ρ′) = (0.274, 0.2579, 0.204, 0.203, 0.174, 0.12313) gives
-  C ∈ [3.19438813, 3.19440575] (interval; claimed 3.203). θ = 7/32 float ≤ 3.22636. Refereed 2021: near-optimal (gain 5e-4,
+  C ∈ [3.19438813, 3.19440575] (interval; claimed 3.203). θ = 7/32 float 3.22636 (two engines, runs/s101/p1_opt2023.json). Refereed 2021: near-optimal (gain 5e-4,
   no effect on 3.29956). Audits: notes/twin-upper-retune-s101-audit.md (driver/framework: holds with repairs; F7
   assertion added; F8 = inherited well-factorability gap for µ > 1/5, open), notes/twin-upper-retune-s101-cert-audit.md.
   Presumed wrong until fully checked; needs outside expert review. ρ′ not yet free in the search (gradient says raise it).
@@ -90,8 +90,7 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
    (i) F8: decide whether Prop. 6.6 / Pascadi Thm 5.4 cover the non-well-factorable µ-corner for µ > 1/5 (read
    Lichtman 2021 Prop. 5.4's use, 2309.08522 §6); if not, bound the corner's cost (affects printed AND re-tuned
    constants); (ii) free ρ′ in the θ = 0 search with the F7 assertion (expect a further ~1e-3 at most); (iii) interval
-   certificate at θ = 7/32 (the 2023 certifier copies, ~2 h on 4 cores) and a Program 1 cross-check
-   (runs/s101/p1_opt2023.json if it finished); (iv) a short write-up (small-results note) only after (i).
+   certificate at θ = 7/32 (the 2023 certifier copies, ~2 h on 4 cores; Program 1 cross-check done: 3.2263614); (iv) a short write-up (small-results note) only after (i).
 1. 176: STOPPED (handed to an expert via flag (f)). Reopen only if the authors release data/code or a new version appears.
 2. Parity queue: EMPTY and the parity share is PAUSED until the 14 Dec review. Do not start a new parity item before it.
 3. Exploration: at most 2 per week (S87 and S101 used this week's two slots, 7-13 Dec).

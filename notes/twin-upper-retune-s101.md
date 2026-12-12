@@ -42,7 +42,7 @@ parameters locally optimal for C in Prop. 7.1?
 | setting | printed parameters: C by the method | re-tuned C | re-tuned parameters (ρ, τ₃, τ₂, µ, τ₁, ρ′) |
 |---|---|---|---|
 | Pascadi θ = 0 (stated 3.203) | 3.20267 (certified S99) | **3.19438** (two engines) | 0.274, 0.2579, 0.203, 0.203, 0.174, 0.12313 |
-| Lichtman 2023 θ = 7/32 (stated 3.2290) | 3.22905 (certified S96) | **≤ 3.22636** (search stopped early) | 0.270, 0.2539, 0.203, 0.199, 0.170, 0.12313 |
+| Lichtman 2023 θ = 7/32 (stated 3.2290) | 3.22905 (certified S96) | **3.22636** (search stopped early; two engines: 3.2263619 / 3.2263614) | 0.270, 0.2539, 0.203, 0.199, 0.170, 0.12313 |
 | Lichtman 2021, refereed, (6.22) without Wu | 3.30029 | 3.29979 (search to step 0.001) | 0.26995, 0.24189, 0.20667, 1/5 (fixed), 0.16288, 0.12513 |
 
 - ρ′ was held at 0.12313 in both preprint searches. In the θ = 0 finite-difference gradient, raising ρ′ also helps
@@ -91,7 +91,7 @@ parameters locally optimal for C in Prop. 7.1?
   claimed) analytic inputs**. It is not a new method. Lowering Pascadi's claimed 3.203 to about 3.195 would sit below
   every published value, so per the honesty rules it is **presumed wrong until fully checked** and flagged.
 - Checks still missing:
-  1. ~~interval certification~~ done for θ = 0 (§Certificate). θ = 7/32 is still float only;
+  1. ~~interval certification~~ done for θ = 0 (§Certificate). θ = 7/32 is still float only (two engines agree to 6e-7, runs/s101/p1_opt2023.json);
   2. a line-by-line check that Prop. 7.1's proof holds at τ₃ > 1/4, µ = τ₂ and the new τ₁ (the first unresolved
      implication);
   3. a fresh-context audit of the driver;
