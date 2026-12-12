@@ -1,0 +1,4 @@
+python3 -u certify_R_pascadi_s101.py Rmu 2000 1e-3 16 12 > ../../runs/s101/cert/Rmu_K16_k12.out
+python3 -u certify_R_pascadi_s101.py Rmu 2000 1e-3 16 13 > ../../runs/s101/cert/Rmu_K16_k13.out
+python3 -u certify_R_pascadi_s101.py Rmu 2000 1e-3 16 14 > ../../runs/s101/cert/Rmu_K16_k14.out
+python3 -u certify_R_pascadi_s101.py Rmu 2000 1e-3 16 15 > ../../runs/s101/cert/Rmu_K16_k15.out

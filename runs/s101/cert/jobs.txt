@@ -1,0 +1,18 @@
+python3 -u certify_R_pascadi_s101.py Rmu 2000 1e-4 4 0 > ../../runs/s101/cert/Rmu_K4_k0.out
+python3 -u certify_R_pascadi_s101.py Rmu 2000 1e-4 4 1 > ../../runs/s101/cert/Rmu_K4_k1.out
+python3 -u certify_R_pascadi_s101.py Rmu 2000 1e-4 4 2 > ../../runs/s101/cert/Rmu_K4_k2.out
+python3 -u certify_R_pascadi_s101.py Rmu 2000 1e-4 4 3 > ../../runs/s101/cert/Rmu_K4_k3.out
+python3 -u certify_R_pascadi_s101.py R5 2000 1e-4 2 0 > ../../runs/s101/cert/R5_K2_k0.out
+python3 -u certify_R_pascadi_s101.py R5 2000 1e-4 2 1 > ../../runs/s101/cert/R5_K2_k1.out
+python3 -u certify_R_pascadi_s101.py R0 2000 1e-4 > ../../runs/s101/cert/R0.out
+python3 -u certify_R_pascadi_s101.py R8 2000 1e-4 > ../../runs/s101/cert/R8.out
+python3 -u certify_R_pascadi_s101.py Rtau1 2000 1e-4 > ../../runs/s101/cert/Rtau1.out
+python3 -u certify_R_pascadi_s101.py R7 2000 1e-4 > ../../runs/s101/cert/R7.out
+python3 -u certify_R_pascadi_s101.py Rrhop 2000 1e-4 > ../../runs/s101/cert/Rrhop.out
+python3 -u certify_I_s101.py 4000 1e-6 9 15 > ../../runs/s101/cert/I_9_15.out
+python3 -u certify_I_s101.py 4000 1e-6 10 11 > ../../runs/s101/cert/I_10_11.out
+python3 -u certify_I_s101.py 4000 1e-6 12 13 > ../../runs/s101/cert/I_12_13.out
+python3 -u certify_I_s101.py 4000 1e-6 14 > ../../runs/s101/cert/I_14.out
+python3 -u certify_Gbig_pascadi_s101.py 4000 20000 > ../../runs/s101/cert/Gbig.out
+python3 -u certify_2D_pascadi_s101.py > ../../runs/s101/cert/2D.out
+python3 -u lichtman_delta_arb_s101.py > ../../runs/s101/cert/delta.out

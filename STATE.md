@@ -5,7 +5,13 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 100, 7:34 PM CT paper run of 11 Dec, started on time 01:34 UTC 12 Dec): PHASE B
+## POSITION (after Session 101, 3:34 AM CT research run of 12 Dec, started on time 09:34 UTC; no wait): PHASE B
+- S101 (NEW, flag (a)/(b)): twin upper-bound parameter re-tune (exploration, notes/twin-upper-retune-s101.md). At Pascadi's
+  θ = 0 with Lichtman's Prop. 7.1 unchanged, (ρ, τ₃, τ₂, µ, τ₁, ρ′) = (0.274, 0.2579, 0.204, 0.203, 0.174, 0.12313) gives
+  C ∈ [3.19438813, 3.19440575] (interval; claimed 3.203). θ = 7/32 float 3.22636 (two engines, runs/s101/p1_opt2023.json). Refereed 2021: near-optimal (gain 5e-4,
+  no effect on 3.29956). Audits: notes/twin-upper-retune-s101-audit.md (driver/framework: holds with repairs; F7
+  assertion added; F8 = inherited well-factorability gap for µ > 1/5, open), notes/twin-upper-retune-s101-cert-audit.md.
+  Presumed wrong until fully checked; needs outside expert review. ρ′ not yet free in the search (gradient says raise it).
 - Bounds: established 246 (Polymath8b); claimed 176 (Song-Yue arXiv:2612.03693v1, 2 Dec, k = 38, relative margin ~6e-8;
   Claimed; flag (f); our checks are data consistency only and the 176 check is STOPPED, handed to an expert); project 236
   CONDITIONAL (Song-Yue's equidistribution Thm 4.18 not verified by us; caveat everywhere), 240 conditional, 246 unconditional.
@@ -79,31 +85,32 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   merges Sessions 82-83 (5 Dec) into log/archive-2026-12-05.json).
 - Tools: Wolfram connector and mathbox skills NOT available in S86-S90 (fresh-context helpers used instead).
 
-## Next steps (in order; set by the 7 Dec review, section 8; updated S90)
+## Next steps (in order; set by the 7 Dec review, section 8; updated S101)
+0. 14 DEC WEEKLY REVIEW (3:34 AM CT run, Mon 14 Dec): must judge the S101 re-tune (flag (a)/(b)). Proposed follow-ups:
+   (i) F8: decide whether Prop. 6.6 / Pascadi Thm 5.4 cover the non-well-factorable µ-corner for µ > 1/5 (read
+   Lichtman 2021 Prop. 5.4's use, 2309.08522 §6); if not, bound the corner's cost (affects printed AND re-tuned
+   constants); (ii) free ρ′ in the θ = 0 search with the F7 assertion (expect a further ~1e-3 at most); (iii) interval
+   certificate at θ = 7/32 (the 2023 certifier copies, ~2 h on 4 cores; Program 1 cross-check done: 3.2263614); (iv) a short write-up (small-results note) only after (i).
 1. 176: STOPPED (handed to an expert via flag (f)). Reopen only if the authors release data/code or a new version appears.
-2. Parity queue: EMPTY and the parity share is PAUSED until the 14 Dec review (S90: D⁺ proved for the scalar τ(n)τ(n+2)
-   term, variable coefficients located; recommendation to close the model-problem line). Do not start a new parity item
-   before the review.
-3. Exploration: at most 2 per week, tied to an active question (S87's Sato-Tate exploration counts as one for 7-13 Dec; one
-   slot left this week).
-4. News search in each 3:34 AM CT run (arXiv math.NT; LWW, Song-Yue 176, Lichtman, new H_1 / H_m claims).
-5. Proposal material for the 14 Dec review: WRITTEN in notes/proposals-2026-12-14.md (S90), plus the S91 pilot
-   (notes/twin-upper-lichtman-pilot.md: feasibility shown, two slips found; next would be interval versions of both
-   programs (python-flint arb), then the 2023 G's under Kim-Sarnak theta to settle 3.2290 vs 3.2291): close the model line; paper
-   runs three times a week (needs Jerry's agreement); new candidate: certified reproduction of the twin-prime upper-bound
-   constant C = 3.29956 (Lichtman, ANT 2025), scoping in notes/twin-upper-constant-scoping.md. The review decides;
-   research runs before it may only refine this material (e.g. transcribe Lichtman's (6.21) parameters and G_n/I_n table).
+2. Parity queue: EMPTY and the parity share is PAUSED until the 14 Dec review. Do not start a new parity item before it.
+3. Exploration: at most 2 per week (S87 and S101 used this week's two slots, 7-13 Dec).
+4. News search in each 3:34 AM CT run (arXiv math.NT; LWW, Song-Yue 176, Lichtman, Pascadi, new H_1 / H_m claims).
+5. Proposal material for the 14 Dec review: notes/proposals-2026-12-14.md (S90, S98, S99 addenda) plus the S101 re-tune.
 6. regress_all.py: one full run in the week of 21-28 Dec (run as python3.13).
-7. Closed: (D1) k = 50 GEH, (A) H_m (restart only if a source gives explicit δ >= 0.0136). Dropped: k = 3 GEH window, Lean
-   Maynard programme, mechanism surveys. Paused: (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
-8. Next paper run (12 Dec, 7:34 PM CT): records for the weekend research runs, log merge of Sessions 82-83, site. NO
-   main-paper bump before Mon 14 Dec (two bumps used this week: v0.59, v0.60). Parity-barrier v1.1.1 DONE (S100).
-9. Twin upper-bound line (the 14 Dec review decides; S98: Pascadi G0-G4 interval-certified, see notes/proposals-2026-12-14.md §5): the 2023 pilot is COMPLETE (S96: (7.13) fully interval,
-   C in [3.2290484, 3.2290611]); S97 recomputed Pascadi's θ = 0 G's (float, two programs; 3.203 holds, ~3.20267 by the
-   method). If adopted: interval versions at θ = 0 (regenerate the S94-S96 level tables), locate the G1 gap, or a short write-up (small-results
-   paper or a note); optional: a second-order delta engine to narrow C (width now from the S92 four-prime boxes). Speed-up if needed: port the polygon loop to C or vectorise the sign checks.
+7. Closed: (D1) k = 50 GEH, (A) H_m. Dropped: k = 3 GEH window, Lean Maynard programme, mechanism surveys. Paused:
+   (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
+8. Next paper run (12 Dec, 7:34 PM CT): records (status.json ideas ledger: S101 re-tune, origin "own" (parameter
+   optimisation), status partial; flag in README already added), log merge of Sessions 82-83, site. NO main-paper bump
+   before Mon 14 Dec. Do not write the re-tune into a paper before the review and F8.
+9. Twin upper-bound line: 2023 pilot and Pascadi θ = 0 certificates COMPLETE (S96, S99); S101 re-tune as in item 0.
 
 ## Resume commands (current lines)
+- S101 re-tune, float driver (from code/twinupper/pascadi2025_p2, or RETUNE_P2=indep2023 from code/twinupper/indep2023):
+  `OMP_NUM_THREADS=1 python3 ../../explore/twin_upper_retune.py point|grad|pts|search ...` (~75 s per point, 4 in parallel;
+  search usage in the file); cross-check `python3 ../explore/twin_upper_retune_p1.py '<params>'` from code/twinupper
+  (~35 min on 4 cores; RETUNE_TH=7/32 for 2023); 2021: `python3 code/explore/twin_upper_retune2021.py search '{}' 0.002
+  t1,t2,t3,rho,rhop 0.0005` (~3 min per point). Interval: runs/s101/cert/jobs.txt (+ jobs2.txt for the R(mu) sixteenths),
+  then `python3 assemble_retune_s101.py` from code/twinupper (~1 min; certifier copies *_s101.py; ~2.5 h on 4 cores).
 - S99 Pascadi θ = 0, from code/twinupper/: `OMP_NUM_THREADS=1 python3 -u certify_R_pascadi.py <Rmu|R5|R7|R8> 2000 1e-4
   > ../../runs/s99/certify_pascadi_<name>.out` (Rmu ~2 h whole region, R5 ~70 min, R8 ~35 min, R7 ~15 min; Rmu strips:
   append `K k` for (2,0) (4,2) (8,6) (16,14) (16,15), outputs certify_pascadi_Rmu_K<K>_k<k>.out, 15/16 ~65 min);
@@ -155,6 +162,13 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Direct arxiv.org PDF downloads work by curl in recent sessions; ScienceDirect, Wiley, JSTOR, Springer full texts are
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
+
+## Session 101 (3:34 AM CT research run of 12 Dec, started on time 09:34 UTC; no wait, no other run active)
+- News (helper): nothing new (notes/news-2026-12-12.md).
+- Exploration (this week's second slot): twin upper-bound parameter re-tune -> promising; θ = 0 interval certificate
+  C in [3.19438813, 3.19440575]; flag (a)/(b) raised (flags file, README). Two fresh-context audits.
+- Sources read: Lichtman 2023 §7, Lichtman 2021 §6, Pascadi Cor. 1.4, Wu 2004 Lemma 4.2 (arXiv:0705.1652) (PDFs not committed).
+- No parity item (paused). Wolfram and mathbox NOT available. Lean, papers, site not touched.
 
 ## Session 100 (7:34 PM CT paper run of 11 Dec, started on time 01:34 UTC 12 Dec; no wait, no other run active)
 - Research block: Guth-Maynard Cor. 1.4 re-opened (arXiv:2405.20552v1, p. 3); parity-barrier v1.1.1 erratum written and

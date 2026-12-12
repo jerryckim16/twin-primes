@@ -3,6 +3,29 @@
 Each entry: date, session, idea, what was tried, outcome (dead end / inconclusive / promising), why.
 "Promising" is not a result: it goes to the ideas ledger (origin "exploration") and needs the usual checks.
 
+## 2026-12-12, Session 101 -- re-tuning the parameters of Lichtman's twin upper-bound method (sieve optimisation)
+- Idea (cheap, tied to the active twin upper-bound question): both Lichtman (2023 preprint) and Pascadi (2025) reused
+  parameters close to Lichtman's 2021 ones under much stronger level-of-distribution functions, and both say they did
+  not fully optimise. Is (7.12) locally optimal for C in Lichtman's Prop. 7.1?
+- Tried: a parameter-generic driver around the audited float engines (code/explore/twin_upper_retune.py; finite-difference
+  gradient, line scans, pattern search; runs/s101/). Independent re-evaluation at the optimum with different engines
+  (code/explore/twin_upper_retune_p1.py). The same search in the refereed 2021 setting without the Wu term
+  (code/explore/twin_upper_retune2021.py). Fresh-context audit: notes/twin-upper-retune-s101-audit.md (holds with
+  repairs).
+- Outcome: **promising** (float only).
+  - θ = 0 (Pascadi's input; stated 3.203, method 3.20267): C ≈ 3.19438 at (ρ, τ₃, τ₂, µ, τ₁, ρ′) =
+    (0.274, 0.2579, 0.203, 0.203, 0.174, 0.12313). Two engines agree to 3e-6.
+  - θ = 7/32 (Lichtman 2023; stated 3.2290, method 3.22905): C ≤ 3.22636 (early-stopped search; one engine).
+  - 2021 refereed, without Wu: from 3.30029 to 3.29979 only. The 2021 parameters are near-optimal for the 2021 level.
+  - Interval certification at a nearby point: see notes/twin-upper-retune-s101.md and the S101 log entry.
+- Why: the stronger 2023 and θ = 0 levels move the optimum (larger τ₁ and τ₃, smaller µ). This trades a bigger Γ₆
+  for smaller switched sets.
+  - Every hypothesis stated in the sources holds at the new points.
+  - One well-factorability condition (G₆: τ₃ + 2τ₁ < ϑ(τ₃)) is satisfied with a thin margin. It is now asserted.
+  - An inherited gap in the sources (well-factorability in the µ-corner for µ > 1/5) affects the printed constants
+    too.
+  - This is not a new method, and it is not a result. Flag (a)/(b) for Jerry; needs outside expert review.
+
 ## 2026-12-07, Session 87 -- Sato-Tate angles of elliptic curves at twin primes (automorphic forms / Galois representations)
 - Idea (risky, cheap; a field not used in explorations before): if the Hecke eigenvalues a_p(E) at the two members of a
   twin pair were correlated beyond the independent Sato-Tate prediction, a GL2 twist of the twin sum would carry

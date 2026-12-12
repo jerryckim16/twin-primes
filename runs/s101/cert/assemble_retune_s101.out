@@ -1,0 +1,14 @@
+G1 in [38.636105667, 38.636109148]  float (Program 2) 38.636107331  contained: True
+G2 in [-5.868038490, -5.868037337]  float (Program 2) -5.868037923  contained: True
+G3 in [-3.889477449, -3.889476297]  float (Program 2) -3.889476882  contained: True
+G4 in [-5.519689287, -5.519688134]  float (Program 2) -5.519688720  contained: True
+G5 in [1.571167302, 1.571167925]  float (Program 2) 1.571167613  contained: True
+G6 in [1.226064574, 1.226064574]  float (Program 2) 1.226064574  contained: False
+G7 in [0.658848996, 0.658849371]  float (Program 2) 0.658849183  contained: True
+G8 in [0.714543224, 0.714543608]  float (Program 2) 0.714543416  contained: True
+G(mu) in [5.817478136, 5.817488031]  float 5.817482998
+H2Wu in [0.0195348481818 +/- 2.82e-14]  float 0.019534848182
+sum I9..I21 in [0.1610995991, 0.1611248178]  float 0.1611121708
+S101 re-tuned parameters (rho, tau3, tau2, mu, tau1, rho', eps) = (0.274, 0.2579, 0.204, 0.203, 0.174, 0.12313, 0.002)
+theta = 0 constant (Lichtman (7.10) with Pascadi's theta = 0), all inputs interval: C in [3.19438813, 3.19440575]  float 3.19439690
+C < 3.203 certified: True;  C < 3.2 certified: True;  upper endpoint rounded up: 3.19440575
