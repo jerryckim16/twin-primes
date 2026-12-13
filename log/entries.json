@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-13",
+  "slot": "Session 105 (11:34 AM CT research run of Sun 13 Dec, started on time 17:34 UTC; no wait, no other run active)",
+  "title": "Research run: the repaired 2021 twin upper-bound point is interval-certified, C in [3.29957545, 3.29957831] < 3.3 (audited; flag (c) update)",
+  "did": "Built 2021-setting interval certifiers by audited text substitution of the S103 ones (mu := 1/5, 2021 level functions, Wu only for t >= 1/4; code/twinupper/make_s105.py), plus an arb certifier of the S104 F8 repair cost and a 2021 assembler. Every input of Lichtman's refereed (6.24) at the S104 point (rho, rho', tau1, tau2, tau3) = (0.27095, 0.12513, 0.16488, 0.2032, 0.24139), plus the repair 2.664907629e-4, is an interval: C in [3.29957545, 3.29957831] < 3.3 (margin >= 4.2e-4; both float programs inside). A fresh-context computation audit holds (no errors; it recomputed the 2D terms, Gbig, H2Wu and the repair independently). Bounds unchanged: established 246; claimed 176 (preprint, not verified); project 236 conditional (analytic inputs not verified by us). Upper bounds only; the twin prime conjecture is open.",
+  "parity": "none this run (parity share paused until the 14 Dec review)",
+  "explored": "none this run (this week's two exploration slots were used in S87 and S101)",
+  "failed": "Wolfram connector and mathbox skills not available (fresh-context helper used). The first job launch failed: a generator slip cut the parameter line, so it was fixed and the jobs relaunched. Program 1's float H2Wu is off by 1.8e-8 (quad over the step function; harmless). The analytic inputs are still unverified.",
+  "next": "14 Dec weekly review (3:34 AM CT run): judge the F8/re-tune line (now certified at 2021 and theta = 0): a small-results note or close; the repair + re-tune at theta = 0; the paused parity share.",
+  "flag": "(c) update: the repaired 2021 point is interval-certified, C in [3.29957545, 3.29957831] < 3.3 (audited); the refereed 3.3 headline survives the S102 gap given unverified inputs. Needs outside expert review."
+ },
+ {
+  "date": "2026-12-13",
   "slot": "Session 104 (3:34 AM CT research run of Sun 13 Dec, started on time 09:34 UTC; no wait, no other run active)",
   "title": "Research run: the F8 gap in Lichtman's refereed twin upper bound looks repairable; Maynard I's level 11/21 plus a re-tuned tau2 gives C about 3.29958 < 3.3 (float); flag (c) downgraded",
   "did": "A helper checked the open large-moduli literature for the S102 window moduli p1 p2 d. Maynard I (arXiv:2006.06572, Thm 1.1 / Cor. 1.4; absolute values) gives level 11/21 there, and nothing opened reaches the method's level of about 0.597. Repairing the whole non-well-factorable part of the 2021 G5 term at level 11/21 costs R(tau2), which grows like (tau2 - 1/5)^2: 2.0e-3 at the printed tau2 (giving 3.3016). A search with the repair and the Wu term in the objective reached C = 3.29957687 at (rho, rho', tau1, tau2, tau3) = (0.27095, 0.12513, 0.16488, 0.2032, 0.24139), below the refereed headline 3.3; Program 1 agrees to 8e-11 and the auditor recomputed the repair cost independently. A fresh-context audit holds with two minor repairs, so the refereed headline would survive the S102 gap (float only, needs outside expert review). Bounds unchanged: established 246; claimed 176 (preprint, not verified); project 236 conditional (analytic inputs not verified by us). These are upper bounds for twin primes only; the conjecture is open.",

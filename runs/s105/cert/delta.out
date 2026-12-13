@@ -1,0 +1,9 @@
+delta_16 in [0.000000000e+00, 0.000000000e+00]  boxes=1  printed I_16=0.0000988
+delta_17 in [0.000000000e+00, 0.000000000e+00]  boxes=1  printed I_17=0.000282
+delta_18 in [1.606838306e-04, 1.625111328e-04]  boxes=3000001  printed I_18=0.000287
+delta_19 in [2.993946880e-05, 3.071009527e-05]  boxes=3000001  printed I_19=0.000231
+sum delta_16..19 in [1.906232994e-04, 1.932212281e-04]
+Gamma_20 empty (tau2+4tau3 > 1): True ; Gamma_21 empty (6tau3 > 1): True ; Gamma_16: 4tau3 < 1 (delta_16 = 0): True
+printed I_16..I_19 sum = [0.00089880000000000000000000 +/- 1.72e-27] ; plus printed I_20, I_21 bounds: [0.00090261020000000000000000 +/- 4.66e-27]
+certified lower bound for (true sum I_16..21) - (printed sum incl. I_20, I_21 bounds): [-0.00071198690061199518086272 +/- 4.26e-27]
+true sum exceeds printed sum: False

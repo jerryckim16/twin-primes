@@ -1,0 +1,2 @@
+# RESULT repair: R(0.2032) in [0.00026649076287642618069 +/- 2.19e-24]
+float (S104, L = 11/21 exactly) 0.0002664907571485351; enclosure - float = 5.728e-12 (expected tiny and > 0: eta = 1e-9 lowers L)
