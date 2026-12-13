@@ -1,5 +1,17 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-13 (update, Session 103) — (a)/(b) the θ = 0 gap-free re-tune is now interval-certified: C ∈ [3.19364791, 3.19366288]
+- **What changed.** The S102 gap-free point (τ₂ = 1/5, so no term needs the F8 window) was certified with every
+  input an arb interval: C ∈ [3.19364791, 3.19366288] (two float programs inside). This replaces the S101 point
+  (3.19439, which touched the F8 region) as the project's best θ = 0 value.
+- **Evidence label.** Computed (interval). Fresh-context computation audit: holds, no repair
+  (notes/twin-upper-gapfree-cert-audit-s103.md).
+- **Not checked.** The analytic inputs (Pascadi Thm 5.4, Lichtman Prop. 7.1, Wu's H-table); whether the F8 gap is
+  real (if a standard argument covers the window, the S101 point is also fine). Parameter optimisation of others'
+  method, not a new mechanism. Presumed wrong until fully checked; **needs outside expert review**. Upper bound only;
+  nothing about twin-prime existence; the twin prime conjecture is open.
+- **Files.** notes/twin-upper-f8-s102.md §5b, code/twinupper/*_s103.py, runs/s103/.
+
 ## 2026-12-12 (new, Session 102) — (c) probable gap in the twin upper-bound proofs of Lichtman (2021, refereed; 2023 preprint) and Pascadi (2025): a level-of-distribution step is used outside its hypothesis, and on a small region no factorisation of the needed shape exists
 - **What it is.** Lichtman's remainder bounds for linear-sieve terms (2021 Prop. 5.4; 2023 Prop. 6.6; Pascadi
   Thm 5.4) assume the prime vector is well-factorable: p₁p₂² < D. The constants apply them to S(A_{p₁p₂}, z) with two

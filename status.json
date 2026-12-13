@@ -13,6 +13,11 @@
  },
  "results": [
   {
+   "label": "Computed (interval, one rigorous program; two float programs inside; audited) + Heuristic (parameter optimisation)",
+   "text": "Session 103: the theta = 0 gap-free re-tune (rho, tau3, tau2, mu, tau1, rho') = (0.273, 0.2559, 0.2, 0.1999, 0.172, 0.13113), which avoids the Session 102 F8 window, is interval-certified: C in [3.19364791, 3.19366288] for Lichtman's (7.10) with Pascadi's theta = 0 inputs (claimed 3.203). Fresh-context computation audit holds. Conditional on unverified analytic inputs; presumed wrong until checked; needs outside expert review; flag (a)/(b) update. Upper bound only.",
+   "where": "notes/twin-upper-f8-s102.md Sec. 5b; notes/twin-upper-gapfree-cert-audit-s103.md; code/twinupper/*_s103.py; runs/s103/"
+  },
+  {
    "label": "Proved here (elementary lemma; audited) + Literature (sources opened) + Computed (float, audited engines)",
    "text": "Session 102 (twin upper-bound method, F8): Lichtman's remainder bounds for linear-sieve terms (2021 Prop. 5.4, 2023 Prop. 6.6; Pascadi Thm 5.4) assume p1 p2^2 < D but the constants apply them to two primes just above x^(1/5) (2021 Gamma_5; 2023 and Pascadi mu = 0.21). Window lemma: for t + 4u > 1 no factorisation of the required shape exists for Type II variables N in ((1-t-2u)/2, u), for any modulus divisible by p1 p2. Probable gap in the proofs as written (fresh-context audit: about 85%; most likely a standard argument is being missed; BFI 1986 not accessible). Crude repair: +2.5e-3 (2021), +4.9e-3 (Pascadi). Gap-free tau2 = 1/5: 2021 about 3.30012 (3.3 not reached, local search); theta = 0 re-tune 3.1936554 (two float programs). Upper bounds only; needs outside expert review; flag (c).",
    "where": "notes/twin-upper-f8-s102.md (+ notes/twin-upper-f8-window-audit.md); code/explore/f8_corner_lp.py, f8_corner_cost.py, wu_savings_2021.py; runs/s102/"
@@ -878,7 +883,7 @@
    "idea": "Gap-free parameters for the twin upper-bound method: tau2 = 1/5 so that no two-prime term needs well-factorability outside D^well (Session 102)",
    "origin": "own",
    "status": "partial",
-   "note": "Avoids the F8 window at theta = 0 (float 3.19366 < 3.203) but in the refereed 2021 setting reaches only about 3.30012 (3.3 not reached by a local search); interval certificate at the theta = 0 point started in Session 103."
+   "note": "Avoids the F8 window; theta = 0 point interval-certified in Session 103, C in [3.19364791, 3.19366288] (audited; analytic inputs unverified); in the refereed 2021 setting reaches only about 3.30012 (3.3 not reached by a local search)."
   },
   {
    "idea": "Re-tune the free parameters of Lichtman's Prop. 7.1 at Pascadi's theta = 0 (Session 101 exploration)",

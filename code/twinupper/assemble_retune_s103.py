@@ -1,4 +1,4 @@
-"""S101 EXPLORATION: interval assembly of Lichtman's (7.10) at Pascadi's theta = 0 for the RE-TUNED parameters
+"""S103 (copy of the S101 exploration script): interval assembly of Lichtman's (7.10) at Pascadi's theta = 0 for the RE-TUNED parameters
 (rho, tau3, tau2, mu, tau1, rho', eps) = (0.273, 0.2559, 0.2, 0.1999, 0.172, 0.13113, 0.002): the S102 GAP-FREE point
 (notes/twin-upper-f8-s102.md Sec. 5; Session 103 copy of assemble_retune_s101.py, text substitution).
 Same logic as assemble_full_pascadi.py (S99, audited), reading the S103 runs in runs/s103/cert/ produced by the
@@ -68,7 +68,9 @@ chk(m, "delta")
 DELTA = arb(m.group(1)).union(arb(m.group(2))) + arb(0, 1e-12)
 chk("Gamma_20 empty (tau2+4tau3 > 1): True ; Gamma_21 empty (6tau3 > 1): True" in open(os.path.join(CERT, "delta.out")).read(), "I20, I21 empty")
 
-W = arb(0, arb("1e-7"))
+from fractions import Fraction
+chk(5 * Fraction("0.2") >= 1, "m = 1 four-prime shortcut needs 5 tau2 >= 1 (S103 audit finding 6)")
+W = arb(0, arb("1e-7"))   # S103 audit finding 5: valid here with a 2% margin (9.80e-8); recompute if rho' moves
 rhop, t1, mu = arb("0.13113"), arb("0.172"), arb("0.1999")
 A = (mu / rhop).log(); a = (mu / t1).log()
 G0 = -A / rhop + Rv["R0"] + W
