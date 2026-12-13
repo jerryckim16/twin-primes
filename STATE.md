@@ -5,7 +5,11 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 102, 11:34 AM CT research run of 12 Dec, started on time 17:34 UTC; no wait): PHASE B
+## POSITION (after Session 103, 7:34 PM CT paper run of 12 Dec, started on time 01:34 UTC 13 Dec; no wait): PHASE B
+- S103 (paper run): the theta = 0 GAP-FREE point (0.273, 0.2559, 0.2, 0.1999, 0.172, 0.13113) is interval-certified:
+  C in [3.19364791, 3.19366288] (notes/twin-upper-f8-s102.md §5b; audit notes/twin-upper-gapfree-cert-audit-s103.md:
+  holds, no repair; assembler now checks 5 tau2 >= 1; S91 helper I-engine indep_In.py off by ~8e-8 in I9 (float only)).
+  Flag (a)/(b) updated. Records: status.json (session_count 103), README, log merge Sessions 82-86, site. No paper bump.
 - S102 (NEW, flag (c)): F8 settled (notes/twin-upper-f8-s102.md; audit notes/twin-upper-f8-window-audit.md: real gap
   in the proofs as written, ~85%). Lichtman's remainder bounds (2021 Prop. 5.4, 2023 Prop. 6.6) assume p1 p2^2 < D but
   are applied to two primes just above x^{1/5} (2021 Gamma_5 2-d term, t in (1/5, 0.20867]; 2023/Pascadi mu = 0.21).
@@ -97,8 +101,7 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
    Pascadi) and the S101 re-tune. S102 DONE (i): F8 is a probable gap (note above). Proposed follow-ups: (a) look for a
    standard argument covering the window (BFI 1986 proofs: source needed; other Type II inputs); (b) 2021 joint search
    with the Wu term in the objective, and mu < 1/5, to see whether 3.3 is reachable gap-free (now ~3.30012);
-   (c) interval-certify the theta = 0 GAP-FREE point (3.19366) instead of the S101 point (certifier copies *_s101.py with
-   the new header; ~2.5 h); (d) a short small-results note only after (a). Older S101 items: Proposed follow-ups:
+   (c) DONE S103: theta = 0 gap-free point certified, C in [3.19364791, 3.19366288]; (d) a short small-results note only after (a). Older S101 items: Proposed follow-ups:
    (i) F8: decide whether Prop. 6.6 / Pascadi Thm 5.4 cover the non-well-factorable µ-corner for µ > 1/5 (read
    Lichtman 2021 Prop. 5.4's use, 2309.08522 §6); if not, bound the corner's cost (affects printed AND re-tuned
    constants); (ii) free ρ′ in the θ = 0 search with the F7 assertion (expect a further ~1e-3 at most); (iii) interval
@@ -111,12 +114,13 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 6. regress_all.py: one full run in the week of 21-28 Dec (run as python3.13).
 7. Closed: (D1) k = 50 GEH, (A) H_m. Dropped: k = 3 GEH window, Lean Maynard programme, mechanism surveys. Paused:
    (D2) floor, the 186 share (expert-only items), rung 182, toolkit note.
-8. Next paper run (12 Dec, 7:34 PM CT): records (status.json ideas ledger: S101 re-tune, origin "own" (parameter
-   optimisation), status partial; flag in README already added), log merge of Sessions 82-83, site. NO main-paper bump
-   before Mon 14 Dec. Do not write the re-tune into a paper before the review and F8.
+8. Next paper run (13 Dec, 7:34 PM CT): records; next log merge Sessions 87-89 (7 Dec) when entries pass ~40. Do not write
+   the re-tune into a paper before the review and F8; a main-paper bump is allowed again from Mon 14 Dec.
 9. Twin upper-bound line: 2023 pilot and Pascadi θ = 0 certificates COMPLETE (S96, S99); S101 re-tune as in item 0.
 
 ## Resume commands (current lines)
+- S103 gap-free certificate, from code/twinupper: `OMP_NUM_THREADS=1 xargs -P 3 -I{} sh -c "{}" < ../../runs/s103/cert/jobs.txt`
+  (~70 min on 3 cores), then `python3 assemble_retune_s103.py` (~1 min).
 - S102 F8: window LP `python3 code/explore/f8_corner_lp.py 0` (<1 min); repair costs `python3 code/explore/f8_corner_cost.py`
   (~5 min, writes runs/s102/f8_corner_cost.json); Wu savings 2021 `python3 code/explore/wu_savings_2021.py <rho> <rho'>`
   (~2 min); gap-free searches: 2021 `python3 code/explore/twin_upper_retune2021.py search '{"t2":0.2}' 0.002
@@ -181,6 +185,12 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Direct arxiv.org PDF downloads work by curl in recent sessions; ScienceDirect, Wiley, JSTOR, Springer full texts are
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
+
+## Session 103 (7:34 PM CT paper run of 12 Dec, started on time 01:34 UTC 13 Dec; no wait, no other run active)
+- Research block: theta = 0 gap-free interval certificate (above); fresh-context computation audit holds.
+- Paper run: status.json, README (flag, small-results line), flags file, log merge of Sessions 82-86, site rebuilt (400 px
+  screenshot fine). No paper bump, no parity item (paused), no exploration, no news search. Wolfram and mathbox NOT
+  available. Lean not touched.
 
 ## Session 102 (11:34 AM CT research run of 12 Dec, started on time 17:34 UTC; no wait, no other run active)
 - F8 (review item (i)): probable gap in the sources, flag (c) raised (flags file, README). Sources read: Lichtman 2021

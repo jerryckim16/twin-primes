@@ -123,6 +123,22 @@ C is continuous in τ₂, so these values are limits of valid constants. With τ
 - Program 2 gives 3.1936554, so the two agree to 2e-7. Output: runs/s102/p1_gapfree.json.
 - Float only. This is not an interval certificate.
 
+## 5b. Interval certificate at the θ = 0 gap-free point (Session 103, 13 Dec 2026)
+
+- Certifier copies code/twinupper/*_s103.py (text substitution of the six parameters into the audited *_s101.py
+  copies); jobs runs/s103/cert/jobs.txt (~70 min on 3 cores); assembly `python3 assemble_retune_s103.py` from
+  code/twinupper, output runs/s103/cert/assemble_retune_s103.out.
+- Result (Computed, interval; every input an arb enclosure): at (ρ, τ₃, τ₂, µ, τ₁, ρ′, ε) =
+  (0.273, 0.2559, 0.2, 0.1999, 0.172, 0.13113, 0.002), **C ∈ [3.19364791, 3.19366288]**. Float Program 2: 3.19365536
+  (inside); Program 1: 3.19365525 (inside).
+- Fresh-context computation audit (notes/twin-upper-gapfree-cert-audit-s103.md): **holds**, no repair. Its two
+  robustness items are applied (assembler checks 5τ₂ ≥ 1; W allowance margin noted). It also found that the S91
+  helper's float I-engine (code/twinupper/indep/indep_In.py) is off by ~8e-8 in I₉ at this point (the certificate
+  and an independent scipy evaluation agree to 3e-13); this affected only the float cross-check of §5a.
+- Scope: conditional on the unverified analytic inputs (Pascadi Thm 5.4 at θ = 0, Lichtman Prop. 7.1 and (7.10),
+  Wu's H-table) and on the reading of §5 that τ₂ = 1/5 avoids the F8 window (range-level check re-done by the audit).
+  Parameter optimisation of others' method; presumed wrong until checked; needs outside expert review.
+
 ## 6. What is not checked
 
 - Whether a sharper argument covers the window N:
@@ -132,4 +148,4 @@ C is continuous in τ₂, so these values are limits of valid constants. With τ
 
   This is the first unresolved implication, and it is a question for an expert.
 - The analytic inputs, as before.
-- No interval certificate at the gap-free points.
+- No interval certificate at the 2021 gap-free point (the θ = 0 point is certified in §5b).

@@ -1,0 +1,17 @@
+# tables N=2000 in 0.8s; delta = [2.7568606115687972063499344670584595539e-12 +/- 1.65e-50]; budget density 0.0001
+# strip 0/2: t in [0.13113, 0.165515], area 5.911641e-04
+  progress: it 5000 done-area 0.1437 stack 12 {'cert': 2494, 'cuts': 3, 'bis': 2502, 'tiny': 0} rad 7.09e-09 (9s)
+  progress: it 10000 done-area 0.2668 stack 12 {'cert': 4994, 'cuts': 3, 'bis': 5002, 'tiny': 0} rad 1.28e-08 (18s)
+  progress: it 15000 done-area 0.3528 stack 14 {'cert': 7493, 'cuts': 4, 'bis': 7502, 'tiny': 0} rad 1.59e-08 (28s)
+  progress: it 20000 done-area 0.4262 stack 12 {'cert': 9994, 'cuts': 4, 'bis': 10001, 'tiny': 0} rad 1.94e-08 (37s)
+  progress: it 25000 done-area 0.4825 stack 8 {'cert': 12496, 'cuts': 4, 'bis': 12499, 'tiny': 0} rad 2.16e-08 (46s)
+  progress: it 30000 done-area 0.5342 stack 8 {'cert': 14996, 'cuts': 4, 'bis': 14999, 'tiny': 0} rad 2.33e-08 (55s)
+  progress: it 35000 done-area 0.5976 stack 10 {'cert': 17495, 'cuts': 4, 'bis': 17500, 'tiny': 0} rad 2.60e-08 (64s)
+  progress: it 40000 done-area 0.6532 stack 10 {'cert': 19995, 'cuts': 5, 'bis': 19999, 'tiny': 0} rad 2.82e-08 (73s)
+  progress: it 45000 done-area 0.7253 stack 10 {'cert': 22495, 'cuts': 5, 'bis': 22499, 'tiny': 0} rad 3.14e-08 (84s)
+  progress: it 50000 done-area 0.7876 stack 6 {'cert': 24997, 'cuts': 5, 'bis': 24997, 'tiny': 0} rad 3.39e-08 (94s)
+  progress: it 55000 done-area 0.8576 stack 10 {'cert': 27495, 'cuts': 6, 'bis': 27498, 'tiny': 0} rad 3.69e-08 (106s)
+  progress: it 60000 done-area 0.9275 stack 12 {'cert': 29994, 'cuts': 6, 'bis': 29999, 'tiny': 0} rad 3.98e-08 (118s)
+  progress: it 65000 done-area 0.9924 stack 8 {'cert': 32496, 'cuts': 6, 'bis': 32497, 'tiny': 0} rad 4.24e-08 (130s)
+# RESULT R5 strip 0/2: mid [0.092020763393858199906396809969259678619 +/- 1.53e-40] rad [4.2724194182497399197018239647150039673e-8 +/- 1.49e-46]
+R5 in [0.0920208 +/- 7.94e-8]  rad 4.272e-08  float(P1) 0.6432742820227623  contained: False  stats {'cert': 34701, 'cuts': 6, 'bis': 34694, 'tiny': 0} tiny-area 0.00e+00  (139s)

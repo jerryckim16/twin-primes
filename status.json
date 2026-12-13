@@ -1,7 +1,7 @@
 {
  "version": "0.60",
- "updated": "2026-12-11",
- "session_count": 100,
+ "updated": "2026-12-12",
+ "session_count": 103,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
@@ -12,6 +12,21 @@
   "claimed_note": "176 claimed by Song-Yue, arXiv:2612.03693v1 (2 Dec 2026, k = 38, relative margin ~6e-8); Claimed, not verified by us (only the 38-tuple, the Thm 4.1 arithmetic and Lemma 6.3 spot-checked, the printed coefficients parsed, and eq. (66) reproduced from them to about 18.7 digits: data consistency only); needs outside expert review (flag of 3 Dec). Previously claimed: 182 (GPT-6 Astra / R. Sharifi), 186 (OpenAI)."
  },
  "results": [
+  {
+   "label": "Computed (interval, one rigorous program; two float programs inside; audited) + Heuristic (parameter optimisation)",
+   "text": "Session 103: the theta = 0 gap-free re-tune (rho, tau3, tau2, mu, tau1, rho') = (0.273, 0.2559, 0.2, 0.1999, 0.172, 0.13113), which avoids the Session 102 F8 window, is interval-certified: C in [3.19364791, 3.19366288] for Lichtman's (7.10) with Pascadi's theta = 0 inputs (claimed 3.203). Fresh-context computation audit holds. Conditional on unverified analytic inputs; presumed wrong until checked; needs outside expert review; flag (a)/(b) update. Upper bound only.",
+   "where": "notes/twin-upper-f8-s102.md Sec. 5b; notes/twin-upper-gapfree-cert-audit-s103.md; code/twinupper/*_s103.py; runs/s103/"
+  },
+  {
+   "label": "Proved here (elementary lemma; audited) + Literature (sources opened) + Computed (float, audited engines)",
+   "text": "Session 102 (twin upper-bound method, F8): Lichtman's remainder bounds for linear-sieve terms (2021 Prop. 5.4, 2023 Prop. 6.6; Pascadi Thm 5.4) assume p1 p2^2 < D but the constants apply them to two primes just above x^(1/5) (2021 Gamma_5; 2023 and Pascadi mu = 0.21). Window lemma: for t + 4u > 1 no factorisation of the required shape exists for Type II variables N in ((1-t-2u)/2, u), for any modulus divisible by p1 p2. Probable gap in the proofs as written (fresh-context audit: about 85%; most likely a standard argument is being missed; BFI 1986 not accessible). Crude repair: +2.5e-3 (2021), +4.9e-3 (Pascadi). Gap-free tau2 = 1/5: 2021 about 3.30012 (3.3 not reached, local search); theta = 0 re-tune 3.1936554 (two float programs). Upper bounds only; needs outside expert review; flag (c).",
+   "where": "notes/twin-upper-f8-s102.md (+ notes/twin-upper-f8-window-audit.md); code/explore/f8_corner_lp.py, f8_corner_cost.py, wu_savings_2021.py; runs/s102/"
+  },
+  {
+   "label": "Computed (interval at the S101 point; float searches) + Heuristic (parameter optimisation; exploration)",
+   "text": "Session 101 (exploration): re-tuning the free parameters of Lichtman's Prop. 7.1 at Pascadi's theta = 0, with the same claimed inputs, gives C in [3.19438813, 3.19440575] (every input an arb interval) at (rho, tau3, tau2, mu, tau1, rho') = (0.274, 0.2579, 0.204, 0.203, 0.174, 0.12313), below Pascadi's claimed 3.203; theta = 7/32 float 3.22636 (two engines). This point touches the F8 region (S102); the gap-free point is 3.19366 (float). Parameter optimisation of others' method; analytic inputs unverified; presumed wrong until fully checked; needs outside expert review; flag (a)/(b).",
+   "where": "notes/twin-upper-retune-s101.md (+ -audit.md, -cert-audit.md); code/explore/twin_upper_retune*.py; code/twinupper/*_s101.py; runs/s101/"
+  },
   {
    "label": "Literature (Guth-Maynard arXiv:2405.20552v1, Cor. 1.4, opened S99 and re-opened S100) + erratum in our own paper",
    "text": "Session 100 (paper run): parity-barrier paper v1.1.1 (erratum dot release): Section 7.3 and Remark 7.5 said that the prime number theorem in almost all intervals of length X^(1/6-eps) is not known (quoting Matomaki-Radziwill-Tao 2017, p. 5); Guth-Maynard (2024) prove it for lengths in [X^(2/15+eps), X^0.99], so the sentence was out of date and is corrected. One sentence citing L. Wang's limitation theorems (Zenodo, Claimed, unrefereed) added. No result changed.",
@@ -864,6 +879,18 @@
   }
  ],
  "ideas": [
+  {
+   "idea": "Gap-free parameters for the twin upper-bound method: tau2 = 1/5 so that no two-prime term needs well-factorability outside D^well (Session 102)",
+   "origin": "own",
+   "status": "partial",
+   "note": "Avoids the F8 window; theta = 0 point interval-certified in Session 103, C in [3.19364791, 3.19366288] (audited; analytic inputs unverified); in the refereed 2021 setting reaches only about 3.30012 (3.3 not reached by a local search)."
+  },
+  {
+   "idea": "Re-tune the free parameters of Lichtman's Prop. 7.1 at Pascadi's theta = 0 (Session 101 exploration)",
+   "origin": "own",
+   "status": "partial",
+   "note": "Parameter optimisation of others' method, not a new mechanism: interval C in [3.19438813, 3.19440575] at the S101 point, which touches the F8 region (crude repair +5.7e-4); superseded by the gap-free point. Presumed wrong until checked; needs outside expert review."
+  },
   {
    "idea": "Short Lean note separating the finite steps of Maynard's reduction from the analytic hypotheses",
    "origin": "own",
