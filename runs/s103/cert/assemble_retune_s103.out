@@ -1,0 +1,14 @@
+G1 in [36.755079892, 36.755083468]  float (Program 2) 36.755081610  contained: True
+G2 in [-4.773747796, -4.773746758]  float (Program 2) -4.773747286  contained: True
+G3 in [-2.953471227, -2.953470189]  float (Program 2) -2.953470718  contained: True
+G4 in [-4.462611373, -4.462610336]  float (Program 2) -4.462610864  contained: True
+G5 in [1.112689074, 1.112689590]  float (Program 2) 1.112689332  contained: True
+G6 in [1.016037565, 1.016037565]  float (Program 2) 1.016037565  contained: False
+G7 in [0.413351921, 0.413352237]  float (Program 2) 0.413352079  contained: True
+G8 in [0.527322168, 0.527322515]  float (Program 2) 0.527322342  contained: True
+G(mu) in [5.816342350, 5.816351984]  float 5.816347081
+H2Wu in [0.0238897540395 +/- 2.71e-14]  float 0.023889754040
+sum I9..I21 in [0.1426722619, 0.1426935415]  float 0.1426828720
+S102 gap-free parameters (rho, tau3, tau2, mu, tau1, rho', eps) = (0.273, 0.2559, 0.2, 0.1999, 0.172, 0.13113, 0.002)
+theta = 0 constant (Lichtman (7.10) with Pascadi's theta = 0), all inputs interval: C in [3.19364791, 3.19366288]  float 3.19365536
+C < 3.203 certified: True;  C < 3.2 certified: True;  upper endpoint rounded up: 3.19366288
