@@ -9,8 +9,8 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - S104 (research run): F8 follow-up (a)+(b). Maynard I (arXiv:2006.06572, Thm 1.1/Cor. 1.4, absolute values) covers
   the window moduli p1 p2 d at level 11/21 (nothing opened reaches ~0.597; notes/twin-upper-f8-literature-s104.md).
   Repairing the whole non-well-factorable part of the 2021 G5 2-d term at 11/21 costs R(tau2) ~ (tau2-1/5)^2
-  (code/explore/f8_repair2021_s104.py; 2.01e-3 at printed tau2 -> 3.3016), so a re-tune with tau2 = 0.2027 gives
-  C = 3.29963 < 3.3 (float; Program 1 = Program 2 to 1e-8; repair cost recomputed by the auditor). Audit
+  (code/explore/f8_repair2021_s104.py; 2.01e-3 at printed tau2 -> 3.3016), so a re-tune (best tau2 = 0.2032, rho 0.27095,
+  rho' 0.12513, tau1 0.16488, tau3 0.24139) gives C = 3.29958 < 3.3 (float; Program 1 = Program 2 to 8e-11; repair cost recomputed by the auditor). Audit
   notes/twin-upper-f8-repair-audit-s104.md: holds with 2 minor repairs. Flag (c) DOWNGRADED (headline 3.3 survives via
   repair + re-tune). Pascadi window repair at 11/21: +3.0e-3 (printed). Note: notes/twin-upper-f8-repair-s104.md.
   News: nothing new (notes/news-2026-12-13.md). A worker restart killed the first searches once (restarted).

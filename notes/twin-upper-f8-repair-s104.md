@@ -75,12 +75,12 @@ Files:
 
 - The Wu savings come from the same audited S91 code in both programs.
 - The repair cost has been computed by two independent codes.
-- The search (runs/s104/search2021_repair.jsonl) improves this only slightly: see §4.
+- The search (runs/s104/search2021_repair.jsonl) lowers this to 3.29958: see §4.
 
 **Reading.**
 - The F8 gap in the refereed proof, if it is real, appears to be **repairable at a cost the method can absorb**.
-- With Maynard I's level 11/21 on the bad region and a re-tuned τ₂, the constant is about 3.29963. That is below the
-  headline 3.3 with a float margin of about 3.7e-4.
+- With Maynard I's level 11/21 on the bad region and a re-tuned τ₂, the constant is about 3.29958 (§4). That is below the
+  headline 3.3 with a float margin of about 4.2e-4.
 - So the refereed statement π₂(x) ≤ 3.3 Π₂(x) would survive. Its proof as printed would still need the repair or the
   re-tune.
 - This *downgrades* the significance of flag (c) S102: the probable gap remains, but its consequence for the headline
@@ -88,7 +88,21 @@ Files:
 
 ## 4. Search result
 
-(filled in at the end of the run; see the log entry)
+- The pattern search ran with RETUNE_REPAIR=1 over (τ₂, ρ, ρ′, τ₁, τ₃), steps 0.002 → 0.0005. It was stopped by hand
+  after iteration 6, while gains were about 1e-5 per iteration.
+- Best point: (ρ, ρ′, τ₁, τ₂, τ₃, ε) = (0.27095, 0.12513, 0.16488, 0.2032, 0.24139, 0.002).
+
+| quantity | value |
+|---|---|
+| C(6.22), no Wu | 3.30013097 |
+| Wu savings | 8.206e-4 |
+| repair R(0.2032) | 2.665e-4 |
+| **C, Program 2** | **3.29957687** |
+| C, Program 1 (runs/s104/p1_final/result.json) | 3.29957687 (agrees to 8e-11) |
+
+- The margin below 3.3 is 4.2e-4. That is about the same as Lichtman's own printed margin (3.3 − 3.29956), now with
+  the repair included.
+- The search is local, so a lower value may exist.
 
 ## 5. What is not checked
 

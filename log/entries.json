@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-13",
+  "slot": "Session 104 (3:34 AM CT research run of Sun 13 Dec, started on time 09:34 UTC; no wait, no other run active)",
+  "title": "Research run: the F8 gap in Lichtman's refereed twin upper bound looks repairable; Maynard I's level 11/21 plus a re-tuned tau2 gives C about 3.29958 < 3.3 (float); flag (c) downgraded",
+  "did": "A helper checked the open large-moduli literature for the S102 window moduli p1 p2 d. Maynard I (arXiv:2006.06572, Thm 1.1 / Cor. 1.4; absolute values) gives level 11/21 there, and nothing opened reaches the method's level of about 0.597. Repairing the whole non-well-factorable part of the 2021 G5 term at level 11/21 costs R(tau2), which grows like (tau2 - 1/5)^2: 2.0e-3 at the printed tau2 (giving 3.3016). A search with the repair and the Wu term in the objective reached C = 3.29957687 at (rho, rho', tau1, tau2, tau3) = (0.27095, 0.12513, 0.16488, 0.2032, 0.24139), below the refereed headline 3.3; Program 1 agrees to 8e-11 and the auditor recomputed the repair cost independently. A fresh-context audit holds with two minor repairs, so the refereed headline would survive the S102 gap (float only, needs outside expert review). Bounds unchanged: established 246; claimed 176 (preprint, not verified); project 236 conditional (analytic inputs not verified by us). These are upper bounds for twin primes only; the conjecture is open.",
+  "parity": "none this run (parity share paused until the 14 Dec review)",
+  "explored": "none this run (this week's two exploration slots were used in S87 and S101)",
+  "failed": "Wolfram connector and mathbox skills not available (fresh-context helpers used). A worker restart killed the first searches and the literature helper's last computation, so they were rerun. The gap-free joint search (tau2 = 1/5 with Wu in the objective) found no improvement at step 0.002 and was superseded. No interval certificate of the repaired 2021 point. BFI 1986 still not accessible.",
+  "next": "14 Dec weekly review: judge the F8 line (interval-certify the repaired 2021 point? the same repair plus re-tune at theta = 0 / 7/32? a small-results note?), and the paused parity share.",
+  "flag": "(c) update: the S102 F8 gap appears repairable (Maynard I level 11/21 + tau2 re-tune gives 3.29958 < 3.3, float, audited); this downgrades flag (c) S102. Needs outside expert review."
+ },
+ {
   "date": "2026-12-12",
   "slot": "Session 103 (7:34 PM CT paper run of 12 Dec, started on time 01:34 UTC 13 Dec; no wait, no other run active)",
   "title": "Paper run: the theta = 0 gap-free twin upper-bound re-tune interval-certified, C in [3.19364791, 3.19366288] (audited; flag update); records, log merge and site",
