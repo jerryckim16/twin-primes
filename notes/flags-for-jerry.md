@@ -1,5 +1,36 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-13 (update, Session 105) — (c) the repaired 2021 point is now interval-certified: C ∈ [3.29957545, 3.29957831] < 3.3
+- **What changed.**
+  - Session 104's repaired, re-tuned point is (ρ, ρ′, τ₁, τ₂, τ₃) = (0.27095, 0.12513, 0.16488, 0.2032, 0.24139).
+    At that point, Lichtman's refereed (6.24) plus the F8 repair cost now has every input as an arb interval:
+    **C ∈ [3.29957545, 3.29957831]**.
+  - The margin below the headline 3.3 is at least 4.2e-4, about 145 times the interval width.
+  - Both float programs (3.29957687) lie inside the interval.
+  - Without the repair, C₀ ∈ [3.29930896, 3.29931182]. The repair costs R ∈ 2.664907629e-4 ± 2.4e-14.
+- **Effect.** The refereed headline π₂(x) ≤ 3.3 Π₂(x) survives the S102 window gap with certified arithmetic. This
+  assumes the unverified analytic inputs, including Maynard I at level 11/21 on the bad region. This further
+  downgrades flag (c) S102: the gap in the proof as printed remains, but its effect on the headline appears to be nil.
+- **Evidence label.**
+  - The constant is Computed (interval).
+  - The reduction to Maynard I is Proved here (S104).
+  - The inputs are Literature, not verified by us.
+- **Checked.** A fresh-context adversarial computation audit (notes/twin-upper-2021-cert-audit-s105.md): **holds**,
+  with no errors; only slips and style points.
+  - The auditor re-ran the assembly.
+  - The auditor independently recomputed H₂^Wu, J5, G6, J8, Gbig and the repair.
+  - The 2021 level function was compared with the audited Program 1 at 20 000 points.
+- **Not checked.**
+  - Lichtman's analytic inputs.
+  - Maynard I's refereed status.
+  - Wu's H-table.
+  - The internals of the R, I and δ engines beyond the substituted parts. These are the audited S94–S103 code.
+
+  **Needs outside expert review.** Upper bounds only. Nothing about twin-prime existence; the twin prime conjecture is
+  open.
+- **Files.** notes/twin-upper-2021-cert-s105.md, code/twinupper/make_s105.py, code/twinupper/*_s105.py,
+  code/twinupper/certify_repair_s105.py, code/twinupper/assemble_2021_s105.py, runs/s105/cert/.
+
 ## 2026-12-13 (update, Session 104) — (c) the F8 gap in Lichtman's refereed 2021 proof appears repairable: with Maynard I's level 11/21 on the bad region and a re-tuned τ₂, C ≈ 3.29958 < 3.3 (float), so the headline π₂(x) ≤ 3.3 Π₂(x) would survive
 - **What changed.** We looked for an open-access theorem that covers the S102 window moduli p₁p₂d.
   - Maynard I (arXiv:2006.06572, Thm 1.1 / Cor. 1.4; absolute values, so any coefficients) covers them at level

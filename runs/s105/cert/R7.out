@@ -8,3 +8,7 @@
   progress: it 35000 done-area 0.6667 stack 10 {'cert': 17495, 'cuts': 1, 'bis': 17503, 'tiny': 0} rad 3.59e-08 (75s)
   progress: it 40000 done-area 0.7286 stack 6 {'cert': 19997, 'cuts': 1, 'bis': 20001, 'tiny': 0} rad 3.86e-08 (84s)
   progress: it 45000 done-area 0.7959 stack 8 {'cert': 22496, 'cuts': 1, 'bis': 22502, 'tiny': 0} rad 4.16e-08 (93s)
+  progress: it 50000 done-area 0.8697 stack 8 {'cert': 24996, 'cuts': 1, 'bis': 25002, 'tiny': 0} rad 4.57e-08 (103s)
+  progress: it 55000 done-area 0.9377 stack 10 {'cert': 27495, 'cuts': 1, 'bis': 27503, 'tiny': 0} rad 4.96e-08 (112s)
+# RESULT R7 strip 0/1: mid [0.16934329136115754448226886020504762877 +/- 2.08e-40] rad [5.3669178434745390404714271426200866699e-8 +/- 2.19e-46]
+R7 in [0.1693433 +/- 6.24e-8]  rad 5.367e-08  float(P1) 0.1693432913929981  contained: True  stats {'cert': 29944, 'cuts': 1, 'bis': 29942, 'tiny': 0} tiny-area 0.00e+00  (121s)

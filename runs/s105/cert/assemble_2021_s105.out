@@ -1,0 +1,16 @@
+# W allowance measure 3.4953e+04 x delta = 9.636e-08 <= 1e-7
+G1 in [38.452540234, 38.452543523]  float (Program 2) 38.452541829  contained: True
+G2 in [-5.284286759, -5.284285621]  float (Program 2) -5.284286200  contained: True
+G3 in [-3.581224738, -3.581223601]  float (Program 2) -3.581224180  contained: True
+G4 in [-4.692991357, -4.692990220]  float (Program 2) -4.692990799  contained: True
+G5 in [1.559689906, 1.559690482]  float (Program 2) 1.559690194  contained: True
+G6 in [0.750973140, 0.750973140]  float (Program 2) 0.750973140  contained: False
+G7 in [0.447296583, 0.447296891]  float (Program 2) 0.447296737  contained: True
+G8 in [0.770533035, 0.770533415]  float (Program 2) 0.770533225  contained: True
+G(1/5) in [5.992322551, 5.992332322]  float 5.992327350
+H2Wu in [0.00730763544627 +/- 2.38e-15]  float 0.007307617946
+sum I9..I21 in [0.1612594544, 0.1612620735]  float 0.1612607610
+(6.24) without repair: C0 in [3.29930896, 3.29931182];  repair R in [0.0002664907629 +/- 2.36e-14]
+S104 repaired 2021 parameters (rho, rho', tau1, tau2, tau3, eps) = (0.27095, 0.12513, 0.16488, 0.2032, 0.24139, 0.002)
+Lichtman 2021 (6.24) + F8 repair, all inputs interval: C in [3.29957545, 3.29957831]  float (P2) 3.29957687  float (P1) 3.29957687
+C < 3.3 certified: True;  margin 3.3 - C >= 4.216851e-04;  upper endpoint rounded up: 3.29957832
