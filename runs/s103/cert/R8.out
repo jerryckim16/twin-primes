@@ -87,3 +87,9 @@
   progress: it 430000 done-area 0.9350 stack 6 {'cert': 214997, 'cuts': 28, 'bis': 214974, 'tiny': 0, 'exact': 40050} rad 6.99e-08 (1266s)
   progress: it 435000 done-area 0.9406 stack 12 {'cert': 217494, 'cuts': 30, 'bis': 217475, 'tiny': 0, 'exact': 45048} rad 7.02e-08 (1322s)
   progress: it 440000 done-area 0.9453 stack 8 {'cert': 219996, 'cuts': 30, 'bis': 219973, 'tiny': 0, 'exact': 50048} rad 7.05e-08 (1378s)
+  progress: it 445000 done-area 0.9498 stack 4 {'cert': 222498, 'cuts': 30, 'bis': 222471, 'tiny': 0, 'exact': 55048} rad 7.08e-08 (1436s)
+  progress: it 450000 done-area 0.9678 stack 8 {'cert': 224996, 'cuts': 31, 'bis': 224972, 'tiny': 0, 'exact': 57209} rad 7.18e-08 (1468s)
+  progress: it 455000 done-area 0.9887 stack 8 {'cert': 227496, 'cuts': 33, 'bis': 227470, 'tiny': 0, 'exact': 58896} rad 7.29e-08 (1496s)
+  progress: it 460000 done-area 0.9959 stack 4 {'cert': 229998, 'cuts': 33, 'bis': 229968, 'tiny': 0, 'exact': 63896} rad 7.33e-08 (1559s)
+# RESULT R8 strip 0/1: mid [0.25298500224224684886410178762197333802 +/- 3.57e-39] rad [7.3499539898769228329911129549145698547e-8 +/- 3.64e-46]
+R8 in [0.2529850 +/- 7.58e-8]  rad 7.350e-08  float(P1) 0.3914935548019397  contained: False  stats {'cert': 231310, 'cuts': 33, 'bis': 231276, 'tiny': 0, 'exact': 66516} tiny-area 0.00e+00  (1591s)
