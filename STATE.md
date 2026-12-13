@@ -5,7 +5,15 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 103, 7:34 PM CT paper run of 12 Dec, started on time 01:34 UTC 13 Dec; no wait): PHASE B
+## POSITION (after Session 104, 3:34 AM CT research run of Sun 13 Dec, started on time 09:34 UTC; no wait): PHASE B
+- S104 (research run): F8 follow-up (a)+(b). Maynard I (arXiv:2006.06572, Thm 1.1/Cor. 1.4, absolute values) covers
+  the window moduli p1 p2 d at level 11/21 (nothing opened reaches ~0.597; notes/twin-upper-f8-literature-s104.md).
+  Repairing the whole non-well-factorable part of the 2021 G5 2-d term at 11/21 costs R(tau2) ~ (tau2-1/5)^2
+  (code/explore/f8_repair2021_s104.py; 2.01e-3 at printed tau2 -> 3.3016), so a re-tune (best tau2 = 0.2032, rho 0.27095,
+  rho' 0.12513, tau1 0.16488, tau3 0.24139) gives C = 3.29958 < 3.3 (float; Program 1 = Program 2 to 8e-11; repair cost recomputed by the auditor). Audit
+  notes/twin-upper-f8-repair-audit-s104.md: holds with 2 minor repairs. Flag (c) DOWNGRADED (headline 3.3 survives via
+  repair + re-tune). Pascadi window repair at 11/21: +3.0e-3 (printed). Note: notes/twin-upper-f8-repair-s104.md.
+  News: nothing new (notes/news-2026-12-13.md). A worker restart killed the first searches once (restarted).
 - S103 (paper run): the theta = 0 GAP-FREE point (0.273, 0.2559, 0.2, 0.1999, 0.172, 0.13113) is interval-certified:
   C in [3.19364791, 3.19366288] (notes/twin-upper-f8-s102.md §5b; audit notes/twin-upper-gapfree-cert-audit-s103.md:
   holds, no repair; assembler now checks 5 tau2 >= 1; S91 helper I-engine indep_In.py off by ~8e-8 in I9 (float only)).
@@ -96,7 +104,12 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   merges Sessions 82-83 (5 Dec) into log/archive-2026-12-05.json).
 - Tools: Wolfram connector and mathbox skills NOT available in S86-S90 (fresh-context helpers used instead).
 
-## Next steps (in order; set by the 7 Dec review, section 8; updated S101)
+## Next steps (in order; set by the 7 Dec review, section 8; updated S101, S104)
+0a. S104 follow-ups for the review: (i) an interval certificate of the repaired 2021 point (needs 2021 versions of the
+   certifiers, or text-substituted 2023 ones adapted to the 2021 level function; the repair integral is 2-d and easy in
+   arb); (ii) the same Maynard-I repair + tau2 re-tune inside the 2023/theta = 0 drivers (mu/tau2 slightly above 1/5;
+   cost only on the window K there, cf. f8_corner_cost_level.py); (iii) decide whether a short small-results note
+   "F8 and its repair" is warranted (paper run, after the review).
 0. 14 DEC WEEKLY REVIEW (3:34 AM CT run, Mon 14 Dec): must judge flag (c) S102 (F8 window gap in Lichtman 2021/2023,
    Pascadi) and the S101 re-tune. S102 DONE (i): F8 is a probable gap (note above). Proposed follow-ups: (a) look for a
    standard argument covering the window (BFI 1986 proofs: source needed; other Type II inputs); (b) 2021 joint search
@@ -119,6 +132,11 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 9. Twin upper-bound line: 2023 pilot and Pascadi θ = 0 certificates COMPLETE (S96, S99); S101 re-tune as in item 0.
 
 ## Resume commands (current lines)
+- S104 repaired 2021 search: `RETUNE_REPAIR=1 OMP_NUM_THREADS=1 python3 code/explore/twin_upper_retune2021_wu.py search
+  '<start json>' 0.002 t2,rho,rhop,t1,t3 0.0005` (~15-20 min per iteration on 4 cores; output runs/s104/search2021_repair.jsonl);
+  Program 1 check `python3 code/explore/p1_2021_point_s104.py '<params json>' runs/s104/<dir>` (~8 min); repair table
+  `python3 code/explore/f8_repair2021_s104.py` (<1 s); 2023/Pascadi window cost at level L
+  `OMP_NUM_THREADS=2 python3 code/explore/f8_corner_cost_level.py <L>` (~10 min).
 - S103 gap-free certificate, from code/twinupper: `OMP_NUM_THREADS=1 xargs -P 3 -I{} sh -c "{}" < ../../runs/s103/cert/jobs.txt`
   (~70 min on 3 cores), then `python3 assemble_retune_s103.py` (~1 min).
 - S102 F8: window LP `python3 code/explore/f8_corner_lp.py 0` (<1 min); repair costs `python3 code/explore/f8_corner_cost.py`
@@ -185,6 +203,11 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
 - Direct arxiv.org PDF downloads work by curl in recent sessions; ScienceDirect, Wiley, JSTOR, Springer full texts are
   blocked or paywalled: record them in notes/sources-needed.md, never work around.
 - Website math: build_site.py runs pandoc --katex; status.json / log text goes through code/texify_text.py.
+
+## Session 104 (3:34 AM CT research run of Sun 13 Dec, started on time 09:34 UTC; no wait, no other run active)
+- News (helper): nothing new. F8 literature check (helper) + repair + re-tune + Program 1 check + fresh-context audit.
+- No parity item (paused), no exploration (week's slots used), no weekly review (Monday). Wolfram and mathbox NOT
+  available. Lean, papers, site not touched.
 
 ## Session 103 (7:34 PM CT paper run of 12 Dec, started on time 01:34 UTC 13 Dec; no wait, no other run active)
 - Research block: theta = 0 gap-free interval certificate (above); fresh-context computation audit holds.

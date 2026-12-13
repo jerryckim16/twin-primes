@@ -1,5 +1,39 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-13 (update, Session 104) — (c) the F8 gap in Lichtman's refereed 2021 proof appears repairable: with Maynard I's level 11/21 on the bad region and a re-tuned τ₂, C ≈ 3.29958 < 3.3 (float), so the headline π₂(x) ≤ 3.3 Π₂(x) would survive
+- **What changed.** We looked for an open-access theorem that covers the S102 window moduli p₁p₂d.
+  - Maynard I (arXiv:2006.06572, Thm 1.1 / Cor. 1.4; absolute values, so any coefficients) covers them at level
+    11/21 − ε. Nothing opened reaches the method's level ≈ 0.597.
+  - Repairing the whole non-well-factorable part of G₅'s 2-d term at level 11/21 costs R(τ₂) ≈ 2.6e-5·((τ₂ − 1/5)/0.001)².
+  - At the printed parameters the cost is 2.01e-3, which gives C ≈ 3.3016 > 3.3.
+  - With τ₂ = 0.2027 and the S102 gap-free optimum for the other parameters, C(6.24) = 3.2994441, plus the repair
+    1.893e-4, gives 3.29963. A search then reached **3.29958 < 3.3** at (ρ, ρ′, τ₁, τ₂, τ₃) =
+    (0.27095, 0.12513, 0.16488, 0.2032, 0.24139). Two programs agree to 8e-11; the repair cost was recomputed
+    independently.
+- **Effect.** This *downgrades* flag (c) S102. The probable gap in the proof as written stands, but its effect on the
+  refereed headline appears to be nil once the repair and the re-tune are used.
+  - Pascadi θ = 0: the window repair at level 11/21 costs +3.0e-3 at his printed parameters (was 4.9e-3 at level 1/2).
+    This is still above 3.203. The certified gap-free value 3.19365 is unaffected.
+- **Evidence label.**
+  - The reduction to Maynard I is Proved here (short; possibly folklore).
+  - Maynard I's statement is Literature (opened).
+  - The constants are Computed (float). They are not interval-certified.
+- **Checked.** A fresh-context adversarial audit (notes/twin-upper-f8-repair-audit-s104.md): **holds with two minor
+  repairs**:
+  - use the classical Rosser weights;
+  - a negligible ε-level corner needs a standard Bombieri–Vinogradov theorem for products of primes.
+
+  It also confirmed that the Wu refinement and the m = 1 switching remain valid at τ₂ = 0.2027.
+- **Not checked.**
+  - Interval certificates in the 2021 setting.
+  - Maynard I's refereed status.
+  - Lichtman's analytic inputs.
+
+  **Needs outside expert review.** Upper bounds only. Nothing about twin-prime existence; the twin prime conjecture is
+  open.
+- **Files.** notes/twin-upper-f8-repair-s104.md, notes/twin-upper-f8-literature-s104.md,
+  code/explore/f8_repair2021_s104.py, code/explore/p1_2021_point_s104.py, runs/s104/.
+
 ## 2026-12-13 (update, Session 103) — (a)/(b) the θ = 0 gap-free re-tune is now interval-certified: C ∈ [3.19364791, 3.19366288]
 - **What changed.** The S102 gap-free point (τ₂ = 1/5, so no term needs the F8 window) was certified with every
   input an arb interval: C ∈ [3.19364791, 3.19366288] (two float programs inside). This replaces the S101 point
