@@ -5,6 +5,7 @@ refinement INSIDE the objective (S102 added it only afterwards, at the end of a 
 C_noWu from code/explore/twin_upper_retune2021.py (Program 2 engines, checks asserted), the Wu savings from
 code/explore/wu_savings_2021.py's formula (audited Program 1 G_big / G_big_Wu, S91; depends on rho, rho' only).
 tau2 is fixed at 1/5 (gap-free, notes/twin-upper-f8-s102.md section 5) unless the start point overrides it.
+With RETUNE_REPAIR=1 (S104), tau2 may exceed 1/5 and the level-11/21 repair cost of the non-well-factorable region is added.
 Usage (any cwd): python3 twin_upper_retune2021_wu.py search '<json start>' step keys minstep
                  python3 twin_upper_retune2021_wu.py point '<json>'
 """
@@ -30,12 +31,22 @@ def wu(rho, rhop):
     return _wu[key]
 
 
+REPAIR = os.environ.get("RETUNE_REPAIR", "0") == "1"
+
+
 def obj(p):
     r = R.C_of(p)
     s = wu(r["params"]["rho"], r["params"]["rhop"])
     r["wu_savings"] = s
     r["C_noWu"] = r["C"]
     r["C"] = r["C"] - s
+    if REPAIR:
+        # S104: tau2 > 1/5 allowed; the non-well-factorable part of G5's 2-d term is repaired at level 11/21
+        # (Maynard I, Thm 1.1), cost from code/explore/f8_repair2021_s104.py (full region t + 2u >= theta(t))
+        import f8_repair2021_s104 as FR
+        rep = float(FR.R(r["params"]["t2"], r["params"]["rhop"]))
+        r["repair"] = rep
+        r["C"] = r["C"] + rep
     return r
 
 
