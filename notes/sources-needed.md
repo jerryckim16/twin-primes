@@ -248,3 +248,11 @@
 - Tried (14 Dec 2026, Session 107 helper): https://scholar.google.com/scholar?... returned HTTP 403 ("Error 403
   (Forbidden)!!1").
 - Status: needed (low priority)
+
+## Friedlander, Iwaniec, *Opera de Cribro*, AMS Colloquium Publications 57 (2010)
+- Why: folklore search for parity queue P2 (notes/parity-attempts/2026-12-14-p2-twin-upper-method-limit.md): chapters on
+  the parity problem and the optimality of the linear sieve, i.e. whether the method limit of the level-1/2 upper-bound
+  sieve for primes (Q1 there, C^+(1/2,0,0) in [2, 4]) is recorded. Ford-Maynard arXiv:2407.14368 was read instead.
+- Tried (14 Dec 2026, Session 108): https://bookstore.ams.org/coll-57 and https://www.ams.org/books/coll/057/ both
+  returned HTTP 403. A copyrighted book; no open copy sought.
+- Status: needed (low priority)
