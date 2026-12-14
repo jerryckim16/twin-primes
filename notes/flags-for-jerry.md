@@ -1,5 +1,24 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-14 (new, Session 107) — (f) claimed breakthrough by others: Song–Yue claim H₁ ≤ 168 (Hexagon preprint)
+- **What it is.** Zhao Song, Song Yue, "Bounded Gaps Between Primes: An Upper Bound of 168", hexagon:2612.01611v1
+  (https://hexagonmath.org/2612.01611v1; deposited 13 Dec 2026, dated 11 Dec; 300 pp.; CC BY 4.0; not on arXiv).
+  It claims H₁ ≤ 168 (Thm 3.704) via a Maynard-type score P > 1.000017986 for an admissible 37-tuple of diameter 168.
+- **Why it matters.** It would lower the claimed record from 176 (their arXiv:2612.03693v1) to 168. Established stays
+  246; the project's 236 (conditional) is unchanged.
+- **Evidence label.** Claimed (unrefereed; AI-assisted per its disclosure: Gemini, Grok; Lean "assistance" mentioned,
+  no artefact located).
+- **Checked (Session 107, main session).** The 37-tuple is admissible with diameter 168 (two independent programs,
+  code/check168/admissible_a.py and admissible_b.c); every printed missed residue r_p is free; the two printed
+  arithmetic lines of Lemma 3.703 and the part (c) bound hold exactly (code/check168/arith.out).
+- **Not checked.** Everything analytic (about 290 pages), all tables, the score inputs. It imports by citation many
+  lemmas of the unverified 176 preprint (25 citations, incl. its Lemmas 8.25-8.30) and of OpenAI's 186 (7 citations),
+  so it is at most as secure as those. Relative margin about 1.8e-5.
+- **Needs outside expert review.** Most likely status for now: an unverified claim resting on unverified claims.
+- **Files.** notes/sy168-scoping.md, notes/news-2026-12-14.md, code/check168/.
+- **Also recorded** (news, no flag): Allahyar-Yianni, conditional H₁ ≤ 180 (hexagon:2612.00427v2), assuming four
+  analytic hypotheses including the Type III estimate used for 182.
+
 ## 2026-12-13 (update, Session 105) — (c) the repaired 2021 point is now interval-certified: C ∈ [3.29957545, 3.29957831] < 3.3
 - **What changed.**
   - Session 104's repaired, re-tuned point is (ρ, ρ′, τ₁, τ₂, τ₃) = (0.27095, 0.12513, 0.16488, 0.2032, 0.24139).

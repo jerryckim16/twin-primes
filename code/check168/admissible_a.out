@@ -1,0 +1,14 @@
+k = 37 diameter = 168
+2 missed [1] printed 1 printed-ok True
+3 missed [1] printed 1 printed-ok True
+5 missed [4] printed 4 printed-ok True
+7 missed [3] printed 3 printed-ok True
+11 missed [5] printed 5 printed-ok True
+13 missed [1] printed 1 printed-ok True
+17 missed [7] printed 7 printed-ok True
+19 missed [9] printed 9 printed-ok True
+23 missed [11, 15] printed 11 printed-ok True
+29 missed [5, 25] printed 5 printed-ok True
+31 missed [15, 21, 29] printed 15 printed-ok True
+37 missed [1, 3, 7, 15, 23, 33, 34] printed 1 printed-ok True
+admissible (all p<=k have a free class; p>k trivially): True
