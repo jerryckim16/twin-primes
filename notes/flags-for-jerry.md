@@ -1,5 +1,26 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-14 (update, Session 107) — (c) and (a)/(b) DOWNGRADED: prior work found on the F8 window and on lower twin upper-bound constants
+- **What changed.** The F8 pre-check (papers/twin-upper-f8/outline.md, "Findings of the pre-check") found two
+  unrefereed Zenodo preprints, both dated before our S102 finding:
+  - K. Ibarra, "Four Sieve Bounds for Goldbach Representations and Twin Primes", zenodo:24545780 (26 Nov 2026,
+    CC BY 4.0). Its §9.2 "A pair range requiring switching" (read in the source by the main session) names the range
+    t + 2u ≥ D(t) in G₅ (for twins t* = 1/5 ≤ t ≤ τ₂), notes that "t + 4u ≥ 1" rules out the factorisations, and
+    repairs it by switching, at Pascadi's θ = 0 setting. It claims π₂(x) ≤ 3.18703 Π₂(x) (Thm D).
+  - A. Henriksson, zenodo:24217434 (14 Nov 2026, labelled AI-generated draft per the helper): the gap-free route
+    τ₂ = µ = 0.2 with an explicit t + 2u check, baseline 3.196717, claim 3.18895; it also reports the I₁₆..I₂₁
+    notebook slip (helper's reading; not opened by the main session).
+- **Effect.**
+  - Flag (c) S102: the window in the 2023 / Pascadi setting was identified before us (Ibarra). Neither preprint states
+    the window lemma or discusses Lichtman's refereed 2021 G₅ (helper's reading), so the 2021 part and its certified
+    repair (C ∈ [3.29957545, 3.29957831]) remain our own contribution, now with prior partial credit to cite.
+  - Flags (a)/(b) S101/S103: our certified θ = 0 re-tune 3.19365 is ABOVE both claimed constants (3.18703, 3.18895),
+    so it is not even a possible improvement over the claimed literature. Downgraded to "certified recomputation of a
+    re-tuned point"; no expert review needed for novelty.
+- **Not checked.** Ibarra's and Henriksson's computations and repairs (Claimed). Lichtman 2022 / Runbo Li
+  arXiv:2611.29075v2 (Claimed) do not cover the window above level 11/21 enough to matter (helper; costs in scratchpad).
+- **Files.** papers/twin-upper-f8/outline.md, notes/sources-needed.md (Maynard I Memoir AMS 403; BFI 1986 still blocked).
+
 ## 2026-12-14 (new, Session 107) — (f) claimed breakthrough by others: Song–Yue claim H₁ ≤ 168 (Hexagon preprint)
 - **What it is.** Zhao Song, Song Yue, "Bounded Gaps Between Primes: An Upper Bound of 168", hexagon:2612.01611v1
   (https://hexagonmath.org/2612.01611v1; deposited 13 Dec 2026, dated 11 Dec; 300 pp.; CC BY 4.0; not on arXiv).

@@ -224,4 +224,27 @@
   factor), covers them. If it does, the gap in the Lichtman/Pascadi twin upper-bound proofs may close.
 - Tried: https://link.springer.com/content/pdf/10.1007/BF02399204.pdf returned an HTML page (HTTP 200), not a PDF.
   The Project Euclid article URL also returned an HTML page. 12 Dec 2026, Session 102.
+- Tried again (14 Dec 2026, Session 107 helper): OpenAlex lists it as open access (bronze), oa_url
+  https://projecteuclid.org/journals/acta-mathematica/volume-156/issue-none/Primes-in-arithmetic-progressions-to-large-moduli/10.1007/BF02399204.pdf;
+  curl returned HTTP 200 text/html, 1167 bytes (a bot-challenge page with META ROBOTS NOINDEX), not the PDF. A browser
+  may get it.
 - Status: needed.
+
+## J. Maynard: "Primes in arithmetic progressions to large moduli I: Fixed residue classes", Mem. Amer. Math. Soc. 306 (2025), no. 1542 (doi:10.1090/memo/1542; arXiv:2006.06572)
+- Why: the F8 repair (notes/twin-upper-f8-repair-s104.md) and the certified repaired 2021 constant
+  (notes/twin-upper-2021-cert-s105.md) rest on Thm 1.1 of the arXiv version (opened). The S104 audit (finding 8) left
+  its refereed status open. OpenAlex metadata, and the bibliography of arXiv:2611.29075v2, give the Memoirs record. We
+  need to confirm that Thm 1.1 ((1.3)-(1.5), absolute values, no coprimality between q1 and q2) is unchanged in the
+  published version. arXiv v2 says "Corrected statement of Lemma 18.1 (main results unchanged)".
+- Tried (14 Dec 2026, Session 107 helper): https://bookstore.ams.org/memo-306-1542 and https://www.ams.org/books/memo/1542/
+  both returned HTTP 403 ("Verifying your connection"); the api.crossref.org query returned HTTP 429. OpenAlex
+  (api.openalex.org) returned the record: Memoirs of the AMS, vol. 306, issue 1542, 2025.
+- Status: needed (low priority; the arXiv statement was opened)
+
+## Google Scholar "cited by" lists for Lichtman arXiv:2109.02851 (ANT 19(1) 2025), Lichtman arXiv:2309.08522, Pascadi arXiv:2505.00653
+- Why: the F8 note pre-check (papers/twin-upper-f8/outline.md §3). Is the well-factorability window or the non-D^well
+  G5 range acknowledged by any citing work? Semantic Scholar and OpenAlex were used instead. They found Ibarra
+  zenodo:24545780 and Henriksson zenodo:24217434, but may miss journal-only or non-indexed citers.
+- Tried (14 Dec 2026, Session 107 helper): https://scholar.google.com/scholar?... returned HTTP 403 ("Error 403
+  (Forbidden)!!1").
+- Status: needed (low priority)
