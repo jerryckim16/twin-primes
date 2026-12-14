@@ -1,7 +1,7 @@
 {
  "version": "0.60",
- "updated": "2026-12-12",
- "session_count": 103,
+ "updated": "2026-12-14",
+ "session_count": 106,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
@@ -12,6 +12,21 @@
   "claimed_note": "176 claimed by Song-Yue, arXiv:2612.03693v1 (2 Dec 2026, k = 38, relative margin ~6e-8); Claimed, not verified by us (only the 38-tuple, the Thm 4.1 arithmetic and Lemma 6.3 spot-checked, the printed coefficients parsed, and eq. (66) reproduced from them to about 18.7 digits: data consistency only); needs outside expert review (flag of 3 Dec). Previously claimed: 182 (GPT-6 Astra / R. Sharifi), 186 (OpenAI)."
  },
  "results": [
+  {
+   "label": "Heuristic / exploratory (float, one program, two-parameter local probe)",
+   "text": "Session 106 (F8 repair at theta = 0): allowing tau2 and mu slightly above 1/5 and paying the level-11/21 window repair gives at best C = 3.1935688 (tau2 = mu = 0.2012), only 8.7e-5 below the certified gap-free 3.1936554; the repair cost grows like (tau2 - 1/5)^2. Negligible gain; not certified; the gap-free certified value stays the reference. Analytic inputs unverified. Upper bound only.",
+   "where": "notes/twin-upper-f8-repair-theta0-s106.md; code/explore/f8_repair_theta0_s106.py; runs/s106/"
+  },
+  {
+   "label": "Computed (interval, one rigorous program; two float programs inside; audited) + Proved here (reduction to Maynard I; audited) + Heuristic (parameter optimisation)",
+   "text": "Session 105: the repaired, re-tuned 2021 point (rho, rho', tau1, tau2, tau3) = (0.27095, 0.12513, 0.16488, 0.2032, 0.24139) is interval-certified: Lichtman's refereed (6.24) plus the F8 repair cost at level 11/21 gives C in [3.29957545, 3.29957831] < 3.3 (repair 2.664907629e-4). So the refereed headline pi_2(x) <= 3.3 Pi_2(x) survives the Session 102 window gap, given the unverified analytic inputs (including Maynard I at level 11/21). Fresh-context computation audit holds (no errors). Flag (c) update; needs outside expert review. Upper bound only.",
+   "where": "notes/twin-upper-2021-cert-s105.md; notes/twin-upper-2021-cert-audit-s105.md; code/twinupper/make_s105.py, *_s105.py; runs/s105/cert/"
+  },
+  {
+   "label": "Literature (Maynard I, arXiv:2006.06572, Thm 1.1 / Cor. 1.4, opened) + Proved here (short; possibly folklore; audited) + Computed (float, two programs)",
+   "text": "Session 104 (F8 repair): Maynard I covers the S102 window moduli p1 p2 d at level 11/21 (absolute values); nothing opened reaches the method's level ~0.597. Repairing the whole non-well-factorable part of the 2021 G5 2-d term costs R(tau2) ~ 2.6e-5 ((tau2 - 1/5)/0.001)^2 (2.0e-3 at the printed tau2, giving 3.3016), so a re-tune is needed; it reaches C = 3.29958 < 3.3 (float; Programs 1 and 2 agree to 8e-11). Audit holds with two minor repairs. Flag (c) downgraded.",
+   "where": "notes/twin-upper-f8-repair-s104.md; notes/twin-upper-f8-literature-s104.md; notes/twin-upper-f8-repair-audit-s104.md; code/explore/f8_repair2021_s104.py, twin_upper_retune2021_wu.py"
+  },
   {
    "label": "Computed (interval, one rigorous program; two float programs inside; audited) + Heuristic (parameter optimisation)",
    "text": "Session 103: the theta = 0 gap-free re-tune (rho, tau3, tau2, mu, tau1, rho') = (0.273, 0.2559, 0.2, 0.1999, 0.172, 0.13113), which avoids the Session 102 F8 window, is interval-certified: C in [3.19364791, 3.19366288] for Lichtman's (7.10) with Pascadi's theta = 0 inputs (claimed 3.203). Fresh-context computation audit holds. Conditional on unverified analytic inputs; presumed wrong until checked; needs outside expert review; flag (a)/(b) update. Upper bound only.",
@@ -879,6 +894,12 @@
   }
  ],
  "ideas": [
+  {
+   "idea": "Repair the F8 window with Maynard I's level 11/21 and re-tune tau2 so the repair cost (quadratic in tau2 - 1/5) is outweighed (Session 104)",
+   "origin": "own",
+   "status": "works",
+   "note": "In the refereed 2021 setting the headline 3.3 survives: interval-certified C in [3.29957545, 3.29957831] (S105, audited); analytic inputs unverified; parameter optimisation of others' method, not a new method. At Pascadi's theta = 0 the same repair + re-tune gains only ~8.7e-5 (S106, float), so there the gap-free point suffices."
+  },
   {
    "idea": "Gap-free parameters for the twin upper-bound method: tau2 = 1/5 so that no two-prime term needs well-factorability outside D^well (Session 102)",
    "origin": "own",

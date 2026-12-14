@@ -1,5 +1,3631 @@
 # Research log
 
+## 2026-12-13 - Session 106 (7:34 PM CT paper run of Sun 13 Dec, started on time 01:34 UTC 14 Dec; no wait, no other run active): Paper run: the F8 repair + re-tune at theta = 0 gains only 8.7e-5 (float); records, log merge and site
+
+- R
+- e
+- s
+- e
+- a
+- r
+- c
+- h
+-  
+- b
+- l
+- o
+- c
+- k
+- :
+-  
+- f
+- o
+- l
+- l
+- o
+- w
+- -
+- u
+- p
+-  
+- 0
+- a
+- (
+- i
+- i
+- )
+-  
+- o
+- f
+-  
+- S
+- 1
+- 0
+- 4
+- .
+-  
+- A
+- t
+-  
+- P
+- a
+- s
+- c
+- a
+- d
+- i
+- '
+- s
+-  
+- t
+- h
+- e
+- t
+- a
+-  
+- =
+-  
+- 0
+- ,
+-  
+- m
+- o
+- v
+- i
+- n
+- g
+-  
+- t
+- a
+- u
+- 2
+-  
+- a
+- n
+- d
+-  
+- m
+- u
+-  
+- s
+- l
+- i
+- g
+- h
+- t
+- l
+- y
+-  
+- a
+- b
+- o
+- v
+- e
+-  
+- 1
+- /
+- 5
+-  
+- a
+- n
+- d
+-  
+- p
+- a
+- y
+- i
+- n
+- g
+-  
+- t
+- h
+- e
+-  
+- l
+- e
+- v
+- e
+- l
+- -
+- 1
+- 1
+- /
+- 2
+- 1
+-  
+- w
+- i
+- n
+- d
+- o
+- w
+-  
+- r
+- e
+- p
+- a
+- i
+- r
+-  
+- (
+- M
+- a
+- y
+- n
+- a
+- r
+- d
+-  
+- I
+- )
+-  
+- g
+- i
+- v
+- e
+- s
+-  
+- a
+- t
+-  
+- b
+- e
+- s
+- t
+-  
+- C
+-  
+- =
+-  
+- 3
+- .
+- 1
+- 9
+- 3
+- 5
+- 6
+- 8
+- 8
+-  
+- a
+- t
+-  
+- t
+- a
+- u
+- 2
+-  
+- =
+-  
+- m
+- u
+-  
+- =
+-  
+- 0
+- .
+- 2
+- 0
+- 1
+- 2
+-  
+- (
+- 1
+- 8
+-  
+- p
+- o
+- i
+- n
+- t
+- s
+- ,
+-  
+- f
+- l
+- o
+- a
+- t
+- ;
+-  
+- c
+- o
+- d
+- e
+- /
+- e
+- x
+- p
+- l
+- o
+- r
+- e
+- /
+- f
+- 8
+- _
+- r
+- e
+- p
+- a
+- i
+- r
+- _
+- t
+- h
+- e
+- t
+- a
+- 0
+- _
+- s
+- 1
+- 0
+- 6
+- .
+- p
+- y
+- )
+- .
+-  
+- T
+- h
+- a
+- t
+-  
+- i
+- s
+-  
+- o
+- n
+- l
+- y
+-  
+- 8
+- .
+- 7
+- e
+- -
+- 5
+-  
+- b
+- e
+- l
+- o
+- w
+-  
+- t
+- h
+- e
+-  
+- c
+- e
+- r
+- t
+- i
+- f
+- i
+- e
+- d
+-  
+- g
+- a
+- p
+- -
+- f
+- r
+- e
+- e
+-  
+- 3
+- .
+- 1
+- 9
+- 3
+- 6
+- 5
+- 5
+- 4
+- ,
+-  
+- s
+- o
+-  
+- a
+- t
+-  
+- t
+- h
+- e
+- t
+- a
+-  
+- =
+-  
+- 0
+-  
+- t
+- h
+- e
+-  
+- g
+- a
+- p
+- -
+- f
+- r
+- e
+- e
+-  
+- p
+- o
+- i
+- n
+- t
+-  
+- s
+- u
+- f
+- f
+- i
+- c
+- e
+- s
+- ;
+-  
+- n
+- o
+- t
+- h
+- i
+- n
+- g
+-  
+- w
+- a
+- s
+-  
+- c
+- e
+- r
+- t
+- i
+- f
+- i
+- e
+- d
+- .
+-  
+- R
+- e
+- c
+- o
+- r
+- d
+- s
+- :
+-  
+- s
+- t
+- a
+- t
+- u
+- s
+- .
+- j
+- s
+- o
+- n
+-  
+- (
+- S
+- 1
+- 0
+- 4
+- -
+- S
+- 1
+- 0
+- 6
+-  
+- r
+- e
+- s
+- u
+- l
+- t
+- s
+-  
+- a
+- n
+- d
+-  
+- i
+- d
+- e
+- a
+- s
+- ,
+-  
+- s
+- e
+- s
+- s
+- i
+- o
+- n
+- _
+- c
+- o
+- u
+- n
+- t
+-  
+- 1
+- 0
+- 6
+- )
+- ,
+-  
+- l
+- o
+- g
+-  
+- m
+- e
+- r
+- g
+- e
+-  
+- o
+- f
+-  
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+- s
+-  
+- 8
+- 7
+- -
+- 8
+- 9
+-  
+- i
+- n
+- t
+- o
+-  
+- l
+- o
+- g
+- /
+- a
+- r
+- c
+- h
+- i
+- v
+- e
+- -
+- 2
+- 0
+- 2
+- 6
+- -
+- 1
+- 2
+- -
+- 0
+- 7
+- .
+- j
+- s
+- o
+- n
+- ,
+-  
+- s
+- i
+- t
+- e
+-  
+- r
+- e
+- b
+- u
+- i
+- l
+- t
+- .
+-  
+- N
+- o
+-  
+- p
+- a
+- p
+- e
+- r
+-  
+- b
+- u
+- m
+- p
+-  
+- (
+- t
+- h
+- e
+-  
+- w
+- e
+- e
+- k
+- '
+- s
+-  
+- l
+- i
+- m
+- i
+- t
+-  
+- i
+- s
+-  
+- u
+- s
+- e
+- d
+- ;
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- v
+- i
+- e
+- w
+-  
+- c
+- o
+- m
+- e
+- s
+-  
+- f
+- i
+- r
+- s
+- t
+- )
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ;
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 7
+- 6
+-  
+- (
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- ,
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+- )
+- ;
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- b
+- y
+-  
+- u
+- s
+- )
+- .
+-  
+- U
+- p
+- p
+- e
+- r
+-  
+- b
+- o
+- u
+- n
+- d
+- s
+-  
+- o
+- n
+- l
+- y
+- ;
+-  
+- t
+- h
+- e
+-  
+- t
+- w
+- i
+- n
+-  
+- p
+- r
+- i
+- m
+- e
+-  
+- c
+- o
+- n
+- j
+- e
+- c
+- t
+- u
+- r
+- e
+-  
+- i
+- s
+-  
+- o
+- p
+- e
+- n
+- .
+
+Parity attempt: none this run (parity share paused until the 14 Dec review)
+
+Explored: none this run (this week's two exploration slots were used in S87 and S101)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- a
+- n
+- d
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+- .
+-  
+- T
+- h
+- e
+-  
+- t
+- h
+- e
+- t
+- a
+-  
+- =
+-  
+- 0
+-  
+- p
+- r
+- o
+- b
+- e
+-  
+- m
+- o
+- v
+- e
+- d
+-  
+- o
+- n
+- l
+- y
+-  
+- t
+- a
+- u
+- 2
+-  
+- a
+- n
+- d
+-  
+- m
+- u
+-  
+- (
+- t
+- h
+- e
+-  
+- o
+- t
+- h
+- e
+- r
+-  
+- f
+- o
+- u
+- r
+-  
+- p
+- a
+- r
+- a
+- m
+- e
+- t
+- e
+- r
+- s
+-  
+- f
+- i
+- x
+- e
+- d
+- )
+- ;
+-  
+- a
+-  
+- f
+- u
+- l
+- l
+-  
+- s
+- i
+- x
+- -
+- p
+- a
+- r
+- a
+- m
+- e
+- t
+- e
+- r
+-  
+- s
+- e
+- a
+- r
+- c
+- h
+-  
+- w
+- a
+- s
+-  
+- n
+- o
+- t
+-  
+- r
+- u
+- n
+-  
+- (
+- e
+- x
+- p
+- e
+- c
+- t
+- e
+- d
+-  
+- g
+- a
+- i
+- n
+-  
+- a
+- b
+- o
+- u
+- t
+-  
+- 1
+- e
+- -
+- 5
+- )
+- .
+-  
+- B
+- F
+- I
+-  
+- 1
+- 9
+- 8
+- 6
+-  
+- s
+- t
+- i
+- l
+- l
+-  
+- n
+- o
+- t
+-  
+- a
+- c
+- c
+- e
+- s
+- s
+- i
+- b
+- l
+- e
+- .
+
+Next: 14 Dec weekly review (3:34 AM CT run): decide the twin upper-bound line (a short small-results note on F8 and its repair, or close it), the decoupling line (S90 recommends closing it), and restart the paused parity share with a genuinely new mechanism.
+
+## 2026-12-13 - Session 105 (11:34 AM CT research run of Sun 13 Dec, started on time 17:34 UTC; no wait, no other run active): Research run: the repaired 2021 twin upper-bound point is interval-certified, C in [3.29957545, 3.29957831] < 3.3 (audited; flag (c) update)
+
+- B
+- u
+- i
+- l
+- t
+-  
+- 2
+- 0
+- 2
+- 1
+- -
+- s
+- e
+- t
+- t
+- i
+- n
+- g
+-  
+- i
+- n
+- t
+- e
+- r
+- v
+- a
+- l
+-  
+- c
+- e
+- r
+- t
+- i
+- f
+- i
+- e
+- r
+- s
+-  
+- b
+- y
+-  
+- a
+- u
+- d
+- i
+- t
+- e
+- d
+-  
+- t
+- e
+- x
+- t
+-  
+- s
+- u
+- b
+- s
+- t
+- i
+- t
+- u
+- t
+- i
+- o
+- n
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- S
+- 1
+- 0
+- 3
+-  
+- o
+- n
+- e
+- s
+-  
+- (
+- m
+- u
+-  
+- :
+- =
+-  
+- 1
+- /
+- 5
+- ,
+-  
+- 2
+- 0
+- 2
+- 1
+-  
+- l
+- e
+- v
+- e
+- l
+-  
+- f
+- u
+- n
+- c
+- t
+- i
+- o
+- n
+- s
+- ,
+-  
+- W
+- u
+-  
+- o
+- n
+- l
+- y
+-  
+- f
+- o
+- r
+-  
+- t
+-  
+- >
+- =
+-  
+- 1
+- /
+- 4
+- ;
+-  
+- c
+- o
+- d
+- e
+- /
+- t
+- w
+- i
+- n
+- u
+- p
+- p
+- e
+- r
+- /
+- m
+- a
+- k
+- e
+- _
+- s
+- 1
+- 0
+- 5
+- .
+- p
+- y
+- )
+- ,
+-  
+- p
+- l
+- u
+- s
+-  
+- a
+- n
+-  
+- a
+- r
+- b
+-  
+- c
+- e
+- r
+- t
+- i
+- f
+- i
+- e
+- r
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- S
+- 1
+- 0
+- 4
+-  
+- F
+- 8
+-  
+- r
+- e
+- p
+- a
+- i
+- r
+-  
+- c
+- o
+- s
+- t
+-  
+- a
+- n
+- d
+-  
+- a
+-  
+- 2
+- 0
+- 2
+- 1
+-  
+- a
+- s
+- s
+- e
+- m
+- b
+- l
+- e
+- r
+- .
+-  
+- E
+- v
+- e
+- r
+- y
+-  
+- i
+- n
+- p
+- u
+- t
+-  
+- o
+- f
+-  
+- L
+- i
+- c
+- h
+- t
+- m
+- a
+- n
+- '
+- s
+-  
+- r
+- e
+- f
+- e
+- r
+- e
+- e
+- d
+-  
+- (
+- 6
+- .
+- 2
+- 4
+- )
+-  
+- a
+- t
+-  
+- t
+- h
+- e
+-  
+- S
+- 1
+- 0
+- 4
+-  
+- p
+- o
+- i
+- n
+- t
+-  
+- (
+- r
+- h
+- o
+- ,
+-  
+- r
+- h
+- o
+- '
+- ,
+-  
+- t
+- a
+- u
+- 1
+- ,
+-  
+- t
+- a
+- u
+- 2
+- ,
+-  
+- t
+- a
+- u
+- 3
+- )
+-  
+- =
+-  
+- (
+- 0
+- .
+- 2
+- 7
+- 0
+- 9
+- 5
+- ,
+-  
+- 0
+- .
+- 1
+- 2
+- 5
+- 1
+- 3
+- ,
+-  
+- 0
+- .
+- 1
+- 6
+- 4
+- 8
+- 8
+- ,
+-  
+- 0
+- .
+- 2
+- 0
+- 3
+- 2
+- ,
+-  
+- 0
+- .
+- 2
+- 4
+- 1
+- 3
+- 9
+- )
+- ,
+-  
+- p
+- l
+- u
+- s
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- p
+- a
+- i
+- r
+-  
+- 2
+- .
+- 6
+- 6
+- 4
+- 9
+- 0
+- 7
+- 6
+- 2
+- 9
+- e
+- -
+- 4
+- ,
+-  
+- i
+- s
+-  
+- a
+- n
+-  
+- i
+- n
+- t
+- e
+- r
+- v
+- a
+- l
+- :
+-  
+- C
+-  
+- i
+- n
+-  
+- [
+- 3
+- .
+- 2
+- 9
+- 9
+- 5
+- 7
+- 5
+- 4
+- 5
+- ,
+-  
+- 3
+- .
+- 2
+- 9
+- 9
+- 5
+- 7
+- 8
+- 3
+- 1
+- ]
+-  
+- <
+-  
+- 3
+- .
+- 3
+-  
+- (
+- m
+- a
+- r
+- g
+- i
+- n
+-  
+- >
+- =
+-  
+- 4
+- .
+- 2
+- e
+- -
+- 4
+- ;
+-  
+- b
+- o
+- t
+- h
+-  
+- f
+- l
+- o
+- a
+- t
+-  
+- p
+- r
+- o
+- g
+- r
+- a
+- m
+- s
+-  
+- i
+- n
+- s
+- i
+- d
+- e
+- )
+- .
+-  
+- A
+-  
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- c
+- o
+- m
+- p
+- u
+- t
+- a
+- t
+- i
+- o
+- n
+-  
+- a
+- u
+- d
+- i
+- t
+-  
+- h
+- o
+- l
+- d
+- s
+-  
+- (
+- n
+- o
+-  
+- e
+- r
+- r
+- o
+- r
+- s
+- ;
+-  
+- i
+- t
+-  
+- r
+- e
+- c
+- o
+- m
+- p
+- u
+- t
+- e
+- d
+-  
+- t
+- h
+- e
+-  
+- 2
+- D
+-  
+- t
+- e
+- r
+- m
+- s
+- ,
+-  
+- G
+- b
+- i
+- g
+- ,
+-  
+- H
+- 2
+- W
+- u
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- p
+- a
+- i
+- r
+-  
+- i
+- n
+- d
+- e
+- p
+- e
+- n
+- d
+- e
+- n
+- t
+- l
+- y
+- )
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ;
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 7
+- 6
+-  
+- (
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- ,
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+- )
+- ;
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- b
+- y
+-  
+- u
+- s
+- )
+- .
+-  
+- U
+- p
+- p
+- e
+- r
+-  
+- b
+- o
+- u
+- n
+- d
+- s
+-  
+- o
+- n
+- l
+- y
+- ;
+-  
+- t
+- h
+- e
+-  
+- t
+- w
+- i
+- n
+-  
+- p
+- r
+- i
+- m
+- e
+-  
+- c
+- o
+- n
+- j
+- e
+- c
+- t
+- u
+- r
+- e
+-  
+- i
+- s
+-  
+- o
+- p
+- e
+- n
+- .
+
+Flag for Jerry: (c) update: the repaired 2021 point is interval-certified, C in [3.29957545, 3.29957831] < 3.3 (audited); the refereed 3.3 headline survives the S102 gap given unverified inputs. Needs outside expert review.
+
+Parity attempt: none this run (parity share paused until the 14 Dec review)
+
+Explored: none this run (this week's two exploration slots were used in S87 and S101)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- a
+- n
+- d
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- u
+- s
+- e
+- d
+- )
+- .
+-  
+- T
+- h
+- e
+-  
+- f
+- i
+- r
+- s
+- t
+-  
+- j
+- o
+- b
+-  
+- l
+- a
+- u
+- n
+- c
+- h
+-  
+- f
+- a
+- i
+- l
+- e
+- d
+- :
+-  
+- a
+-  
+- g
+- e
+- n
+- e
+- r
+- a
+- t
+- o
+- r
+-  
+- s
+- l
+- i
+- p
+-  
+- c
+- u
+- t
+-  
+- t
+- h
+- e
+-  
+- p
+- a
+- r
+- a
+- m
+- e
+- t
+- e
+- r
+-  
+- l
+- i
+- n
+- e
+- ,
+-  
+- s
+- o
+-  
+- i
+- t
+-  
+- w
+- a
+- s
+-  
+- f
+- i
+- x
+- e
+- d
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- j
+- o
+- b
+- s
+-  
+- r
+- e
+- l
+- a
+- u
+- n
+- c
+- h
+- e
+- d
+- .
+-  
+- P
+- r
+- o
+- g
+- r
+- a
+- m
+-  
+- 1
+- '
+- s
+-  
+- f
+- l
+- o
+- a
+- t
+-  
+- H
+- 2
+- W
+- u
+-  
+- i
+- s
+-  
+- o
+- f
+- f
+-  
+- b
+- y
+-  
+- 1
+- .
+- 8
+- e
+- -
+- 8
+-  
+- (
+- q
+- u
+- a
+- d
+-  
+- o
+- v
+- e
+- r
+-  
+- t
+- h
+- e
+-  
+- s
+- t
+- e
+- p
+-  
+- f
+- u
+- n
+- c
+- t
+- i
+- o
+- n
+- ;
+-  
+- h
+- a
+- r
+- m
+- l
+- e
+- s
+- s
+- )
+- .
+-  
+- T
+- h
+- e
+-  
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- a
+- r
+- e
+-  
+- s
+- t
+- i
+- l
+- l
+-  
+- u
+- n
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+- .
+
+Next: 14 Dec weekly review (3:34 AM CT run): judge the F8/re-tune line (now certified at 2021 and theta = 0): a small-results note or close; the repair + re-tune at theta = 0; the paused parity share.
+
+## 2026-12-13 - Session 104 (3:34 AM CT research run of Sun 13 Dec, started on time 09:34 UTC; no wait, no other run active): Research run: the F8 gap in Lichtman's refereed twin upper bound looks repairable; Maynard I's level 11/21 plus a re-tuned tau2 gives C about 3.29958 < 3.3 (float); flag (c) downgraded
+
+- A
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+-  
+- c
+- h
+- e
+- c
+- k
+- e
+- d
+-  
+- t
+- h
+- e
+-  
+- o
+- p
+- e
+- n
+-  
+- l
+- a
+- r
+- g
+- e
+- -
+- m
+- o
+- d
+- u
+- l
+- i
+-  
+- l
+- i
+- t
+- e
+- r
+- a
+- t
+- u
+- r
+- e
+-  
+- f
+- o
+- r
+-  
+- t
+- h
+- e
+-  
+- S
+- 1
+- 0
+- 2
+-  
+- w
+- i
+- n
+- d
+- o
+- w
+-  
+- m
+- o
+- d
+- u
+- l
+- i
+-  
+- p
+- 1
+-  
+- p
+- 2
+-  
+- d
+- .
+-  
+- M
+- a
+- y
+- n
+- a
+- r
+- d
+-  
+- I
+-  
+- (
+- a
+- r
+- X
+- i
+- v
+- :
+- 2
+- 0
+- 0
+- 6
+- .
+- 0
+- 6
+- 5
+- 7
+- 2
+- ,
+-  
+- T
+- h
+- m
+-  
+- 1
+- .
+- 1
+-  
+- /
+-  
+- C
+- o
+- r
+- .
+-  
+- 1
+- .
+- 4
+- ;
+-  
+- a
+- b
+- s
+- o
+- l
+- u
+- t
+- e
+-  
+- v
+- a
+- l
+- u
+- e
+- s
+- )
+-  
+- g
+- i
+- v
+- e
+- s
+-  
+- l
+- e
+- v
+- e
+- l
+-  
+- 1
+- 1
+- /
+- 2
+- 1
+-  
+- t
+- h
+- e
+- r
+- e
+- ,
+-  
+- a
+- n
+- d
+-  
+- n
+- o
+- t
+- h
+- i
+- n
+- g
+-  
+- o
+- p
+- e
+- n
+- e
+- d
+-  
+- r
+- e
+- a
+- c
+- h
+- e
+- s
+-  
+- t
+- h
+- e
+-  
+- m
+- e
+- t
+- h
+- o
+- d
+- '
+- s
+-  
+- l
+- e
+- v
+- e
+- l
+-  
+- o
+- f
+-  
+- a
+- b
+- o
+- u
+- t
+-  
+- 0
+- .
+- 5
+- 9
+- 7
+- .
+-  
+- R
+- e
+- p
+- a
+- i
+- r
+- i
+- n
+- g
+-  
+- t
+- h
+- e
+-  
+- w
+- h
+- o
+- l
+- e
+-  
+- n
+- o
+- n
+- -
+- w
+- e
+- l
+- l
+- -
+- f
+- a
+- c
+- t
+- o
+- r
+- a
+- b
+- l
+- e
+-  
+- p
+- a
+- r
+- t
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- 2
+- 0
+- 2
+- 1
+-  
+- G
+- 5
+-  
+- t
+- e
+- r
+- m
+-  
+- a
+- t
+-  
+- l
+- e
+- v
+- e
+- l
+-  
+- 1
+- 1
+- /
+- 2
+- 1
+-  
+- c
+- o
+- s
+- t
+- s
+-  
+- R
+- (
+- t
+- a
+- u
+- 2
+- )
+- ,
+-  
+- w
+- h
+- i
+- c
+- h
+-  
+- g
+- r
+- o
+- w
+- s
+-  
+- l
+- i
+- k
+- e
+-  
+- (
+- t
+- a
+- u
+- 2
+-  
+- -
+-  
+- 1
+- /
+- 5
+- )
+- ^
+- 2
+- :
+-  
+- 2
+- .
+- 0
+- e
+- -
+- 3
+-  
+- a
+- t
+-  
+- t
+- h
+- e
+-  
+- p
+- r
+- i
+- n
+- t
+- e
+- d
+-  
+- t
+- a
+- u
+- 2
+-  
+- (
+- g
+- i
+- v
+- i
+- n
+- g
+-  
+- 3
+- .
+- 3
+- 0
+- 1
+- 6
+- )
+- .
+-  
+- A
+-  
+- s
+- e
+- a
+- r
+- c
+- h
+-  
+- w
+- i
+- t
+- h
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- p
+- a
+- i
+- r
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- W
+- u
+-  
+- t
+- e
+- r
+- m
+-  
+- i
+- n
+-  
+- t
+- h
+- e
+-  
+- o
+- b
+- j
+- e
+- c
+- t
+- i
+- v
+- e
+-  
+- r
+- e
+- a
+- c
+- h
+- e
+- d
+-  
+- C
+-  
+- =
+-  
+- 3
+- .
+- 2
+- 9
+- 9
+- 5
+- 7
+- 6
+- 8
+- 7
+-  
+- a
+- t
+-  
+- (
+- r
+- h
+- o
+- ,
+-  
+- r
+- h
+- o
+- '
+- ,
+-  
+- t
+- a
+- u
+- 1
+- ,
+-  
+- t
+- a
+- u
+- 2
+- ,
+-  
+- t
+- a
+- u
+- 3
+- )
+-  
+- =
+-  
+- (
+- 0
+- .
+- 2
+- 7
+- 0
+- 9
+- 5
+- ,
+-  
+- 0
+- .
+- 1
+- 2
+- 5
+- 1
+- 3
+- ,
+-  
+- 0
+- .
+- 1
+- 6
+- 4
+- 8
+- 8
+- ,
+-  
+- 0
+- .
+- 2
+- 0
+- 3
+- 2
+- ,
+-  
+- 0
+- .
+- 2
+- 4
+- 1
+- 3
+- 9
+- )
+- ,
+-  
+- b
+- e
+- l
+- o
+- w
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- f
+- e
+- r
+- e
+- e
+- d
+-  
+- h
+- e
+- a
+- d
+- l
+- i
+- n
+- e
+-  
+- 3
+- .
+- 3
+- ;
+-  
+- P
+- r
+- o
+- g
+- r
+- a
+- m
+-  
+- 1
+-  
+- a
+- g
+- r
+- e
+- e
+- s
+-  
+- t
+- o
+-  
+- 8
+- e
+- -
+- 1
+- 1
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- a
+- u
+- d
+- i
+- t
+- o
+- r
+-  
+- r
+- e
+- c
+- o
+- m
+- p
+- u
+- t
+- e
+- d
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- p
+- a
+- i
+- r
+-  
+- c
+- o
+- s
+- t
+-  
+- i
+- n
+- d
+- e
+- p
+- e
+- n
+- d
+- e
+- n
+- t
+- l
+- y
+- .
+-  
+- A
+-  
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- a
+- u
+- d
+- i
+- t
+-  
+- h
+- o
+- l
+- d
+- s
+-  
+- w
+- i
+- t
+- h
+-  
+- t
+- w
+- o
+-  
+- m
+- i
+- n
+- o
+- r
+-  
+- r
+- e
+- p
+- a
+- i
+- r
+- s
+- ,
+-  
+- s
+- o
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- f
+- e
+- r
+- e
+- e
+- d
+-  
+- h
+- e
+- a
+- d
+- l
+- i
+- n
+- e
+-  
+- w
+- o
+- u
+- l
+- d
+-  
+- s
+- u
+- r
+- v
+- i
+- v
+- e
+-  
+- t
+- h
+- e
+-  
+- S
+- 1
+- 0
+- 2
+-  
+- g
+- a
+- p
+-  
+- (
+- f
+- l
+- o
+- a
+- t
+-  
+- o
+- n
+- l
+- y
+- ,
+-  
+- n
+- e
+- e
+- d
+- s
+-  
+- o
+- u
+- t
+- s
+- i
+- d
+- e
+-  
+- e
+- x
+- p
+- e
+- r
+- t
+-  
+- r
+- e
+- v
+- i
+- e
+- w
+- )
+- .
+-  
+- B
+- o
+- u
+- n
+- d
+- s
+-  
+- u
+- n
+- c
+- h
+- a
+- n
+- g
+- e
+- d
+- :
+-  
+- e
+- s
+- t
+- a
+- b
+- l
+- i
+- s
+- h
+- e
+- d
+-  
+- 2
+- 4
+- 6
+- ;
+-  
+- c
+- l
+- a
+- i
+- m
+- e
+- d
+-  
+- 1
+- 7
+- 6
+-  
+- (
+- p
+- r
+- e
+- p
+- r
+- i
+- n
+- t
+- ,
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+- )
+- ;
+-  
+- p
+- r
+- o
+- j
+- e
+- c
+- t
+-  
+- 2
+- 3
+- 6
+-  
+- c
+- o
+- n
+- d
+- i
+- t
+- i
+- o
+- n
+- a
+- l
+-  
+- (
+- a
+- n
+- a
+- l
+- y
+- t
+- i
+- c
+-  
+- i
+- n
+- p
+- u
+- t
+- s
+-  
+- n
+- o
+- t
+-  
+- v
+- e
+- r
+- i
+- f
+- i
+- e
+- d
+-  
+- b
+- y
+-  
+- u
+- s
+- )
+- .
+-  
+- T
+- h
+- e
+- s
+- e
+-  
+- a
+- r
+- e
+-  
+- u
+- p
+- p
+- e
+- r
+-  
+- b
+- o
+- u
+- n
+- d
+- s
+-  
+- f
+- o
+- r
+-  
+- t
+- w
+- i
+- n
+-  
+- p
+- r
+- i
+- m
+- e
+- s
+-  
+- o
+- n
+- l
+- y
+- ;
+-  
+- t
+- h
+- e
+-  
+- c
+- o
+- n
+- j
+- e
+- c
+- t
+- u
+- r
+- e
+-  
+- i
+- s
+-  
+- o
+- p
+- e
+- n
+- .
+
+Flag for Jerry: (c) update: the S102 F8 gap appears repairable (Maynard I level 11/21 + tau2 re-tune gives 3.29958 < 3.3, float, audited); this downgrades flag (c) S102. Needs outside expert review.
+
+Parity attempt: none this run (parity share paused until the 14 Dec review)
+
+Explored: none this run (this week's two exploration slots were used in S87 and S101)
+
+Did not work or is blocked:
+- W
+- o
+- l
+- f
+- r
+- a
+- m
+-  
+- c
+- o
+- n
+- n
+- e
+- c
+- t
+- o
+- r
+-  
+- a
+- n
+- d
+-  
+- m
+- a
+- t
+- h
+- b
+- o
+- x
+-  
+- s
+- k
+- i
+- l
+- l
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- v
+- a
+- i
+- l
+- a
+- b
+- l
+- e
+-  
+- (
+- f
+- r
+- e
+- s
+- h
+- -
+- c
+- o
+- n
+- t
+- e
+- x
+- t
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+- s
+-  
+- u
+- s
+- e
+- d
+- )
+- .
+-  
+- A
+-  
+- w
+- o
+- r
+- k
+- e
+- r
+-  
+- r
+- e
+- s
+- t
+- a
+- r
+- t
+-  
+- k
+- i
+- l
+- l
+- e
+- d
+-  
+- t
+- h
+- e
+-  
+- f
+- i
+- r
+- s
+- t
+-  
+- s
+- e
+- a
+- r
+- c
+- h
+- e
+- s
+-  
+- a
+- n
+- d
+-  
+- t
+- h
+- e
+-  
+- l
+- i
+- t
+- e
+- r
+- a
+- t
+- u
+- r
+- e
+-  
+- h
+- e
+- l
+- p
+- e
+- r
+- '
+- s
+-  
+- l
+- a
+- s
+- t
+-  
+- c
+- o
+- m
+- p
+- u
+- t
+- a
+- t
+- i
+- o
+- n
+- ,
+-  
+- s
+- o
+-  
+- t
+- h
+- e
+- y
+-  
+- w
+- e
+- r
+- e
+-  
+- r
+- e
+- r
+- u
+- n
+- .
+-  
+- T
+- h
+- e
+-  
+- g
+- a
+- p
+- -
+- f
+- r
+- e
+- e
+-  
+- j
+- o
+- i
+- n
+- t
+-  
+- s
+- e
+- a
+- r
+- c
+- h
+-  
+- (
+- t
+- a
+- u
+- 2
+-  
+- =
+-  
+- 1
+- /
+- 5
+-  
+- w
+- i
+- t
+- h
+-  
+- W
+- u
+-  
+- i
+- n
+-  
+- t
+- h
+- e
+-  
+- o
+- b
+- j
+- e
+- c
+- t
+- i
+- v
+- e
+- )
+-  
+- f
+- o
+- u
+- n
+- d
+-  
+- n
+- o
+-  
+- i
+- m
+- p
+- r
+- o
+- v
+- e
+- m
+- e
+- n
+- t
+-  
+- a
+- t
+-  
+- s
+- t
+- e
+- p
+-  
+- 0
+- .
+- 0
+- 0
+- 2
+-  
+- a
+- n
+- d
+-  
+- w
+- a
+- s
+-  
+- s
+- u
+- p
+- e
+- r
+- s
+- e
+- d
+- e
+- d
+- .
+-  
+- N
+- o
+-  
+- i
+- n
+- t
+- e
+- r
+- v
+- a
+- l
+-  
+- c
+- e
+- r
+- t
+- i
+- f
+- i
+- c
+- a
+- t
+- e
+-  
+- o
+- f
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- p
+- a
+- i
+- r
+- e
+- d
+-  
+- 2
+- 0
+- 2
+- 1
+-  
+- p
+- o
+- i
+- n
+- t
+- .
+-  
+- B
+- F
+- I
+-  
+- 1
+- 9
+- 8
+- 6
+-  
+- s
+- t
+- i
+- l
+- l
+-  
+- n
+- o
+- t
+-  
+- a
+- c
+- c
+- e
+- s
+- s
+- i
+- b
+- l
+- e
+- .
+
+Next: 14 Dec weekly review: judge the F8 line (interval-certify the repaired 2021 point? the same repair plus re-tune at theta = 0 / 7/32? a small-results note?), and the paused parity share.
+
 ## 2026-12-12 - Session 103 (7:34 PM CT paper run of 12 Dec, started on time 01:34 UTC 13 Dec; no wait, no other run active): Paper run: the theta = 0 gap-free twin upper-bound re-tune interval-certified, C in [3.19364791, 3.19366288] (audited; flag update); records, log merge and site
 
 - I
@@ -18621,644 +22247,31 @@ Did not work or is blocked:
 
 Next: Paper run of 8 Dec: records for S90-S91, log merge of Sessions 67-69, site; main-paper bump only if the mathematics changed (D+ is model-problem material: at most one sentence). 11:34 AM run: no parity item (paused); candidates: regress chore or the twin upper-bound scoping follow-up only if the review adopts it; news in the next 3:34 AM run.
 
-## 2026-12-07 - Session 89 (7:34 PM CT paper run of 7 Dec, started on time 01:34 UTC 8 Dec; no wait, no other run active): Paper run: main paper v0.59 (claimed bound now 176 in the paper); decoupling inequality (D) proved for a model class (audited); twin Chen re-tune closed as inconclusive
+## 2026-12-07 - Daily summary of Sessions 87-89 (7 Dec; full entries in log/archive-2026-12-07.json): Paper run: main paper v0.59 (claimed bound now 176 in the paper); decoupling inequality (D) proved for a model class (audited); twin Chen re-tune closed as inconclusive; Research run: Song-Yue 176 radial ceiling (6556 x V; the 176 check stops and goes to an expert); Chen twin re-tune run 1 (control reproduced, inconclusive); Research run: weekly review (parity cadence changed to a fixed queue); P4 at τ proved (elementary); Song-Yue 176 §7 margin map; Sato-Tate exploration dead end; news
 
-- M
-- a
-- i
-- n
--  
-- p
-- a
-- p
-- e
-- r
--  
-- v
-- 0
-- .
-- 5
-- 9
--  
-- (
-- 3
-- 6
--  
-- p
-- p
-- .
-- )
-- :
--  
-- t
-- h
-- e
--  
-- s
-- m
-- a
-- l
-- l
-- e
-- s
-- t
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- b
-- o
-- u
-- n
-- d
--  
-- i
-- s
--  
-- n
-- o
-- w
--  
-- 1
-- 7
-- 6
--  
-- (
-- S
-- o
-- n
-- g
-- -
-- Y
-- u
-- e
--  
-- a
-- r
-- X
-- i
-- v
-- :
-- 2
-- 6
-- 1
-- 2
-- .
-- 0
-- 3
-- 6
-- 9
-- 3
-- v
-- 1
-- ,
--  
-- C
-- l
-- a
-- i
-- m
-- e
-- d
-- ,
--  
-- r
-- e
-- l
-- a
-- t
-- i
-- v
-- e
--  
-- m
-- a
-- r
-- g
-- i
-- n
--  
-- a
-- b
-- o
-- u
-- t
--  
-- 6
-- e
-- -
-- 8
-- )
--  
-- i
-- n
--  
-- t
-- h
-- e
--  
-- a
-- b
-- s
-- t
-- r
-- a
-- c
-- t
-- ,
--  
-- t
-- a
-- b
-- l
-- e
--  
-- a
-- n
-- d
--  
-- t
-- h
-- r
-- e
-- e
--  
-- n
-- u
-- m
-- b
-- e
-- r
-- s
-- ,
--  
-- w
-- i
-- t
-- h
--  
-- o
-- u
-- r
--  
-- s
-- p
-- o
-- t
--  
-- c
-- h
-- e
-- c
-- k
-- s
--  
-- s
-- t
-- a
-- t
-- e
-- d
-- ;
--  
-- t
-- h
-- e
--  
-- p
-- a
-- r
-- i
-- t
-- y
--  
-- a
-- t
-- t
-- e
-- m
-- p
-- t
-- s
--  
-- o
-- f
--  
-- 3
-- 0
--  
-- N
-- o
-- v
--  
-- -
--  
-- 8
--  
-- D
-- e
-- c
--  
-- a
-- r
-- e
--  
-- f
-- o
-- l
-- d
-- e
-- d
--  
-- i
-- n
-- t
-- o
--  
-- o
-- n
-- e
--  
-- p
-- a
-- r
-- a
-- g
-- r
-- a
-- p
-- h
-- .
--  
-- R
-- e
-- c
-- o
-- r
-- d
-- s
-- :
--  
-- s
-- t
-- a
-- t
-- u
-- s
-- .
-- j
-- s
-- o
-- n
--  
-- (
-- S
-- 8
-- 7
-- -
-- S
-- 8
-- 9
--  
-- r
-- e
-- s
-- u
-- l
-- t
-- s
--  
-- a
-- n
-- d
--  
-- i
-- d
-- e
-- a
-- s
-- )
-- ,
--  
-- R
-- E
-- A
-- D
-- M
-- E
-- ,
--  
-- c
-- o
-- n
-- n
-- e
-- c
-- t
-- i
-- o
-- n
-- s
-- .
-- m
-- d
-- ,
--  
-- l
-- o
-- g
--  
-- m
-- e
-- r
-- g
-- e
--  
-- o
-- f
--  
-- S
-- e
-- s
-- s
-- i
-- o
-- n
-- s
--  
-- 6
-- 0
-- -
-- 6
-- 6
--  
-- i
-- n
-- t
-- o
--  
-- d
-- a
-- i
-- l
-- y
--  
-- s
-- u
-- m
-- m
-- a
-- r
-- i
-- e
-- s
-- ,
--  
-- S
-- T
-- A
-- T
-- E
-- .
-- m
-- d
--  
-- c
-- u
-- t
--  
-- f
-- r
-- o
-- m
--  
-- 1
-- 1
-- 8
--  
-- K
-- B
--  
-- t
-- o
--  
-- a
-- b
-- o
-- u
-- t
--  
-- 1
-- 1
--  
-- K
-- B
--  
-- (
-- o
-- l
-- d
--  
-- b
-- l
-- o
-- c
-- k
-- s
--  
-- i
-- n
--  
-- l
-- o
-- g
-- /
-- s
-- t
-- a
-- t
-- e
-- -
-- a
-- r
-- c
-- h
-- i
-- v
-- e
-- .
-- m
-- d
-- )
-- ,
--  
-- s
-- i
-- t
-- e
--  
-- r
-- e
-- b
-- u
-- i
-- l
-- t
-- .
--  
-- B
-- o
-- u
-- n
-- d
-- s
--  
-- u
-- n
-- c
-- h
-- a
-- n
-- g
-- e
-- d
-- :
--  
-- e
-- s
-- t
-- a
-- b
-- l
-- i
-- s
-- h
-- e
-- d
--  
-- 2
-- 4
-- 6
-- ;
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- 1
-- 7
-- 6
--  
-- (
-- p
-- r
-- e
-- p
-- r
-- i
-- n
-- t
-- ,
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
-- )
-- ;
--  
-- p
-- r
-- o
-- j
-- e
-- c
-- t
--  
-- 2
-- 3
-- 6
--  
-- c
-- o
-- n
-- d
-- i
-- t
-- i
-- o
-- n
-- a
-- l
--  
-- (
-- i
-- t
-- s
--  
-- a
-- n
-- a
-- l
-- y
-- t
-- i
-- c
--  
-- i
-- n
-- p
-- u
-- t
-- s
--  
-- a
-- r
-- e
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
--  
-- b
-- y
--  
-- u
-- s
-- )
-- .
+- Session 89: Paper run: main paper v0.59 (claimed bound now 176 in the paper); decoupling inequality (D) proved for a model class (audited); twin Chen re-tune closed as inconclusive
+- Session 88: Research run: Song-Yue 176 radial ceiling (6556 x V; the 176 check stops and goes to an expert); Chen twin re-tune run 1 (control reproduced, inconclusive)
+- Session 87: Research run: weekly review (parity cadence changed to a fixed queue); P4 at τ proved (elementary); Song-Yue 176 §7 margin map; Sato-Tate exploration dead end; news
 
-Parity attempt: (1) Twin Chen re-tune, run 2 of 2 (helper; script 16 PASS + 2 control FAIL, re-run identical): inconclusive, control failed (our Goldbach L = 5.20224 against WZS's 5.20025515); item closed after its time box. (2) Decoupling inequality (D) (helper; script 33 PASS, re-run identical; main-session independent check of Lemma T at N = 1e6): proved given card P's P4 (b)-(d), elementary, possibly folklore; fresh-context audit: holds with repairs, 0 errors, 3 gaps, 2 overstatements, 3 slips (applied). Every M = (polynomial in n, sigma, phi at n and n+2) + b tau(n) + c tau(n+2) that is <= 0 off the twins has non-positive sum for large x. A model problem; twins untouched.
+Flag for Jerry: Session 88: Updated flag (f) Song-Yue 176: radial ceiling computed (0.1065 = 6556 x V); our check stops; still Claimed, needs outside expert review. | Session 87: Updated flag (f) on Song-Yue 176: §7 margin map, no arithmetic slip on the Theorem 4.1 path; still Claimed, needs outside expert review.
 
-Explored: none this run (one exploration slot left for 7-13 Dec)
+Parity attempt: Session 89: (1) Twin Chen re-tune, run 2 of 2 (helper; script 16 PASS + 2 control FAIL, re-run identical): inconclusive, control failed (our Goldbach L = 5.20224 against WZS's 5.20025515); item closed after its time box. (2) Decoupling inequality (D) (helper; script 33 PASS, re-run identical; main-session independent check of Lemma T at N = 1e6): proved given card P's P4 (b)-(d), elementary, possibly folklore; fresh-context audit: holds with repairs, 0 errors, 3 gaps, 2 overstatements, 3 slips (applied). Every M = (polynomial in n, sigma, phi at n and n+2) + b tau(n) + c tau(n+2) that is <= 0 off the twins has non-positive sum for large x. A model problem; twins untouched. | Session 88: Queue item 1, run 1 of 2: Chen twin re-tune (notes/parity-attempts/2026-12-07-chen-twin-retune.md; helper; script 34 PASS, re-run identical; main session checked F(4.5) and f(5.5) against closed forms): inconclusive. Our own engine reproduces R. Li's printed twin components (Claimed) to <= 1e-4; Li's twin levels are preprints, the refereed record is probably Cai 2008's 1.13 (secondhand), and a re-tune needs a redesign of WZS's classes (both twin balance points exceed sigma = 29/125). Heuristic transfer 1.054 Pi. Chen's theorem, not twins. | Session 87: Queue item 2, P4 at τ (notes/parity-attempts/2026-12-07-p4-at-tau.md): proved, elementary, possibly folklore. Minorants M = (polynomial in n of degree <= k) + bτ(n) + cτ(n+2) that are <= 0 at every non-twin have Σ_{n<=x} M <= 0 for x >= N0(k) (k = 0: every N >= 9, sharp), by an L1 / LP-duality averaging lemma and mod-4 divisor-sum tests; no parity-sensitive input. Script 34 PASS; fresh-context audit 0 errors, 0 gaps (3 overstatements, 3 slips fixed); main-session independent check of S(N) to 10^6 and the exact k = 1 hull certificate at 10^6. First unresolved: decoupling inequality (D) for the mixed σ, φ, τ class (Open). Twins untouched.
+
+Explored: Session 89: none this run (one exploration slot left for 7-13 Dec) | Session 88: none this run (this week's second exploration slot is kept for an active question) | Session 87: Sato-Tate angles of elliptic curves (11a1, 37a1, 5077a1; CM control 32a2) at twin primes up to 10^8 (code/explore/sato_tate_twins.py, about 9 min): dead end. All 24 non-CM correlation statistics within 2.8 standard errors of 0 (largest z = -2.73, Bonferroni p ~ 0.15); the CM control matches the prediction exactly.
 
 Did not work or is blocked:
+- S
+- e
+- s
+- s
+- i
+- o
+- n
+-  
+- 8
+- 9
+- :
+-  
 - W
 - o
 - l
@@ -19513,93 +22526,8 @@ Did not work or is blocked:
 - e
 - d
 - .
-
-Next: Research runs of 8 Dec: one bounded run on card D's first unresolved implication (products of tau with the sigma/phi class, and tau(n)tau(n+2)); if it ends located or inconclusive, pause the parity share until the 14 Dec review and prepare proposals for it; news search in the 3:34 AM run.
-
-## 2026-12-07 - Session 88 (11:34 AM CT research run of 7 Dec, started on time 17:34 UTC; no wait, no other run active): Research run: Song-Yue 176 radial ceiling (6556 x V; the 176 check stops and goes to an expert); Chen twin re-tune run 1 (control reproduced, inconclusive)
-
-- F
-- o
-- r
 -  
-- t
-- h
-- e
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- 1
-- 7
-- 6
--  
-- (
-- S
-- o
-- n
-- g
-- -
-- Y
-- u
-- e
--  
-- a
-- r
-- X
-- i
-- v
-- :
-- 2
-- 6
-- 1
-- 2
-- .
-- 0
-- 3
-- 6
-- 9
-- 3
-- v
-- 1
-- )
-- ,
--  
-- t
-- h
-- e
--  
-- e
-- x
-- a
-- c
-- t
--  
-- 2
-- ^
-- -
-- 2
-- 5
-- 6
--  
-- c
-- o
-- n
-- t
-- r
-- a
-- c
-- t
-- i
-- o
-- n
--  
-- o
-- f
+- |
 -  
 - S
 - e
@@ -19610,761 +22538,9 @@ Next: Research runs of 8 Dec: one bounded run on card D's first unresolved impli
 - n
 -  
 - 8
-- 0
--  
-- w
-- a
-- s
--  
-- r
-- e
-- -
-- r
-- u
-- n
--  
-- w
-- i
-- t
-- h
--  
-- o
-- n
-- e
--  
-- e
-- x
-- t
-- r
-- a
--  
-- b
-- r
-- e
-- a
-- k
-- p
-- o
-- i
-- n
-- t
--  
-- a
-- n
-- d
--  
-- r
-- e
-- s
-- t
-- r
-- i
-- c
-- t
-- e
-- d
--  
-- t
-- o
--  
-- r
-- a
-- d
-- i
-- a
-- l
--  
-- r
-- a
-- n
-- g
-- e
-- s
--  
-- (
-- c
-- o
-- d
-- e
-- /
-- n
-- e
-- w
-- s
-- /
-- s
-- y
-- 1
-- 7
-- 6
-- _
-- r
-- a
-- d
-- i
-- a
-- l
-- _
-- c
-- e
-- i
-- l
-- i
-- n
-- g
-- .
-- p
-- y
-- ,
--  
-- 1
-- 2
--  
-- P
-- A
-- S
-- S
-- ;
--  
-- t
-- o
-- t
-- a
-- l
--  
-- a
-- g
-- a
-- i
-- n
--  
-- r
-- e
-- p
-- r
-- o
-- d
-- u
-- c
-- e
-- s
--  
-- t
-- h
-- e
-- i
-- r
--  
-- L
--  
-- t
-- o
--  
-- 2
-- e
-- -
-- 1
-- 9
-- )
-- .
--  
-- T
-- h
-- e
-- i
-- r
--  
-- L
-- e
-- m
-- m
-- a
--  
-- 7
-- .
-- 4
--  
-- r
-- a
-- d
-- i
-- a
-- l
--  
-- c
-- e
-- i
-- l
-- i
-- n
-- g
-- ,
--  
-- w
-- h
-- i
-- c
-- h
--  
-- t
-- h
-- e
--  
-- p
-- a
-- p
-- e
-- r
--  
-- d
-- o
-- e
-- s
--  
-- n
-- o
-- t
--  
-- p
-- r
-- i
-- n
-- t
-- ,
--  
-- i
-- s
--  
-- 0
-- .
-- 1
-- 0
-- 6
-- 4
-- 7
--  
-- o
-- f
--  
-- t
-- h
-- e
--  
-- n
-- o
-- r
-- m
-- ,
--  
-- 6
-- 5
-- 5
-- 6
--  
-- t
-- i
-- m
-- e
-- s
--  
-- t
-- h
-- e
-- i
-- r
--  
-- V
--  
-- =
--  
-- 1
-- .
-- 6
-- 2
-- e
-- -
-- 5
-- ;
--  
-- t
-- h
-- e
--  
-- L
-- e
-- m
-- m
-- a
--  
-- 7
-- .
-- 3
--  
-- p
-- i
-- e
-- c
-- e
--  
-- m
-- a
-- s
-- s
-- e
-- s
--  
-- a
-- r
-- e
--  
-- 0
-- .
-- 0
 - 8
-- 0
-- 0
--  
-- (
-- G
-- 1
-- )
--  
-- a
-- n
-- d
--  
-- 0
-- .
-- 0
-- 2
-- 6
-- 5
--  
-- (
-- G
-- 2
-- )
-- ,
--  
-- a
-- n
-- d
--  
-- t
-- h
-- e
--  
-- p
-- r
-- i
-- n
-- t
-- e
-- d
--  
-- r
-- o
-- w
-- s
--  
-- a
-- r
-- e
--  
-- c
-- o
-- n
-- s
-- i
-- s
-- t
-- e
-- n
-- t
--  
-- w
-- i
-- t
-- h
--  
-- t
-- h
-- e
-- m
-- .
--  
-- S
-- o
--  
-- t
-- h
-- e
-- i
-- r
--  
-- m
-- a
-- r
-- g
-- i
-- n
--  
-- r
-- e
-- s
-- t
-- s
--  
-- e
-- n
-- t
-- i
-- r
-- e
-- l
-- y
--  
-- o
-- n
--  
-- t
-- h
-- e
--  
-- L
-- e
-- m
-- m
-- a
--  
-- 7
-- .
-- 2
--  
-- o
-- f
-- f
-- e
-- n
-- d
-- e
-- r
--  
-- c
-- o
-- v
-- e
-- r
-- ,
--  
-- w
-- h
-- i
-- c
-- h
--  
-- n
-- e
-- e
-- d
-- s
--  
-- m
-- a
-- r
-- k
-- e
-- d
-- -
-- k
-- e
-- r
-- n
-- e
-- l
--  
-- i
-- n
-- t
-- e
-- g
-- r
-- a
-- l
-- s
--  
-- w
-- e
--  
-- d
-- i
-- d
--  
-- n
-- o
-- t
--  
-- b
-- u
-- i
-- l
-- d
-- ;
--  
-- p
-- e
-- r
--  
-- t
-- h
-- e
--  
-- w
-- e
-- e
-- k
-- l
-- y
--  
-- r
-- e
-- v
-- i
-- e
-- w
--  
-- t
-- h
-- e
--  
-- p
-- r
-- o
-- j
-- e
-- c
-- t
-- '
-- s
--  
-- 1
-- 7
-- 6
--  
-- c
-- h
-- e
-- c
-- k
--  
-- s
-- t
-- o
-- p
-- s
--  
-- h
-- e
-- r
-- e
--  
-- a
-- n
-- d
--  
-- i
-- s
--  
-- h
-- a
-- n
-- d
-- e
-- d
--  
-- t
-- o
--  
-- a
-- n
--  
-- e
-- x
-- p
-- e
-- r
-- t
--  
-- (
-- f
-- l
-- a
-- g
--  
-- (
-- f
-- )
--  
-- u
-- p
-- d
-- a
-- t
-- e
-- d
-- )
-- .
--  
-- B
-- o
-- u
-- n
-- d
-- s
--  
-- u
-- n
-- c
-- h
-- a
-- n
-- g
-- e
-- d
 - :
 -  
-- e
-- s
-- t
-- a
-- b
-- l
-- i
-- s
-- h
-- e
-- d
--  
-- 2
-- 4
-- 6
-- ;
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- 1
-- 7
-- 6
--  
-- (
-- p
-- r
-- e
-- p
-- r
-- i
-- n
-- t
-- ,
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
-- )
-- ;
--  
-- p
-- r
-- o
-- j
-- e
-- c
-- t
--  
-- 2
-- 3
-- 6
--  
-- c
-- o
-- n
-- d
-- i
-- t
-- i
-- o
-- n
-- a
-- l
--  
-- (
-- i
-- t
-- s
--  
-- a
-- n
-- a
-- l
-- y
-- t
-- i
-- c
--  
-- i
-- n
-- p
-- u
-- t
-- s
--  
-- a
-- r
-- e
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
--  
-- b
-- y
--  
-- u
-- s
-- )
-- .
-
-Flag for Jerry: Updated flag (f) Song-Yue 176: radial ceiling computed (0.1065 = 6556 x V); our check stops; still Claimed, needs outside expert review.
-
-Parity attempt: Queue item 1, run 1 of 2: Chen twin re-tune (notes/parity-attempts/2026-12-07-chen-twin-retune.md; helper; script 34 PASS, re-run identical; main session checked F(4.5) and f(5.5) against closed forms): inconclusive. Our own engine reproduces R. Li's printed twin components (Claimed) to <= 1e-4; Li's twin levels are preprints, the refereed record is probably Cai 2008's 1.13 (secondhand), and a re-tune needs a redesign of WZS's classes (both twin balance points exceed sigma = 29/125). Heuristic transfer 1.054 Pi. Chen's theorem, not twins.
-
-Explored: none this run (this week's second exploration slot is kept for an active question)
-
-Did not work or is blocked:
 - W
 - o
 - l
@@ -20612,919 +22788,21 @@ Did not work or is blocked:
 - e
 - d
 - .
-
-Next: Next research run: queue item 1 run 2 (decide inputs: refereed BV+BFI vs preprint levels as conditional; open Cai 2008; redesign WZS classes for the twin balance point); if it ends 'located', the stop rule pauses the parity share (item 2 already proved). Tonight's paper run: overhead cut (STATE.md to ~20 KB), main-paper bump, records for S87-S88.
-
-## 2026-12-07 - Session 87 (3:34 AM CT research run of 7 Dec, started on time 09:34 UTC; no wait, no other run active; weekly review run): Research run: weekly review (parity cadence changed to a fixed queue); P4 at τ proved (elementary); Song-Yue 176 §7 margin map; Sato-Tate exploration dead end; news
-
-- W
-- e
-- e
-- k
-- l
-- y
 -  
-- r
-- e
-- v
-- i
-- e
-- w
+- |
 -  
-- w
-- r
-- i
-- t
-- t
-- e
-- n
--  
-- b
-- y
--  
-- a
--  
-- f
-- r
-- e
-- s
-- h
-- -
-- c
-- o
-- n
-- t
-- e
-- x
-- t
--  
-- h
-- e
-- l
-- p
-- e
-- r
--  
-- (
-- n
-- o
-- t
-- e
-- s
-- /
-- r
-- e
-- v
-- i
-- e
-- w
-- s
-- /
-- 2
-- 0
-- 2
-- 6
-- -
-- 1
-- 2
-- -
-- 0
-- 7
-- .
-- m
-- d
-- )
-- :
--  
-- t
-- h
-- e
--  
-- '
-- o
-- n
-- e
--  
-- n
-- e
-- w
--  
-- m
-- e
-- c
-- h
-- a
-- n
-- i
-- s
-- m
--  
-- p
-- e
-- r
--  
-- r
-- u
-- n
-- '
--  
-- p
-- a
-- r
-- i
-- t
-- y
--  
-- c
-- a
-- d
-- e
-- n
-- c
-- e
--  
-- s
-- t
-- o
-- p
-- s
--  
-- (
-- c
-- a
-- r
-- d
-- s
--  
-- G
-- -
-- T
-- ,
--  
-- 1
-- 4
--  
-- i
-- n
--  
-- a
--  
-- r
-- o
-- w
-- ,
--  
-- a
-- l
-- l
--  
-- l
-- o
-- c
-- a
-- t
-- e
-- d
-- )
--  
-- a
-- n
-- d
--  
-- i
-- s
--  
-- r
-- e
-- p
-- l
-- a
-- c
-- e
-- d
--  
-- b
-- y
--  
-- a
--  
-- f
-- i
-- x
-- e
-- d
--  
-- q
-- u
-- e
-- u
-- e
--  
-- w
-- i
-- t
-- h
--  
-- a
--  
-- s
-- t
-- o
-- p
--  
-- r
-- u
-- l
-- e
-- ;
--  
-- 1
-- 7
-- 6
--  
-- c
-- h
-- e
-- c
-- k
--  
-- c
-- a
-- p
-- p
-- e
-- d
--  
-- a
-- t
--  
-- 2
--  
-- r
-- u
-- n
-- s
-- ;
--  
-- o
-- v
-- e
-- r
-- h
-- e
-- a
-- d
--  
-- t
-- o
--  
-- b
-- e
--  
-- c
-- u
-- t
--  
-- i
-- n
--  
-- t
-- o
-- n
-- i
-- g
-- h
-- t
-- '
-- s
--  
-- p
-- a
-- p
-- e
-- r
--  
-- r
-- u
-- n
-- .
--  
-- F
-- o
-- r
--  
-- t
-- h
-- e
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- 1
-- 7
-- 6
--  
-- (
 - S
+- e
+- s
+- s
+- i
 - o
 - n
-- g
-- -
-- Y
-- u
-- e
 -  
-- a
-- r
-- X
-- i
-- v
-- :
-- 2
-- 6
-- 1
-- 2
-- .
-- 0
-- 3
-- 6
-- 9
-- 3
-- v
-- 1
-- )
-- ,
--  
-- a
--  
-- h
-- e
-- l
-- p
-- e
-- r
--  
-- m
-- a
-- p
-- p
-- e
-- d
--  
-- w
-- h
-- e
-- r
-- e
--  
-- t
-- h
-- e
--  
-- 6
-- e
-- -
 - 8
--  
-- m
-- a
-- r
-- g
-- i
-- n
--  
-- l
-- i
-- v
-- e
-- s
--  
-- i
-- n
--  
-- S
-- e
-- c
-- t
-- i
-- o
-- n
--  
 - 7
--  
-- (
-- n
-- o
-- t
-- e
-- s
-- /
-- s
-- y
-- 1
-- 7
-- 6
-- -
-- m
-- a
-- r
-- g
-- i
-- n
-- -
-- m
-- a
-- p
-- .
-- m
-- d
-- ;
--  
-- s
-- c
-- r
-- i
-- p
-- t
--  
-- 9
-- 0
--  
-- P
-- A
-- S
-- S
-- )
-- ;
--  
-- t
-- h
-- e
--  
-- m
-- a
-- i
-- n
--  
-- s
-- e
-- s
-- s
-- i
-- o
-- n
--  
-- r
-- e
-- -
-- a
-- d
-- d
-- e
-- d
--  
-- t
-- h
-- e
--  
-- f
-- i
-- v
-- e
--  
-- p
-- r
-- i
-- n
-- t
-- e
-- d
--  
-- L
-- e
-- m
-- m
-- a
--  
-- 4
-- .
-- 2
--  
-- r
-- o
-- w
-- s
--  
-- f
-- r
-- o
-- m
--  
-- t
-- h
-- e
--  
-- P
-- D
-- F
--  
-- (
-- l
-- e
-- a
-- s
-- t
--  
-- r
-- a
-- t
-- i
-- o
--  
-- -
--  
-- 1
--  
-- =
--  
-- 5
-- .
-- 9
-- 3
-- 5
-- 7
-- e
-- -
-- 8
-- )
--  
-- a
-- n
-- d
--  
-- c
-- o
-- n
-- f
-- i
-- r
-- m
-- e
-- d
--  
-- t
-- h
-- a
-- t
--  
-- t
-- h
-- e
--  
-- b
-- i
-- n
-- d
-- i
-- n
-- g
--  
-- r
-- o
-- w
--  
-- i
-- s
--  
-- l
-- a
-- r
-- g
-- e
-- l
-- y
--  
-- a
--  
-- b
-- i
-- n
-- n
-- i
-- n
-- g
--  
-- a
-- r
-- t
-- i
-- f
-- a
-- c
-- t
--  
-- (
-- s
-- l
-- a
-- c
-- k
--  
-- 1
-- .
-- 0
-- 7
-- e
-- -
-- 6
--  
-- a
-- t
--  
-- t
-- h
-- e
--  
-- t
-- r
-- u
-- e
--  
-- e
-- n
-- d
-- p
-- o
-- i
-- n
-- t
-- )
-- ;
--  
-- o
-- n
-- e
--  
-- h
-- a
-- r
-- m
-- l
-- e
-- s
-- s
--  
-- s
-- t
-- a
-- l
-- e
--  
-- c
-- r
-- o
-- s
-- s
-- -
-- r
-- e
-- f
-- e
-- r
-- e
-- n
-- c
-- e
--  
-- f
-- o
-- u
-- n
-- d
--  
-- (
-- v
-- -
-- b
-- a
-- r
--  
-- c
-- i
-- t
-- e
-- d
--  
-- a
-- s
--  
-- 1
-- 1
-- .
-- 6
--  
-- x
--  
-- V
-- )
-- .
--  
-- N
-- e
-- w
-- s
 - :
 -  
-- n
-- o
-- t
-- h
-- i
-- n
-- g
--  
-- n
-- e
-- w
--  
-- (
-- L
-- W
-- W
--  
-- v
-- 2
-- ,
--  
-- S
-- o
-- n
-- g
-- -
-- Y
-- u
-- e
--  
-- v
-- 1
-- )
-- .
--  
-- B
-- o
-- u
-- n
-- d
-- s
--  
-- u
-- n
-- c
-- h
-- a
-- n
-- g
-- e
-- d
-- :
--  
-- e
-- s
-- t
-- a
-- b
-- l
-- i
-- s
-- h
-- e
-- d
--  
-- 2
-- 4
-- 6
-- ;
--  
-- c
-- l
-- a
-- i
-- m
-- e
-- d
--  
-- 1
-- 7
-- 6
--  
-- (
-- p
-- r
-- e
-- p
-- r
-- i
-- n
-- t
-- ,
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
-- )
-- ;
--  
-- p
-- r
-- o
-- j
-- e
-- c
-- t
--  
-- 2
-- 3
-- 6
--  
-- c
-- o
-- n
-- d
-- i
-- t
-- i
-- o
-- n
-- a
-- l
--  
-- (
-- i
-- t
-- s
--  
-- a
-- n
-- a
-- l
-- y
-- t
-- i
-- c
--  
-- i
-- n
-- p
-- u
-- t
-- s
--  
-- a
-- r
-- e
--  
-- n
-- o
-- t
--  
-- v
-- e
-- r
-- i
-- f
-- i
-- e
-- d
--  
-- b
-- y
--  
-- u
-- s
-- )
-- .
-
-Flag for Jerry: Updated flag (f) on Song-Yue 176: §7 margin map, no arithmetic slip on the Theorem 4.1 path; still Claimed, needs outside expert review.
-
-Parity attempt: Queue item 2, P4 at τ (notes/parity-attempts/2026-12-07-p4-at-tau.md): proved, elementary, possibly folklore. Minorants M = (polynomial in n of degree <= k) + bτ(n) + cτ(n+2) that are <= 0 at every non-twin have Σ_{n<=x} M <= 0 for x >= N0(k) (k = 0: every N >= 9, sharp), by an L1 / LP-duality averaging lemma and mod-4 divisor-sum tests; no parity-sensitive input. Script 34 PASS; fresh-context audit 0 errors, 0 gaps (3 overstatements, 3 slips fixed); main-session independent check of S(N) to 10^6 and the exact k = 1 hull certificate at 10^6. First unresolved: decoupling inequality (D) for the mixed σ, φ, τ class (Open). Twins untouched.
-
-Explored: Sato-Tate angles of elliptic curves (11a1, 37a1, 5077a1; CM control 32a2) at twin primes up to 10^8 (code/explore/sato_tate_twins.py, about 9 min): dead end. All 24 non-CM correlation statistics within 2.8 standard errors of 0 (largest z = -2.73, Bonferroni p ~ 0.15); the CM control matches the prediction exactly.
-
-Did not work or is blocked:
 - W
 - o
 - l
@@ -21770,7 +23048,7 @@ Did not work or is blocked:
 - )
 - .
 
-Next: Next research run: 176 part (a), one Lemma 7.2 V row (needs a marked-kernel extension of the S80 contraction code; 1-2 runs, then stop and hand to an expert); parity queue item 1 (card M twin re-tune with our own code, 2 runs). Tonight's paper run: cut overhead (STATE.md to ~20 KB), records for S87, fold cards G-T and P4-at-τ into the main paper's related results.
+Next: Research runs of 8 Dec: one bounded run on card D's first unresolved implication (products of tau with the sigma/phi class, and tau(n)tau(n+2)); if it ends located or inconclusive, pause the parity share until the 14 Dec review and prepare proposals for it; news search in the 3:34 AM run.
 
 ## 2026-12-06 - Daily summary of Sessions 84-86 (6 Dec; full entries in log/archive-2026-12-06.json): Paper run: parity route card T (signs of λ(p+2), a model problem) located, conditional density 0.374 from Lü-Wang-Wu; records and site for Sessions 82-86; Research run: parity route card S (model-theoretic transfer from F_q[T] to Z) located; Research run: parity route card R (rough twin pairs, Kloosterman-fraction level beyond x) located; exploration (twin-prime races in residue classes) dead end; news: nothing new
 
