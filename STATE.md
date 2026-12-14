@@ -5,7 +5,20 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
-## POSITION (after Session 106, 7:34 PM CT paper run of Sun 13 Dec, started on time 01:34 UTC 14 Dec; no wait): PHASE B
+## POSITION (after Session 107, 3:34 AM CT research run of Mon 14 Dec, started on time 09:34 UTC; no wait): PHASE B
+- S107: WEEKLY REVIEW notes/reviews/2026-12-14.md (sections 1-7 by a fresh-context helper; §8 coordinator decisions,
+  including the 168 claim and the F8 pre-check outcome). NEWS notes/news-2026-12-14.md: Song-Yue claim H_1 <= 168
+  (hexagon:2612.01611v1, 13 Dec; 300 pp.; flag (f)); scoping notes/sy168-scoping.md (tuple admissible, k = 37, diameter
+  168, two programs code/check168/; printed arithmetic of Lemma 3.703 exact; imports SY26b (176) and OpenAI 186 lemmas;
+  relative margin ~1.8e-5); Allahyar-Yianni conditional 180 (news only). F8 PRE-CHECK papers/twin-upper-f8/outline.md:
+  no author erratum; PRIOR WORK Ibarra zenodo:24545780 §9.2 (window in G5 for 2023/Pascadi, repaired by switching,
+  claims 3.18703) and Henriksson zenodo:24217434 (gap-free tau2 = mu = 0.2, claims 3.18895); flags (c), (a)/(b)
+  downgraded; our new part is the refereed-2021 window + Maynard I repair + certified 3.29958. PARITY P1 DONE:
+  notes/parity-attempts/2026-12-14-wang-reach-check.md (conditional; agreement).
+- RECORDS FOR THE PAPER RUN: claimed number -> 168 (Hexagon; 176 arXiv beneath), README table and small results;
+  status.json S107; flag (c) consolidation (review §6); cadence question to Jerry in flags-for-jerry.md.
+
+## POSITION (older)
 - S106 (paper run): S104 follow-up 0a(ii) DONE: at theta = 0 the F8 repair + re-tune (tau2, mu moved only) gives at best
   C = 3.1935688 (tau2 = mu = 0.2012; float), only 8.7e-5 below the certified gap-free 3.1936554 -> negligible; not certified
   (notes/twin-upper-f8-repair-theta0-s106.md; code/explore/f8_repair_theta0_s106.py; runs/s106/). Records: status.json
@@ -113,7 +126,22 @@ log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review)
   merges Sessions 82-83 (5 Dec) into log/archive-2026-12-05.json).
 - Tools: Wolfram connector and mathbox skills NOT available in S86-S90 (fresh-context helpers used instead).
 
-## Next steps (in order; set by the 7 Dec review, section 8; updated S101, S104)
+## Next steps (in order; set by the 14 Dec review §6 and §8, Session 107)
+A. Paper run 14 Dec: records (168, flags), main paper v0.61 (twin-upper Related-results item with certified values,
+   F8 + repair, citing Ibarra and Henriksson as prior work; one sentence closing the model-problem line); F8 note
+   papers/twin-upper-f8/ v0.1 as a SHORT draft (<= 6 pp., from outline.md), NOT on the site until Jerry decides about
+   contacting the authors; STATE.md <= 20 KB (resume commands -> code/twinupper/README.md); flag (c) consolidated;
+   connections.md twin-upper line; cadence question for Jerry.
+B. Next research run: parity P2 (method limit of the twin upper-bound sieve; folklore search in Opera de Cribro first;
+   at most 2 runs; success: a stated class with a proved, certified C_min >= 3.0; no-go: only the trivial floor ~2).
+   Stop rule: if P2 ends located/no-go, the parity share pauses until an outside input appears.
+C. Closed: all twin-upper numerical optimisation (no theta = 7/32 certificate, no six-parameter search); the model-problem
+   line. 168: data consistency only (done); no reproduction. 176, 186, H_m, k = 50, rung 182, toolkit: closed/paused.
+D. Exploration: at most 2 this week (14-20 Dec); none used yet.
+E. regress_all.py: one full run in the week of 21-28 Dec (python3.13).
+(Older next-steps list below is superseded.)
+
+## Next steps (superseded, before S107)
 0a. S104 follow-ups for the review: (ii) DONE S106 (theta = 0 gain only 8.7e-5, float; gap-free point suffices); (i) DONE S105 (C in [3.29957545, 3.29957831]); was: an interval certificate of the repaired 2021 point (needs 2021 versions of the
    certifiers, or text-substituted 2023 ones adapted to the 2021 level function; the repair integral is 2-d and easy in
    arb); (ii) the same Maynard-I repair + tau2 re-tune inside the 2023/theta = 0 drivers (mu/tau2 slightly above 1/5;

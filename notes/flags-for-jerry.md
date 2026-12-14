@@ -1,5 +1,45 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-14 (update, Session 107) — (c) and (a)/(b) DOWNGRADED: prior work found on the F8 window and on lower twin upper-bound constants
+- **What changed.** The F8 pre-check (papers/twin-upper-f8/outline.md, "Findings of the pre-check") found two
+  unrefereed Zenodo preprints, both dated before our S102 finding:
+  - K. Ibarra, "Four Sieve Bounds for Goldbach Representations and Twin Primes", zenodo:24545780 (26 Nov 2026,
+    CC BY 4.0). Its §9.2 "A pair range requiring switching" (read in the source by the main session) names the range
+    t + 2u ≥ D(t) in G₅ (for twins t* = 1/5 ≤ t ≤ τ₂), notes that "t + 4u ≥ 1" rules out the factorisations, and
+    repairs it by switching, at Pascadi's θ = 0 setting. It claims π₂(x) ≤ 3.18703 Π₂(x) (Thm D).
+  - A. Henriksson, zenodo:24217434 (14 Nov 2026, labelled AI-generated draft per the helper): the gap-free route
+    τ₂ = µ = 0.2 with an explicit t + 2u check, baseline 3.196717, claim 3.18895; it also reports the I₁₆..I₂₁
+    notebook slip (helper's reading; not opened by the main session).
+- **Effect.**
+  - Flag (c) S102: the window in the 2023 / Pascadi setting was identified before us (Ibarra). Neither preprint states
+    the window lemma or discusses Lichtman's refereed 2021 G₅ (helper's reading), so the 2021 part and its certified
+    repair (C ∈ [3.29957545, 3.29957831]) remain our own contribution, now with prior partial credit to cite.
+  - Flags (a)/(b) S101/S103: our certified θ = 0 re-tune 3.19365 is ABOVE both claimed constants (3.18703, 3.18895),
+    so it is not even a possible improvement over the claimed literature. Downgraded to "certified recomputation of a
+    re-tuned point"; no expert review needed for novelty.
+- **Not checked.** Ibarra's and Henriksson's computations and repairs (Claimed). Lichtman 2022 / Runbo Li
+  arXiv:2611.29075v2 (Claimed) do not cover the window above level 11/21 enough to matter (helper; costs in scratchpad).
+- **Files.** papers/twin-upper-f8/outline.md, notes/sources-needed.md (Maynard I Memoir AMS 403; BFI 1986 still blocked).
+
+## 2026-12-14 (new, Session 107) — (f) claimed breakthrough by others: Song–Yue claim H₁ ≤ 168 (Hexagon preprint)
+- **What it is.** Zhao Song, Song Yue, "Bounded Gaps Between Primes: An Upper Bound of 168", hexagon:2612.01611v1
+  (https://hexagonmath.org/2612.01611v1; deposited 13 Dec 2026, dated 11 Dec; 300 pp.; CC BY 4.0; not on arXiv).
+  It claims H₁ ≤ 168 (Thm 3.704) via a Maynard-type score P > 1.000017986 for an admissible 37-tuple of diameter 168.
+- **Why it matters.** It would lower the claimed record from 176 (their arXiv:2612.03693v1) to 168. Established stays
+  246; the project's 236 (conditional) is unchanged.
+- **Evidence label.** Claimed (unrefereed; AI-assisted per its disclosure: Gemini, Grok; Lean "assistance" mentioned,
+  no artefact located).
+- **Checked (Session 107, main session).** The 37-tuple is admissible with diameter 168 (two independent programs,
+  code/check168/admissible_a.py and admissible_b.c); every printed missed residue r_p is free; the two printed
+  arithmetic lines of Lemma 3.703 and the part (c) bound hold exactly (code/check168/arith.out).
+- **Not checked.** Everything analytic (about 290 pages), all tables, the score inputs. It imports by citation many
+  lemmas of the unverified 176 preprint (25 citations, incl. its Lemmas 8.25-8.30) and of OpenAI's 186 (7 citations),
+  so it is at most as secure as those. Relative margin about 1.8e-5.
+- **Needs outside expert review.** Most likely status for now: an unverified claim resting on unverified claims.
+- **Files.** notes/sy168-scoping.md, notes/news-2026-12-14.md, code/check168/.
+- **Also recorded** (news, no flag): Allahyar-Yianni, conditional H₁ ≤ 180 (hexagon:2612.00427v2), assuming four
+  analytic hypotheses including the Type III estimate used for 182.
+
 ## 2026-12-13 (update, Session 105) — (c) the repaired 2021 point is now interval-certified: C ∈ [3.29957545, 3.29957831] < 3.3
 - **What changed.**
   - Session 104's repaired, re-tuned point is (ρ, ρ′, τ₁, τ₂, τ₃) = (0.27095, 0.12513, 0.16488, 0.2032, 0.24139).

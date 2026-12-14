@@ -84,7 +84,7 @@ spot-checked by the main session:
 - the Type II step via μ(ah) = (−1)^K μ(h);
 - Cauchy–Schwarz in h discards μ;
 - the ranges 1/10 < a_i < 1/5;
-- the mechanism needs K large and fixed, so it is void at roughness x^η, consistent with our K = 0 remark and the minimal-K card (K > 1123 honest constants, 4401 as printed).
+- the mechanism needs K large and fixed, so it is void at roughness x^η, consistent with our K = 0 remark and the minimal-K card (K ≥ 1123 honest constants, 4401 as printed).
 
 **Differences** (no contradiction):
 - Wang omits the coprimality condition (a,h) = 1. Our Session 49 audit added it.

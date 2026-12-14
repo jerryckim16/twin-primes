@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-14",
+  "slot": "Session 107 (3:34 AM CT research run of Mon 14 Dec, started on time 09:34 UTC; no wait, no other run active)",
+  "title": "Research run: weekly review; new claimed 168 (Hexagon) scoped, tuple admissible; F8 pre-check finds prior work (Ibarra, Henriksson); parity P1 agrees with Wang",
+  "did": "Weekly review written (notes/reviews/2026-12-14.md): stop the twin upper-bound optimisation, close the model-problem line, restart parity with a 2-item queue, write a short F8 note. News: Song-Yue claim H_1 <= 168 (hexagon:2612.01611v1, 13 Dec, 300 pp.); two programs confirm their 37-tuple is admissible with diameter 168 and two printed arithmetic lines hold exactly; nothing analytic checked, and it imports the unverified 176 and 186 inputs. F8 pre-check: no erratum by Lichtman or Pascadi, but Ibarra (zenodo:24545780, 26 Nov) already names and repairs the G5 window in the 2023/Pascadi setting and claims 3.18703, and Henriksson (zenodo:24217434) claims 3.18895; our 3.19365 re-tune is therefore above claimed values. Bounds: established 246; claimed 168 (Hexagon preprint; 176 on arXiv), neither verified; project 236 conditional (analytic inputs not verified by us). The twin prime conjecture is open.",
+  "parity": "P1 (Wang Rem. 6.17 reach check): conditional; Wang's c < 1/5 and c < 1/4 (roughness of p+2) agree with LWW (2.12) and the p. 45 count against (4.115); first unresolved: Wang's rough-insertion claim for the Type I sums. Two slips in our notes fixed (K >= 1123/1323).",
+  "explored": "none this run",
+  "failed": "Wolfram connector and mathbox skills not available (fresh-context helpers used; P1 card not audited since it proves or refutes nothing). BFI 1986 (Project Euclid bot page), the Maynard I Memoir (AMS 403) and Google Scholar (403) not accessible. The 168 PDF was read only in about 10 of 300 pages.",
+  "next": "Paper run (14 Dec evening): records (claimed 168, flags), main paper v0.61, short F8 note draft citing Ibarra/Henriksson (off the site), STATE.md <= 20 KB. Next research run: parity P2 (method limit of the upper-bound sieve), with its folklore search first.",
+  "flag": "(f) new: Song-Yue claim H_1 <= 168 (Hexagon preprint); only tuple admissibility and transcription checked; needs outside expert review. (c), (a)/(b) downgraded: prior work by Ibarra and Henriksson on the F8 window and lower claimed constants."
+ },
+ {
   "date": "2026-12-13",
   "slot": "Session 106 (7:34 PM CT paper run of Sun 13 Dec, started on time 01:34 UTC 14 Dec; no wait, no other run active)",
   "title": "Paper run: the F8 repair + re-tune at theta = 0 gains only 8.7e-5 (float); records, log merge and site",
