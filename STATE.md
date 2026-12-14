@@ -5,6 +5,15 @@ Each session works on the claude/... branch its system instructions name (create
 pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase A notes, old resume commands):
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
+## POSITION (after Session 108, 11:34 AM CT research run of Mon 14 Dec, started on time 17:34 UTC; no wait): PHASE B
+- S108: PARITY P2 DONE, located / no-go: notes/parity-attempts/2026-12-14-p2-twin-upper-method-limit.md. Prior work:
+  Ford-Maynard arXiv:2407.14368 (C^+(gamma,theta,nu), LP duality) is the method-limit theory for Type I/II inputs;
+  Lichtman's/Pascadi's gains come from inputs outside it (well-factorable Type I above 1/2; Chen switching, a
+  pair-sequence input); in FM terms the inputs reduce to (1/2,0,0); only the parity floor C >= 2 is provable.
+  Open for an expert: Q1 C^+(1/2,0,0) in [2,4]; Q2 the extended class. STOP RULE TRIGGERED: parity share PAUSED until
+  an external input (new paper or claim) appears; do not refill the queue by surveying mechanisms.
+  Opera de Cribro blocked (403; sources-needed). No exploration used (0 of 2 this week).
+
 ## POSITION (after Session 107, 3:34 AM CT research run of Mon 14 Dec, started on time 09:34 UTC; no wait): PHASE B
 - S107: WEEKLY REVIEW notes/reviews/2026-12-14.md (sections 1-7 by a fresh-context helper; §8 coordinator decisions,
   including the 168 claim and the F8 pre-check outcome). NEWS notes/news-2026-12-14.md: Song-Yue claim H_1 <= 168
@@ -132,7 +141,7 @@ A. Paper run 14 Dec: records (168, flags), main paper v0.61 (twin-upper Related-
    papers/twin-upper-f8/ v0.1 as a SHORT draft (<= 6 pp., from outline.md), NOT on the site until Jerry decides about
    contacting the authors; STATE.md <= 20 KB (resume commands -> code/twinupper/README.md); flag (c) consolidated;
    connections.md twin-upper line; cadence question for Jerry.
-B. Next research run: parity P2 (method limit of the twin upper-bound sieve; folklore search in Opera de Cribro first;
+B. DONE S108 (located / no-go; parity share now PAUSED by the stop rule). Was: parity P2 (method limit of the twin upper-bound sieve; folklore search in Opera de Cribro first;
    at most 2 runs; success: a stated class with a proved, certified C_min >= 3.0; no-go: only the trivial floor ~2).
    Stop rule: if P2 ends located/no-go, the parity share pauses until an outside input appears.
 C. Closed: all twin-upper numerical optimisation (no theta = 7/32 certificate, no six-parameter search); the model-problem
