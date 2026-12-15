@@ -6,7 +6,14 @@ pull request and merges it (squash). Older handoff blocks (Sessions 7-88, Phase 
 log/state-archive.md (moved there by Session 89, as decided by the 7 Dec review).
 
 
-%%S109POS%%
+## POSITION (after Session 109, 7:34 PM CT paper run of Mon 14 Dec, started on time 01:34 UTC 15 Dec; no wait): PHASE B
+- S109 (paper run): main paper v0.61 (claimed 168; twin-upper item rewritten; model-problem line closed); F8 draft note
+  papers/twin-upper-f8/main.tex v0.1 (6 pp.; PDF not committed; NOT in the papers/README.md table, so not on the site);
+  outline #10 output stored (runs/s109/), #10 and #16 confirmed by an independent second program
+  (code/explore/indep_f8_costs_s109.py; #16 shares the sum-of-I input). Records: status.json, README, flags
+  (questions for Jerry; (c) consolidated), connections.md, log merge S90-92, STATE.md cut (archive: log/state-archive.md).
+- Open questions from the F8 helper (minor, for any later F8 edit): the Ibarra credit wording (he notes t + 4u >= 1 rules
+  out factorisations); literature-s104 used the K-only cost 1.525e-3 vs the whole strip 2.0117e-3 (note uses the strip).
 
 ## POSITION (after Session 108, 11:34 AM CT research run of Mon 14 Dec, started on time 17:34 UTC; no wait): PHASE B
 - S108: PARITY P2 DONE, located / no-go: notes/parity-attempts/2026-12-14-p2-twin-upper-method-limit.md. Prior work:
