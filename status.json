@@ -1,15 +1,15 @@
 {
- "version": "0.60",
- "updated": "2026-12-14",
- "session_count": 106,
+ "version": "0.61",
+ "updated": "2026-12-15",
+ "session_count": 109,
  "bounds": {
   "target": 2,
   "sieve_limit_geh": 6,
-  "claimed": 176,
+  "claimed": 168,
   "established": 246,
   "project": 236,
   "project_note": "236 is conditional: rests on the equidistribution theorem of Song-Yue (IACR ePrint 2026/1893, Theorem 4.18, used through their Theorem 4.33; Kintali's route: Stadlmann's estimates as amended in Kintali's preprint), which this project has NOT verified; 240 is conditional on Stadlmann's equidistribution estimates (arXiv:2608.31126), also NOT verified; 246 is reproduced unconditionally (given Bombieri-Vinogradov). Song-Yue (Remark 4.23) point out a possible missing hypothesis in the proof of Stadlmann's Lemma 5 (the step reads as they say in arXiv v1; repair not checked). An AI audit inside this project (notes/audit-sy236-thm418/, one auditor per section, not expert review) found Song-Yue's Theorem 4.18 to follow from the cited literature after one local repair (eq. (49), inherited from Polymath8a Lemma 6.25); this does not change the conditional status of 236.",
-  "claimed_note": "176 claimed by Song-Yue, arXiv:2612.03693v1 (2 Dec 2026, k = 38, relative margin ~6e-8); Claimed, not verified by us (only the 38-tuple, the Thm 4.1 arithmetic and Lemma 6.3 spot-checked, the printed coefficients parsed, and eq. (66) reproduced from them to about 18.7 digits: data consistency only); needs outside expert review (flag of 3 Dec). Previously claimed: 182 (GPT-6 Astra / R. Sharifi), 186 (OpenAI)."
+  "claimed_note": "168 claimed by Song-Yue, 'Bounded Gaps Between Primes: An Upper Bound of 168', Hexagon preprint hexagon:2612.01611v1 (13 Dec 2026, k = 37, relative margin ~1.8e-5, not on arXiv); Claimed, not verified by us (only the 37-tuple's admissibility and diameter, by two programs, and two printed arithmetic lines of its Lemma 3.703 checked: data consistency only); it imports many lemmas of the unverified 176 and 186 preprints; needs outside expert review (flag of 14 Dec). It builds on their 176, arXiv:2612.03693v1 (2 Dec 2026, k = 38, relative margin ~6e-8; data consistency checks only: 38-tuple, Thm 4.1 arithmetic, Lemma 6.3, eq. (66) reproduced to about 18.7 digits). Previously claimed: 182 (GPT-6 Astra / R. Sharifi), 186 (OpenAI)."
  },
  "results": [
   {
@@ -891,6 +891,16 @@
    "label": "Proved here (elementary; possibly folklore; given card P's P4 (b)-(d)) + Computed",
    "text": "Session 89 decoupling inequality (D) (model problem): for every k there is N_0(k) such that E|Z| >= 2 rho |E_T Z| for every M = Q + b tau(n) + c tau(n+2), Q in U_k (polynomials in n, sigma, phi at n and n+2); hence every such M that is <= 0 at all non-twins has non-positive sum for x >= N_0(k). Mechanism: the test 1_{q|n} - 1/q for one fixed large prime q sees tau(n) at (log N)/q but the sigma/phi part only at O(1/q^2). Fresh-context audit: holds with repairs, 0 errors. First unresolved: products of tau with the sigma/phi class. Twins untouched.",
    "where": "notes/parity-attempts/2026-12-08-decoupling-D.md (+ -audit.md); code/parity/decoupling_D_check.py (33 PASS)"
+  },
+  {
+   "label": "Proved here (possibly folklore) + Computed (interval, arb; conditional on unverified Literature inputs)",
+   "text": "Sessions 102-105 (written up in S109): F8, a probable well-factorability gap in Lichtman's refereed twin upper-bound proof (ANT 19 (2025); G5 2-d term, t in (1/5, 0.20867]): a window lemma shows no admissible factorisation exists there at any level. Repair via Maynard I (arXiv:2006.06572, Thm 1.1, level 11/21) and a re-tune: C in [3.29957545, 3.29957831] < 3.3 (audited). Prior work credited: Ibarra zenodo:24545780 (2023/Pascadi setting, switching) and Henriksson zenodo:24217434 (gap-free). Upper bounds only; needs outside expert review.",
+   "where": "papers/twin-upper-f8/ (v0.1 draft, not on the site); notes/twin-upper-f8-*.md; code/twinupper/ (README.md); runs/s105/cert/"
+  },
+  {
+   "label": "Literature + located (no-go)",
+   "text": "Session 108 parity P2: the method limit of the twin upper-bound sieve. Ford-Maynard (arXiv:2407.14368v1) give the theory of optimal constants for Type I/II inputs; the inputs that give 3.3 and 3.203 (well-factorable levels above 1/2, Chen switching) lie outside their basic class; only the parity floor C >= 2 is provable by us. Parity share paused by the stop rule.",
+   "where": "notes/parity-attempts/2026-12-14-p2-twin-upper-method-limit.md"
   }
  ],
  "ideas": [
@@ -1695,8 +1705,20 @@
   {
    "idea": "Certified reproduction of the twin-prime upper-bound constant (Lichtman 3.29956; 2023 preprint 3.2290; Pascadi 3.203) (Sessions 90-99)",
    "origin": "own",
+   "status": "works",
+   "note": "Complete and closed (14 Dec review). Certified: Lichtman 2023 C in [3.2290484, 3.2290611] (stated 3.2290), Pascadi theta = 0 C in [3.2026645, 3.2026765] (3.203 holds); refereed 2021 slips cancel (about 3.29943). F8 gap and Maynard-I repair: C in [3.29957545, 3.29957831] < 3.3. The theta = 0 re-tune (3.19365) is above claims by Ibarra and Henriksson, so not an improvement. Written up as draft note papers/twin-upper-f8/ v0.1 (off the site)."
+  },
+  {
+   "idea": "Method limit of the twin upper-bound sieve inside Ford-Maynard's framework (parity P2, Session 108)",
+   "origin": "own",
+   "status": "ruled out",
+   "note": "Located/no-go: the inputs that matter are outside the class; only the trivial floor C >= 2 is provable; stop rule paused the parity share."
+  },
+  {
+   "idea": "Model-problem line (minorant classes P(n) + b tau(n) + c tau(n+2), sigma/phi, tau(n)tau(n+2))",
+   "origin": "own",
    "status": "partial",
-   "note": "Two float programs found two cancelling slips in the refereed 3.29956 (theorem holds); the 2023 preprint's (7.13) is fully interval-certified by its own method, C in [3.2290484, 3.2290611] (stated 3.2290); Pascadi's theta = 0 variant fully interval-certified, C in [3.2026645, 3.2026765] (stated 3.203 holds; printed 3.20254 excluded). Both computations complete; the 14 Dec review decides between a short write-up and closing the line."
+   "note": "Closed by the 14 Dec review (not refuted): Theorem A, D and D+ hold (proved, audited) but only remove candidate minorant classes for density reasons; they say nothing about twins; variable coefficients left open."
   }
  ],
  "phase": "B",
@@ -1726,6 +1748,6 @@
    "summary": "Frozen v1.3 (29 Nov 2026). v1.2 (28 Nov 2026, 7 pp.): the Lean-checked finite steps of Maynard's reduction (skeleton, S1 expansion/CRT/bad pairs/diagonalisation, the finite expansion of S2 down to one prime count per pair, and now Maynard's change of variables lambda -> y^(m) with the diagonalisation of the unrestricted S2 main-term form, using phi([a,b])phi((a,b)) = phi(a)phi(b) for all a, b and g = mu*phi multiplicative on squarefree arguments; and the exact part of Maynard's Lemma 5.3) and a precise list of what stays a hypothesis (S1/S2 asymptotics via BV, error sizes, the coprimality restriction (s_{i,j} terms), the error term of Maynard's Lemma 5.3, M_50 > 4, finite glue). Audited. Not a formalisation of bounded gaps; nothing about twin primes. v1.3 (29 Nov): the exact Moebius removal of the coprimality restriction in the S2 main term (MaynardS2Coprime.lean; main term plus the s_{i,j} != 1 terms, every R, k); the bound (5.25) on those terms is not formalised."
   }
  ],
- "last_review": "2026-12-07",
+ "last_review": "2026-12-14",
  "phase_note": "Phase B since Session 17 (15 Nov 2026): rung 186 finished in the sense of the plan (main terms and loss bound L+ re-evaluated by two programs, L+ by two programs for the 17 components carrying 99.95% of the decisive group O_{5/2}; the rest by one program, with large margin slack). 186 is NOT adopted (majorisation lemmas, restoration step and analytic inputs unchecked). Rung 182 continues inside Phase B's bound share. Session 32: parity paper frozen as v1.0 (24 pp.) after a five-lane internal referee pass."
 }

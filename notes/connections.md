@@ -190,7 +190,10 @@ The twin prime conjecture is open. Nothing below is a step that is known to lead
   a one-point slice of the split form x^2 - y^2, Type I for d | n(n+2) is elementary anyway, and in Z x Z the twin target
   is parity-even. This route does not help; the multiplicative-large-sieve argument GS cite is unpublished. Distance to
   twins: unchanged.
-- Twin-prime upper-bound constant (Sessions 90-95; notes/twin-upper-lichtman-pilot.md): a verification of Lichtman's
-  pi_2(x) <= 3.29956 Pi_2(x) (two float programs; four-prime terms interval-certified) and of his 2023 preprint's 3.2290
-  (method gives about 3.22905; all three-dimensional G-terms interval-certified, 2D terms float). Upper bounds are not blocked by
-  parity, but an upper bound says nothing about whether twins are infinite. Distance to twins: unchanged.
+- Twin-prime upper-bound constant (Sessions 90-108; notes/twin-upper-lichtman-pilot.md, notes/twin-upper-f8-*.md; draft
+  papers/twin-upper-f8/ v0.1, off the site): certified recomputations of Lichtman 2023 (C in [3.2290484, 3.2290611]) and
+  Pascadi theta = 0 (C in [3.2026645, 3.2026765]); a probable well-factorability gap (F8) in Lichtman's refereed 2021 proof
+  and a repair via Maynard I (C in [3.29957545, 3.29957831] < 3.3, interval, conditional on unverified inputs); prior work
+  by Ibarra and Henriksson. Line closed for optimisation (14 Dec review). The method limit (S108, Ford-Maynard) only gives
+  the parity floor C >= 2. Upper bounds are not blocked by parity, but an upper bound says nothing about whether twins
+  are infinite. Distance to twins: unchanged.

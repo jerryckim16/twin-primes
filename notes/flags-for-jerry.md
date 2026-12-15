@@ -1,5 +1,42 @@
 # Flags for Jerry (newest first; entries are updated, never deleted)
 
+## 2026-12-15 (Session 109) — QUESTIONS FOR JERRY: (1) contact Lichtman and Pascadi before the F8 note goes public? (2) paper-run cadence
+- **(1) F8 note.** A short draft, papers/twin-upper-f8/ v0.1 (15 Dec), is written and committed but NOT on the website.
+  The 14 Dec review recommends contacting Lichtman and Pascadi (privately, by Jerry) before it is made public. Until
+  Jerry answers, the draft stays off the site and is changed only for corrections. Nothing has been sent to anyone.
+- **(2) Cadence.** The 14 Dec review (§6) found that only 3 of the last 7 daily paper runs changed a paper. It
+  proposes three paper runs a week (Mon, Wed, Sat evening runs), with the other evening runs doing research and the
+  light records only. The daily rule stands until Jerry answers.
+- **(3) Sources.** BFI 1986 (Acta Math. 156), the Maynard I Memoir text (AMS 403) and Opera de Cribro (AMS 403) are
+  blocked for us (notes/sources-needed.md).
+
+## 2026-12-15 (consolidated, Session 109) — (c) the twin upper-bound line in one entry (supersedes the reading of the (c) entries of 8-14 Dec below, which are kept unchanged as history)
+- **What it is.** A verification of the published constants C in π₂(x) ≤ (C + o(1)) Π₂(x) (twin primes, UPPER bounds
+  only; nothing here bears on whether there are infinitely many twins; the twin prime conjecture is open).
+- **Recomputations** (Computed, interval/arb, each audited by a fresh-context helper):
+  - Lichtman 2021 (refereed, ANT 19 (2025)), stated 3.29956: two numerical slips that pull in opposite directions;
+    corrected about 3.29943 (float G's; the I-terms in arb). The theorem stands.
+  - Lichtman 2023 preprint (arXiv:2309.08522v1), stated 3.2290: the printed computation gives C ∈ [3.2290484,
+    3.2290611], so 3.2290 is not quite reached (Henriksson reports the same I-block slip; Claimed).
+  - Pascadi θ = 0 (arXiv:2505.00653v2), stated 3.203: C ∈ [3.2026645, 3.2026765]; 3.203 holds, printed 3.20254 is
+    excluded; his G₁ is off by ≥ 5.7e-4 (cause not located).
+- **F8 (probable gap).** Lichtman's remainder bounds assume a well-factorable modulus but are applied to two primes just
+  above x^{1/5} (refereed 2021: G₅ 2-d term, t ∈ (1/5, 0.20867]; also 2023 and Pascadi). A window lemma (Proved here)
+  shows no admissible factorisation exists there at any level. One auditor: real gap in the proofs as written; the
+  authors may have an unwritten argument.
+- **Repair** (Proved here, modulo Literature: Maynard I, arXiv:2006.06572, Thm 1.1, level 11/21): repaired and
+  re-tuned 2021 constant C ∈ [3.29957545, 3.29957831] < 3.3 (interval, audited). So the refereed headline 3.3 appears
+  to survive, given its unverified analytic inputs.
+- **Prior work.** Ibarra (zenodo:24545780, 26 Nov) had already named and repaired the range in the 2023/Pascadi setting
+  (claims 3.18703); Henriksson (zenodo:24217434, 14 Nov) uses the gap-free τ₂ = µ = 0.2 (claims 3.18895). Our
+  certified θ = 0 re-tune 3.19365 is above both: a recomputation, not an improvement (former flags (a)/(b) closed).
+- **Not checked.** The analytic inputs of all three papers; Ibarra's and Henriksson's computations; BFI 1986 (blocked);
+  the Maynard I Memoir text. Several numbers are single-program (outline.md "Untraceable or weak items").
+- **Status.** Numerical optimisation CLOSED (review of 14 Dec). Main paper v0.61 Related results summarises it; the
+  draft note papers/twin-upper-f8/ v0.1 holds the details. **Needs outside expert review.**
+- **Files.** notes/twin-upper-lichtman-pilot.md, notes/twin-upper-f8-*.md, papers/twin-upper-f8/, code/twinupper/
+  (README.md has the resume commands).
+
 ## 2026-12-14 (update, Session 107) — (c) and (a)/(b) DOWNGRADED: prior work found on the F8 window and on lower twin upper-bound constants
 - **What changed.** The F8 pre-check (papers/twin-upper-f8/outline.md, "Findings of the pre-check") found two
   unrefereed Zenodo preprints, both dated before our S102 finding:
