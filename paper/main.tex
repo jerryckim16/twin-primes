@@ -21,7 +21,7 @@
 \title[Toward the twin prime conjecture]{Toward the twin prime conjecture: certificates, limits of the sieve, and a working programme}
 \author{Jerry Kim}
 \thanks{Prepared with the assistance of Claude (Anthropic). The computations, certificates and Lean sources accompany this paper.}
-\date{Version 0.60, 8 December 2026}
+\date{Version 0.61, 15 December 2026}
 
 \begin{document}
 
@@ -30,7 +30,7 @@ This is a living working paper. It does \emph{not} prove the twin prime
 conjecture, and it does not improve the best known bound on small gaps between
 primes. It records three things. First, the state of the problem, keeping three
 numbers apart: the established bound $H_1\le246$ (Polymath8b), the smallest
-claimed bound $176$ (a December 2026 preprint), and what this project reproduces for
+claimed bound $168$ (a December 2026 preprint, building on a claimed $176$), and what this project reproduces for
 itself: $246$ unconditionally, and $240$ and $236$ conditionally on analytic
 inputs we have not verified. Second, what we have checked independently: the
 combinatorial half in Lean~4, and the variational step of the 2026 claims
@@ -81,6 +81,7 @@ $7\times10^7$ & $3.5\times10^6$ & Zhang \cite{Zha14} & \lbl{Literature}\\
 186 & 40 & OpenAI \cite{OAI26} & \lbl{Claimed}$^{\S}$\\
 182 & 39 & GPT-6 Astra, prompted by Sharifi \cite{Sha26} & \lbl{Claimed}\\
 176 & 38 & Song--Yue \cite{SY26b} & \lbl{Claimed}$^{\P}$\\
+168 & 37 & Song--Yue \cite{SY26c} & \lbl{Claimed}$^{\|}$\\
 \midrule
 12 & 5 & Maynard, assuming EH \cite{May15} & \lbl{Literature}\\
 6 & 3 & Polymath8b, assuming GEH \cite{Pol14b} & \lbl{Literature}\\
@@ -91,7 +92,8 @@ $7\times10^7$ & $3.5\times10^6$ & Zhang \cite{Zha14} & \lbl{Literature}\\
 $^{\dagger}$ Its variational step is reproduced here (Corollary~\ref{cor:240}); its reduction \cite[Prop.~1]{Sta26} and its equidistribution input are not verified by us. Song and Yue \cite[Remark~4.23]{SY26} point out a possible missing hypothesis in the proof of \cite[Lemma~5]{Sta26} (a Type~IIa lemma applied after swapping the factors); they say it is not a counterexample to the conclusion. We read the cited step in the arXiv text (v1): in the range $\gamma\in(\frac12,\frac12+2\omega+\varepsilon]$ the proof of \cite[Lemma~5]{Sta26} applies \cite[Lemma~3]{Sta26} with the factors swapped, Lemma~3 needs its shorter factor to be Siegel--Walfisz, and neither Lemma~5 nor case~(I) of \cite[Definition~9]{Sta26} assumes this of $\alpha$. So the step reads as they say. Whether the coefficient sequences that actually occur satisfy the missing hypothesis, which would repair the step, we have not checked (Remark~\ref{rem:sta-lemma5}).
 $^{\ddagger}$ Both $236$ preprints use the same support (``D182''): $k=48$ is read from \cite{Kin26,SY26}. Its variational step is reproduced here (Corollary~\ref{cor:236}); its reduction \cite[Thm.~4.33, \S\S4.12--4.14]{SY26} and its equidistribution input \cite[Thm.~4.18]{SY26} are not verified by us. An AI audit inside this project of the proof of \cite[Theorem~4.18]{SY26} found one repairable mis-statement (eq.~(49), inherited from \cite[Lemma~6.25]{PM8a}) and no gap (Remark~\ref{rem:sy-audit}); this is not expert review.
 $^{\S}$ Its two main terms $I_H$, $J_{\lambda,H}$ are recomputed here and lie inside its published enclosures (Proposition~\ref{prop:oai186-main}); the raw bounds of its loss components, re-evaluated for all but $1.2\cdot10^{-6}$ of the loss, are at most the published ones (after Proposition~\ref{prop:oai186-main}); the six lemmas of its companion saying that the forms majorise the true losses are each verified as stated by two independent programs (Remark~\ref{rem:186-status}); its Lemma~2.2 (the Dickman enclosures) is proved here and checked by one program; its restoration step and the analytic inputs are not checked.
-$^{\P}$ We checked only the admissible $38$-tuple, the exact arithmetic of \cite[Theorem~4.1, Lemma~4.2]{SY26b} (least ratio $1+5.94\cdot10^{-8}$), the proof of its Lemma~6.3, and its eq.~(66), recomputed from its printed coefficients to about $18.7$ digits (data consistency only). The relative margin is about $6\cdot10^{-8}$; the losses, the five-prime minorant and the finite-field inputs are not checked (notes: \texttt{notes/}\allowbreak\texttt{sy176-*.md}).}
+$^{\P}$ We checked only the admissible $38$-tuple, the exact arithmetic of \cite[Theorem~4.1, Lemma~4.2]{SY26b} (least ratio $1+5.94\cdot10^{-8}$), the proof of its Lemma~6.3, and its eq.~(66), recomputed from its printed coefficients to about $18.7$ digits (data consistency only). The relative margin is about $6\cdot10^{-8}$; the losses, the five-prime minorant and the finite-field inputs are not checked (notes: \texttt{notes/}\allowbreak\texttt{sy176-*.md}).
+$^{\|}$ We checked only that its $37$-tuple is admissible with diameter $168$ (two independent programs) and two printed arithmetic lines of \cite[Lemma~3.703]{SY26c}, exactly. Everything analytic is unchecked; it imports many lemmas of \cite{SY26b} and \cite{OAI26}, which are themselves unverified; its relative margin is about $1.8\cdot10^{-5}$ (notes: \texttt{notes/}\allowbreak\texttt{sy168-scoping.md}).}
 
 The bound $246$ stood from 2014 until the last days of August 2026. It has been
 formalised in Lean~4, assuming only the Bombieri--Vinogradov theorem
@@ -123,12 +125,15 @@ claims $\DHL[38,2]$ and hence $176$ \cite{SY26b}, with a hereditary Maynard weig
 minorant and finite-field Fourier bounds. Its final positivity margin is about $6\cdot10^{-8}$
 relative. Our spot checks (table note $^{\P}$) found no error; most of the argument is unchecked,
 and it needs outside expert review.
+\item \emph{168.} A 300-page preprint of the same authors (Hexagon hexagon:2612.01611v1, 13 December 2026, not on
+arXiv) claims $H_1\le168$ with an admissible $37$-tuple \cite{SY26c}. It builds on the unverified $176$ and $186$
+preprints. We checked data consistency only (table note $^{\|}$); it needs outside expert review.
 \end{itemize}
 
 We therefore keep three numbers apart throughout:
 \begin{itemize}
 \item \emph{established}: $246$;
-\item \emph{claimed}: $176$ (\cite{SY26b}; before 2 December, $182$);
+\item \emph{claimed}: $168$ (\cite{SY26c}, a Hexagon preprint building on the arXiv preprint \cite{SY26b} claiming $176$; before 2 December, $182$);
 \item \emph{reproduced by this project}: $246$ unconditionally; $240$,
 conditionally on the reduction \cite[Prop.~1]{Sta26} and the equidistribution
 estimates of \cite{Sta26}, which we have not verified (Corollary~\ref{cor:240});
@@ -2236,15 +2241,36 @@ that is $\le0$ off the twins has non-positive sum for large $x$, and the same ho
 polynomials in $\sigma$ and $\varphi$ at $n$ and $n+2$ are added (given an earlier route card; audited). Such classes
 cannot give a positive lower bound for twins, for density reasons alone. The same holds with a term
 $d\,\tau(n)\tau(n+2)$ added (\lbl{Proved here}, audited); with variable coefficients the question is open. On the way we found a sign misprint in
-Harcos's thesis (Theorem~1.3).
-\item \emph{The upper-bound constant for twins} (verification pilot, 8--9 December; notes:
-\texttt{notes/}\allowbreak\texttt{twin-upper-lichtman-pilot.md}). The parity barrier does not block upper bounds.
-Two independent floating-point programs recompute Lichtman's constant $3.29956$ (\cite{Li25}, Section~6.2) and find two
-numerical slips that pull in opposite directions; the corrected value is about $3.29943$, so the theorem stands
-(\lbl{Computed}, not interval-certified). One printed term, $I_{18}=2.69\cdot10^{-4}$, is too small: an
-interval-arithmetic enclosure gives $[4.658,4.719]\cdot10^{-4}$ for the true term (\lbl{Computed}, arb; audited).
-For the preprint constant $3.2290$ (arXiv:2309.08522v1) the corrected terms alone give about $3.22910$ with its printed $G_n$.
-This is a check, not a record, and it \emph{needs outside expert review}.
+Harcos's thesis (Theorem~1.3). The weekly review of 14 December closed this model-problem line: it removes candidate
+classes for density reasons only and says nothing about twins.
+\item \emph{The upper-bound constant for twins} (notes: \texttt{notes/}\allowbreak\texttt{twin-upper-lichtman-pilot.md};
+draft note \texttt{papers/}\allowbreak\texttt{twin-upper-f8/}, version~0.1, not on the website). The parity barrier does not
+block upper bounds $\pi_2(x)\le(C+o(1))\Pi_2(x)$, and nothing in this item bears on whether there are infinitely many twins.
+\begin{itemize}
+\item \emph{Recomputations} (\lbl{Computed}; every input an arb interval unless said otherwise; audited by fresh-context
+helpers). Lichtman's refereed $3.29956$ (\cite{Li25}, Section~6.2): two float programs find two slips that pull in opposite
+directions (corrected value about $3.29943$; the theorem stands; one printed term $I_{18}$ is too small, the true term
+lies in $[4.658,4.719]\cdot10^{-4}$). His preprint constant $3.2290$ (arXiv:2309.08522v1): the printed computation gives
+$C\in[3.2290484,3.2290611]$, so $3.2290$ is not quite reached. Pascadi's $\theta=0$ constant (arXiv:2505.00653v2):
+$C\in[3.2026645,3.2026765]$, so $3.203$ holds and the printed $3.20254$ is excluded.
+\item \emph{A probable gap} (\lbl{Proved here} for the lemma, possibly folklore). Lichtman's remainder bounds assume a
+well-factorable shape of the modulus, but they are applied to two primes just above $x^{1/5}$ (the $G_5$ two-dimensional
+term of \cite{Li25}, $t\in(\frac15,0.20867]$). A window lemma shows that no admissible factorisation exists there, at any
+level. The authors may have an argument they did not write down.
+\item \emph{A repair} (\lbl{Proved here}, modulo \lbl{Literature}). Using Maynard's level $\frac{11}{21}$ with absolute
+values (arXiv:2006.06572, Theorem~1.1) on that strip, and re-tuning the parameters, gives
+$C\in[3.29957545,3.29957831]<3.3$ (\lbl{Computed}, interval; audited). So the refereed headline $3.3$ survives,
+given its analytic inputs, which we have not verified.
+\item \emph{Prior work.} Ibarra \cite{Iba26} had already named and repaired the same range in the 2023 and Pascadi
+settings (by switching; he claims $3.18703$), and Henriksson \cite{Hen26} uses the gap-free choice $\tau_2=\mu=0.2$ (he
+claims $3.18895$) and reports the same $I$-block slip. Both are \lbl{Claimed}. Our certified gap-free $\theta=0$ value
+$3.19365$ is above both claims, so it is a recomputation, not an improvement.
+\item \emph{Method limit.} Ford and Maynard \cite{FM24} give the theory of optimal constants for sieves with
+Type~I/II inputs. The inputs that give $3.3$ and $3.203$ (well-factorable levels above $\frac12$, Chen's switching) lie
+outside their basic class; inside it only the parity floor $C\ge2$ is provable by us (route card
+\texttt{2026-12-14-p2-twin-upper-method-limit.md}).
+\end{itemize}
+These are checks, not records, and they \emph{need outside expert review}.
 \item \emph{The finite part of Maynard's reduction from a variational ratio to bounded gaps, checked in core Lean}
 (\texttt{papers/}\allowbreak\texttt{lean-reduction/}, version~1.3). Theorem~\ref{thm:lean}'s Maynard items written up, with
 the analytic statements and the finite glue that stay hypotheses listed one by one. Not a formalisation of bounded gaps.
@@ -2305,7 +2331,7 @@ constructions behind $186$ and $182$ are of a different kind and would need
 their own dual bound.
 \item \emph{Which rung is cheap.} From Table~\ref{tab:tuples}, the gain per
 unit of $k$ from $k=39$ down is $182\to176\to168\to162\to158$
-for $k=39,\dots,35$: the step $38\to37$ (gain $8$, below the claimed $176$) is worth the most;
+for $k=39,\dots,35$: the step $38\to37$ (gain $8$; it is the step the claimed $168$ takes) is worth the most;
 $39\to38$ and $37\to36$ give $6$ each.
 \end{enumerate}
 
@@ -2393,6 +2419,7 @@ $186$ companion; Section~\ref{sec:related}: LWW checks of 27 November, Lean note
 \item[0.58] (1 Dec 2026) Remark~\ref{rem:186-status}: Appendix~A of the $186$ paper checked with its Polymath8a, Stadlmann and Baker--Irving inputs; Shiu avoided in its own text; Stadlmann's Lemma~24 as printed. Section~\ref{sec:related}: three more parity attempts.
 \item[0.59] (7 Dec 2026) The claimed bound is now $176$ (Song--Yue, arXiv:2612.03693v1), with our spot checks; Section~\ref{sec:related}: the parity attempts of 30 November--8 December in one paragraph.
 \item[0.60] (8 Dec 2026) Section~\ref{sec:related}: the decoupling result with $\tau(n)\tau(n+2)$; the twin upper-bound pilot (Lichtman's constant).
+\item[0.61] (15 Dec 2026) The claimed bound is now $168$ (Song--Yue, Hexagon preprint). Section~\ref{sec:related}: the twin upper-bound item rewritten (certified recomputations, the probable gap and its repair, prior work, method limit); the model-problem line closed.
 \end{itemize}
 
 \begin{thebibliography}{99}
@@ -2415,8 +2442,13 @@ integer as the sum of a prime and the product of at most two primes}, 1973.
 graphs}, J. Combin. Theory Ser. B, 1975.
 \bibitem{FI98} J.~Friedlander, H.~Iwaniec, \emph{The polynomial $X^2+Y^4$
 captures its primes}, Ann. of Math., 1998.
+\bibitem{FM24} K.~Ford, J.~Maynard, \emph{On the theory of prime-producing sieves}, arXiv:2407.14368v1.
 \bibitem{HB83} D.~R.~Heath-Brown, \emph{Prime twins and Siegel zeros}, Proc.
 London Math. Soc., 1983.
+\bibitem{Hen26} A.~Henriksson, \emph{An improved upper bound for twin primes via iterated Buchstab expansions},
+Zenodo preprint 24217434, 14 November 2026 (labelled an AI-generated draft).
+\bibitem{Iba26} K.~Ibarra, \emph{Four sieve bounds for Goldbach representations and twin primes}, Zenodo preprint
+24545780, 26 November 2026.
 \bibitem{Kin26} S.~Kintali, \emph{Improved bounded gaps between primes},
 preprint, 1 September 2026.
 \url{https://shivakintali.github.io/papers/Prime-Gaps.pdf}
@@ -2447,6 +2479,8 @@ conjectures over $\mathbb F_q[T]$}, Ann. of Math., 2022.
 bound of 236}, IACR ePrint 2026/1893.
 \bibitem{SY26b} Z.~Song, S.~Yue, \emph{Bounded gaps between primes: an upper bound of 176},
 arXiv:2612.03693v1, 2 December 2026 (by this project only pp.~1--15, 36--37, 52, 75--79, 158--161, 225--235, 255--256 and 311--321 read).
+\bibitem{SY26c} Z.~Song, S.~Yue, \emph{Bounded gaps between primes: an upper bound of 168},
+Hexagon preprint hexagon:2612.01611v1, 13 December 2026.
 \bibitem{Sta26} J.~Stadlmann, \emph{Bounded gaps between primes},
 arXiv:2608.31126, 31 August 2026.
 \bibitem{Tao16} T.~Tao, \emph{The logarithmically averaged Chowla and Elliott

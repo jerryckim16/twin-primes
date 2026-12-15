@@ -56,3 +56,8 @@ Each line of work that grows into its own result gets its own paper here: `paper
 ## Status note (Session 56)
 
 - New short note `lean-reduction` v1.0 (programme (4), due per the 23 Nov review's 6-run rule): the Maynard Lean files written up with the analytic hypotheses and the finite glue listed. Active lines now: main paper (index) and this note (next: the finite S2 expansion in Lean, then a v1.1). Parity paper and verification note stay frozen.
+
+## Status note (Session 109, 15 Dec 2026)
+
+- New DRAFT `twin-upper-f8` v0.1 (*a well-factorability gap in the twin-prime upper-bound sieve of Lichtman, and a repair*; ≤ 6 pp.; upper bounds for π₂(x) only). It is deliberately **not** in the table above, so `code/build_site.py` does not put it on the website: per the weekly review of 14 Dec it stays off the site until Jerry decides whether Lichtman and Pascadi should be contacted first. It credits Ibarra (zenodo:24545780) and Henriksson (zenodo:24217434) as prior work. Needs outside expert review.
+- Main paper v0.61: claimed bound 168 (Hexagon preprint); the twin upper-bound item of "Related results" rewritten; the model-problem line closed.

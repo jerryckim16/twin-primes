@@ -1,0 +1,447 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lbl}[1]{\textup{\textsc{[#1]}}}
+\newcommand{\file}[1]{\path{#1}}
+\def\UrlBreaks{\do\/\do-\do\_\do.}
+\emergencystretch=2em
+\newcommand{\Dwell}{\mathcal D^{\mathrm{well}}}
+
+\title[A well-factorability gap in a twin-prime upper-bound sieve]{A well-factorability gap in the twin-prime upper-bound sieve of Lichtman, and a repair}
+\author{Jerry Kim}
+\thanks{Prepared with the assistance of Claude (Anthropic). Scripts, certificates and notes are in the repository \url{https://github.com/jerryckim16/twin-primes}. This is a draft; it is not posted on the project's website.}
+\date{Version 0.1, 15 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+This draft concerns upper bounds $\pi_2(x)\le(C+o(1))\Pi_2(x)$ for twin
+primes; it says nothing about whether infinitely many twin primes exist. In
+Lichtman's refereed proof of $C=3.3$, a level-of-distribution proposition
+is applied, for one term and a short range of two primes just above
+$x^{1/5}$, to moduli outside its stated hypothesis. We prove an elementary
+\emph{window lemma}: on part of that range, no factorisation of the shape
+the proof needs exists for any modulus, at any level. We give a black-box
+repair via Maynard's level $11/21$ with absolute values, a formula for its
+cost, and an interval-arithmetic certificate that re-tuned parameters still
+give $C<3.3$, conditional on the unverified analytic inputs. We also recompute three
+printed constants. Ibarra and Henriksson found parts of this earlier. The gap is probable, not certain,
+and everything here needs expert review.
+\end{abstract}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}
+
+Write $\pi_2(x)$ for the number of primes $p\le x$ with $p+2$ prime and
+$\Pi_2(x)$ for the Hardy--Littlewood main term. Sieve methods give
+$\pi_2(x)\le(C+o(1))\Pi_2(x)$. Wu \cite{Wu} gave $C=3.39$; Lichtman \cite{Li21} proved $C=3.3$ (printed computation
+$3.29956$). Two unrefereed preprints claim $3.2290$ \cite{Li23} and $3.203$
+\cite{Pa25}, and two later unrefereed deposits claim $3.18703$ \cite{Ib26}
+and $3.18895$ \cite{He26}.
+
+\subsection*{Scope}
+\begin{itemize}
+\item These are \emph{upper} bounds for $\pi_2(x)$ only. Nothing here bears
+  on whether infinitely many twin primes exist; the twin prime conjecture is
+  open.
+\item The gap below is \emph{probable}: one fresh-context audit judged it
+  real in the proofs as written, but it may be covered by an argument the
+  authors did not write down. All of it needs outside expert review.
+\item We found no erratum or acknowledgement by the authors (checked
+  14~Dec~2026; \file{papers/twin-upper-f8/outline.md}, \S3).
+\end{itemize}
+
+\subsection*{What is new here}
+(i) The window lemma (Lemma~\ref{lem:window}) and why the window cannot be
+avoided (\S\ref{sec:window}); (ii) that the gap occurs in the \emph{refereed}
+2021 proof, in the $2$-d term of $G_5$ for $t\in(1/5,\,0.20867]$
+(\S\ref{sec:bites}); (iii) a repair via Maynard~I \cite{MaI}, its cost, and
+a certified repaired constant $C\in[3.29957545,\,3.29957831]<3.3$
+(\S\S\ref{sec:repair}--\ref{sec:cert}); (iv) certified recomputations of three
+printed constants (\S\ref{sec:recomp}).
+
+\emph{Prior work.} Ibarra \cite[\S9.2]{Ib26} (26~Nov~2026) already names the
+range $t+2u\ge D(t)$ in $G_5$ in the 2023/Pascadi setting, notes that
+$t+4u\ge1$ rules out the factorisations, and repairs the range by switching;
+he claims $3.18703$. Henriksson \cite{He26} (14~Nov~2026) takes
+$\tau_2=\mu=0.2$, which avoids the range, checks $t+2u\le\vartheta(t)$
+explicitly, claims $3.18895$, and independently reports the
+$I_{16},\dots,I_{21}$ notebook slip of \S\ref{sec:recomp}. Both are
+\lbl{Claimed}: unrefereed and not verified by us. As far as we can see,
+neither discusses the refereed 2021 proof, and neither states the window
+lemma for every modulus divisible by $p_1p_2$.
+
+\emph{Labels:} \lbl{Proved here} (short; possibly folklore),
+\lbl{Computed (interval)} (python-flint arb), \lbl{Computed (float)},
+\lbl{Literature} (source opened), \lbl{Claimed} (unrefereed, not verified
+by us). Paths are relative to the repository root.
+
+\section{Setup}\label{sec:setup}
+
+We follow Lichtman \cite{Li21} (arXiv v2; the published text agrees at every
+point used here, \file{papers/twin-upper-f8/outline.md}, \S3). Let
+$\mathcal A=\{p+2:p\le x\}$ and $r(\mathcal A,q)=\pi(x;q,-2)-\pi(x)/\varphi(q)$.
+Write primes as $p_1=x^t\ge p_2=x^u$.
+\begin{itemize}
+\item Lemma~6.2 contains
+  $\Gamma_5=\sum_{x^{\rho'}\le p_2<p_1<x^{\tau_2}}S(\mathcal A_{p_1p_2},x^{\rho'})$,
+  and (6.16) bounds it by $\Pi(x)e^{-\gamma}G_5$; the proof of (6.16) is
+  ``Similarly, we obtain''. $G_5$ contains the $2$-d term
+  \begin{equation}\label{eq:G5}
+  \frac1{\rho'}\int_{1/5}^{\tau_2}\int_{\rho'}^{t}
+  F\!\left(\frac{\theta(t)-t-u}{\rho'}\right)\frac{du\,dt}{tu},
+  \qquad \theta(t)=\frac{2-t}{3}\ (t>1/5),
+  \end{equation}
+  with $\theta$ from (3.14), $F$ the upper linear-sieve function and
+  $\tau_2=0.20867$ from (6.21). The constant is $C=\sum G/(5e^\gamma)$
+  (with $G_2$ replaced by its Wu refinement and $G(1/5)\sum I_n$ added, (6.24)).
+\item Prop.~5.4 bounds the linear-sieve remainder at level $D$ for prime
+  vectors in $\Dwell$ (5.18). For the pair here this requires
+  $p_1p_2^2<D=x^{\theta(t)}$, i.e.\ $t+2u<\theta(t)$, i.e.\ $2t+3u<1$.
+\item Its proof (via Prop.~3.3 and the conditions (3.7)) needs, for
+  \emph{every} $N\in[x^{\delta},x^{1/3}]$, a factorisation $d=d_1d_2d_3$ of the
+  modulus with, among others,
+  \begin{equation}\label{eq:37}
+  d_1\le Nx^{-\delta},\qquad N^2d_2d_3^2\le x^{1-\delta},\qquad
+  Nd_1d_2^5d_3^2\le x^{2-\delta}.
+  \end{equation}
+  The 2023 analogues are (6.3), Prop.~6.1 and Prop.~6.6 of \cite{Li23};
+  Pascadi's are (5.3) and Thm~5.4 of \cite{Pa25}. \lbl{Literature}
+  (\file{notes/twin-upper-f8-s102.md}, \S1;
+  \file{notes/twin-upper-f8-window-audit.md}, items 1--2).
+\end{itemize}
+Two regions of the $(t,u)$-plane matter, both inside
+$\{1/5<t\le\tau_2,\ u\le t\}$:
+\[
+S=\{u\ge(1-2t)/3\}\ \text{(outside $\Dwell$)},\qquad
+K=\{t+4u>1\}\subset S .
+\]
+($K\subset S$ because $(2t+3u)-(t+4u)=t-u\ge0$.)
+
+\section{The window lemma}\label{sec:window}
+
+\begin{lemma}[Window lemma; \lbl{Proved here}]\label{lem:window}
+Let $p_1=x^t\ge p_2=x^u$ be primes with $u\le t$ and $t+4u>1$. Let
+$N=x^\lambda$ with
+\[
+\frac{1-t-2u}{2}<\lambda<u .
+\]
+Then no positive integer $d$ divisible by $p_1p_2$ has a factorisation
+$d=d_1d_2d_3$ with
+\[
+d_1\le N,\qquad N^2d_2d_3^2\le x,\qquad Nd_1d_2^5d_3^2\le x^2 .
+\]
+\end{lemma}
+
+The $\lambda$-interval is non-empty exactly when $t+4u>1$. The conditions
+are implied by \eqref{eq:37}, so the lemma applies to \eqref{eq:37} and its
+2023 and Pascadi analogues.
+
+\begin{proof}
+We may assume $\lambda\ge0$, since otherwise $d_1\le N<1$ is impossible. First, $t+u>2/5$: from $t\ge u$ and $t+4u>1$ we get $5t>1$, and then
+$4(t+u)=(t+4u)+3t>1+3/5$.
+\begin{enumerate}
+\item Since $p_1\ge p_2=x^u>x^\lambda=N\ge d_1$, neither prime divides $d_1$.
+  So each of $p_1,p_2$ divides $d_2$ or $d_3$.
+\item If $p_1p_2\mid d_2$, then $Nd_1d_2^5d_3^2\ge d_2^5\ge x^{5(t+u)}>x^2$.
+\item If $p_1p_2\mid d_3$, then $N^2d_2d_3^2\ge x^{2\lambda+2t+2u}>x$, since
+  $2t+2u\ge t+2u>1-2\lambda$.
+\item Otherwise one prime divides $d_2$ and the other $d_3$. Then
+  $N^2d_2d_3^2\ge x^{2\lambda+\min(t+2u,\,2t+u)}=x^{2\lambda+t+2u}>x$, using
+  $u\le t$ and $\lambda>(1-t-2u)/2$.
+\end{enumerate}
+Every case violates a condition.
+\end{proof}
+
+It was checked line by line against \file{notes/twin-upper-f8-s102.md}, \S2, and by the
+fresh-context audit (\file{notes/twin-upper-f8-window-audit.md}, item 2:
+holds), and by an exact elimination over all placements of the primes
+(\file{code/explore/f8_corner_lp.py}).
+
+\emph{The window cannot be avoided.} As the proofs are written, every $N$ in the Type~II range is needed:
+in \cite{Li21}, Prop.~3.3, $N$ is arbitrary in $[x^\delta,x^{1/3}]$. In the 2023 Heath-Brown
+reduction, the configuration
+$\left(x^{\lambda},x^{(1-\lambda)/2},x^{(1-\lambda)/2}\right)$ with $\lambda$ in the
+window has no subproduct in $[x^{\varepsilon},x^{1/3}]$ other than
+$x^\lambda$, so it forces Type~II at $N=x^\lambda$; the alternative,
+Prop.~3.2 of \cite{Li23}, needs $Q\le x^{2/3-\lambda}<x^{1/2}$
+\lbl{Proved here, on Literature statements}
+(\file{notes/twin-upper-f8-s102.md}, \S2; window audit, item 2).
+
+\emph{Other standard inputs do not cover it}
+\lbl{Proved here, on Literature statements}
+(\file{notes/twin-upper-f8-literature-s104.md}, (b)--(e)).
+\begin{itemize}
+\item \emph{Well-factorable of level $x^{\Theta}$} (BFI Thm~10 \cite{BFI} as
+  quoted in Maynard~II \cite{MaII}, Thm~A; level $4/7$): a split
+  $Q_1=x^a$ with $a\in(\Theta-t-u,u)$ cannot hold either prime, so such
+  weights need $\Theta\ge t+2u$, and $t+2u>3/5$ on $K$. The same applies to
+  Maynard~II, Thm~1.1 (triply well-factorable, $3/5$). Maynard~II, Prop.~8.2
+  has conditions of exactly the shape of Lemma~\ref{lem:window}. BFI itself
+  was \emph{not opened} (blocked).
+\item Lichtman 2022 \cite{Li22}, Thm~1.4 (level up to $17/32$, quadrilinear)
+  covers only the part of the sieve support with enough small primes.
+\end{itemize}
+
+\section{Where it bites}\label{sec:bites}
+
+\lbl{Literature} (\file{notes/twin-upper-f8-window-audit.md}, item 1;
+\file{notes/twin-upper-f8-s102.md}, \S3).
+\begin{itemize}
+\item \emph{2021, refereed.} In \eqref{eq:G5} with $\tau_2=0.20867$, the
+  range $t\in(1/5,0.20867]$, $u\ge(1-2t)/3$ (the region $S$) lies outside
+  $\Dwell$, so Prop.~5.4 is applied outside its hypothesis; on $K$ the window
+  lemma shows that its method of proof cannot supply the bound. The model
+  argument in the proof (single primes at level $\theta(t_1)$) cites
+  Prop.~5.4, and nothing in Prop.~6.3 or \S6.3 treats $\Gamma_5$ differently.
+  No other 2021 term has two primes in $K$. The published text in Algebra
+  Number Theory is identical at these points ($G_5$ p.~31, (6-16) p.~33,
+  (6-21)).
+\item \emph{2023 and Pascadi.} With $\mu=0.210$ and $\tau_2=0.211$ ((7.12) of
+  \cite{Li23}), several terms of $G(\mu)$ and $G_5$ reach $K$. The proof of
+  Prop.~7.1 is ``just as in'' the 2021 one, and Pascadi \cite{Pa25} copies
+  the computation at $\theta=0$; his Thm~5.4 also assumes $\Dwell$. This is
+  the setting of Ibarra's \S9.2 \cite{Ib26}, who found it first.
+\item \emph{An $\varepsilon$-level corner} (repair audit, finding 6):
+  $\{u\le t\le1/5,\ t+2u>(3-\varepsilon)/5\}$, area about $1.3\cdot10^{-8}$,
+  in the $\varepsilon$-level terms of $G_5$ and $G(1/5)$. Level $1/2$ costs
+  essentially nothing there, but for the switched sets it needs a
+  Bombieri--Vinogradov theorem for products of primes (standard; no open
+  source pinned).
+\end{itemize}
+The audit's first unresolved implication is (6.16) itself: it needs the
+remainder bound of Prop.~5.4 at level $\theta(t)$ for $b=p_1p_2$ with
+$t\in(1/5,0.20867]$ and $2t+3u>1$.
+
+\section{A repair via Maynard I}\label{sec:repair}
+
+Maynard~I \cite{MaI}, Thm~1.1 (arXiv v2, p.~3; \lbl{Literature}): if
+$Q_1Q_2^2<x^{1-100\varepsilon}$, $Q_1^{12}Q_2^7<x^{4-100\varepsilon}$ and
+$Q_1^{20}Q_2^{19}<x^{10-100\varepsilon}$, then
+\[
+\sum_{\substack{q_1\le Q_1,\ q_2\le Q_2\\(q_1q_2,a)=1}}
+\left|\pi(x;q_1q_2,a)-\frac{\pi(x)}{\varphi(q_1q_2)}\right|
+\ll_{a,\varepsilon,A}\frac{x}{(\log x)^A}.
+\]
+The error carries absolute values, there are no coefficient conditions, and
+$q_1,q_2$ need not be coprime. At $(Q_1,Q_2)=(x^{1/21},x^{10/21})$ the
+level is $x^{11/21}$ (Cor.~1.4). The paper is now Mem.\ Amer.\ Math.\ Soc.\
+306 (2025), no.~1542; we have only the bibliographic metadata and did
+\emph{not} open the Memoir text, so whether Thm~1.1 is unchanged there is
+unchecked.
+
+\begin{lemma}[Repair; \lbl{Proved here}, modulo \cite{MaI}]\label{lem:repair}
+Let $\varepsilon>0$ be small and $L=11/21-200\varepsilon$. For primes
+$p_1=x^t\ge p_2=x^u$ with $(t,u)\in S$, put $D'=x^L/(p_1p_2)$ and use the
+classical Rosser upper-bound weights $\lambda_c=\mu(c)\mathbf 1_{\mathcal
+D^+(D')}(c)$, $c\mid P(x^{\rho'})$. Then
+\[
+\sum_{p_1,p_2}\ \sum_{c}|\lambda_c|\,|r(\mathcal A,p_1p_2c)|
+\ll_A\frac{x}{(\log x)^A},
+\]
+the outer sum running over all such pairs,
+so on $S$ the term \eqref{eq:G5} holds with $\theta(t)$ replaced by $L$.
+\end{lemma}
+
+\begin{proof}
+Take $Q_1=x^{1/21-100\varepsilon}$ and $Q_2=x^{10/21-100\varepsilon}$. The
+three conditions hold, with exponents $1-300\varepsilon$,
+$82/21-1900\varepsilon$ and $10-3900\varepsilon$.
+\begin{enumerate}
+\item \emph{Factorisation.} By \cite{Li21}, (3.1)--(3.2), each
+  $c=\ell_1\ell_2\cdots$ (primes decreasing) in $\mathcal D^+(D')$ satisfies
+  $\ell_1\cdots \ell_{j-1}\ell_j^2\le D'$ for all $j$. Put the primes, in
+  decreasing order, into $d_1$ while $d_1\le Q_1$ stays true, and otherwise
+  into $d_2$. If some $\ell_j$ fits in neither, then
+  $\ell_1\cdots \ell_{j-1}\ell_j^2>Q_1\cdot D'/Q_1=D'$, a contradiction. So $c=d_1d_2$
+  with $d_1\le Q_1$, $d_2\le D'/Q_1$. (On $S$, $D'\ge x^{L-2\tau_2}>Q_1$.)
+\item \emph{Moduli.} Set $q_1=d_1\le Q_1$ and $q_2=p_1p_2d_2\le x^L/Q_1\le Q_2$.
+  The map $(p_1,p_2,c)\mapsto(q_1,q_2)$ is injective, because $p_1p_2$ is
+  the $x^{\rho'}$-rough part of $q_2$.
+\item \emph{Residue.} Here $a=-2$; the prime $2$ is not a sieving prime for
+  $\mathcal A$, so all moduli are odd.
+\end{enumerate}
+Since $|\lambda_c|\le1$, Thm~1.1 bounds the sum. The main term is the
+linear upper sieve of level $D'$ on $\mathcal A_{p_1p_2}$, giving
+$F((L-t-u)/\rho')$.
+\end{proof}
+
+With absolute values only the support of $\lambda$ matters, so Rosser's
+weights replace Iwaniec's. Audit: holds, with two minor repairs
+(\file{notes/twin-upper-f8-repair-audit-s104.md}, findings 1--4, 6).
+
+\emph{The cost.} On $S$ the argument $s=(L-t-u)/\rho'$ satisfies $0<s\le3$ (certified at
+the point of \S\ref{sec:cert}), where
+$F(s)=2e^\gamma/s$ (for $s<1$ by monotonicity of $S(\mathcal A,z)$ in $z$).
+With $C=\sum G/(5e^\gamma)$ the repair adds \lbl{Proved here}
+\begin{equation}\label{eq:cost}
+R(\tau_2)=\frac25\int_{1/5}^{\tau_2}\int_{(1-2t)/3}^{t}
+\left(\frac1{L-t-u}-\frac1{\theta(t)-t-u}\right)\frac{du\,dt}{tu},
+\end{equation}
+independently of $\rho'$ (repair audit, finding 4). $R$ grows like
+$(\tau_2-1/5)^2$, while the gain from raising $\tau_2$ is linear, so a
+$\tau_2$ slightly above $1/5$ is optimal.
+\begin{itemize}
+\item At the printed $\tau_2=0.20867$ and $L=11/21$: $R=2.0117\cdot10^{-3}$, so
+  the printed parameters give about $3.29955+0.00201\approx3.3016>3.3$
+  \lbl{Computed (float)}, \file{code/explore/f8_repair2021_s104.py} (output stored in
+  \file{runs/s109/f8_repair2021_s104.out}) and an independent second program,
+  \file{code/explore/indep_f8_costs_s109.py} (it agrees to the printed digits). Repairing only
+  $K$ at level $1/2$ costs $2.5359\cdot10^{-3}$.
+\item Avoiding the region ($\tau_2=1/5$) gave at best about $3.30012$ in a
+  local search \lbl{Computed (float)}, \file{runs/s102/search2021_t2_02.jsonl}.
+\end{itemize}
+
+\begin{remark}
+Ibarra \cite[\S9.2]{Ib26} repairs the range at Pascadi's parameters by
+switching, at a claimed cost of about $1.87\cdot10^{-3}$ in $C$
+\lbl{Claimed}. Runbo Li \cite{RLi}, Thm~1.1 \lbl{Claimed}, gives level
+$10/19$ with absolute values; no claimed level there reaches
+$\theta(t)\approx0.597$, and we do not use it.
+\end{remark}
+
+\section{The certified repaired 2021 constant}\label{sec:cert}
+
+\begin{theorem}[\lbl{Computed (interval)}, conditional]\label{thm:cert}
+At
+\[
+(\rho,\rho',\tau_1,\tau_2,\tau_3,\varepsilon)=(0.27095,\,0.12513,\,
+0.16488,\,0.2032,\,0.24139,\,0.002),
+\]
+Lichtman's (6.24) plus the repair cost $R(\tau_2)$ satisfies
+$C\in[3.29957545,\ 3.29957831]<3.3$,
+with margin $3.3-C\ge4.2168\cdot10^{-4}$. This is conditional on the
+analytic inputs of \cite{Li21} (Props.~5.4, 6.3, Lemma~6.4), Maynard~I and
+II, Wu's $H$-table and Lemma~\ref{lem:repair}, none of which we verified.
+\end{theorem}
+
+Without the repair, $C_0\in[3.29930896,\,3.29931182]$; the repair is
+$R(0.2032)\in2.664907629\cdot10^{-4}\pm2.4\cdot10^{-14}$. Both float
+programs give $3.29957687$, inside the enclosure.
+
+\emph{Method.} Every input is an arb ball. The assembler re-checks the parameter constraints in exact rationals
+(including $5\tau_2\ge1$, which forces $m=1$ in the four-prime terms) and adds
+$10^{-12}$ for the $\varepsilon$-level corner. The width (about
+$2.9\cdot10^{-6}$) is dominated by $\delta_{18},\delta_{19}$. The rounded-up
+upper endpoint printed by the assembler is $3.29957832$.
+
+\emph{Files.} Scripts \file{code/twinupper/*_s105.py} (generated by
+\file{make_s105.py}, plus \file{certify_repair_s105.py} and
+\file{assemble_2021_s105.py}); outputs \file{runs/s105/cert/}; float values
+\file{runs/s104/p1_final/result.json}. Audit:
+\file{notes/twin-upper-2021-cert-audit-s105.md} (holds). The search was
+local, so lower values may exist.
+
+\section{Recomputations of printed constants}\label{sec:recomp}
+
+Each paper's own method, parameters and inputs, ignoring \S\ref{sec:bites}:
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+setting & printed & ours & label\\
+\midrule
+2021 \cite{Li21}, (6.21) & $3.299552$ & $3.299434$ & float (G's); interval ($\delta$'s)\\
+2023 \cite{Li23}, $\theta=7/32$, (7.12) & $3.2290$ & $[3.22904840,\ 3.22906112]$ & interval\\
+Pascadi \cite{Pa25}, $\theta=0$ & $3.20254$ & $[3.20266453,\ 3.20267646]$ & interval\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item \emph{2021.} Two slips pull in opposite directions. The notebook
+  sets the Buchstab function to $1$ below $1$, but on every four-prime domain
+  the cofactor is forced to be $1$ \lbl{Proved here}; the true terms sum to
+  $[5.786,5.873]\cdot10^{-4}$, against a printed $8.794\cdot10^{-4}$
+  ($\delta_{18}$ alone exceeds its printed $I_{18}$)
+  \lbl{Computed (interval)}. Our $G_1=39.0023318$ is above the
+  printed $39.00163$ (two float programs). Net: $3.299434$, so the headline
+  $3.29956$ is reproduced. Files: \file{code/twinupper/lichtman_assemble.out},
+  \file{lichtman_delta_arb.out}; \file{notes/twin-upper-lichtman-pilot.md},
+  \S\S3, 5, 8.
+\item \emph{2023.} The stated $3.2290$ is not reached by the printed
+  computation; the move comes from the four-prime terms, whose true sum lies
+  in $[1.0747,1.0913]\cdot10^{-3}$. Henriksson \cite{He26} reports the same
+  slip, with an enclosure $(0.0010403,0.0011283)$ containing ours
+  \lbl{Claimed}. File: \file{code/twinupper/assemble_full_2023.out}; pilot
+  note, \S\S8--12. A $10^{-7}$ allowance found later (pilot note, \S15) widens
+  this to at worst $[3.2290482,3.2290613]$; not re-run.
+\item \emph{Pascadi.} The stated $3.203$ holds by the method; the printed
+  $3.20254$ is excluded. His printed $G_1$ is off by at least
+  $5.69\cdot10^{-4}$ (cause not located), and $G_2$--$G_4$ by about
+  $1.6\cdot10^{-4}$ through $G_0$. Files:
+  \file{code/twinupper/assemble_full_pascadi.out},
+  \file{code/twinupper/assemble_G1_G0_pascadi_s98.out}; pilot note,
+  \S\S13--15. Repairing $K$ at level $11/21$ at his printed parameters
+  costs $+3.00\cdot10^{-3}$ \lbl{Computed (float)},
+  \file{runs/s104/f8_corner_cost_L0.523810.json}; an independent second program
+  (\file{code/explore/indep_f8_costs_s109.py}, own sieve functions) agrees to
+  $10^{-7}$, using the same $\sum I_n$ input.
+\end{itemize}
+
+\section{Remarks and limits}\label{sec:limits}
+
+\begin{itemize}
+\item A gap-free re-tune at $\theta=0$ ($\tau_2=1/5$) certifies
+  $C\in[3.19364791,3.19366288]$ (\file{runs/s103/cert/assemble_retune_s103.out};
+  conditional on the analytic inputs), but this is above the constants
+  claimed by Ibarra and Henriksson, and Henriksson's $\tau_2=\mu=0.2$ is the
+  same route, so we claim nothing from it.
+\item \emph{Not checked:} whether a sharper Type~II estimate or another
+  decomposition of $\Gamma_5$ covers the window at level $\theta(t)$; whether a factorisation of the
+  shape \eqref{eq:37} exists on $S\setminus K$; BFI's proofs; the refereed
+  status and Memoir text of Maynard~I; Lichtman's argument on the
+  well-factorable part; Wu's $H$-table; Ibarra's and Henriksson's
+  computations.
+\end{itemize}
+
+\appendix
+\section{History of this document}\label{app:history}
+\begin{itemize}
+\item[v0.1] (15 Dec 2026) First draft (not on the website).
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{BFI} E.~Bombieri, J.~B.~Friedlander, H.~Iwaniec, \emph{Primes in
+arithmetic progressions to large moduli}, Acta Math.\ (1986),
+doi:10.1007/BF02399204. Not opened by us (download blocked).
+\bibitem{He26} A.~Henriksson, \emph{An improved upper bound for twin primes
+via iterated Buchstab expansions}, Zenodo, record 24217434, 14 November 2026
+(labelled an AI-generated draft).
+\bibitem{Ib26} K.~Ibarra, \emph{Four sieve bounds for Goldbach representations
+and twin primes}, Zenodo, record 24545780, 26 November 2026.
+\bibitem{RLi} R.~Li, \emph{Primes in arithmetic progressions to large moduli
+with multilinear weights}, arXiv:2611.29075v2, 5 December 2026.
+\bibitem{Li21} J.~D.~Lichtman, \emph{A modification of the linear sieve, and
+the count of twin primes}, Algebra Number Theory 19 (2025), no.~1;
+arXiv:2109.02851v2.
+\bibitem{Li22} J.~D.~Lichtman, \emph{Primes in arithmetic progressions to
+large moduli, and shifted primes without large prime factors},
+arXiv:2211.09641v1.
+\bibitem{Li23} J.~D.~Lichtman, \emph{Primes in arithmetic progressions to
+large moduli and Goldbach beyond the square-root barrier}, with an appendix
+by S.~Drappeau, arXiv:2309.08522v1.
+\bibitem{MaI} J.~Maynard, \emph{Primes in arithmetic progressions to large
+moduli I: Fixed residue classes}, Mem.\ Amer.\ Math.\ Soc.\ 306 (2025),
+no.~1542, doi:10.1090/memo/1542; read as arXiv:2006.06572v2.
+\bibitem{MaII} J.~Maynard, \emph{Primes in arithmetic progressions to large
+moduli II: Well-factorable estimates}, arXiv:2006.07088v1.
+\bibitem{Pa25} A.~Pascadi, preprint, arXiv:2505.00653v2.
+\bibitem{Wu} J.~Wu, arXiv:0705.1652.
+\end{thebibliography}
+
+\end{document}
